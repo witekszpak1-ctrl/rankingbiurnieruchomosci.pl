@@ -49,7 +49,7 @@ jobs:
       CRAWLER_USER_AGENT: ${{ vars.CRAWLER_USER_AGENT }}
       QUEUE_DIR: ./queue
       SNAPSHOTS_DIR: ./snapshots
-      VERTICAL: ${{ inputs.vertical || '' }}
+      INPUT_VERTICAL: ${{ inputs.vertical || '' }}
       # Przy pushu inputs jest puste: wartości domyślne (1 miasto, 3000 zapytań, 300 domen).
       CITIES: ${{ inputs.cities || '1' }}
       LIMIT: ${{ inputs.limit || '300' }}
@@ -63,7 +63,7 @@ jobs:
           persist-credentials: false
       - name: Branża z gałęzi albo z formularza
         run: |
-          v="${VERTICAL:-${GITHUB_REF_NAME#run/collect-}}"
+          v="${INPUT_VERTICAL:-${GITHUB_REF_NAME#run/collect-}}"
           case "$v" in rachunkowe|oze|remonty|budowlane|warsztaty|przeprowadzki|weterynarze) ;;
             *) echo "Nieznana branża: $v"; exit 1 ;; esac
           echo "VERTICAL=$v" >> "$GITHUB_ENV"
