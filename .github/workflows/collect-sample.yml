@@ -1,5 +1,6 @@
-# Próbne zbieranie firm nowej branży (biura rachunkowe) w kilku miastach, z twardym budżetem zapytań LiteScrape.
-# Uruchamiane ręcznie (workflow_dispatch) albo wypchnięciem gałęzi run/collect-rachunkowe. Bez harmonogramu.
+# Próbne zbieranie firm nowej branży w kilku miastach, z twardym budżetem zapytań LiteScrape.
+# Uruchamiane ręcznie (workflow_dispatch z polem vertical) albo wypchnięciem gałęzi run/collect-<branża>, np.
+# run/collect-rachunkowe, run/collect-oze. Bez harmonogramu. Każda branża ma własną kolejkę przebiegów (concurrency).
 #
 # Kroki: migracje, kolejka miast branży, szukanie w N miastach (tylko LiteScrape, bez zapasu Serper), probe, verify,
 # crawl-deep, bundle i wysłanie paczek do repozytorium kolejki (scripts/queue_sync.sh). Nie publikuje wpisów, nie
@@ -14,6 +15,9 @@ name: collect-sample
 on:
   workflow_dispatch:
     inputs:
+      vertical:
+        description: "Branża (rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze)"
+        default: "rachunkowe"
       cities:
         description: "Ile miast przeszukać (kolejka branży, największe miasta pierwsze)"
         default: "1"
@@ -24,13 +28,15 @@ on:
         description: "Limit domen na etap (probe, verify, crawl-deep, bundle)"
         default: "300"
   push:
-    branches: [run/collect-rachunkowe]
+    branches: ['run/collect-*']
 
 permissions:
   contents: read
 
 concurrency:
-  group: katalog-collect-sample
+  # Osobna kolejka dla każdej branży: GitHub trzyma tylko jeden oczekujący przebieg na grupę, więc wspólna grupa
+  # wyrzucałaby uruchomienia innych branż.
+  group: katalog-collect-${{ inputs.vertical || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -43,7 +49,7 @@ jobs:
       CRAWLER_USER_AGENT: ${{ vars.CRAWLER_USER_AGENT }}
       QUEUE_DIR: ./queue
       SNAPSHOTS_DIR: ./snapshots
-      VERTICAL: rachunkowe
+      VERTICAL: ${{ inputs.vertical || '' }}
       # Przy pushu inputs jest puste: wartości domyślne (1 miasto, 3000 zapytań, 300 domen).
       CITIES: ${{ inputs.cities || '1' }}
       LIMIT: ${{ inputs.limit || '300' }}
@@ -55,6 +61,13 @@ jobs:
         with:
           # Bez zapamiętanego tokenu tego repozytorium: przykrywałby on token kolejki (QUEUE_REPO_TOKEN).
           persist-credentials: false
+      - name: Branża z gałęzi albo z formularza
+        run: |
+          v="${VERTICAL:-${GITHUB_REF_NAME#run/collect-}}"
+          case "$v" in rachunkowe|oze|remonty|budowlane|warsztaty|przeprowadzki|weterynarze) ;;
+            *) echo "Nieznana branża: $v"; exit 1 ;; esac
+          echo "VERTICAL=$v" >> "$GITHUB_ENV"
+          echo "Branża: $v"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -63,7 +76,7 @@ jobs:
         run: katalog migrate
       - name: Lista miast branży w kolejce
         run: katalog cities --vertical "$VERTICAL"
-      - name: S1 szukanie biur w miastach z kolejki (tylko LiteScrape)
+      - name: S1 szukanie firm w miastach z kolejki (tylko LiteScrape)
         run: |
           timeout 40m katalog discover-queue --provider litescrape --cities "$CITIES" --vertical "$VERTICAL" || echo "szukanie: limit czasu albo budżet"
       - name: S3-S6
@@ -77,7 +90,7 @@ jobs:
         if: ${{ always() }}
         run: |
           cat "$LITESCRAPE_BUDGET_FILE" 2>/dev/null || echo '{"used": 0}'
-      # Paczki rachunkowych leżą w queue/pending/rachunkowe/..., więc sesja opisów nieruchomości ich nie widzi.
+      # Paczki branży leżą w queue/pending/<branża>/..., więc sesja opisów nieruchomości ich nie widzi.
       - name: Publikacja paczek w repozytorium kolejki
         if: ${{ always() }}
         run: bash scripts/queue_sync.sh push-pending

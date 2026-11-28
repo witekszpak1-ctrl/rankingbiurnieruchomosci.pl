@@ -36,6 +36,8 @@ Kolejność portali (20 branż z briefu w 18 portalach; fotowoltaika, pompy ciep
 Zasada: każdy portal przechodzi bramkę jakości (próbka firm, raport, przegląd) przed publikacją. Silnik wielu branż
 w kodzie strony jest warunkiem portalu nr 2. Zbieranie firm każdej branży to płatne zapytania LiteScrape:
 budżet na branżę wymaga zgody właściciela. Domeny kupuje właściciel.
+Zgoda 28.11.2026: próbki portali 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze) po ok. 0,7 USD
+na branżę, "rób od razu". Frazy wyszukiwania z pakietów branż zaakceptowane bez zmian.
 
 ## 28.11.2026 (pomiar AI po teście LiteScrape)
 

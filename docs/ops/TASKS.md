@@ -82,7 +82,8 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
   - [ ] Warsztaty bez własnej strony: etap odkrywania firm z Map Google i wpis firmy bez domeny i NIP (zmiana schematu: właściciel bazy), po pomiarze odsetka firm ze stroną w 1 mieście
   - [ ] Weterynarze: opinia prawna (reklama i ranking lekarzy weterynarii) przed publikacją
   - [x] Logo, ikony i obrazek do udostępniania per portal 3-8 (`apps/web/brand/<slug>/`, `docs/geo/silnik-branz.md`); teksty wspólnych stron poprawione 28.11
-  - [!] Domeny i nazwy marek portali 3-8 (właściciel), zgoda na budżet LiteScrape per branża (ok. 0,7 USD na próbkę 200 firm, `docs/geo/branze-3-8.md`)
+  - [!] Domeny i nazwy marek portali 3-8 (właściciel)
+  - [~] Próbki portali 3-8 (zgoda właściciela 28.11 na ok. 0,7 USD na branżę): `collect-sample.yml` dla każdej branży (gałęzie run/collect-<branża>, 1 miasto, twardy limit 3000 zapytań na przebieg), uruchomione 28.11; dalej raport jakości per branża
 
 ## Koszty
 
