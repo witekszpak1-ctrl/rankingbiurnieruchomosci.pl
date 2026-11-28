@@ -88,7 +88,7 @@ describe("alerty Wymaga uwagi", () => {
     expect(a).toHaveLength(1);
     expect(a[0]).toMatchObject({ key: "runs-failed", tone: "bad" });
     expect(a[0].title).toContain("3");
-    expect(a[0].detail).toBe("search (2), probe (1)");
+    expect(a[0].detail).toBe("Szukanie firm w Google (2), Sprawdzanie, czy strona to firma (1)");
   });
   it("etap nieuruchomiony ponad 26 godzin, ale nie ręczny (starszy niż 7 dni)", () => {
     const a = buildAlerts(base({

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { AutomatCard } from "@/components/automat/AutomatCard";
+import { StageName } from "@/components/automat/StageName";
 import { AppShell } from "@/components/shell/AppShell";
 import { type SP } from "@/components/Notice";
 import { LineChart } from "@/components/ui/LineChart";
@@ -7,6 +9,7 @@ import { Card, DataTable, EmptyState, PageHeader, Pill } from "@/components/ui/u
 import { formatDateTime } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt, shortDate } from "@/lib/chart";
+import { stageLabel } from "@/lib/stages";
 import { dailySeries, formatCounts, formatDuration, parseRunFilters, RUN_STATUS_LABEL, runTone } from "@/lib/master";
 import { loadQueues, loadRunFilterOptions, loadRuns, loadSearchDaily, MIGRATION_HINT, safely } from "@/lib/master-repo";
 
@@ -32,13 +35,15 @@ export default async function AdminRobot({ searchParams }: { searchParams: SP })
       <PageHeader eyebrow="Dane" title="Robot i kolejki" sub="Robot to program w GitHub Actions, który codziennie szuka stron firm, sprawdza je i uzupełnia katalog. Tu widać jego przebiegi, błędy, liczbę wyszukiwań na dzień i kolejki domen do sprawdzenia. Dane z tabeli przebiegów w bazie; tylko odczyt." />
       {!d ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
+      <AutomatCard scope={null} />
+
       {d ? (
         <>
           <form method="get" action="/admin/robot" className="filters">
             <label>Etap
               <select name="etap" defaultValue={f.stage}>
                 <option value="">wszystkie</option>
-                {d.options.stages.map((s) => <option key={s} value={s}>{s}</option>)}
+                {d.options.stages.map((s) => <option key={s} value={s}>{stageLabel(s)}</option>)}
               </select>
             </label>
             <label>Status
@@ -63,7 +68,7 @@ export default async function AdminRobot({ searchParams }: { searchParams: SP })
             <DataTable
               columns={[
                 { header: "Start", cell: (r: (typeof d.runs)[number]) => formatDateTime(r.startedAt) },
-                { header: "Etap", cell: (r) => r.stage },
+                { header: "Etap", cell: (r) => <StageName stage={r.stage} /> },
                 { header: "Branża", cell: (r) => r.vertical ?? "wszystkie" },
                 { header: "Status", cell: (r) => <Pill tone={runTone(r.status)} dot>{RUN_STATUS_LABEL[r.status] ?? r.status}</Pill> },
                 { header: "Czas", cell: (r) => formatDuration(r.startedAt, r.finishedAt) },
@@ -80,7 +85,7 @@ export default async function AdminRobot({ searchParams }: { searchParams: SP })
             <DataTable
               columns={[
                 { header: "Start", cell: (r: (typeof d.failed)[number]) => formatDateTime(r.startedAt) },
-                { header: "Etap", cell: (r) => r.stage },
+                { header: "Etap", cell: (r) => <StageName stage={r.stage} /> },
                 { header: "Branża", cell: (r) => r.vertical ?? "wszystkie" },
                 { header: "Błąd", cell: (r) => <span className="errtext">{r.error ?? "brak komunikatu"}</span> },
               ]}

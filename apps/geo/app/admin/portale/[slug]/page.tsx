@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { AutomatCard } from "@/components/automat/AutomatCard";
+import { StageName } from "@/components/automat/StageName";
 import { PortalFrame } from "@/components/portal/PortalFrame";
 import { ReadOnlyNote } from "@/components/portal/parts";
 import { LineChart } from "@/components/ui/LineChart";
@@ -53,6 +55,8 @@ async function Overview({ slug, portal }: { slug: string; portal: { published: n
       <ReadOnlyNote />
       {!d ? <p className="error" role="alert">Nie udało się wczytać danych portalu (widoki z migracji 0005).</p> : null}
       {!x ? <p className="muted small">{MIGRATION_0007_HINT}</p> : null}
+
+      <AutomatCard scope={slug} />
 
       {d ? (
         <>
@@ -124,7 +128,7 @@ async function Overview({ slug, portal }: { slug: string; portal: { published: n
             <Card flush className="mt-16" title="Ostatni przebieg każdego etapu robota" sub="Z 30 dni, tylko ta branża">
               <DataTable
                 columns={[
-                  { header: "Etap", cell: (r: (typeof x.runs)[number]) => r.stage },
+                  { header: "Etap", cell: (r: (typeof x.runs)[number]) => <StageName stage={r.stage} /> },
                   { header: "Status", cell: (r) => <Pill tone={runTone(r.status)} dot>{RUN_STATUS_LABEL[r.status] ?? r.status}</Pill> },
                   { header: "Start", cell: (r) => formatDateTime(r.startedAt) },
                   { header: "Czas", cell: (r) => formatDuration(r.startedAt, r.finishedAt) },

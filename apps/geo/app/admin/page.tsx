@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { AutomatCard } from "@/components/automat/AutomatCard";
+import { StageName } from "@/components/automat/StageName";
 import { AppShell } from "@/components/shell/AppShell";
 import { Checklist, Card, DataTable, EmptyState, PageHeader, Pill, StatTile } from "@/components/ui/ui";
 import { loadOverview } from "@/lib/admin-repo";
@@ -62,6 +64,8 @@ export default async function AdminMaster() {
           )}
         </Card>
       ) : null}
+
+      <AutomatCard scope={null} />
 
       <h2 className="sec">Portale i katalog</h2>
       <div className="g4">
@@ -137,7 +141,7 @@ export default async function AdminMaster() {
         {m ? (
           <DataTable
             columns={[
-              { header: "Etap", cell: (r: (typeof m.lastRuns)[number]) => <Link href={`/admin/robot?etap=${encodeURIComponent(r.stage)}`}>{r.stage}</Link> },
+              { header: "Etap", cell: (r: (typeof m.lastRuns)[number]) => <Link href={`/admin/robot?etap=${encodeURIComponent(r.stage)}`}><StageName stage={r.stage} /></Link> },
               { header: "Status", cell: (r) => <Pill tone={runTone(r.status)} dot>{RUN_STATUS_LABEL[r.status] ?? r.status}</Pill> },
               { header: "Branża", cell: (r) => r.vertical ?? "wszystkie" },
               { header: "Start", cell: (r) => formatDateTime(r.startedAt) },

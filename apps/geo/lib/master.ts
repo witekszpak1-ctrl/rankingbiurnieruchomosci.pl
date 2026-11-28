@@ -1,3 +1,5 @@
+import { stageLabel } from "./stages";
+
 /**
  * Czyste funkcje Master Dashboardu (bez dostępu do bazy): koszty API, boty AI, wiek przebiegów robota i alerty
  * "Wymaga uwagi". Zapytania SQL są w master-repo.ts. Liczby pochodzą wyłącznie z danych, nic nie jest szacowane
@@ -141,7 +143,7 @@ export function buildAlerts(input: AlertInput): Alert[] {
 
   const failedTotal = input.failedRuns24h.reduce((s, r) => s + r.count, 0);
   if (failedTotal > 0) {
-    const stages = input.failedRuns24h.map((r) => `${r.stage} (${r.count})`).join(", ");
+    const stages = input.failedRuns24h.map((r) => `${stageLabel(r.stage)} (${r.count})`).join(", ");
     out.push({ key: "runs-failed", tone: "bad", title: `Nieudane przebiegi robota w ostatniej dobie: ${failedTotal}`, detail: stages, href: "/admin/robot?status=failed" });
   }
 
@@ -152,7 +154,7 @@ export function buildAlerts(input: AlertInput): Alert[] {
       out.push({
         key: `stage-stale-${r.stage}`,
         tone: "warn",
-        title: `Etap "${r.stage}" nie był uruchomiony od ${formatAge(h).replace(" temu", "")}`,
+        title: `Krok "${stageLabel(r.stage)}" nie był uruchomiony od ${formatAge(h).replace(" temu", "")}`,
         detail: `Ostatni przebieg ${formatAge(h)}, oczekiwany co najwyżej co ${STAGE_MAX_AGE_HOURS} godz.`,
         href: `/admin/robot?etap=${encodeURIComponent(r.stage)}`,
       });
