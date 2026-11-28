@@ -16,7 +16,7 @@ Strony bez migracji pokazują komunikat zamiast błędu.
   `v_traffic_daily`, `v_referrers_30d`, `v_leads_daily` (sama liczba, bez danych osobowych), `v_requests_count`, `v_claims_count`.
 - `geo_app` nadal nie czyta `public.settings` (klucz LiteScrape), `page_views` ani `leads`. `v_api_usage` i `v_api_limits` czytają z `settings`
   wyłącznie klucz `api_usage`.
-- `page_views` nie ma kolumny z hostem, więc cały ruch to portal nieruchomości (opisane na stronie `/admin/ruch`).
+- `page_views` ma kolumnę `portal` (slug portalu, migracja katalogu `0023_page_views_portal.sql`); widoki ruchu mają ją od `db/geo/0008_traffic_per_portal.sql`. Wiersze bez portalu (sprzed 0023) liczą się jako nieruchomości.
   Zapytania wyszukiwania bez branży (sprzed wielobranżowości) liczone jako nieruchomości.
 
 ## Nawigacja
@@ -122,7 +122,8 @@ Decyzje (zatwierdzanie, odrzucanie, publikacja, kolejka miast) zostają w panelu
 | `/miasta`, `/miasta/<slug miasta>` | kolejka miast branży, postęp (firmy, w przygotowaniu, strony, ostatnie szukanie), szczegóły miasta |
 | `/przebiegi` | przebiegi robota tej branży (etap, status, zakres 1/7/30 dni), błędy, wyszukiwania dziennie |
 | `/zgloszenia` | zapytania klientów, zgłoszenia właścicieli, wiadomości od firm: liczby, status, daty, firma i miasto. Bez imion, e-maili, telefonów, treści |
-| `/oferty`, `/ruch` | tylko nieruchomości (oferty ze stron biur; `page_views` nie ma kolumny portalu) |
+| `/oferty` | tylko nieruchomości (oferty ze stron biur) |
+| `/ruch` | każdy portal: ludzie i boty 30 dni, boty 7 dni, źródła wejść (widoki z kolumną `portal`) |
 
 Widoki (schemat `geo`, właściciel roli migracji, `geo_app` ma tylko `select`): `v_portal_firms`, `v_portal_firm_domains`, `v_portal_firm_facts`, `v_portal_domains`,
 `v_portal_city_progress`, `v_portal_leads`, `v_portal_claims`, `v_portal_requests`, `v_portal_offers`. Kolumna `vertical` to slug branży; pusta branża domen i przebiegów
@@ -136,4 +137,16 @@ Przed migracją 0007 strony pokazują komunikat zamiast błędu (przebiegi dzia�
 Panel każdego portalu pokazywał wcześniej dane wszystkich branż (np. biura nieruchomości w panelu rachunkowych). Poprawione: `lib/admin-scope.ts` (domeny i przebiegi z pustą branżą
 to nieruchomości, wpisy po `listings.vertical_id`, marki, oferty, zgłoszenia przez wpis lub markę, wiadomości po NIP) użyte w firmach, karcie firmy (cudzy wpis daje 404 i blokuje akcje),
 kolejce weryfikacji, znalezionych stronach, ofertach, miastach (poza nieruchomościami kolejka w `vertical_cities`, także akcje włącz, wyłącz, dokładnie, następne i dodanie),
-przeglądzie, automacie, alertach, zgłoszeniach i licznikach. "Ruch" poza nieruchomościami pokazuje komunikat (brak portalu w `page_views`). Test `apps/web/tests/admin-scope.test.ts`.
+przeglądzie, automacie, alertach, zgłoszeniach i licznikach. "Ruch" ma teraz każdy portal (kolumna `portal`). Test `apps/web/tests/admin-scope.test.ts`.
+
+## Ruch per portal (migracje katalogu 0023 i geo 0008)
+
+- Wszystkie portale (jeden kod, `PORTAL` na projekt Vercel) zapisują wejścia do wspólnej tabeli `page_views`. `apps/web` (`lib/analytics.ts`) zapisuje teraz `portal = currentPortal().slug`.
+  Gdy kolumny jeszcze nie ma (błąd 42703), zapis idzie po staremu bez portalu, a ponowna próba z portalem po minucie; raport w panelu portalu (`/admin/ruch` w `apps/web`) zawęża się do bieżącego portalu dopiero po migracji.
+  Wejścia zapisane w oknie bez kolumny mają `portal` pusty i liczą się jako nieruchomości, więc migrację 0023 nakłada się przed wdrożeniem kodu.
+- `0023_page_views_portal.sql` (właściciel tabeli): `alter table ... add column if not exists portal`, uzupełnienie `portal = 'nieruchomosci'` dla dotychczasowych wierszy i indeks `(portal, created_at)`. Idempotentna.
+- `db/geo/0008_traffic_per_portal.sql`: widoki `v_traffic_daily`, `v_referrers_30d`, `v_bot_pages_30d`, `v_human_pages_30d` odtworzone z kolumną `portal` (`coalesce(portal, 'nieruchomosci')`), prawa `select` dla `geo_app` bez zmian.
+  `apps/geo` działa także przed 0008: bez filtra i dla nieruchomości pokazuje stare dane, dla pozostałych portali pustą listę.
+- `/admin/ruch`: filtr portalu (`?portal=<slug>`, Wszystkie + każdy portal), `/admin`: kafle "Ruch wg portali (30 dni)", `/admin/portale/<slug>/ruch` dla każdego portalu. Zapytania: `lib/traffic-sql.ts` (slug zawsze parametrem).
+  Unikalni odwiedzający w widoku "Wszystkie" to suma po portalach (ta sama osoba na dwóch portalach liczy się dwa razy).
+- Konto zalogowane bez roli administratora pod `/admin*` widzi stronę "Brak uprawnień administratora" (`/admin/brak-uprawnien`, e-mail konta i przycisk do `/panel`) zamiast cichego przekierowania na `/`.

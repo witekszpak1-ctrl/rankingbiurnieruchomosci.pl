@@ -11,6 +11,7 @@
 import { createHash, randomBytes } from "node:crypto";
 
 import { query } from "./db";
+import { currentPortal } from "./portal";
 import { BOT_RE } from "./pulse-bots";
 
 export type Hit = {
@@ -104,28 +105,61 @@ export async function recordHit(hit: Hit): Promise<void> {
     const salt = await saltForToday();
     visitor = createHash("sha256").update(`${salt}|${hit.ip}|${hit.ua}`).digest("hex").slice(0, 16);
   }
-  await query(
-    `insert into page_views (path, kind, is_bot, bot, visitor, referrer_host, utm_source, utm_medium, utm_campaign,
-                             country, city, device, browser, os, ad_click)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
-    [
-      hit.path.slice(0, 300),
-      hit.kind,
-      Boolean(bot),
-      bot,
-      visitor,
-      referrerHost(hit.referrer, hit.host),
-      clip(hit.utmSource, 100),
-      clip(hit.utmMedium, 100),
-      clip(hit.utmCampaign, 100),
-      clip(hit.country, 2),
-      clip(hit.city, 80),
-      bot ? "other" : info.device,
-      bot ? null : info.browser,
-      bot ? null : info.os,
-      !bot && hit.adClick && AD_NETWORKS.has(hit.adClick) ? hit.adClick : null,
-    ],
-  );
+  const values = [
+    hit.path.slice(0, 300),
+    hit.kind,
+    Boolean(bot),
+    bot,
+    visitor,
+    referrerHost(hit.referrer, hit.host),
+    clip(hit.utmSource, 100),
+    clip(hit.utmMedium, 100),
+    clip(hit.utmCampaign, 100),
+    clip(hit.country, 2),
+    clip(hit.city, 80),
+    bot ? "other" : info.device,
+    bot ? null : info.browser,
+    bot ? null : info.os,
+    !bot && hit.adClick && AD_NETWORKS.has(hit.adClick) ? hit.adClick : null,
+  ];
+  await insertPageView(query, values, currentPortal().slug);
+}
+
+const INSERT_COLUMNS = `path, kind, is_bot, bot, visitor, referrer_host, utm_source, utm_medium, utm_campaign,
+                             country, city, device, browser, os, ad_click`;
+const PLACEHOLDERS = "$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15";
+
+/** Po błędzie "brak kolumny portal" (migracja 0023 jeszcze niezastosowana) nie próbujemy zapisu z portalem przez tyle ms (minutę: wejścia zapisane w tym oknie bez portalu liczą się potem jako nieruchomości). */
+const PORTAL_RETRY_MS = 60_000;
+let portalColumnMissingUntil = 0;
+
+type QueryFn = (text: string, params: unknown[]) => Promise<unknown>;
+
+/** Błąd Postgresa "undefined_column" (42703): kolumny jeszcze nie ma. */
+export function isUndefinedColumn(error: unknown): boolean {
+  return typeof error === "object" && error !== null && (error as { code?: unknown }).code === "42703";
+}
+
+/**
+ * Zapisuje wejście z kolumną `portal` (migracja 0023). Gdy kolumny jeszcze nie ma, zapisuje po staremu (bez portalu), żeby
+ * statystyki nie przerwały się między wdrożeniem kodu a migracją. Inne błędy lecą dalej. Nic wrażliwego nie logujemy.
+ */
+export async function insertPageView(run: QueryFn, values: unknown[], portal: string, now: number = Date.now()): Promise<void> {
+  if (now >= portalColumnMissingUntil) {
+    try {
+      await run(`insert into page_views (${INSERT_COLUMNS}, portal) values (${PLACEHOLDERS}, $16)`, [...values, portal]);
+      return;
+    } catch (error) {
+      if (!isUndefinedColumn(error)) throw error;
+      portalColumnMissingUntil = now + PORTAL_RETRY_MS;
+    }
+  }
+  await run(`insert into page_views (${INSERT_COLUMNS}) values (${PLACEHOLDERS})`, values);
+}
+
+/** Tylko do testów: zapomina, że kolumny portal nie było. */
+export function resetPortalColumnState(): void {
+  portalColumnMissingUntil = 0;
 }
 
 // ----------------------------------------------------------------------------- raport w panelu
@@ -137,22 +171,43 @@ export type CountRow = { label: string; views: number; visitors: number };
 const HUMAN = "not is_bot";
 const SINCE = "created_at >= now() - make_interval(days => $1)";
 
+let portalColumnChecked: { at: number; exists: boolean } | null = null;
+
+/**
+ * Warunek SQL zawężający raport do bieżącego portalu (kolumna `portal`, migracja 0023). Wiersze bez portalu to nieruchomości.
+ * Dopóki kolumny nie ma, raport nie jest zawężany (jak dotąd). Slug pochodzi z konfiguracji portalu, nie z żądania.
+ */
+export async function portalScope(slug: string = currentPortal().slug): Promise<string> {
+  if (!/^[a-z0-9-]{1,40}$/.test(slug)) return "";
+  const now = Date.now();
+  if (!portalColumnChecked || now - portalColumnChecked.at > PORTAL_RETRY_MS) {
+    const rows = await query<{ ok: boolean }>(
+      `select exists (select 1 from information_schema.columns where table_name = 'page_views' and column_name = 'portal'
+                      and table_schema = any (current_schemas(false))) as ok`,
+    );
+    portalColumnChecked = { at: now, exists: Boolean(rows[0]?.ok) };
+  }
+  return portalColumnChecked.exists ? ` and coalesce(portal, 'nieruchomosci') = '${slug}'` : "";
+}
+
 export async function trafficSummary(days: number): Promise<TrafficSummary> {
+  const scope = await portalScope();
   const rows = await query<TrafficSummary>(
     `select (count(*) filter (where ${HUMAN}))::int as views,
             (select coalesce(sum(n), 0)::int from (
                select count(distinct visitor) as n from page_views
-               where ${SINCE} and ${HUMAN} group by (created_at at time zone 'Europe/Warsaw')::date) d) as visitors,
+               where ${SINCE}${scope} and ${HUMAN} group by (created_at at time zone 'Europe/Warsaw')::date) d) as visitors,
             (count(*) filter (where ${HUMAN} and (referrer_host is not null or utm_source is not null)))::int as entries,
             (count(*) filter (where is_bot))::int as bots,
             (count(*) filter (where ${HUMAN} and ad_click is not null))::int as "adClicks"
-     from page_views where ${SINCE}`,
+     from page_views where ${SINCE}${scope}`,
     [days],
   );
   return rows[0] ?? { views: 0, visitors: 0, entries: 0, bots: 0, adClicks: 0 };
 }
 
 export async function trafficByDay(days: number): Promise<DayRow[]> {
+  const scope = await portalScope();
   return query<DayRow>(
     `select to_char(d, 'YYYY-MM-DD') as day,
             coalesce(v.views, 0)::int as views, coalesce(v.visitors, 0)::int as visitors, coalesce(v.bots, 0)::int as bots
@@ -162,7 +217,7 @@ export async function trafficByDay(days: number): Promise<DayRow[]> {
               count(*) filter (where ${HUMAN}) as views,
               count(distinct visitor) filter (where ${HUMAN}) as visitors,
               count(*) filter (where is_bot) as bots
-       from page_views where ${SINCE} group by 1
+       from page_views where ${SINCE}${scope} group by 1
      ) v on v.day = d
      order by d`,
     [days],
@@ -185,6 +240,7 @@ const COLUMNS = {
 
 /** Najczęstsze wartości jednej kolumny wśród wejść ludzi (dla źródeł tylko pełne wejścia, bez przejść wewnętrznych). */
 export async function topValues(column: keyof typeof COLUMNS, days: number, limit = 15): Promise<CountRow[]> {
+  const scope = await portalScope();
   const extra =
     column === "referrer" ? "and kind = 'page'"
     : column === "utm" ? "and utm_source is not null"
@@ -192,16 +248,17 @@ export async function topValues(column: keyof typeof COLUMNS, days: number, limi
     : "";
   return query<CountRow>(
     `select ${COLUMNS[column]} as label, count(*)::int as views, count(distinct visitor)::int as visitors
-     from page_views where ${SINCE} and ${HUMAN} ${extra}
+     from page_views where ${SINCE}${scope} and ${HUMAN} ${extra}
      group by 1 order by 2 desc, 1 limit $2`,
     [days, limit],
   );
 }
 
 export async function topBots(days: number, limit = 15): Promise<CountRow[]> {
+  const scope = await portalScope();
   return query<CountRow>(
     `select coalesce(bot, '?') as label, count(*)::int as views, 0 as visitors
-     from page_views where ${SINCE} and is_bot group by 1 order by 2 desc, 1 limit $2`,
+     from page_views where ${SINCE}${scope} and is_bot group by 1 order by 2 desc, 1 limit $2`,
     [days, limit],
   );
 }

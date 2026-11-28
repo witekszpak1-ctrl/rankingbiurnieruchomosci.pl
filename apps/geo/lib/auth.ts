@@ -30,9 +30,12 @@ export async function requireUser(next = "/panel"): Promise<User> {
   return user;
 }
 
+/** Przekierowanie dla niezalogowanych, strona "Brak uprawnień administratora" (/admin/brak-uprawnien) dla zwykłego konta. */
+export const NO_ADMIN_PATH = "/admin/brak-uprawnien";
+
 export async function requireAdmin(next = "/admin"): Promise<User> {
   const user = await requireUser(next);
-  if (!user.isAdmin) redirect("/");
+  if (!user.isAdmin) redirect(NO_ADMIN_PATH);
   return user;
 }
 

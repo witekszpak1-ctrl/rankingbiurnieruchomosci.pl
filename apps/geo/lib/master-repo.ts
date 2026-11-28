@@ -1,4 +1,5 @@
 import { query } from "./db";
+import { botPagesSql, humanPagesSql, isUndefinedColumn, LEGACY_TRAFFIC_PORTAL, referrersSql, trafficByPortalSql, trafficDailySql, type Built } from "./traffic-sql";
 import type { BotPageRow, PagesRow, StageLast, UsageRow } from "./master";
 
 /**
@@ -203,24 +204,60 @@ export async function loadApiUsage(): Promise<{ rows: UsageRow[]; limits: { serv
   };
 }
 
-// ===== Ruch =====
+// ===== Ruch (widoki z kolumną portal: db/geo/0008) =====
 
 export type TrafficRow = { day: string; isBot: boolean; bot: string | null; views: number; visitors: number };
 
-export async function loadTraffic(days = 30): Promise<TrafficRow[]> {
-  const rows = await query<{ day: string; is_bot: boolean; bot: string | null; views: number; visitors: number }>(
-    `select day::text as day, is_bot, bot, views, visitors from geo.v_traffic_daily where day > (now() at time zone 'UTC')::date - $1::int order by day`,
-    [days],
+/**
+ * Wykonuje zapytanie na widokach ruchu z kolumną `portal`. Przed migracją geo 0008 widoki jej nie mają (błąd 42703): ruch
+ * był wtedy tylko portalu nieruchomości, więc zwracamy zapytanie bez filtra dla "wszystkich" i dla nieruchomości, a dla
+ * pozostałych portali pustą listę (żadnych cudzych liczb pod nazwą innego portalu).
+ */
+async function trafficRows<T>(built: Built, legacy: Built, portal: string | null): Promise<T[]> {
+  try {
+    return await query<T>(built.sql, built.params);
+  } catch (error) {
+    if (!isUndefinedColumn(error)) throw error;
+    if (portal && portal !== LEGACY_TRAFFIC_PORTAL) return [];
+    return query<T>(legacy.sql, legacy.params);
+  }
+}
+
+export async function loadTraffic(days = 30, portal: string | null = null): Promise<TrafficRow[]> {
+  const rows = await trafficRows<{ day: string; is_bot: boolean; bot: string | null; views: number; visitors: number }>(
+    trafficDailySql(days, portal),
+    {
+      sql: `select day::text as day, is_bot, bot, views, visitors from geo.v_traffic_daily where day > (now() at time zone 'UTC')::date - $1::int order by day`,
+      params: [days],
+    },
+    portal,
   );
   return rows.map((r) => ({ day: r.day, isBot: r.is_bot, bot: r.bot, views: r.views, visitors: r.visitors }));
 }
 
-export async function loadReferrers(limit = 15): Promise<{ host: string; views: number; visitors: number }[]> {
-  const rows = await query<{ referrer_host: string; views: number; visitors: number }>(
-    `select referrer_host, views, visitors from geo.v_referrers_30d order by views desc, referrer_host limit $1`,
-    [limit],
+export async function loadReferrers(limit = 15, portal: string | null = null): Promise<{ host: string; views: number; visitors: number }[]> {
+  const rows = await trafficRows<{ referrer_host: string; views: number; visitors: number }>(
+    referrersSql(limit, portal),
+    { sql: `select referrer_host, views, visitors from geo.v_referrers_30d order by views desc, referrer_host limit $1`, params: [limit] },
+    portal,
   );
   return rows.map((r) => ({ host: r.referrer_host, views: r.views, visitors: r.visitors }));
+}
+
+/** Ludzie i boty z 30 dni per portal. Przed migracją 0008 wszystko liczy się jako nieruchomości. */
+export async function loadTrafficByPortal(): Promise<{ portal: string; humanViews: number; botViews: number }[]> {
+  try {
+    const b = trafficByPortalSql();
+    const rows = await query<{ portal: string; human_views: number; bot_views: number }>(b.sql, b.params);
+    return rows.map((r) => ({ portal: r.portal, humanViews: r.human_views, botViews: r.bot_views }));
+  } catch (error) {
+    if (!isUndefinedColumn(error)) throw error;
+    const rows = await query<{ human_views: number; bot_views: number }>(
+      `select coalesce(sum(views) filter (where not is_bot), 0)::int as human_views, coalesce(sum(views) filter (where is_bot), 0)::int as bot_views
+         from geo.v_traffic_daily where day > (now() at time zone 'UTC')::date - 30`,
+    );
+    return [{ portal: LEGACY_TRAFFIC_PORTAL, humanViews: rows[0]?.human_views ?? 0, botViews: rows[0]?.bot_views ?? 0 }];
+  }
 }
 
 export async function loadLeadsAndRequests(): Promise<{ leads30d: number; requestsNew: number; requestsTotal: number; claimsNew: number; claimsTotal: number }> {
@@ -291,18 +328,20 @@ export async function safely<T>(fn: () => Promise<T>): Promise<{ ok: true; value
 
 export const MIGRATION_HINT = "Widoki Master Dashboardu nie są dostępne. Właściciel bazy musi zastosować db/geo/0005_master_dashboard.sql (npm run migrate w apps/geo z GEO_MIGRATE_URL).";
 
-/** Strony odwiedzane przez boty (widok geo.v_bot_pages_30d z migracji 0006): ścieżki i liczby, bez danych osobowych. */
-export async function loadBotPages(): Promise<BotPageRow[]> {
-  const rows = await query<{ bot: string; path: string; views_7d: number; views_30d: number }>(
-    `select bot, path, views_7d, views_30d from geo.v_bot_pages_30d order by views_30d desc, path limit 5000`,
+export async function loadBotPages(portal: string | null = null): Promise<BotPageRow[]> {
+  const rows = await trafficRows<{ bot: string; path: string; views_7d: number; views_30d: number }>(
+    botPagesSql(portal),
+    { sql: `select bot, path, views_7d, views_30d from geo.v_bot_pages_30d order by views_30d desc, path limit 5000`, params: [] },
+    portal,
   );
   return rows.map((r) => ({ bot: r.bot, path: r.path, views7: r.views_7d, views30: r.views_30d }));
 }
 
-export async function loadHumanPages(limit = 15): Promise<PagesRow[]> {
-  const rows = await query<{ path: string; views_7d: number; views_30d: number }>(
-    `select path, views_7d, views_30d from geo.v_human_pages_30d order by views_30d desc, path limit $1`,
-    [limit],
+export async function loadHumanPages(limit = 15, portal: string | null = null): Promise<PagesRow[]> {
+  const rows = await trafficRows<{ path: string; views_7d: number; views_30d: number }>(
+    humanPagesSql(limit, portal),
+    { sql: `select path, views_7d, views_30d from geo.v_human_pages_30d order by views_30d desc, path limit $1`, params: [limit] },
+    portal,
   );
   return rows.map((r) => ({ path: r.path, views7: r.views_7d, views30: r.views_30d }));
 }

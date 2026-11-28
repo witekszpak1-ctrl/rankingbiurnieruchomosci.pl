@@ -1,19 +1,29 @@
 import { AppShell } from "@/components/shell/AppShell";
 import { LineChart } from "@/components/ui/LineChart";
-import { BarList, Card, DataTable, EmptyState, PageHeader, Pill, StatTile } from "@/components/ui/ui";
+import { BarList, Card, DataTable, EmptyState, PageHeader, Pill, Segmented, StatTile } from "@/components/ui/ui";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt, shortDate } from "@/lib/chart";
 import { aiBotsPages, groupBotPages, summarizeTraffic, topBots, trafficSeries, type PagesRow } from "@/lib/master";
-import { loadBotPages, loadHumanPages, loadReferrers, loadTraffic, MIGRATION_0006_HINT, MIGRATION_HINT, safely } from "@/lib/master-repo";
+import { listPortalNav, loadBotPages, loadHumanPages, loadReferrers, loadTraffic, MIGRATION_0006_HINT, MIGRATION_HINT, safely } from "@/lib/master-repo";
+import { parsePortalFilter } from "@/lib/traffic-sql";
 
 export const metadata = { title: "Ruch i boty" };
 export const dynamic = "force-dynamic";
 
-export default async function AdminTraffic() {
+export default async function AdminTraffic({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const me = await requireAdmin("/admin/ruch");
+  const sp = await searchParams;
+  const portals = await safely(listPortalNav);
+  const nav = portals.ok ? portals.value : [];
+  const portal = parsePortalFilter(sp, nav.map((p) => p.slug));
+  const portalName = nav.find((p) => p.slug === portal)?.name ?? null;
+  const filterItems = [
+    { label: "Wszystkie", href: "/admin/ruch", active: portal === null },
+    ...nav.map((p) => ({ label: p.name, href: `/admin/ruch?portal=${p.slug}`, active: portal === p.slug })),
+  ];
   const now = new Date();
-  const res = await safely(async () => ({ traffic: await loadTraffic(30), referrers: await loadReferrers(15) }));
-  const pagesRes = await safely(async () => ({ bots: await loadBotPages(), humans: await loadHumanPages(15) }));
+  const res = await safely(async () => ({ traffic: await loadTraffic(30, portal), referrers: await loadReferrers(15, portal) }));
+  const pagesRes = await safely(async () => ({ bots: await loadBotPages(portal), humans: await loadHumanPages(15, portal) }));
   const botGroups = pagesRes.ok ? groupBotPages(pagesRes.value.bots) : [];
   const aiPages = pagesRes.ok ? aiBotsPages(pagesRes.value.bots, 15) : [];
   const d = res.ok ? res.value : null;
@@ -27,7 +37,8 @@ export default async function AdminTraffic() {
 
   return (
     <AppShell user={me} current="/admin/ruch">
-      <PageHeader eyebrow="Ruch" title="Ruch i boty" sub="Kto wchodzi na portal rankingbiurnieruchomosci.pl: ludzie i boty (wyszukiwarki, boty AI), skąd przychodzą i które strony oglądają. Dane liczy nasz serwer przy każdym wejściu (tabela odwiedzin), bez skryptów w przeglądarce, adresów IP i danych osobowych. Tabela odwiedzin nie rozróżnia portali, więc to ruch jedynego działającego portalu." />
+      <PageHeader eyebrow="Ruch" title="Ruch i boty" sub={`Kto wchodzi na ${portalName ? `portal ${portalName}` : "nasze portale (wszystkie razem)"}: ludzie i boty (wyszukiwarki, boty AI), skąd przychodzą i które strony oglądają. Dane liczy nasz serwer przy każdym wejściu (tabela odwiedzin), bez skryptów w przeglądarce, adresów IP i danych osobowych. Wejścia sprzed rozdzielenia portali liczymy jako portal nieruchomości.`} />
+      <div className="mt-16"><Segmented label="Portal" items={filterItems} /></div>
       {!d || !sum ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
       {d && sum ? (
