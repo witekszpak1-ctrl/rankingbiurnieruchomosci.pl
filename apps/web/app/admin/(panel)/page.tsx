@@ -5,6 +5,7 @@ import { getDashboard, listFirms, type FirmRow } from "@/lib/admin-data";
 import { countNewLeads } from "@/lib/leads";
 import { getApiUsage } from "@/lib/api-usage";
 import { countNewRequests } from "@/lib/requests";
+import { getHealthAlerts } from "@/lib/health-alerts";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -55,12 +56,13 @@ function Board({ columns }: { columns: Column[] }) {
 
 export default async function DashboardPage({ searchParams }: Props) {
   const params = await searchParams;
-  const [d, newRequests, firms, newLeads, usage] = await Promise.all([
+  const [d, newRequests, firms, newLeads, usage, alerts] = await Promise.all([
     getDashboard(),
     countNewRequests(),
     listFirms({}),
     countNewLeads(),
     getApiUsage().catch(() => []),
+    getHealthAlerts().catch(() => []),
   ]);
   const places = usage.find((u) => u.key === "litescrape");
   const published = firms.filter((f) => f.status === "published");
@@ -86,6 +88,11 @@ export default async function DashboardPage({ searchParams }: Props) {
         </div>
       </div>
       <Flash params={params} />
+      {alerts.map((a) => (
+        <div key={a.text} className={`alert ${a.level}`}>
+          {a.text} {a.href && <Link href={a.href}>Szczegóły</Link>}
+        </div>
+      ))}
 
       <div className="stats">
         <div className="stat">
