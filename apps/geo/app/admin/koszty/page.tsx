@@ -22,14 +22,14 @@ export default async function AdminCosts() {
 
   return (
     <AppShell user={me} current="/admin/koszty">
-      <PageHeader eyebrow="Dane" title="Koszty API" sub="Liczniki płatnych zapytań z ustawienia api_usage (zapisuje je robot). Tylko odczyt: nic tu nie wysyła zapytań do dostawców." />
+      <PageHeader eyebrow="Dane" title="Koszty API" sub="Ile płatnych zapytań wysłał robot do zewnętrznych usług (LiteScrape, wyszukiwarki) i ile to mniej więcej kosztuje. Dane z liczników zapisywanych przez robota (ustawienie api_usage); koszt to szacunek, saldo sprawdzamy u dostawcy. Tylko odczyt: nic tu nie wysyła zapytań." />
       {!usage ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
       {usage ? (
         <>
           <div className="g4">
             <StatTile icon="wallet" tone="warn" label={`LiteScrape, ${thisMonth}`} value={formatInt(cur.litescrape)} unit="zapytań" note={lsLimit ? `limit miesięczny: ${formatInt(lsLimit)}` : "bez limitu w ustawieniach"} />
-            <StatTile icon="database" tone="accent" label="Szacowany koszt LiteScrape" value={formatUsd(litescrapeCostUsd(cur.litescrape))} note={`${LITESCRAPE_USD_PER_1000.toString().replace(".", ",")} USD za 1000 zapytań, szacunek`} />
+            <StatTile icon="database" tone="accent" label="Szacowany koszt LiteScrape" hint="Liczba zapytań pomnożona przez stawkę dostawcy. To tylko szacunek, prawdziwe saldo widać w panelu LiteScrape." value={formatUsd(litescrapeCostUsd(cur.litescrape))} note={`${LITESCRAPE_USD_PER_1000.toString().replace(".", ",")} USD za 1000 zapytań, szacunek`} />
             {cur.others.filter((o) => o.service !== "google_places").slice(0, 2).map((o) => (
               <StatTile key={o.service} icon="chart" label={`${SERVICE_LABEL[o.service] ?? o.service}, ${thisMonth}`} value={formatInt(o.count)} unit="zapytań" note={limits.get(o.service) ? `limit: ${formatInt(limits.get(o.service) as number)}` : "koszt: w panelu dostawcy"} />
             ))}

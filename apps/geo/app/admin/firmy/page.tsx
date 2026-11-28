@@ -19,7 +19,7 @@ export default async function AdminFirms({ searchParams }: { searchParams: SP })
   const [{ firms, cityTotals }, cities] = await Promise.all([loadFirms({ city, kind }), listCities()]);
   return (
     <AppShell user={me} current="/admin/firmy">
-      <PageHeader eyebrow="Administracja" title="Firmy wymieniane przez AI" />
+      <PageHeader eyebrow="Administracja" title="Firmy wymieniane przez AI" sub="Firmy, które sztuczna inteligencja wymienia w odpowiedziach na pytania klientów, policzone z zapisanych pomiarów. Firmy dopasowane do naszego katalogu i kandydaci spoza niego. Dane z bazy." />
       <p className="muted">
         Firmy bez dopasowania do katalogu to kandydaci: ktoś, kogo AI poleca, a kogo nie mamy w katalogu. Udział to część gotowych
         odpowiedzi w mieście, w których firma się pojawia (poniżej {MIN_SAMPLE} odpowiedzi nie liczymy procentu).

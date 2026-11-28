@@ -16,7 +16,7 @@ export default async function AdminSources({ searchParams }: { searchParams: SP 
   const [s, cities] = await Promise.all([loadSources(city), listCities()]);
   return (
     <AppShell user={me} current="/admin/zrodla">
-      <PageHeader eyebrow="Administracja" title="Źródła cytowane przez AI" />
+      <PageHeader eyebrow="Administracja" title="Źródła cytowane przez AI" sub="Strony internetowe, na które sztuczna inteligencja powołuje się w odpowiedziach, policzone z zapisanych pomiarów. Pokazują, które serwisy AI uważa za wiarygodne i czy cytuje nasze portale. Dane z bazy, bez zapytań do dostawców." />
       <form method="get" action="/admin/zrodla" className="filters">
         <label>Miasto
           <select name="miasto" defaultValue={city}>

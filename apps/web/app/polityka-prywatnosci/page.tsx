@@ -9,7 +9,7 @@ import { SESSION_COOKIE } from "@/lib/session";
 import { pageMetadata } from "@/lib/seo";
 import { currentPortal, firmPhrase } from "@/lib/portal";
 import { unitForms } from "@/lib/unit";
-import { getTracking } from "@/lib/tracking";
+import { getEffectiveTracking } from "@/lib/tracking";
 import { TOOLS, WITEKCRM } from "@/lib/tracking-tools";
 
 const u = unitForms();
@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function PrivacyPolicyPage() {
-  const tracking = await getTracking();
+  const tracking = await getEffectiveTracking();
   const enabled = TOOLS.filter((t) => tracking.ids[t.key]);
   const statsTools = enabled.filter((t) => t.category !== "marketing");
   const marketingTools = enabled.filter((t) => t.category !== "statistics");

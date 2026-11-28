@@ -17,7 +17,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: SP })
   const done = one(sp.ok);
   return (
     <AppShell user={me} current="/admin/uzytkownicy">
-      <PageHeader eyebrow="Administracja" title="Użytkownicy i konta" />
+      <PageHeader eyebrow="Administracja" title="Użytkownicy i konta" sub="Konta zarejestrowane w GeoTrace: adres e-mail, firma, pakiet i uprawnienia administratora. Dane z bazy GeoTrace, bez haseł." />
       <Notice
         error={one(sp.error)}
         ok={done === "nadano" ? "Nadano uprawnienia administratora." : done === "odebrano" ? "Odebrano uprawnienia administratora." : null}

@@ -1,5 +1,5 @@
 import { query } from "./db";
-import type { StageLast, UsageRow } from "./master";
+import type { BotPageRow, PagesRow, StageLast, UsageRow } from "./master";
 
 /**
  * Zapytania Master Dashboardu (/admin). Dane katalogu, robota, ruchu i kosztów czytamy WYŁĄCZNIE z widoków geo.v_*
@@ -290,3 +290,21 @@ export async function safely<T>(fn: () => Promise<T>): Promise<{ ok: true; value
 }
 
 export const MIGRATION_HINT = "Widoki Master Dashboardu nie są dostępne. Właściciel bazy musi zastosować db/geo/0005_master_dashboard.sql (npm run migrate w apps/geo z GEO_MIGRATE_URL).";
+
+/** Strony odwiedzane przez boty (widok geo.v_bot_pages_30d z migracji 0006): ścieżki i liczby, bez danych osobowych. */
+export async function loadBotPages(): Promise<BotPageRow[]> {
+  const rows = await query<{ bot: string; path: string; views_7d: number; views_30d: number }>(
+    `select bot, path, views_7d, views_30d from geo.v_bot_pages_30d order by views_30d desc, path limit 5000`,
+  );
+  return rows.map((r) => ({ bot: r.bot, path: r.path, views7: r.views_7d, views30: r.views_30d }));
+}
+
+export async function loadHumanPages(limit = 15): Promise<PagesRow[]> {
+  const rows = await query<{ path: string; views_7d: number; views_30d: number }>(
+    `select path, views_7d, views_30d from geo.v_human_pages_30d order by views_30d desc, path limit $1`,
+    [limit],
+  );
+  return rows.map((r) => ({ path: r.path, views7: r.views_7d, views30: r.views_30d }));
+}
+
+export const MIGRATION_0006_HINT = "Widoki stron wymagają migracji db/geo/0006_settings_bots.sql (właściciel bazy: npm run migrate w apps/geo z GEO_MIGRATE_URL). Do tego czasu pokazujemy tylko resztę strony.";

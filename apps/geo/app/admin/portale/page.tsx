@@ -22,7 +22,7 @@ export default async function AdminPortals({ searchParams }: { searchParams: SP 
   const portals = res.ok ? res.value : [];
   return (
     <AppShell user={me} current="/admin/portale">
-      <PageHeader eyebrow="Portale" title="Wszystkie portale" sub="Rejestr portali z jednej bazy: statystyki z katalogu, linki do projektów Vercel i edycja domeny, statusu i notatek." />
+      <PageHeader eyebrow="Portale" title="Wszystkie portale" sub="Lista wszystkich naszych portali branżowych (działających, prywatnych i planowanych). Statystyki liczymy z katalogu firm w tej samej bazie, linki prowadzą do projektów Vercel. Tu zmienisz domenę, status i notatki; piksele reklamowe ustawiasz w Ustawieniach." />
       <Notice error={one(sp.error) ?? (res.ok ? null : MIGRATION_HINT)} ok={savedSlug ? `Zapisano portal: ${savedSlug}.` : null} />
 
       <Card flush className="mt-16" title={`Portale (${portals.length})`}>

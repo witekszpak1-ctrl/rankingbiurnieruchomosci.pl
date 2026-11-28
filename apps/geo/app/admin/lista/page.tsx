@@ -12,7 +12,7 @@ export default async function AdminWaitlist() {
   const { rows, total } = await listWaitlist();
   return (
     <AppShell user={me} current="/admin/lista">
-      <PageHeader eyebrow="Administracja" title="Lista oczekujących" />
+      <PageHeader eyebrow="Administracja" title="Lista oczekujących" sub="Osoby, które zostawiły adres e-mail w formularzu na stronie GeoTrace, żeby dostać wiadomość o pakietach płatnych. Dane z bazy GeoTrace (tabela listy oczekujących)." />
       <p>
         Zapisanych: <b>{total}</b>{" "}
         <a className="btn ghost" href="/admin/lista/export" download>Pobierz CSV</a>

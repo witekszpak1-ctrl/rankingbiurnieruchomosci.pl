@@ -29,7 +29,7 @@ export default async function AdminRobot({ searchParams }: { searchParams: SP })
 
   return (
     <AppShell user={me} current="/admin/robot">
-      <PageHeader eyebrow="Dane" title="Robot i kolejki" sub="Przebiegi robota danych (GitHub Actions), wyszukiwania na dzień i kolejki domen do sprawdzenia. Tylko odczyt." />
+      <PageHeader eyebrow="Dane" title="Robot i kolejki" sub="Robot to program w GitHub Actions, który codziennie szuka stron firm, sprawdza je i uzupełnia katalog. Tu widać jego przebiegi, błędy, liczbę wyszukiwań na dzień i kolejki domen do sprawdzenia. Dane z tabeli przebiegów w bazie; tylko odczyt." />
       {!d ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
       {d ? (

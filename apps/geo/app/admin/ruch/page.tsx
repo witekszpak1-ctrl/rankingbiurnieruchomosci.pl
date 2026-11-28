@@ -1,10 +1,10 @@
 import { AppShell } from "@/components/shell/AppShell";
 import { LineChart } from "@/components/ui/LineChart";
-import { BarList, Card, EmptyState, PageHeader, Pill, StatTile } from "@/components/ui/ui";
+import { BarList, Card, DataTable, EmptyState, PageHeader, Pill, StatTile } from "@/components/ui/ui";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt, shortDate } from "@/lib/chart";
-import { summarizeTraffic, topBots, trafficSeries } from "@/lib/master";
-import { loadReferrers, loadTraffic, MIGRATION_HINT, safely } from "@/lib/master-repo";
+import { aiBotsPages, groupBotPages, summarizeTraffic, topBots, trafficSeries, type PagesRow } from "@/lib/master";
+import { loadBotPages, loadHumanPages, loadReferrers, loadTraffic, MIGRATION_0006_HINT, MIGRATION_HINT, safely } from "@/lib/master-repo";
 
 export const metadata = { title: "Ruch i boty" };
 export const dynamic = "force-dynamic";
@@ -13,6 +13,9 @@ export default async function AdminTraffic() {
   const me = await requireAdmin("/admin/ruch");
   const now = new Date();
   const res = await safely(async () => ({ traffic: await loadTraffic(30), referrers: await loadReferrers(15) }));
+  const pagesRes = await safely(async () => ({ bots: await loadBotPages(), humans: await loadHumanPages(15) }));
+  const botGroups = pagesRes.ok ? groupBotPages(pagesRes.value.bots) : [];
+  const aiPages = pagesRes.ok ? aiBotsPages(pagesRes.value.bots, 15) : [];
   const d = res.ok ? res.value : null;
   const sum = d ? summarizeTraffic(d.traffic, now) : null;
   const series = d ? trafficSeries(d.traffic, now, 30) : [];
@@ -24,16 +27,16 @@ export default async function AdminTraffic() {
 
   return (
     <AppShell user={me} current="/admin/ruch">
-      <PageHeader eyebrow="Ruch" title="Ruch i boty" sub="Wejścia na portal rankingbiurnieruchomosci.pl liczone po stronie serwera (tabela odwiedzin nie rozróżnia portali, więc to ruch jedynego działającego portalu). Bez adresów IP i danych osobowych." />
+      <PageHeader eyebrow="Ruch" title="Ruch i boty" sub="Kto wchodzi na portal rankingbiurnieruchomosci.pl: ludzie i boty (wyszukiwarki, boty AI), skąd przychodzą i które strony oglądają. Dane liczy nasz serwer przy każdym wejściu (tabela odwiedzin), bez skryptów w przeglądarce, adresów IP i danych osobowych. Tabela odwiedzin nie rozróżnia portali, więc to ruch jedynego działającego portalu." />
       {!d || !sum ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
       {d && sum ? (
         <>
           <div className="g4">
-            <StatTile icon="eye" tone="good" label="Wejścia ludzi (30 dni)" value={formatInt(sum.humanViews30)} note="pełne wejścia i przejścia w serwisie" />
-            <StatTile icon="bolt" label="Wejścia botów (30 dni)" value={formatInt(sum.botViews30)} note="wyszukiwarki, boty AI, podglądy linków" />
-            <StatTile icon="users" tone="accent" label="Unikalni odwiedzający" value={formatInt(sum.humanVisitors30)} note="suma dziennych unikalnych, ludzie" />
-            <StatTile icon="sparkle" tone="warn" label="Boty AI (7 dni)" value={formatInt(sum.aiBots7.total)} note={`OpenAI: ${sum.aiBots7.groups.OpenAI}, Claude: ${sum.aiBots7.groups.Claude}, Perplexity: ${sum.aiBots7.groups.Perplexity}`} />
+            <StatTile icon="eye" tone="good" label="Wejścia ludzi (30 dni)" value={formatInt(sum.humanViews30)} note="pełne wejścia i przejścia w serwisie" hint="Wejścia osób (nie botów) w ostatnich 30 dniach: pełne otwarcia strony i przejścia między stronami serwisu." />
+            <StatTile icon="bolt" label="Wejścia botów (30 dni)" value={formatInt(sum.botViews30)} note="wyszukiwarki, boty AI, podglądy linków" hint="Automaty rozpoznane po nazwie przeglądarki: Googlebot, Bingbot, boty AI (OpenAI, Claude, Perplexity) i podglądy linków. To nie są klienci." />
+            <StatTile icon="users" tone="accent" label="Unikalni odwiedzający" value={formatInt(sum.humanVisitors30)} note="suma dziennych unikalnych, ludzie" hint="Osoby liczone osobno każdego dnia (skrót zmienia się co dobę), więc ta sama osoba w dwa dni liczy się dwa razy." />
+            <StatTile icon="sparkle" tone="warn" label="Boty AI (7 dni)" value={formatInt(sum.aiBots7.total)} note={`OpenAI: ${sum.aiBots7.groups.OpenAI}, Claude: ${sum.aiBots7.groups.Claude}, Perplexity: ${sum.aiBots7.groups.Perplexity}`} hint="Odwiedziny botów firm AI (OAI-SearchBot, ChatGPT-User, GPTBot, Claude, Perplexity) w 7 dni. Im częściej, tym większa szansa, że AI zna nasze strony." />
           </div>
 
           <div className="g2 mt-16">
@@ -69,8 +72,46 @@ export default async function AdminTraffic() {
               />
             </Card>
           </div>
+
+          <Card className="mt-16" title="Dokąd chodzą boty AI" sub="Najczęściej odwiedzane strony przez wszystkie boty AI razem (OpenAI, Claude, Perplexity)">
+            {pagesRes.ok ? <PagesTable rows={aiPages} empty="Brak wejść botów AI w ostatnich 30 dniach." /> : <p className="error" role="alert">{MIGRATION_0006_HINT}</p>}
+          </Card>
+
+          {pagesRes.ok ? (
+            <>
+              <h2 className="mt-16">Strony wg bota</h2>
+              <p className="muted">Dla każdego bota najczęściej odwiedzane strony: wejścia z 7 i z 30 dni.</p>
+              <div className="g2 mt-16">
+                {botGroups.length === 0 ? <EmptyState icon="bolt" title="Brak wejść botów w ostatnich 30 dniach" /> : null}
+                {botGroups.map((g) => (
+                  <Card key={g.bot} title={g.bot} sub={`${formatInt(g.views30)} wejść w 30 dni, ${formatInt(g.views7)} w 7 dni`}>
+                    {g.ai ? <p><Pill tone="brand">AI: {g.ai}</Pill></p> : null}
+                    <PagesTable rows={g.pages} empty="Brak stron." />
+                  </Card>
+                ))}
+              </div>
+              <Card className="mt-16" title="Najczęściej oglądane strony przez ludzi" sub="Ścieżki bez parametrów, 30 dni (obok 7 dni)">
+                <PagesTable rows={pagesRes.value.humans} empty="Brak wejść ludzi w ostatnich 30 dniach." />
+              </Card>
+            </>
+          ) : null}
         </>
       ) : null}
     </AppShell>
+  );
+}
+
+function PagesTable({ rows, empty }: { rows: PagesRow[]; empty: string }) {
+  return (
+    <DataTable
+      columns={[
+        { header: "Strona", cell: (r: PagesRow) => <code>{r.path || "/"}</code> },
+        { header: "7 dni", num: true, cell: (r) => formatInt(r.views7) },
+        { header: "30 dni", num: true, cell: (r) => formatInt(r.views30) },
+      ]}
+      rows={rows}
+      rowKey={(r) => r.path}
+      empty={empty}
+    />
   );
 }

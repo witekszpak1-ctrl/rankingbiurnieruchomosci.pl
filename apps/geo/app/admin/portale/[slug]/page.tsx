@@ -39,7 +39,7 @@ export default async function AdminPortalDetail({ params }: { params: Promise<{ 
       <PageHeader
         eyebrow={<Link href="/admin/portale">Portale</Link>}
         title={portal?.name ?? slug}
-        sub={portal ? <><Pill tone={portalTone(portal.status)} dot>{PORTAL_STATUS_LABEL[portal.status]}</Pill> {portal.domain ?? "brak domeny"}{portal.notes ? `. ${portal.notes}` : ""}</> : undefined}
+        sub={portal ? <><Pill tone={portalTone(portal.status)} dot>{PORTAL_STATUS_LABEL[portal.status]}</Pill> {portal.domain ?? "brak domeny"}{portal.notes ? `. ${portal.notes}` : ""} Dane tego portalu z katalogu firm i zapisanych pomiarów AI dla jego branży.</> : undefined}
         actions={
           <>
             {portal?.url ? <a className="btn ghost sm" href={portal.url} target="_blank" rel="noopener noreferrer">Portal</a> : null}

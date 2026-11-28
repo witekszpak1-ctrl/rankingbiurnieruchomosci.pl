@@ -10,7 +10,7 @@ import { cookies, headers } from "next/headers";
 
 import { currentAdmin } from "./admin-auth";
 import { CONSENT_COOKIE, CONSENT_VERSION } from "./consent";
-import { getTracking } from "./tracking";
+import { getEffectiveTracking } from "./tracking";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 
@@ -83,7 +83,7 @@ export async function metaContext(url: string, testHeader = false): Promise<Meta
 
 export async function sendMetaEvent(context: MetaContext, event: MetaEvent): Promise<boolean> {
   if (!context.allowed) return false;
-  const tracking = await getTracking();
+  const tracking = await getEffectiveTracking();
   const pixel = tracking.ids.metaPixel;
   if (!pixel || !tracking.metaCapiToken) return false;
   const userData: Record<string, unknown> = { ...hashedUser(event.user) };

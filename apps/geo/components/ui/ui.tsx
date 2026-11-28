@@ -84,6 +84,7 @@ export function StatTile({
   icon,
   tone,
   href,
+  hint,
 }: {
   label: string;
   value: ReactNode;
@@ -92,11 +93,20 @@ export function StatTile({
   icon?: IconName;
   tone?: "good" | "warn" | "bad" | "accent";
   href?: string;
+  /** Krótkie wyjaśnienie kafla (skąd liczba i jak ją czytać), pokazywane po najechaniu i po fokusie. */
+  hint?: string;
 }) {
   const body = (
     <>
       <div className="t-top">
-        <span>{label}</span>
+        <span>
+          {label}
+          {hint ? (
+            <span className="t-hint" title={hint} tabIndex={0} role="note" aria-label={`${label}: ${hint}`}>
+              ?
+            </span>
+          ) : null}
+        </span>
         {icon ? (
           <span className={`t-ic ${tone ?? ""}`}>
             <Icon name={icon} size={16} />

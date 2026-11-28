@@ -54,3 +54,55 @@ portale prywatne bez domeny.
 `lib/master.ts` (czyste funkcje, testy `tests/master.test.ts`), `lib/master-repo.ts` (zapytania na widokach, jedyny zapis: `updatePortal`),
 `app/admin/*`. Sprawdzenie: lokalny PostgreSQL 16 z migracjami, danymi dev i przykładowymi przebiegami, ruchem, `api_usage`; `geo_app` nie czyta
 `public.settings`, czyta `geo.v_api_usage`.
+
+## Ruch i boty: dokąd chodzą boty (migracja `0006_settings_bots.sql`)
+
+`/admin/ruch` pokazuje dodatkowo: strony najczęściej odwiedzane przez wszystkie boty AI razem (OAI-SearchBot, ChatGPT-User, GPTBot, Claude, Perplexity),
+dla każdego bota osobno jego najpopularniejsze strony (wejścia z 7 i 30 dni) oraz strony najczęściej oglądane przez ludzi. Dane z dwóch widoków
+w schemacie `geo`, należących do roli migracji (wykonują się z jej prawami, `geo_app` ma tylko `select`): `v_bot_pages_30d` (bot, ścieżka, `views_7d`, `views_30d`;
+bot bez nazwy to "nieznany bot") i `v_human_pages_30d` (ścieżka, `views_7d`, `views_30d`). Ścieżka jest bez parametrów zapytania (`split_part(path, '?', 1)`),
+żadnych adresów IP ani danych osobowych. Przed nałożeniem migracji strona pokazuje komunikat zamiast tych sekcji.
+
+## Opisy stron i podpowiedzi
+
+Każda strona administracji ma pod nagłówkiem krótki opis po polsku: co pokazuje i skąd są dane. Mniej oczywiste kafle mają znak "?" z wyjaśnieniem
+(parametr `hint` w `StatTile`, `components/ui/ui.tsx`; podpowiedź działa po najechaniu i po fokusie klawiatury).
+
+## Ustawienia (`/admin/ustawienia`, grupa "Ustawienia")
+
+Migracja `0006_settings_bots.sql` (rola właściciela bazy, idempotentna, stosowana jak 0005):
+
+- `geo.secrets` (`name` pk, `ciphertext`, `iv`, `tag`, `last4`, `updated_at`, `updated_by`). `geo_app`: select, insert, update, delete. Nikt inny nie ma dostępu
+  (w tym `katalog_app` i portale).
+- `geo.portal_tracking` (`portal_slug` fk do `geo.portals`, `meta_pixel_id`, `ga4_id`, `google_ads_id`, `tiktok_pixel_id`, `updated_at`) z ograniczeniami `check`
+  na format. `geo_app`: select, insert, update. `katalog_app` (i `portal_app`, jeśli istnieje): `grant usage on schema geo` i `select` tylko na kolumnach
+  z identyfikatorami (zapytanie `select *` jest dla portalu odrzucane, portal wybiera kolumny wprost).
+
+### Klucze API (OpenAI, Anthropic)
+
+- AES-256-GCM po stronie aplikacji (`lib/secrets.ts`). Klucz szyfrujący: HKDF-SHA-256 ze zmiennej `GEO_SECRETS_KEY` (najmniej 32 znaki). Nazwa sekretu jest
+  danymi uwierzytelnianymi (AAD), więc szyfrogramu nie da się przenieść pod inną nazwę. W bazie: szyfrogram, wektor (12 B), znacznik (16 B) i ostatnie 4 znaki.
+- Do przeglądarki nigdy nie trafia wartość, tylko maska ("sk-…a1b2", "sk-ant-…a1b2") i data zapisu. Można wymienić i usunąć klucz. Wartości nie są logowane.
+  Format klucza jest sprawdzany lokalnie (bez zapytania do dostawcy, żadnych płatnych wywołań).
+- Bez `GEO_SECRETS_KEY` (albo przy zbyt krótkiej) strona pokazuje, że klucze nie mogą być zapisane, i wyjaśnia zmienną. Zmiana `GEO_SECRETS_KEY` unieważnia zapisane
+  klucze (trzeba wpisać je od nowa).
+- `getSecret(name)` w `lib/secrets-repo.ts`: odszyfrowany klucz dla kodu serwerowego (na razie nic z niego nie korzysta). Nowego dostawcę dodaje się do listy `PROVIDERS`.
+
+### Piksele per portal
+
+- Formularz per portal: Meta (15-16 cyfr), GA4 (`G-` + 6-12 znaków A-Z0-9), Google Ads (`AW-` + cyfry), TikTok (15-25 znaków A-Z0-9). Walidacja w `lib/pixels.ts`
+  i w `check` w bazie; puste pole = narzędzie wyłączone. Żaden wolny tekst nie trafia do skryptu.
+- `apps/web`: `lib/portal-tracking.ts` czyta wiersz bieżącego portalu (`currentPortal().slug`) jednym zapytaniem, w pamięci instancji na 300 s. Brak tabeli, uprawnień albo błąd bazy
+  to brak pikseli z tego źródła (strona się nie psuje). `getEffectiveTracking()` (`lib/tracking.ts`) łączy identyfikatory portalu z `settings.tracking`
+  (portal ma pierwszeństwo dla wpisanych pól); używają jej `/api/sledzenie`, polityka prywatności i Conversions API. Panel analityki portalu nadal edytuje samo `settings.tracking`.
+  Token Conversions API należy do piksela z ustawień ogólnych, więc przy innym pikselu portalu zdarzenia serwerowe nie są wysyłane.
+- Zgoda: portal ma już baner cookies (`components/CookieConsent.tsx`) z kategoriami statystyki i marketing. Skrypty ładują się wyłącznie po zgodzie na daną kategorię
+  (`allowedTools` w `lib/portal-tracking-gate.ts`): GA4 po zgodzie na statystyki, Meta, TikTok i Google Ads po zgodzie na marketing. Konfiguracja idzie do przeglądarki
+  przez `/api/sledzenie`, więc HTML stron bez pikseli jest bez zmian. Zmiana identyfikatorów zmienia wersję narzędzi i baner pyta o zgodę ponownie.
+- Nowe zmienne: `GEO_SECRETS_KEY` (apps/geo). Portale: bez nowych zmiennych (rola `katalog_app` dostaje `select` na kolumnach przez 0006).
+
+### Sprawdzenie (lokalny PostgreSQL 16)
+
+Zapis klucza: w bazie tylko szyfrogram, HTML bez tekstu jawnego. `katalog_app`: `select` z `geo.secrets` odrzucony, `select` identyfikatorów z `geo.portal_tracking` działa,
+`select *` odrzucone. Portal `weterynarze`: bez decyzji i po "Tylko niezbędne" brak skryptów i zapytań do Meta, Google i TikTok; po "Akceptuję wszystkie" skrypty
+i zapytania są. Portal nieruchomości (bez pikseli): HTML 7 adresów po usunięciu nazw plików z hashami i identyfikatora budowy identyczny z wersją sprzed zmiany.

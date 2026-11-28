@@ -17,7 +17,7 @@ export default async function AdminAffiliates({ searchParams }: { searchParams: 
   const done = one(sp.wyplacono);
   return (
     <AppShell user={me} current="/admin/partnerzy">
-      <PageHeader eyebrow="Administracja" title="Partnerzy i wypłaty" />
+      <PageHeader eyebrow="Administracja" title="Partnerzy i wypłaty" sub="Program partnerski: partnerzy, polecone przez nich konta, prowizje i wypłaty. Dane z bazy GeoTrace (konta, kliknięcia linków polecających, płatności zapisane ze Stripe)." />
       <p className="muted">
         Raz w miesiącu: zrób przelew na wskazany rachunek, wpisz tytuł przelewu i kliknij „Rozlicz”. Prowizje do wypłaty dostaną
         status „wypłacona”. Minimum: {formatPln(terms.minPayoutGrosze)}.
