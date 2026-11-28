@@ -1558,3 +1558,9 @@ html[data-theme="weterynarze"] {
 :is(html[data-theme="oze"], html[data-theme="remonty"], html[data-theme="budowlane"], html[data-theme="warsztaty"], html[data-theme="przeprowadzki"], html[data-theme="weterynarze"]) .mnav-cta { background: var(--btn-bg); color: var(--btn-fg); border-radius: var(--r-btn); }
 
 /* ===== Motywy portali 3-8 (koniec) ===== */
+
+/* Znak portali 3-8 w nagłówku i stopce: kolo z glifem (brand/marks.json) zamiast skrótu w ramce. Większa swoistość niż reguły motywów. */
+html[data-theme] .wm-mark.wm-mark-glyph,
+html[data-theme] .site-footer .wm-mark.wm-mark-glyph { display: inline-flex; min-width: 0; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: none; }
+html[data-theme] .logo-mark.logo-mark-glyph { display: inline-flex; min-width: 0; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.wm-mark-glyph svg, .logo-mark-glyph svg { display: block; width: 100%; height: 100%; }

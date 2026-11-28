@@ -80,8 +80,8 @@ zostają:
   `lib/cities.ts`, `lib/redirects.ts`, `lib/automat-report.ts`, `lib/run-stats.ts`, `lib/gate.ts` (komunikaty
   wewnętrzne automatu i panelu),
 - panel `/admin` (wewnętrzny, po polsku, nazwy branży w opisach),
-- logo: ścieżki SVG "RBN" (`lib/logo-paths.ts`) i grafiki w `public/` oraz `app/icon.svg`, `app/apple-icon.png`
-  (każdy portal potrzebuje własnego logo i ikon),
+- logo: ścieżki SVG "RBN" (`lib/logo-paths.ts`) tylko dla nieruchomości; ikony i obrazek do udostępniania per portal
+  (sekcja "Ikony i obrazek do udostępniania per portal" poniżej),
 - czcionki: import w `app/layout.tsx` (Archivo, Instrument Sans, IBM Plex Mono) jest wspólny; portal z inną
   typografią doda własne importy,
 - dane operatora (`lib/legal.ts`) zostają wspólne zgodnie z decyzją właściciela (ten sam podmiot na każdym portalu).
@@ -148,8 +148,7 @@ nieruchomości go nie ładuje), jasna sekcja otwierająca stronę główną zami
 2. Plik `apps/web/portals/<slug>.ts` (wzór: `rachunkowe.ts`): nazwa, `verticalSlug`, frazy z odmianą, flagi `features`,
    typ schema.org, teksty; wpis w `PORTALS` (`lib/portal.ts`).
 3. Motyw: blok `html[data-theme="<slug>"]` w `globals.css` (te same zmienne CSS), w razie potrzeby czcionki (warunkowy
-   import w `layout.tsx` przez `PORTAL_THEME_FONTS`), własne logo i ikony (`app/icon.svg`, `app/apple-icon.png`,
-   `public/icon-*.png` są dziś wspólne, to jeszcze do zrobienia per portal).
+   import w `layout.tsx` przez `PORTAL_THEME_FONTS`), własne logo i ikony (brand/<slug>/, patrz "Ikony i obrazek do udostępniania per portal").
 4. Projekt Vercel z tym samym repozytorium i katalogiem `apps/web`, zmienne: `PORTAL=<slug>`, `SITE_URL=https://domena`,
    `DATABASE_URL`, `ADMIN_*`, `NEXT_PUBLIC_CONTACT_EMAIL`. Domena w projekcie, adres w `portal.domains` i `siteUrl`.
 5. Sprawdzenie: `PORTAL=<slug> npm run build`, test z `tests/portal.test.ts` i `tests/vertical-scope.test.ts`.
@@ -166,7 +165,7 @@ tekstach brak słów branży nieruchomości (poza ogólnym "oferty" w sensie pra
 
 ## Następne kroki
 
-1. Logo i ikony per portal, obrazek do udostępniania per portal.
+1. (zrobione) Logo i ikony per portal, obrazek do udostępniania per portal.
 2. Wagi rankingu per branża (`ranking.weights` z `vertical.yaml`) zamiast wspólnej listy parametrów.
 3. Warianty układu stron (nagłówek, karty firm, układ profilu), żeby portale różniły się nie tylko kolorami.
 4. Pozostałe teksty branżowe (blog, raporty, poradniki) przypisać do portalu (pole `portal` w rejestrze artykułów).
@@ -253,3 +252,23 @@ tylko kolejność strumienia (podpowiedź preload obrazka zamiast bloku Suspense
 siedem portali: zbudowane z `PORTAL=<slug>` na lokalnej bazie z danymi dev przemianowanymi na neutralne nazwy firm i
 usług, 22 adresy każdy, brak trafień zakazanych słów w widocznym tekście. Zrzuty strony głównej 1440 i 390 px każdego
 portalu sprawdzone, bez przewijania poziomego.
+
+## Ikony i obrazek do udostępniania per portal
+
+Każdy portal ma własny znak (kółko z ramką i prostym glifem w kolorach motywu), żeby serwisy nie wyglądały dla
+wyszukiwarki jak jeden szablon. Pliki leżą w `apps/web/brand/<slug>/`: `icon.svg`, `apple-icon.png` (180), `favicon.ico`
+(16/32/48), `icon-192.png`, `icon-512.png`. Trasy `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`,
+`app/icon-192.png`, `app/icon-512.png` (route handlery, statyczne) wybierają katalog według `currentPortal()` (`lib/brand-assets.ts`),
+a `layout.tsx` wskazuje je w `metadata.icons`. Manifest bierze kolor tła z `brand/marks.json`.
+
+- Nieruchomości: pliki w `brand/nieruchomosci/` są te same bajt w bajt co przed zmianą (ręczny znak RBN, skrypty
+  `scripts/render_icons.cjs` i `render_icons_ico.py`); obrazek OG i manifest bez zmian.
+- Portale 3-8 (rachunkowe: słupki księgi, oze: słońce z piorunem, remonty: wałek, budowlane: dom z dziurką od klucza,
+  warsztaty: koło zębate, przeprowadzki: karton ze strzałką, weterynarze: łapa): glify i kolory w `brand/marks.json`
+  (pole 64x64, w obrębie koła, czytelne w 16 px). Po zmianie uruchom z `apps/web`
+  `node scripts/render-portal-icons.mjs [slug]` (playwright) i zatwierdź wygenerowane pliki; `tests/brand-marks.test.ts`
+  pilnuje zgodności `icon.svg` z `lib/brand-marks.ts` i kompletu plików.
+- Obrazek OG (`app/opengraph-image.tsx`): dla portali 3-8 ciemne tło motywu, znak, nazwa, hasło i pasek w kolorze akcentu,
+  teksty z konfiguracji portalu. Własnych obrazków OG per strona nie ma.
+- Nagłówek i stopka: ten sam znak zamiast skrótu w ramce (`components/Logo.tsx`, klasy `wm-mark-glyph`, `logo-mark-glyph`).
+- Nowy portal: dopisz wpis w `brand/marks.json`, uruchom skrypt, zatwierdź pliki.

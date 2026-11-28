@@ -1,0 +1,38 @@
+{
+  "_opis": "Znaki portali 3-8 (docs/geo/silnik-branz.md, Ikony i obrazek do udostepniania). Glify w polu 64x64, w obrebie kola (circle-safe). Tokeny w glifie: {fg} kolor znaku, {ac} kolor dodatkowy, {bg} tlo kola. Portal nieruchomosci ma wlasne pliki (brand/nieruchomosci), nie jest generowany.",
+  "rachunkowe": {
+    "bg": "#0e5c55", "ring": "#e3a15b", "fg": "#ffffff", "ac": "#f0b36a",
+    "ogBg": "#0d2438", "ogAccent": "#e3a15b",
+    "glyph": "<rect x=\"19\" y=\"34\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"{fg}\"/><rect x=\"29\" y=\"27\" width=\"7\" height=\"17\" rx=\"1.5\" fill=\"{fg}\"/><rect x=\"39\" y=\"19\" width=\"7\" height=\"25\" rx=\"1.5\" fill=\"{fg}\"/><rect x=\"16\" y=\"46.5\" width=\"32\" height=\"3.5\" rx=\"1.75\" fill=\"{ac}\"/>"
+  },
+  "oze": {
+    "bg": "#0c2a47", "ring": "#f2b01e", "fg": "#f2b01e", "ac": "#ffffff",
+    "ogBg": "#0c2a47", "ogAccent": "#f2b01e",
+    "glyph": "<g stroke=\"{fg}\" stroke-width=\"3.6\" stroke-linecap=\"round\"><path d=\"M32 10.5V15\"/><path d=\"M32 10.5V15\" transform=\"rotate(45 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(90 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(135 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(180 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(225 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(270 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(315 32 32)\"/></g><circle cx=\"32\" cy=\"32\" r=\"12.5\" fill=\"{fg}\"/><path d=\"M34.5 21.5 26.5 33.5H31.5L29.5 42.5 37.5 30.5H32.5Z\" fill=\"{bg}\"/>"
+  },
+  "remonty": {
+    "bg": "#a63f1c", "ring": "#f3d9a4", "fg": "#fffdf9", "ac": "#f0b95a",
+    "ogBg": "#2b1f18", "ogAccent": "#e08a5c",
+    "glyph": "<rect x=\"14\" y=\"17\" width=\"30\" height=\"12\" rx=\"3\" fill=\"{fg}\"/><path d=\"M44 23H49V34H32V39\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><rect x=\"28.5\" y=\"38.5\" width=\"7\" height=\"10.5\" rx=\"2\" fill=\"{ac}\"/>"
+  },
+  "budowlane": {
+    "bg": "#1b2127", "ring": "#f5b800", "fg": "#f5b800", "ac": "#ffffff",
+    "ogBg": "#1b2127", "ogAccent": "#f5b800",
+    "glyph": "<path d=\"M32 14.5 49 28.5V47.5H15V28.5Z\" fill=\"{fg}\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"35\" r=\"4.4\" fill=\"{bg}\"/><path d=\"M29.8 37.5H34.2L35.6 45H28.4Z\" fill=\"{bg}\"/>"
+  },
+  "warsztaty": {
+    "bg": "#14181c", "ring": "#d1302a", "fg": "#ffffff", "ac": "#ff6b4a",
+    "ogBg": "#14181c", "ogAccent": "#ff6b4a",
+    "glyph": "<g fill=\"{fg}\"><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(45 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(90 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(135 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(180 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(225 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(270 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(315 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"13\"/></g><circle cx=\"32\" cy=\"32\" r=\"5.4\" fill=\"{bg}\"/><circle cx=\"32\" cy=\"32\" r=\"2.4\" fill=\"{ac}\"/>"
+  },
+  "przeprowadzki": {
+    "bg": "#4338ca", "ring": "#ff9a3d", "fg": "#faf4e8", "ac": "#ff9a3d",
+    "ogBg": "#1d1b3a", "ogAccent": "#ff9a3d",
+    "glyph": "<rect x=\"12\" y=\"26\" width=\"23\" height=\"20\" rx=\"2.5\" fill=\"{fg}\"/><rect x=\"20.5\" y=\"26\" width=\"6\" height=\"9\" fill=\"{ac}\"/><path d=\"M38.5 36H50M45 30L51 36 45 42\" fill=\"none\" stroke=\"{ac}\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+  },
+  "weterynarze": {
+    "bg": "#1b6e55", "ring": "#f08a74", "fg": "#ffffff", "ac": "#f08a74",
+    "ogBg": "#12302a", "ogAccent": "#f08a74",
+    "glyph": "<path d=\"M32 33C25.5 33 20 38.4 20 43.2c0 3.3 2.6 4.8 5.6 4.8 2.2 0 3.4-.9 6.4-.9s4.2.9 6.4.9c3 0 5.6-1.5 5.6-4.8C44 38.4 38.5 33 32 33Z\" fill=\"{fg}\"/><ellipse cx=\"19.5\" cy=\"30.5\" rx=\"3.7\" ry=\"4.8\" transform=\"rotate(-22 19.5 30.5)\" fill=\"{fg}\"/><ellipse cx=\"27\" cy=\"22.5\" rx=\"4\" ry=\"5.2\" transform=\"rotate(-8 27 22.5)\" fill=\"{fg}\"/><ellipse cx=\"37\" cy=\"22.5\" rx=\"4\" ry=\"5.2\" transform=\"rotate(8 37 22.5)\" fill=\"{fg}\"/><ellipse cx=\"44.5\" cy=\"30.5\" rx=\"3.7\" ry=\"4.8\" transform=\"rotate(22 44.5 30.5)\" fill=\"{fg}\"/>"
+  }
+}
