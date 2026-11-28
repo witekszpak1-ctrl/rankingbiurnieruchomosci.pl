@@ -119,3 +119,12 @@ ranking:
     skala: 6                  # liczba zrealizowanych domów, ekip, lata doświadczenia, jeśli jawne
     czas_reakcji: 3           # czas reakcji na zapytania z portalu (po zebraniu danych z leadów)
     jakosc_techniczna: 3      # szybkość i mobilność strony
+
+# Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry budowlane`): tak, jak pytałby klient.
+# {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
+# Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+geo_prompts:
+  - {intent: recommendation, with_loc: "jaką firmę budowlaną polecacie {loc}", without: "polecana firma budowlana {city}"}
+  - {intent: recommendation, with_loc: "najlepsza firma budująca domy pod klucz {city}", without: "najlepsza firma budująca domy pod klucz {city}"}
+  - {intent: price, with_loc: "ile kosztuje budowa domu pod klucz {loc}", without: "cena budowy domu pod klucz {city}"}
+  - {intent: comparison, with_loc: "która firma budowlana {loc} ma najlepsze opinie", without: "firma budowlana {city} opinie"}

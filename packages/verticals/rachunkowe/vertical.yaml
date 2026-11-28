@@ -108,3 +108,12 @@ ranking:
     skala: 5               # zespół, liczba obsługiwanych klientów, oddziały (jeśli jawne)
     jakosc_techniczna: 5   # szybkość i mobilność strony
     czas_reakcji: 5        # czas reakcji na zapytania z portalu (po zebraniu danych)
+
+# Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry rachunkowe`): tak, jak pytałby klient.
+# {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
+# Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+geo_prompts:
+  - {intent: recommendation, with_loc: "jakie biuro rachunkowe polecacie {loc}", without: "polecane biuro rachunkowe {city}"}
+  - {intent: recommendation, with_loc: "najlepsze biuro rachunkowe {city}", without: "najlepsze biuro rachunkowe {city}"}
+  - {intent: price, with_loc: "ile kosztuje obsługa księgowa firmy {loc}", without: "cennik biura rachunkowego {city}"}
+  - {intent: comparison, with_loc: "które biuro rachunkowe {loc} ma najlepsze opinie", without: "biuro rachunkowe {city} opinie"}

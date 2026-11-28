@@ -47,6 +47,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
       https://portal-weterynarze-witek1.vercel.app (puste do czasu zbierania danych; widoczne po zalogowaniu do Vercel)
 
 - [x] Opinie Google na profilach: tylko ocena, liczba i link (wdrożone 28.11)
+- [x] Pytania pomiaru AI dla wszystkich branż (28.11): `geo_prompts` w pakiecie każdej branży, `katalog geo-measure --industry`, workflow `geo-measure.yml` z gałęziami `run/geo-measure-<branża>`; audyt działa dla wpisów dowolnej branży (`docs/geo/silnik-branz.md`). Pomiary innych branż: po zgodzie właściciela na koszt
 - [x] Przycisk "sprawdź widoczność w AI" na profilach (scalony), pokazuje się po ustawieniu `NEXT_PUBLIC_GEO_AUDIT_URL` (dziś nieustawione, produkcja bez zmian)
 - [!] DNS rankingbiurnieruchomosci.pl do Cloudflare (właściciel: dodanie strony w Cloudflare i zmiana serwerów DNS w aftermarket.pl)
 

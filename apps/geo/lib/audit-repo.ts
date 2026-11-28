@@ -19,42 +19,49 @@ type FirmRow = {
   city_name: string;
   city_slug: string;
   listing_slug: string | null;
+  industry: string;
+  vertical_domain: string | null;
   measurements: number;
 };
 
 export type CatalogMatch = {
+  /** Branża wpisu (slug pakietu branży): pomiary miasta bierzemy z pytań tej branży. */
+  industry: string;
   brandId: string;
   brandName: string;
   city: { id: string; name: string; slug: string };
   profileUrl: string | null;
 };
 
-/** Firma z opublikowanym wpisem w katalogu nieruchomości, dopasowana po domenie (z www i bez). */
+/** Firma z opublikowanym wpisem w katalogu (dowolna branża), dopasowana po domenie (z www i bez). */
 export async function findFirmByDomain(domain: string): Promise<CatalogMatch | null> {
   // Firma może mieć wpisy w kilku miastach: wybieramy miasto z największą liczbą pomiarów biblioteki.
   const rows = await query<FirmRow>(
     `select b.id as brand_id, b.name as brand_name, c.id as city_id, c.name as city_name, c.slug as city_slug,
-            l.slug as listing_slug,
+            l.slug as listing_slug, v.slug as industry, v.domain as vertical_domain,
             (select count(*) from geo.measurements m join geo.prompts p on p.id = m.prompt_id
-              where m.status = 'done' and p.industry = $2 and lower(p.city) = lower(c.name)
-                and m.measured_at > now() - make_interval(days => $3))::int as measurements
+              where m.status = 'done' and p.industry = v.slug and lower(p.city) = lower(c.name)
+                and m.measured_at > now() - make_interval(days => $2))::int as measurements
        from public.domains d
        join public.brands b on b.id = d.brand_id
        join public.listings l on l.brand_id = b.id and l.status = 'published'
-       join public.verticals v on v.id = l.vertical_id and v.slug = $2
+       join public.verticals v on v.id = l.vertical_id
        join public.cities c on c.id = l.city_id
       where d.host = any($1::text[])
       order by measurements desc, c.name
       limit 1`,
-    [hostVariants(domain), AUDIT_INDUSTRY, MEASUREMENT_WINDOW_DAYS],
+    [hostVariants(domain), MEASUREMENT_WINDOW_DAYS],
   );
   const r = rows[0];
   if (!r) return null;
+  // Nieruchomości: adres katalogu; inne branże: domena ich portalu (może być jeszcze robocza), bez niej brak linku.
+  const base = r.industry === AUDIT_INDUSTRY ? CATALOG_URL : r.vertical_domain ? `https://${r.vertical_domain}` : null;
   return {
+    industry: r.industry,
     brandId: r.brand_id,
     brandName: r.brand_name,
     city: { id: r.city_id, name: r.city_name, slug: r.city_slug },
-    profileUrl: r.listing_slug ? `${CATALOG_URL}/${r.city_slug}/${r.listing_slug}` : null,
+    profileUrl: r.listing_slug && base ? `${base}/${r.city_slug}/${r.listing_slug}` : null,
   };
 }
 
@@ -63,7 +70,7 @@ type MentionRow = { measurement_id: string; position: number; name: string; doma
 type CitationRow = { measurement_id: string; domain: string; is_own_portal: boolean };
 
 /** Najnowszy gotowy pomiar na klucz pamięci podręcznej z ostatnich 30 dni, dla pytań o miasto, z wzmiankami i cytowaniami. */
-export async function loadCityMeasurements(cityName: string): Promise<AuditMeasurement[]> {
+export async function loadCityMeasurements(cityName: string, industry: string = AUDIT_INDUSTRY): Promise<AuditMeasurement[]> {
   const ms = await query<MeasurementRow>(
     `select distinct on (m.cache_key) m.id, m.platform, m.measured_at, p.text
        from geo.measurements m
@@ -73,7 +80,7 @@ export async function loadCityMeasurements(cityName: string): Promise<AuditMeasu
         and m.measured_at > now() - make_interval(days => $3)
       order by m.cache_key, m.measured_at desc
       limit ${MAX_MEASUREMENTS}`,
-    [cityName, AUDIT_INDUSTRY, MEASUREMENT_WINDOW_DAYS],
+    [cityName, industry, MEASUREMENT_WINDOW_DAYS],
   );
   if (!ms.length) return [];
   const ids = ms.map((m) => m.id);
@@ -117,7 +124,7 @@ const MAX_HISTORY = 3000;
  * Wszystkie gotowe pomiary miasta z ostatnich tygodni (bez deduplikacji po kluczu pamięci podręcznej), tylko ze wzmiankami.
  * Służą do wykresu historii: odsetek odpowiedzi z firmą w każdym tygodniu.
  */
-export async function loadCityHistory(cityName: string): Promise<AuditMeasurement[]> {
+export async function loadCityHistory(cityName: string, industry: string = AUDIT_INDUSTRY): Promise<AuditMeasurement[]> {
   const ms = await query<{ id: string; platform: string; measured_at: Date }>(
     `select m.id, m.platform, m.measured_at
        from geo.measurements m
@@ -127,7 +134,7 @@ export async function loadCityHistory(cityName: string): Promise<AuditMeasuremen
         and m.measured_at > now() - make_interval(days => $3)
       order by m.measured_at desc
       limit ${MAX_HISTORY}`,
-    [cityName, AUDIT_INDUSTRY, HISTORY_WEEKS * 7],
+    [cityName, industry, HISTORY_WEEKS * 7],
   );
   if (!ms.length) return [];
   const mentions = await query<MentionRow>(
@@ -151,7 +158,10 @@ export async function loadCityHistory(cityName: string): Promise<AuditMeasuremen
 export async function loadAuditInput(domain: string): Promise<AuditInput> {
   const firm = await findFirmByDomain(domain);
   if (!firm) return { domain, firm: null, city: null, profileUrl: null, measurements: [] };
-  const [measurements, history] = await Promise.all([loadCityMeasurements(firm.city.name), loadCityHistory(firm.city.name)]);
+  const [measurements, history] = await Promise.all([
+    loadCityMeasurements(firm.city.name, firm.industry),
+    loadCityHistory(firm.city.name, firm.industry),
+  ]);
   return {
     domain,
     firm: { brandId: firm.brandId, name: firm.brandName },

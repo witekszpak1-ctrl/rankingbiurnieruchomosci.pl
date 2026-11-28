@@ -651,6 +651,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-search", action="store_true", help="bez testu bloku AI w zwykłym wyszukiwaniu")
     p = add("geo-measure", cmd_geo_measure,
             "pomiary odpowiedzi AI (Gemini, AI Mode, AI Overview) przez LiteScrape do schematu geo (płatne, bezpiecznik 1000 na przebieg)")
+    p.add_argument("--industry", dest="vertical", help="branża (pakiet packages/verticals/<branża>, domyślnie nieruchomosci); to samo co --vertical")
     p.add_argument("--cities", type=int, default=3, help="ile największych miast (wg opublikowanych wpisów)")
     p.add_argument("--platforms", default="gemini,google_ai_mode,google_ai_overview")
     p.add_argument("--per-city-prompts", type=int, default=2, help="ile pytań z biblioteki na miasto")

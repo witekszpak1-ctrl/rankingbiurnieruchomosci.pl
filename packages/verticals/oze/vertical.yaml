@@ -115,3 +115,12 @@ ranking:
     spojnosc_danych: 5        # zgodność nazwa-adres-telefon strony z rejestrem, aktywna strona, HTTPS
     jakosc_techniczna: 3      # szybkość i mobilność strony
     czas_reakcji: 7           # czas reakcji na zapytania z portalu (po zebraniu danych z leadów)
+
+# Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry oze`): tak, jak pytałby klient.
+# {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
+# Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+geo_prompts:
+  - {intent: recommendation, with_loc: "jakiego instalatora fotowoltaiki polecacie {loc}", without: "polecany instalator fotowoltaiki {city}"}
+  - {intent: recommendation, with_loc: "najlepsza firma instalująca pompy ciepła {city}", without: "najlepsza firma instalująca pompy ciepła {city}"}
+  - {intent: price, with_loc: "ile kosztuje instalacja fotowoltaiki {loc}", without: "cena instalacji fotowoltaiki {city}"}
+  - {intent: comparison, with_loc: "która firma fotowoltaiczna {loc} ma najlepsze opinie", without: "firma fotowoltaiczna {city} opinie"}
