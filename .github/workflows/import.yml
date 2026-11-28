@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       vertical:
-        description: "Branża (packages/verticals/<nazwa>). Harmonogram zawsze używa nieruchomosci"
+        description: "Branża (packages/verticals/<nazwa>) albo all = wszystkie branże po kolei. Harmonogram importuje wszystkie"
         type: choice
-        options: [nieruchomosci, rachunkowe]
-        default: nieruchomosci
+        options: [all, nieruchomosci, rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze]
+        default: all
   schedule:
     - cron: "47 * * * *" # co godzinę: opisy z sesji Claude trafiają na stronę najpóźniej po około godzinie
 
@@ -27,8 +27,9 @@ jobs:
       # Kolejka paczek leży w prywatnym repozytorium rankingbiur-kolejka (scripts/queue_sync.sh).
       QUEUE_REPO_TOKEN: ${{ secrets.QUEUE_REPO_TOKEN }}
       QUEUE_DIR: ./queue
-      # Z harmonogramu inputs jest puste, więc zostaje nieruchomosci (dotychczasowe zachowanie).
-      VERTICAL: ${{ inputs.vertical || 'nieruchomosci' }}
+      # Z harmonogramu inputs jest puste, więc importujemy wszystkie branże (opisy piszą sesje Claude dla każdej z nich).
+      VERTICAL: ${{ inputs.vertical || 'all' }}
+      ALL_VERTICALS: "nieruchomosci rachunkowe oze remonty budowlane warsztaty przeprowadzki weterynarze"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,11 +43,29 @@ jobs:
         run: katalog migrate
       - name: Pobranie kolejki z repozytorium kolejki
         run: bash scripts/queue_sync.sh pull
-      - name: S7 import
-        run: katalog import --vertical "$VERTICAL"
-      - name: Publikacja wpisów spełniających bramkę
-        run: katalog publish-ready --vertical "$VERTICAL"
+      # Jedno zadanie, pętla po branżach (concurrency katalog-db: zadania na bazie się nie nakładają). Błąd jednej branży
+      # nie zatrzymuje pozostałych, ale kończy przebieg kodem błędu. Publikacja: auto_publish (nieruchomości) albo
+      # auto_publish_<branża> (domyślnie wyłączone, patrz stage_publish_ready).
+      - name: S7 import i publikacja wpisów spełniających bramkę (po branżach)
+        run: |
+          if [ "$VERTICAL" = "all" ]; then verticals="$ALL_VERTICALS"; else verticals="$VERTICAL"; fi
+          failed=0
+          for v in $verticals; do
+            echo "::group::import $v"
+            katalog import --vertical "$v" || { echo "::error::import $v nieudany"; failed=1; }
+            katalog publish-ready --vertical "$v" || { echo "::error::publish-ready $v nieudane"; failed=1; }
+            echo "::endgroup::"
+          done
+          exit "$failed"
       - name: Usunięcie danych z formularzy po okresie przechowywania (polityka prywatności)
+        if: ${{ !cancelled() }}
         run: katalog purge-personal
       - name: Stan
-        run: katalog status --vertical "$VERTICAL"
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$VERTICAL" = "all" ]; then verticals="$ALL_VERTICALS"; else verticals="$VERTICAL"; fi
+          for v in $verticals; do
+            echo "::group::status $v"
+            katalog status --vertical "$v" || true
+            echo "::endgroup::"
+          done

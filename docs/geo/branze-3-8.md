@@ -32,7 +32,7 @@ Dla każdego slugu:
 | `cities.txt` | ta sama lista i kolejność miast co w nieruchomościach (327) |
 | `districts.json` | tylko `warsztaty` i `weterynarze` (usługi lokalne: fraza na dzielnicę, kopia listy z nieruchomości) |
 | `prompts/describe.md`, `classify.md` | prompty dostosowane do branży, ten sam schemat wyniku co w walidatorze |
-| `prompts/daily.md`, `candidates.md` | instrukcja sesji i zbierania kandydatów (zapas bez płatnego API), ścieżki z prefiksem branży |
+| `prompts/daily.md`, `candidates.md` | `daily.md`: instrukcja opisów tej branży (ścieżki `queue/pending/<slug>/describe/`, `queue/results/<slug>/describe/` i `.../skipped/describe/`, lista pominięć specyficzna dla branży, import przez `import.yml`); wspólna sesja dla wszystkich branż: `packages/verticals/DAILY_ALL.md`. `candidates.md`: zbieranie kandydatów (zapas bez płatnego API) |
 | `golden/README.md` | jak zbudować zestaw wzorcowy z prawdziwych wyników (bez wymyślonych plików CSV) |
 | `apps/web/portals/<slug>.ts` | konfiguracja portalu na wspólnej fabryce `apps/web/portals/service-portal.ts` |
 | `apps/web/lib/portal.ts` | rejestr `PORTALS` (resolver, `PORTAL=<slug>`) |
@@ -246,3 +246,7 @@ W wierszu "specjalizacje i wyposażenie" warsztaty to 10 + 6, a weterynarze to 1
 3. Zestaw wzorcowy (`golden/README.md`), precyzja klasyfikatora, uzupełnienie `blocklist`.
 4. Projekt Vercel z `PORTAL=<slug>`, `SITE_URL`, `DATABASE_URL` itd. (`docs/geo/silnik-branz.md`, "Jak uruchomić nowy portal").
 5. Przed publikacją: bramka jakości i, dla `weterynarze`, opinia prawna.
+
+## 7. Opisy firm (28.11)
+
+Opisy dla wszystkich portali pisze jedna zaplanowana sesja według `packages/verticals/DAILY_ALL.md` (krok 1 nieruchomości, krok 2 pozostałe branże do 300 paczek łącznie, round-robin po 20, krok 4 uruchomienie `import.yml` dla każdej branży z wynikami). Workflow `import.yml` co godzinę importuje wszystkie 8 branż (jedno zadanie, pętla, `concurrency: katalog-db`), a `publish-ready` publikuje tylko przy włączonym `settings.auto_publish_<slug>` (domyślnie wyłączony). Publiczne zapytania katalogu są ograniczone do branży portalu, więc włączenie wyłącznika jednej branży nie pokaże jej firm na innych portalach. Weterynarze: do czasu opinii prawnej wyłącznik zostaje wyłączony.

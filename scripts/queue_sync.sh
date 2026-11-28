@@ -10,6 +10,9 @@
 #   queue_sync.sh push-cities    kopiuje queue/cities.json (kolejka miast z panelu) na gałąź (nadpisuje)
 #   queue_sync.sh pull           pobiera całą gałąź do ./queue (nadpisuje lokalne pliki o tych samych nazwach)
 #
+# Ścieżki: nieruchomości queue/{pending,results}/<typ>/<id>.json, pozostałe branże queue/{pending,results}/<branża>/<typ>/<id>.json
+# (oraz queue/results/<branża>/skipped/<typ>/<id>.json). Kopiowanie jest rekurencyjne, więc obejmuje oba układy.
+#
 # Zmienne: QUEUE_BRANCH (domyślnie queue-data), QUEUE_REPO_URL (adres repozytorium kolejki),
 # QUEUE_REPO_TOKEN (token z prawem zapisu do repozytorium kolejki; w GitHub Actions z sekretu o tej nazwie,
 # w sesji Claude Code niepotrzebny, bo dostęp daje proxy sesji), QUEUE_REMOTE (zamiast adresu, np. origin).
