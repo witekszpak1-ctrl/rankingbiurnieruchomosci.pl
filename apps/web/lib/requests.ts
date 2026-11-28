@@ -1,5 +1,6 @@
 /** Zgłoszenia ze strony /dla-firm (korekta, usunięcie wpisu, inne): walidacja i dostęp do bazy. */
 
+import { requestScope } from "./admin-scope";
 import { query } from "./db";
 
 export const REQUEST_KINDS = ["correction", "removal", "other"] as const;
@@ -93,7 +94,7 @@ export async function listRequests(status: string): Promise<RequestRow[]> {
   return query<RequestRow>(
     `select id, kind, nip, requester_email as email, message, status, admin_note as "adminNote",
             handled_by as "handledBy", handled_at as "handledAt", created_at as "createdAt"
-     from requests where ($1::text = '' or status = $1)
+     from requests rq where ($1::text = '' or status = $1) and ${requestScope("rq")}
      order by (status = 'new') desc, created_at desc limit 200`,
     [status],
   );
@@ -102,7 +103,7 @@ export async function listRequests(status: string): Promise<RequestRow[]> {
 /** Liczba nowych zgłoszeń do panelu. Gdy tabeli jeszcze nie ma (migracja niezastosowana), zwraca 0. */
 export async function countNewRequests(): Promise<number> {
   try {
-    const rows = await query<{ n: number }>("select count(*)::int as n from requests where status = 'new'");
+    const rows = await query<{ n: number }>(`select count(*)::int as n from requests rq where status = 'new' and ${requestScope("rq")}`);
     return rows[0]?.n ?? 0;
   } catch {
     return 0;

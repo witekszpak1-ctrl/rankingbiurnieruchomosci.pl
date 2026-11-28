@@ -106,3 +106,34 @@ Migracja `0006_settings_bots.sql` (rola właściciela bazy, idempotentna, stosow
 Zapis klucza: w bazie tylko szyfrogram, HTML bez tekstu jawnego. `katalog_app`: `select` z `geo.secrets` odrzucony, `select` identyfikatorów z `geo.portal_tracking` działa,
 `select *` odrzucone. Portal `weterynarze`: bez decyzji i po "Tylko niezbędne" brak skryptów i zapytań do Meta, Google i TikTok; po "Akceptuję wszystkie" skrypty
 i zapytania są. Portal nieruchomości (bez pikseli): HTML 7 adresów po usunięciu nazw plików z hashami i identyfikatora budowy identyczny z wersją sprzed zmiany.
+
+## Szczegóły portalu (migracja `0007_portal_detail.sql`)
+
+`/admin/portale/<slug>` to sekcja z zakładkami (podgląd tylko do odczytu, te same dane co panel katalogu `apps/web /admin`, ograniczone do branży portalu).
+Ramka `components/portal/PortalFrame.tsx` daje przyciski "Otwórz panel portalu" (`<adres portalu>/admin`), "Portal" i "Vercel"; w tabelach są odnośniki
+do odpowiednich miejsc w panelu portalu (lista firm, karta firmy, miasta, znalezione strony, kolejka weryfikacji, automat, zapytania, zgłoszenia, wiadomości, oferty).
+Decyzje (zatwierdzanie, odrzucanie, publikacja, kolejka miast) zostają w panelu portalu.
+
+| Adres | Zawartość |
+|---|---|
+| `/admin/portale/<slug>` | Przegląd: kafle wpisów wg statusu (na stronie, potwierdzona, bez potwierdzenia, nowa, odrzucona, usunięta), kolejki domen, zgłoszenia (nowe i razem), profile wg miast, domeny wg statusu i klasyfikacji, ostatni przebieg każdego etapu, nowe domeny dziennie, pomiary AI |
+| `/firmy`, `/firmy/<id>` | lista z filtrami status, miasto, nazwa i stronicowaniem (po 100), karta firmy: forma prawna i status VAT (bez numerów), liczba faktów wg rodzaju, domeny z powodami weryfikacji i klasyfikacji |
+| `/domeny` | wszystkie znalezione strony: stany jak w panelu portalu plus kolejka weryfikacji, miasto, szukanie, powody, klasyfikacja, firma |
+| `/miasta`, `/miasta/<slug miasta>` | kolejka miast branży, postęp (firmy, w przygotowaniu, strony, ostatnie szukanie), szczegóły miasta |
+| `/przebiegi` | przebiegi robota tej branży (etap, status, zakres 1/7/30 dni), błędy, wyszukiwania dziennie |
+| `/zgloszenia` | zapytania klientów, zgłoszenia właścicieli, wiadomości od firm: liczby, status, daty, firma i miasto. Bez imion, e-maili, telefonów, treści |
+| `/oferty`, `/ruch` | tylko nieruchomości (oferty ze stron biur; `page_views` nie ma kolumny portalu) |
+
+Widoki (schemat `geo`, właściciel roli migracji, `geo_app` ma tylko `select`): `v_portal_firms`, `v_portal_firm_domains`, `v_portal_firm_facts`, `v_portal_domains`,
+`v_portal_city_progress`, `v_portal_leads`, `v_portal_claims`, `v_portal_requests`, `v_portal_offers`. Kolumna `vertical` to slug branży; pusta branża domen i przebiegów
+to nieruchomości (jak w robocie). Widoki nie zawierają danych osobowych (NIP, nazwy podmiotów, kontakty, treści). Wiadomości od firm (`requests`) nie mają
+powiązania z wpisem, więc przypisanie jest po NIP firmy z wpisem w branży, a bez rozpoznanego NIP trafiają do nieruchomości (dokładniej wymagałoby nowej kolumny, czyli zmiany schematu).
+Przed migracją 0007 strony pokazują komunikat zamiast błędu (przebiegi działają już na widoku z 0005). Zapytania i filtry: `lib/portal-detail.ts` (czyste, testy `tests/portal-detail.test.ts`),
+`lib/portal-detail-repo.ts`.
+
+### Zakres panelu portali (`apps/web /admin`)
+
+Panel każdego portalu pokazywał wcześniej dane wszystkich branż (np. biura nieruchomości w panelu rachunkowych). Poprawione: `lib/admin-scope.ts` (domeny i przebiegi z pustą branżą
+to nieruchomości, wpisy po `listings.vertical_id`, marki, oferty, zgłoszenia przez wpis lub markę, wiadomości po NIP) użyte w firmach, karcie firmy (cudzy wpis daje 404 i blokuje akcje),
+kolejce weryfikacji, znalezionych stronach, ofertach, miastach (poza nieruchomościami kolejka w `vertical_cities`, także akcje włącz, wyłącz, dokładnie, następne i dodanie),
+przeglądzie, automacie, alertach, zgłoszeniach i licznikach. "Ruch" poza nieruchomościami pokazuje komunikat (brak portalu w `page_views`). Test `apps/web/tests/admin-scope.test.ts`.

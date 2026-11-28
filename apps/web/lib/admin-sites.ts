@@ -1,3 +1,4 @@
+import { domainScope, listingScope, runScope } from "./admin-scope";
 import { query } from "./db";
 
 export type SiteRow = {
@@ -38,7 +39,7 @@ export function siteState(row: Pick<SiteRow, "verification" | "classification">)
 }
 
 export async function listSites(filters: { state: string; city: string; q: string; page: number }) {
-  const where: string[] = [];
+  const where: string[] = [domainScope("d")];
   const params: unknown[] = [];
   if (SITE_STATES[filters.state]) where.push(SITE_STATES[filters.state].where);
   if (filters.city) {
@@ -62,7 +63,7 @@ export async function listSites(filters: { state: string; city: string; q: strin
               where sr.host = d.host order by sq.created_at limit 1) as query
      from domains d
      left join brands b on b.id = d.brand_id
-     left join lateral (select id, status from listings where brand_id = d.brand_id order by created_at limit 1) l on true
+     left join lateral (select id, status from listings where brand_id = d.brand_id and ${listingScope("listings")} order by created_at limit 1) l on true
      ${cond}
      order by d.first_seen_at desc, d.host
      limit $${params.length - 1} offset $${params.length}`,
@@ -71,14 +72,14 @@ export async function listSites(filters: { state: string; city: string; q: strin
   const counts = await query<Record<string, number>>(
     `select ${Object.entries(SITE_STATES)
       .map(([k, v]) => `count(*) filter (where ${v.where})::int as "${k}"`)
-      .join(", ")}, count(*)::int as "all" from domains d`,
+      .join(", ")}, count(*)::int as "all" from domains d where ${domainScope("d")}`,
   ).catch(() => []);
   return { rows, counts: counts[0] ?? {} };
 }
 
 export async function siteCities(): Promise<{ city: string; n: number }[]> {
   return query<{ city: string; n: number }>(
-    `select city_hint as city, count(*)::int as n from domains where city_hint is not null group by 1 order by 2 desc, 1`,
+    `select city_hint as city, count(*)::int as n from domains d where city_hint is not null and ${domainScope("d")} group by 1 order by 2 desc, 1`,
   ).catch(() => []);
 }
 
@@ -93,22 +94,22 @@ export type SearchRow = {
 
 export async function listSearches(q: string, page: number): Promise<{ rows: SearchRow[]; total: number; today: number }> {
   const params: unknown[] = [];
-  let cond = "";
+  let cond = `where ${runScope("sq")}`;
   if (q) {
     params.push(`%${q}%`);
-    cond = "where query ilike $1";
+    cond += " and query ilike $1";
   }
   params.push(200, page * 200);
   const [rows, totals] = await Promise.all([
     query<SearchRow>(
       `select id, provider, query, results_count as results, new_domains as "newDomains", created_at as "createdAt"
-       from search_queries ${cond} order by created_at desc, id limit $${params.length - 1} offset $${params.length}`,
+       from search_queries sq ${cond} order by created_at desc, id limit $${params.length - 1} offset $${params.length}`,
       params,
     ).catch(() => []),
     query<{ total: number; today: number }>(
       `select count(*)::int as total,
               count(*) filter (where created_at > now() - interval '24 hours')::int as today
-       from search_queries where provider = 'serper'`,
+       from search_queries sq where provider = 'serper' and ${runScope("sq")}`,
     ).catch(() => []),
   ]);
   return { rows, total: totals[0]?.total ?? 0, today: totals[0]?.today ?? 0 };

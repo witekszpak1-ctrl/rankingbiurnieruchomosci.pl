@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { isDefaultVertical } from "@/lib/admin-scope";
 import { type CountRow, topBots, topValues, trafficByDay, trafficSummary } from "@/lib/analytics";
 
 export const dynamic = "force-dynamic";
@@ -71,6 +72,25 @@ function Table({ title, rows, labelHeader, visitors = true, map }: {
 
 export default async function TrafficPage({ searchParams }: Props) {
   const params = await searchParams;
+  if (!isDefaultVertical()) {
+    // Tabela page_views nie ma kolumny z portalem, więc liczby byłyby zmieszane z portalem nieruchomości.
+    return (
+      <>
+        <div className="page-head">
+          <div>
+            <h1>Ruch na stronie</h1>
+            <p className="page-sub">Ten portal nie ma jeszcze osobnych statystyk ruchu.</p>
+          </div>
+        </div>
+        <div className="panel">
+          <p className="note">
+            Wejścia zapisują się we wspólnej tabeli bez informacji o portalu, więc nie da się pokazać liczb tylko dla tej
+            branży. Statystyki ruchu są na razie w panelu portalu nieruchomości.
+          </p>
+        </div>
+      </>
+    );
+  }
   const requested = Number(typeof params.dni === "string" ? params.dni : 30);
   const days = RANGES.some(([d]) => d === requested) ? requested : 30;
   const span = days === 1 ? 2 : days;

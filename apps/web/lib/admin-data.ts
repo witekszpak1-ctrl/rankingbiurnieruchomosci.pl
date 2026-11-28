@@ -1,6 +1,8 @@
 /** Zapytania panelu admina. Każda strona panelu woła requireAdmin() przed użyciem tych funkcji. */
 
+import { brandScope, domainScope, listingScope, runScope, usesVerticalCities } from "./admin-scope";
 import { query } from "./db";
+import { verticalIdSql } from "./vertical-scope";
 
 type Counts = Record<string, number>;
 
@@ -24,7 +26,7 @@ export type YieldRow = { provider: string; queries: number; results: number; new
 export async function listRuns(limit = 50): Promise<RunRow[]> {
   return query<RunRow>(
     `select id, stage, status, counts, cost_usd::float8 as cost, started_at as "startedAt", finished_at as "finishedAt"
-     from pipeline_runs order by started_at desc limit $1`,
+     from pipeline_runs r where ${runScope("r")} order by started_at desc limit $1`,
     [limit],
   );
 }
@@ -33,20 +35,28 @@ export async function searchYield(): Promise<YieldRow[]> {
   return query<YieldRow>(
     `select provider, count(*)::int as queries, coalesce(sum(results_count), 0)::int as results,
             coalesce(sum(new_domains), 0)::int as "newDomains", coalesce(sum(cost_usd), 0)::float8 as cost
-     from search_queries group by provider order by provider`,
+     from search_queries q where ${runScope("q")} group by provider order by provider`,
   );
 }
 
 export async function getDashboard() {
   const [domains, classification, listings, queue, descriptions, runs, yields, offers] = await Promise.all([
-    group("select verification_status as k, count(*)::int as n from domains group by 1 order by 1"),
-    group("select classification as k, count(*)::int as n from domains group by 1 order by 1"),
-    group("select status as k, count(*)::int as n from listings group by 1 order by 1"),
-    group("select type || ':' || status as k, count(*)::int as n from queue_items group by 1 order by 1"),
-    group("select status as k, count(*)::int as n from descriptions group by 1 order by 1"),
+    group(`select verification_status as k, count(*)::int as n from domains d where ${domainScope("d")} group by 1 order by 1`),
+    group(`select classification as k, count(*)::int as n from domains d where ${domainScope("d")} group by 1 order by 1`),
+    group(`select status as k, count(*)::int as n from listings l where ${listingScope("l")} group by 1 order by 1`),
+    group(
+      `select type || ':' || status as k, count(*)::int as n from queue_items qi
+       where (qi.brand_id is not null and ${brandScope("qi.brand_id")})
+          or (qi.brand_id is null and exists (select 1 from domains d where d.id = qi.domain_id and ${domainScope("d")}))
+       group by 1 order by 1`,
+    ),
+    group(`select status as k, count(*)::int as n from descriptions x where ${brandScope("x.brand_id")} group by 1 order by 1`),
     listRuns(8),
     searchYield(),
-    group("select (case when price_amount is null then 'bez_ceny' else 'z_cena' end) as k, count(*)::int as n from offers where is_active group by 1"),
+    group(
+      `select (case when price_amount is null then 'bez_ceny' else 'z_cena' end) as k, count(*)::int as n from offers o
+       where is_active and ${brandScope("o.brand_id")} group by 1`,
+    ),
   ]);
   return { domains, classification, listings, queue, descriptions, runs, yields, offers };
 }
@@ -73,7 +83,7 @@ export const FIRMS_PAGE = 100;
 export async function countFirms(filters: FirmFilters): Promise<number> {
   const rows = await query<{ n: number }>(
     `select count(*)::int as n from listings l join brands b on b.id = l.brand_id join cities c on c.id = l.city_id
-     where ($1::text is null or l.status = $1) and ($2::text is null or c.slug = $2)
+     where ${listingScope("l")} and ($1::text is null or l.status = $1) and ($2::text is null or c.slug = $2)
        and ($3::text is null or b.name ilike '%' || $3 || '%')`,
     [filters.status || null, filters.city || null, filters.q || null],
   );
@@ -97,7 +107,7 @@ export async function listFirms(filters: FirmFilters): Promise<FirmRow[]> {
        select host, verification_status, verification_score, last_checked_at, offers_checked_at from domains
        where brand_id = b.id order by verification_score desc nulls last limit 1
      ) d on true
-     where ($1::text is null or l.status = $1)
+     where ${listingScope("l")} and ($1::text is null or l.status = $1)
        and ($2::text is null or c.slug = $2)
        and ($3::text is null or b.name ilike '%' || $3 || '%')
      order by l.created_at desc, b.name limit $4 offset $5`,
@@ -105,8 +115,15 @@ export async function listFirms(filters: FirmFilters): Promise<FirmRow[]> {
   );
 }
 
+/** Miasta do filtra: dla nieruchomości wszystkie, dla innych branż miasta z ich kolejki albo z wpisami w branży. */
 export async function listAdminCities(): Promise<{ slug: string; name: string }[]> {
-  return query<{ slug: string; name: string }>("select slug, name from cities order by name");
+  if (!usesVerticalCities()) return query<{ slug: string; name: string }>("select slug, name from cities order by name");
+  return query<{ slug: string; name: string }>(
+    `select c.slug, c.name from cities c
+     where c.id in (select city_id from vertical_cities where vertical_id = ${verticalIdSql()})
+        or exists (select 1 from listings l where l.city_id = c.id and ${listingScope("l")})
+     order by c.name`,
+  ).catch(() => []);
 }
 
 export type FactRow = {
@@ -165,7 +182,8 @@ export async function getFirm(listingId: string): Promise<FirmDetail | null> {
   const listings = await query<FirmDetail["listing"] & { brandName: string; imageUrl: string | null; cityName: string; citySlug: string; entityId: string }>(
     `select l.id, l.status, l.slug, l.noindex, l.published_at as "publishedAt", l.brand_id as "brandId",
             b.name as "brandName", coalesce(b.logo_url, b.image_url) as "imageUrl", c.name as "cityName", c.slug as "citySlug", b.legal_entity_id as "entityId"
-     from listings l join brands b on b.id = l.brand_id join cities c on c.id = l.city_id where l.id = $1`,
+     from listings l join brands b on b.id = l.brand_id join cities c on c.id = l.city_id
+     where l.id = $1 and ${listingScope("l")}`,
     [listingId],
   );
   const base = listings[0];
@@ -264,9 +282,9 @@ export async function listReviewQueue(): Promise<ReviewRow[]> {
      from domains d
      left join legal_entities le on le.id = d.legal_entity_id
      left join brands b on b.id = d.brand_id
-     left join listings l on l.brand_id = b.id
+     left join listings l on l.brand_id = b.id and ${listingScope("l")}
      left join cities c on c.id = l.city_id
-     where d.verification_status in ('needs_review', 'probable')
+     where d.verification_status in ('needs_review', 'probable') and ${domainScope("d")}
      order by d.verification_score desc nulls last, d.host limit 100`,
   );
 }
