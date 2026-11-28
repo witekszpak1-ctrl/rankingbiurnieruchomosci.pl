@@ -49,7 +49,7 @@ export default async function PanelPage({ searchParams }: { searchParams: SP }) 
             <EmptyState
               icon="chart"
               title={domain ? "Brak wyniku dla tej domeny" : "Dodaj domenę"}
-              action={<Link href={domain ? "/audyt" : "/rejestracja"} className="btn sm soft">{domain ? "Sprawdź inny adres" : "Dodaj firmę"}</Link>}
+              action={<Link href={domain ? "/audyt" : "/panel/ustawienia"} className="btn sm soft">{domain ? "Sprawdź inny adres" : "Dodaj domenę"}</Link>}
             >
               {domain
                 ? "Domeny nie ma w naszym katalogu albo jej miasto nie ma jeszcze świeżych pomiarów, więc nie pokazujemy wyniku."
