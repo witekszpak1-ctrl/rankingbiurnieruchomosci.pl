@@ -91,6 +91,8 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
   - [!] Domeny i nazwy marek portali 3-8 (właściciel)
   - [~] Próbki portali 3-8 (zgoda właściciela 28.11 na ok. 0,7 USD na branżę): `collect-sample.yml` dla każdej branży (gałęzie run/collect-<branża>, 1 miasto, twardy limit 3000 zapytań na przebieg), uruchomione 28.11; dalej raport jakości per branża
 
+- [ ] Panel portalu (`apps/web/lib/automat-plan.ts`): plan dnia zakłada sesje Claude co 2 godziny i pipeline co 3 godziny, a naprawdę sesje są 3 razy dziennie (6:41, 13:41, 20:41) i pipeline co godzinę (:17); poprawić stałe i testy przypisywania przebiegów (`tests/automat-plan.test.ts`)
+
 ## Koszty
 
 - [x] Neon: profile firm w pamięci podręcznej (ISR, wdrożone 28.11); minimum mocy 0,25 (inna sesja, 27.11)
