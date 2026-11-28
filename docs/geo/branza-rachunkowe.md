@@ -52,7 +52,10 @@ Blokery przed uruchomieniem zbierania biur rachunkowych zostały rozwiązane w g
 
 Dodatkowe zabezpieczenia wprowadzone przy tej zmianie:
 
-- Strona katalogu pokazuje opublikowane wpisy wszystkich branż (zapytania w `apps/web/lib/catalog.ts` nie filtrują po branży), więc `publish-ready` dla innej branży wymaga własnego wyłącznika `settings.auto_publish_<branża>` (domyślnie wyłączony). Nie włączać go, dopóki silnik wielu branż w `apps/web` nie rozdzieli portali.
+- Publiczne zapytania katalogu w `apps/web/lib/catalog.ts` są ograniczone do branży portalu (`inVertical`, `lib/vertical-scope.ts`;
+  portal wybiera zmienna `PORTAL` wdrożenia), więc wpisy innej branży nie pokazują się na portalu nieruchomości.
+  `publish-ready` dla innej branży nadal wymaga własnego wyłącznika `settings.auto_publish_<branża>` (domyślnie wyłączony,
+  decyzja właściciela; w kodzie niezmienione).
 - `offers`, `extra-cities` i `indexnow` dla branży innej niż nieruchomości nic nie robią (zwracają `skipped`).
 - Kontrola `guard` ma osobny stan na branżę (`guard_snapshot:<branża>`, `guard_block:<branża>`); stan nieruchomości zostaje pod dotychczasowymi kluczami.
 - Ścieżki kolejki: nieruchomości bez zmian (`queue/pending/<typ>/<id>.json`, `queue/results/<typ>/<id>.json`, `queue/results/skipped/<typ>/...`), więc istniejące dane w repozytorium kolejki są ważne. Inne branże: `queue/pending/<branża>/<typ>/<id>.json` i `queue/results/<branża>/<typ>/<id>.json` (oraz `queue/results/<branża>/skipped/<typ>/<id>.json`). Sesja opisów nieruchomości nie zobaczy paczek rachunkowych, a sesja rachunkowych ma je w osobnym katalogu. Identyfikatory są UUID, więc nazwy plików i tak się nie powtarzają.
@@ -63,7 +66,7 @@ Dodatkowe zabezpieczenia wprowadzone przy tej zmianie:
 1. Właściciel bazy stosuje migrację `0021_multi_vertical.sql` (rola właściciela, `katalog migrate` z rolą bez DDL jej nie wykona) i wpisuje ją w `schema_migrations` albo uruchamia `katalog migrate` rolą właściciela.
 2. Uruchomić workflow `collect-sample` (Actions, ręcznie): parametry `cities` (domyślnie 1), `budget` (domyślnie 3000 zapytań LiteScrape), `limit` (300 domen na etap). To samo robi wypchnięcie gałęzi `run/collect-rachunkowe` z wartościami domyślnymi.
 3. Workflow synchronizuje listę miast, szuka tylko przez LiteScrape (bez zapasu Serper), robi probe, verify, crawl-deep, bundle i wysyła paczki do repozytorium kolejki w `queue/pending/rachunkowe/`. Nie publikuje, nie importuje, nie pobiera opinii ani kontaktów.
-4. Sesja opisów dla rachunkowych czyta `queue/pending/rachunkowe/describe/*.json`, zapisuje wyniki w `queue/results/rachunkowe/describe/`, a `import.yml` z parametrem `vertical = rachunkowe` je importuje (bez publikacji, patrz wyłącznik wyżej).
+4. Opisy pisze zaplanowana sesja zbiorcza według `packages/verticals/DAILY_ALL.md` (nieruchomości, potem pozostałe branże, do 300 paczek na sesję): czyta `queue/pending/rachunkowe/describe/*.json`, zapisuje wyniki w `queue/results/rachunkowe/describe/` (pominięte w `queue/results/rachunkowe/skipped/describe/`) i uruchamia `import.yml` z `inputs[vertical]=rachunkowe`. Harmonogram `import.yml` co godzinę importuje wszystkie branże. Publikację wpisów włącza wyłącznik `auto_publish_rachunkowe` (domyślnie wyłączony).
 
 Lokalnie to samo: `katalog cities --vertical rachunkowe`, `katalog discover-queue --provider litescrape --cities 1 --vertical rachunkowe` itd.
 

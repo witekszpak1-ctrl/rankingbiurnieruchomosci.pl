@@ -1,6 +1,6 @@
 # Zadanie dla Claude Code: opis firmy (typ `describe`)
 
-Przetwarzasz paczki z `queue/pending/describe/*.json` i zapisujesz wyniki w `queue/results/describe/<firm_id>.json`
+Przetwarzasz paczki z `queue/pending/rachunkowe/describe/*.json` i zapisujesz wyniki w `queue/results/rachunkowe/describe/<firm_id>.json`
 (ta sama nazwa pliku). Walidator w kodzie odrzuca wynik, który łamie zasady poniżej, więc nie ma sensu ich obchodzić.
 
 ## Zasady
