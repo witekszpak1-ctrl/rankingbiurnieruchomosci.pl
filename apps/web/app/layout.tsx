@@ -26,6 +26,14 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} w Polsce`, template: `%s | ${SITE_NAME}` },
   description: portal.texts.layoutDescription,
   applicationName: SITE_NAME,
+  // Ikony portalu: trasy app/icon.svg, favicon.ico, apple-icon.png wybierają pliki z brand/<portal>/.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16", type: "image/x-icon" },
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+  },
   openGraph: { siteName: SITE_NAME, locale: "pl_PL", type: "website" },
   twitter: { card: "summary_large_image" },
   // Weryfikacja własności w Google Search Console
