@@ -274,3 +274,30 @@ a `layout.tsx` wskazuje je w `metadata.icons`. Manifest bierze kolor tła z `bra
   teksty z konfiguracji portalu. Własnych obrazków OG per strona nie ma.
 - Nagłówek i stopka: ten sam znak zamiast skrótu w ramce (`components/Logo.tsx`, klasy `wm-mark-glyph`, `logo-mark-glyph`).
 - Nowy portal: dopisz wpis w `brand/marks.json`, uruchom skrypt, zatwierdź pliki.
+
+## Pytania pomiaru AI per branża (`geo_prompts`)
+
+Biblioteka pytań GeoTrace (`katalog geo-measure`) leży w pakiecie branży: `packages/verticals/<slug>/vertical.yaml`, klucz `geo_prompts`.
+Każda branża ma 4 pytania (intencje: `recommendation`, `recommendation`, `price`, `comparison`), w kolejności priorytetu przy `--per-city-prompts`.
+
+```yaml
+geo_prompts:
+  - {intent: recommendation, with_loc: "jakie biuro rachunkowe polecacie {loc}", without: "polecane biuro rachunkowe {city}"}
+```
+
+- `{loc}` to miejscownik z przyimkiem ("we Wrocławiu", słownik `LOCATIVE` w `geo_measure.py`), `{city}` to mianownik.
+  `with_loc` jest używany, gdy znamy miejscownik miasta, w przeciwnym razie `without` (tylko `{city}`).
+- Walidacja w `verticals.py` (`GeoPrompt`): znana intencja, tylko znaczniki `{loc}` i `{city}`, `without` bez `{loc}`, brak długich myślników.
+  Pakiet bez `geo_prompts` kończy pomiar błędem (`ValueError`), nie wraca po cichu do pytań o nieruchomości.
+- Tekst pytania wchodzi do klucza pamięci podręcznej (sha256, zgodny z `apps/geo/lib/measure.ts`). Cztery pytania nieruchomości są
+  bajt w bajt takie jak przed przeniesieniem (test `test_real_estate_prompts_byte_identical_to_legacy`), więc zapisane pomiary nadal się
+  używają ponownie. Zmiana tekstu w pakiecie unieważnia pomiary tego pytania.
+- Weterynarze: pytania neutralne (klinika, całodobowość, cena wizyty, opinie), bez twierdzeń o jakości leczenia.
+- Wzmianki: słowa ogólne w nazwach firm (`GENERIC`) obejmują teraz słownictwo wszystkich branż ("rachunkowe", "klinika", "warsztat" itd.),
+  a nazwy miejsc bierze `city_places(city, industry)` z `districts.json` branży (brak pliku = tylko miasto).
+  Firmy do dopasowania wzmianek `GeoStore.known_brands` już filtruje po branży (`verticals.slug`).
+- Uruchomienie: `katalog geo-measure --industry <slug>` (to samo co `--vertical`, domyślnie `nieruchomosci`);
+  workflow `geo-measure.yml`: pole `industry` albo gałąź `run/geo-measure-<slug>` (osobna grupa `katalog-geo-<branża>`, nieruchomości w `katalog-offers`).
+  Harmonogram tygodniowy dotyczy tylko nieruchomości. Płatne: każdy przebieg tylko po zgodzie właściciela.
+- Audyt (`apps/geo/lib/audit-repo.ts`): firma jest szukana po domenie w katalogu dowolnej branży, a pomiary miasta bierze się z pytań branży jej wpisu.
+

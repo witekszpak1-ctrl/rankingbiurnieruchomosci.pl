@@ -422,3 +422,121 @@ def test_run_stops_when_breaker_trips_in_real_client():
     report = run(store, client, cities=3, per_city=4, platforms=["gemini"])
     assert "niedostępny" in report["stopped"] or "seria" in report["stopped"]
     assert len(store.saved) <= 2 and not client.available
+
+
+# ----------------------------------------------------------------------------- pytania per branża (geo_prompts)
+
+INDUSTRIES = ["nieruchomosci", "rachunkowe", "oze", "remonty", "budowlane", "warsztaty", "przeprowadzki", "weterynarze"]
+
+# Teksty sprzed przeniesienia szablonów do pakietów branż (klucz pamięci podręcznej = sha256 tekstu: nie wolno ich zmienić).
+REAL_ESTATE_LEGACY = [
+    ("recommendation", "jakie biuro nieruchomości polecacie {loc}", "polecane biuro nieruchomości {city}"),
+    ("recommendation", "najlepsze biuro nieruchomości {city}", "najlepsze biuro nieruchomości {city}"),
+    ("price", "ile kosztuje pośrednik nieruchomości {loc}", "prowizja pośrednika nieruchomości {city}"),
+    ("comparison", "które biuro nieruchomości {loc} ma najlepsze opinie", "biuro nieruchomości {city} opinie"),
+]
+
+
+def test_real_estate_prompts_byte_identical_to_legacy():
+    assert gm.industry_templates("nieruchomosci") == REAL_ESTATE_LEGACY
+    prompts = library_prompts("nieruchomosci", ["Kraków", "Mikołów"])
+    assert [p["text"] for p in prompts] == [
+        "jakie biuro nieruchomości polecacie w Krakowie", "najlepsze biuro nieruchomości Kraków",
+        "ile kosztuje pośrednik nieruchomości w Krakowie", "które biuro nieruchomości w Krakowie ma najlepsze opinie",
+        "polecane biuro nieruchomości Mikołów", "najlepsze biuro nieruchomości Mikołów",
+        "prowizja pośrednika nieruchomości Mikołów", "biuro nieruchomości Mikołów opinie",
+    ]
+    # wektor z measure.ts: klucz pamięci podręcznej dla tekstu z biblioteki się nie zmienił
+    assert platform_cache_key("najlepsze biuro nieruchomości Kraków", "google_ai_mode") == TS_CACHE_KEY_AI_MODE
+
+
+@pytest.mark.parametrize("industry", INDUSTRIES)
+def test_pack_geo_prompts_valid(industry):
+    templates = gm.industry_templates(industry)
+    assert [t[0] for t in templates] == ["recommendation", "recommendation", "price", "comparison"]
+    for _intent, with_loc, without in templates:
+        assert "{loc}" in with_loc or "{city}" in with_loc
+        assert "{city}" in without and "{loc}" not in without
+        assert not any(d in with_loc + without for d in "\u2013\u2014")
+    for city in ("Wrocław", "Mikołów"):  # ze słownika miejscowników i spoza niego
+        texts = [p["text"] for p in library_prompts(industry, [city])]
+        assert len(texts) == len(set(texts)) == 4
+        assert all("{" not in t and "}" not in t and 10 <= len(t) <= 120 for t in texts)
+    if industry != "nieruchomosci":
+        assert all("nieruchomo" not in t for _i, a, b in templates for t in (a, b))
+
+
+def test_rachunkowe_prompts_wroclaw():
+    texts = [p["text"] for p in library_prompts("rachunkowe", ["Wrocław"])]
+    assert texts == [
+        "jakie biuro rachunkowe polecacie we Wrocławiu", "najlepsze biuro rachunkowe Wrocław",
+        "ile kosztuje obsługa księgowa firmy we Wrocławiu", "które biuro rachunkowe we Wrocławiu ma najlepsze opinie",
+    ]
+    assert {p["industry"] for p in library_prompts("rachunkowe", ["Wrocław"])} == {"rachunkowe"}
+
+
+def test_weterynarze_prompts_neutral():
+    texts = [p["text"] for p in library_prompts("weterynarze", ["Gdańsk"])]
+    assert "jaką klinikę weterynaryjną polecacie w Gdańsku" in texts
+    assert "weterynarz całodobowy Gdańsk" in texts
+    assert "ile kosztuje wizyta u weterynarza w Gdańsku" in texts
+
+
+def test_prompts_unique_across_industries():
+    all_texts = [p["text"] for i in INDUSTRIES for p in library_prompts(i, ["Wrocław", "Mikołów"])]
+    assert len(all_texts) == len(set(all_texts))
+
+
+def test_library_prompts_errors_without_geo_prompts(tmp_path, monkeypatch):
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "vertical.yaml").write_text(
+        "slug: x\nname: X\nkeywords: [x]\nsearch:\n  synonyms: [a]\n  templates: ['{synonym} {city}']\n", encoding="utf-8")
+    monkeypatch.setattr("katalog_worker.verticals.verticals_dir", lambda: tmp_path)
+    with pytest.raises(ValueError, match="geo_prompts"):
+        library_prompts("x", ["Kraków"])
+    with pytest.raises(ValueError, match="Nieznana branża"):
+        library_prompts("nie-ma-takiej", ["Kraków"])
+
+
+@pytest.mark.parametrize("bad", [
+    '{intent: price, with_loc: "ile kosztuje x", without: "x {city}"}',      # brak {loc} i {city}
+    '{intent: price, with_loc: "x {loc}", without: "x {loc}"}',               # without z {loc}
+    '{intent: nieznana, with_loc: "x {loc}", without: "x {city}"}',           # intencja
+    '{intent: price, with_loc: "x {foo}", without: "x {city}"}',              # nieznany znacznik
+    '{intent: price, with_loc: "x \u2014 {loc}", without: "x {city}"}',       # długi myślnik
+])
+def test_geo_prompts_validation(tmp_path, bad):
+    from pydantic import ValidationError
+    from katalog_worker.verticals import load_vertical
+
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "vertical.yaml").write_text(
+        "slug: x\nname: X\nkeywords: [x]\nsearch:\n  synonyms: [a]\n  templates: ['{synonym} {city}']\n"
+        f"geo_prompts:\n  - {bad}\n", encoding="utf-8")
+    with pytest.raises(ValidationError):
+        load_vertical("x", base_dir=tmp_path)
+
+
+def test_mentions_other_industry_names():
+    brands = [("1", "Biuro Rachunkowe Nowak", ["nowak-ksiegowosc.pl"]), ("2", "Klinika Weterynaryjna Łapa", [])]
+    text = "Polecam **Nowak** oraz Klinika Weterynaryjna Łapa w Wrocławiu."
+    ms = extract_mentions(text, [], brands, [], ["Wrocław"])
+    assert {m.brand_id for m in ms if m.brand_id} == {"1", "2"}
+    assert extract_mentions("Biuro rachunkowe to dobry wybór.", [], brands, [], ["Wrocław"]) == []
+
+
+def test_cli_industry_option_and_workflow():
+    import yaml
+    from katalog_worker.cli import build_parser
+
+    args = build_parser().parse_args(["geo-measure", "--industry", "rachunkowe", "--dry-run"])
+    assert args.vertical == "rachunkowe"
+    assert build_parser().parse_args(["geo-measure"]).vertical == "nieruchomosci"
+    wf = yaml.safe_load((Path(__file__).resolve().parents[3] / ".github" / "workflows" / "geo-measure.yml").read_text(encoding="utf-8"))
+    triggers = wf.get("on") or wf[True]
+    assert "industry" in triggers["workflow_dispatch"]["inputs"]
+    assert triggers["workflow_dispatch"]["inputs"]["industry"]["default"] == "nieruchomosci"
+    assert set(triggers["push"]["branches"]) == {"run/geo-measure", "run/geo-measure-*"}
+    assert triggers["schedule"] == [{"cron": "41 3 * * 1"}]
+    assert "katalog-offers" in wf["concurrency"]["group"] and "katalog-geo-" in wf["concurrency"]["group"]
+

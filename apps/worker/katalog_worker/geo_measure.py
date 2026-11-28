@@ -244,10 +244,19 @@ GENERIC = frozenset({
     "nieruchomosci", "nieruchomosc", "nieruchomosciami", "biuro", "biura", "biurze", "agencja", "agencje", "agencji",
     "posrednictwo", "posrednik", "posrednicy", "obrot", "obrotu", "sp", "z", "o", "oo", "zoo", "spolka", "jawna",
     "komandytowa", "sc", "s", "c", "sa", "sk", "i", "oraz", "firma", "www", "pl", "com", "ltd", "the",
+    # słowa ogólne pozostałych branż (rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze):
+    # nie wystarczają same do rozpoznania firmy ("Biuro Rachunkowe Nowak" ma istotne słowo "nowak")
+    "rachunkowe", "rachunkowa", "rachunkowy", "rachunkowego", "ksiegowe", "ksiegowa", "ksiegowy", "ksiegowosc",
+    "ksiegowosci", "kancelaria", "kancelarie", "uslugi", "serwis", "warsztat", "warsztaty", "samochodowy",
+    "samochodowe", "przeprowadzki", "przeprowadzka", "klinika", "kliniki",
+    "gabinet", "lecznica", "weterynaryjna", "weterynaryjny", "weterynarz", "weterynarze", "remonty", "remont",
+    "remontowa", "remontowe", "budowlana", "budowlane", "budowa", "budowy", "instalacje", "instalacja",
+    "fotowoltaika", "fotowoltaiczna",
 })
 _BLOCK_CANDIDATES = frozenset({
     "uwaga", "wazne", "podsumowanie", "cena", "ceny", "prowizja", "koszt", "koszty", "opinie", "ocena", "adres",
-    "telefon", "strona", "www", "tak", "nie", "nazwa", "firma", "biuro", "uslugi", "zalety", "wady",
+    "telefon", "strona", "www", "tak", "nie", "nazwa", "firma", "biuro", "uslugi", "zalety", "wady", "klinika",
+    "warsztat", "serwis", "kancelaria", "opis", "zakres", "cennik", "godziny",
 })
 _RECOMMEND_RE = re.compile(r"polecam|polecan|godn\w* polecenia|wyrozni|rekomend")
 _MIN_SIGNIFICANT = 4
@@ -507,15 +516,6 @@ LOCATIVE = {
     "Opole": "w Opolu", "Zabrze": "w Zabrzu", "Bielsko-Biała": "w Bielsku-Białej", "Sopot": "w Sopocie",
 }
 
-# (intencja, szablon z miejscownikiem, szablon bez przyimka); kolejność = priorytet przy --per-city-prompts.
-TEMPLATES = [
-    ("recommendation", "jakie biuro nieruchomości polecacie {loc}", "polecane biuro nieruchomości {city}"),
-    ("recommendation", "najlepsze biuro nieruchomości {city}", "najlepsze biuro nieruchomości {city}"),
-    ("price", "ile kosztuje pośrednik nieruchomości {loc}", "prowizja pośrednika nieruchomości {city}"),
-    ("comparison", "które biuro nieruchomości {loc} ma najlepsze opinie", "biuro nieruchomości {city} opinie"),
-]
-
-
 def city_places(city: str, industry: str = "nieruchomosci") -> list[str]:
     """Miasto i jego dzielnice z pakietu branży (packages/verticals/<branża>/districts.json), do odróżniania nazw firm
     od nazw miejsc ("Nieruchomości Wilanów" nie może pasować do samego słowa "Wilanów")."""
@@ -530,12 +530,27 @@ def city_places(city: str, industry: str = "nieruchomosci") -> list[str]:
     return places
 
 
+def industry_templates(industry: str) -> list[tuple[str, str, str]]:
+    """Szablony pytań branży z pakietu (vertical.yaml, klucz geo_prompts): lista (intencja, z miejscownikiem, bez przyimka)."""
+    from .verticals import load_vertical
+
+    try:
+        vertical = load_vertical(industry)
+    except FileNotFoundError as exc:
+        raise ValueError(f"Nieznana branża: {industry} ({exc})") from exc
+    if not vertical.geo_prompts:
+        raise ValueError(f"Pakiet branży {industry} nie ma geo_prompts w vertical.yaml: pomiar AI niemożliwy.")
+    return [(p.intent, p.with_loc, p.without) for p in vertical.geo_prompts]
+
+
 def library_prompts(industry: str = "nieruchomosci", cities: Iterable[str] = ()) -> list[dict]:
-    """Pytania biblioteki: dla każdego miasta lista słowników {text, industry, city, intent} w kolejności priorytetu."""
+    """Pytania biblioteki: dla każdego miasta lista słowników {text, industry, city, intent} w kolejności priorytetu.
+    Szablony pochodzą z pakietu branży; brak geo_prompts to błąd (ValueError)."""
+    templates = industry_templates(industry)
     out = []
     for city in cities:
         loc = LOCATIVE.get(city)
-        for intent, with_loc, without in TEMPLATES:
+        for intent, with_loc, without in templates:
             template = with_loc if loc else without
             out.append({"text": template.format(loc=loc, city=city), "industry": industry, "city": city, "intent": intent})
     return out

@@ -70,3 +70,12 @@ ranking:
     jakosc_techniczna: 5
     wlasne_opinie: 10
     czas_reakcji: 10
+
+# Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry nieruchomosci`): tak, jak pytałby klient.
+# {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
+# Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+geo_prompts:
+  - {intent: recommendation, with_loc: "jakie biuro nieruchomości polecacie {loc}", without: "polecane biuro nieruchomości {city}"}
+  - {intent: recommendation, with_loc: "najlepsze biuro nieruchomości {city}", without: "najlepsze biuro nieruchomości {city}"}
+  - {intent: price, with_loc: "ile kosztuje pośrednik nieruchomości {loc}", without: "prowizja pośrednika nieruchomości {city}"}
+  - {intent: comparison, with_loc: "które biuro nieruchomości {loc} ma najlepsze opinie", without: "biuro nieruchomości {city} opinie"}

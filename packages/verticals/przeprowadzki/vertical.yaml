@@ -111,3 +111,12 @@ ranking:
     zasieg: 4                 # obsługiwane obszary: miasto, kraj, zagranica (jawna deklaracja)
     czas_reakcji: 6           # czas reakcji na zapytania z portalu (po zebraniu danych z leadów)
     jakosc_techniczna: 2      # szybkość i mobilność strony
+
+# Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry przeprowadzki`): tak, jak pytałby klient.
+# {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
+# Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+geo_prompts:
+  - {intent: recommendation, with_loc: "jaką firmę przeprowadzkową polecacie {loc}", without: "polecana firma przeprowadzkowa {city}"}
+  - {intent: recommendation, with_loc: "najlepsza firma przeprowadzkowa {city}", without: "najlepsza firma przeprowadzkowa {city}"}
+  - {intent: price, with_loc: "ile kosztuje przeprowadzka mieszkania {loc}", without: "cena przeprowadzki mieszkania {city}"}
+  - {intent: comparison, with_loc: "która firma przeprowadzkowa {loc} ma najlepsze opinie", without: "firma przeprowadzkowa {city} opinie"}

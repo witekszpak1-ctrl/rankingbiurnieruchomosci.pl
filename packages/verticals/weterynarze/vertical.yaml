@@ -119,3 +119,12 @@ ranking:
     spojnosc_danych: 6        # zgodność nazwa-adres-telefon i godzin otwarcia (strona, Mapy, rejestr), aktywna strona, HTTPS
     czas_reakcji: 4           # czas reakcji na zapytania z portalu (po zebraniu danych z leadów)
     jakosc_techniczna: 2      # szybkość i mobilność strony
+
+# Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry weterynarze`): tak, jak pytałby klient.
+# {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
+# Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+geo_prompts:
+  - {intent: recommendation, with_loc: "jaką klinikę weterynaryjną polecacie {loc}", without: "polecana klinika weterynaryjna {city}"}
+  - {intent: recommendation, with_loc: "weterynarz całodobowy {city}", without: "weterynarz całodobowy {city}"}
+  - {intent: price, with_loc: "ile kosztuje wizyta u weterynarza {loc}", without: "cennik wizyty u weterynarza {city}"}
+  - {intent: comparison, with_loc: "która klinika weterynaryjna {loc} ma najlepsze opinie", without: "klinika weterynaryjna {city} opinie"}

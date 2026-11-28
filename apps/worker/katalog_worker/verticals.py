@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .config import repo_root
 
@@ -42,6 +42,36 @@ class SearchConfig(BaseModel):
         return self.maps_phrase or (self.synonyms[0] if self.synonyms else "")
 
 
+GEO_INTENTS = frozenset({"recommendation", "price", "comparison"})
+_GEO_PLACEHOLDERS = {"{loc}", "{city}"}
+
+
+class GeoPrompt(BaseModel):
+    """Szablon pytania pomiaru AI. {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik."""
+
+    intent: str
+    with_loc: str   # z miejscownikiem ({loc}) albo mianownikiem ({city}); używany, gdy znamy miejscownik miasta
+    without: str    # forma bez przyimka, tylko {city}; używana dla miast spoza słownika miejscowników
+
+    @model_validator(mode="after")
+    def _check(self) -> "GeoPrompt":
+        import re
+
+        if self.intent not in GEO_INTENTS:
+            raise ValueError(f"geo_prompts: nieznana intencja {self.intent!r} (dozwolone: {', '.join(sorted(GEO_INTENTS))})")
+        for label, text in (("with_loc", self.with_loc), ("without", self.without)):
+            if not text.strip() or any(d in text for d in "\u2013\u2014"):
+                raise ValueError(f"geo_prompts.{label}: pusty tekst albo długi myślnik: {text!r}")
+            unknown = set(re.findall(r"\{[^}]*\}", text)) - _GEO_PLACEHOLDERS
+            if unknown:
+                raise ValueError(f"geo_prompts.{label}: nieznane znaczniki {sorted(unknown)} w {text!r}")
+        if "{loc}" not in self.with_loc and "{city}" not in self.with_loc:
+            raise ValueError(f"geo_prompts.with_loc musi zawierać {{loc}} albo {{city}}: {self.with_loc!r}")
+        if "{city}" not in self.without or "{loc}" in self.without:
+            raise ValueError(f"geo_prompts.without musi zawierać {{city}} i nie może zawierać {{loc}}: {self.without!r}")
+        return self
+
+
 class PublicationConfig(BaseModel):
     min_facts: int = 6
 
@@ -62,6 +92,8 @@ class VerticalConfig(BaseModel):
     ranking: RankingConfig = Field(default_factory=RankingConfig)
     # Domeny branżowe, które nigdy nie są stroną jednej firmy (domena -> etykieta), dokładane do DEFAULT_BLOCKLIST.
     blocklist: dict[str, str] = Field(default_factory=dict)
+    # Pytania pomiaru widoczności w AI (GeoTrace). Puste = pomiar tej branży niemożliwy (geo_measure zgłosi błąd).
+    geo_prompts: list[GeoPrompt] = Field(default_factory=list)
 
 
 def verticals_dir() -> Path:
