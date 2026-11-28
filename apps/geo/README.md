@@ -12,6 +12,7 @@ więc portale katalogowe (`katalog_app`) nie widzą danych klientów.
 | `GEO_SESSION_SECRET` | min. 32 znaki, podpis sesji |
 | `GEO_PUBLIC_URL` | adres publiczny do linków partnerów (np. `https://domena.pl`) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...`; bez niego webhook odpowiada 503 |
+| `GEO_SECRETS_KEY` | min. 32 znaki, losowy tekst (np. `openssl rand -base64 36`); szyfruje klucze API zapisane w `/admin/ustawienia` (HKDF + AES-256-GCM). Bez niego strona ustawień nie zapisze kluczy; po zmianie trzeba wpisać klucze od nowa |
 | `GEO_MIGRATE_URL` | tylko do migracji, rola właściciela bazy |
 
 ## Polecenia

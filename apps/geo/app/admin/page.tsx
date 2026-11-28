@@ -46,7 +46,7 @@ export default async function AdminMaster() {
 
   return (
     <AppShell user={me} current="/admin">
-      <PageHeader eyebrow="Master Dashboard" title="Przegląd całości" sub="Portale, wspólny rejestr firm, robot danych, pomiary AI i biznes GeoTrace w jednym miejscu. Dane z bazy, bez płatnych zapytań." />
+      <PageHeader eyebrow="Master Dashboard" title="Przegląd całości" sub="Portale, wspólny rejestr firm, robot danych, pomiary AI i biznes GeoTrace w jednym miejscu. Liczby pochodzą z naszej bazy (katalog firm, zapisane pomiary AI, przebiegi robota, odwiedziny portalu, liczniki kosztów); strona nie wysyła płatnych zapytań. Najedź na znak ? przy kaflu, żeby zobaczyć, co liczy." />
 
       {!m ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
@@ -66,12 +66,13 @@ export default async function AdminMaster() {
       <h2 className="sec">Portale i katalog</h2>
       <div className="g4">
         <StatTile icon="globe" tone="good" label="Portale" value={m ? `${byStatus("live")} / ${byStatus("private")} / ${byStatus("planned")}` : "-"} note="działa / prywatne / planowane" href="/admin/portale" />
-        <StatTile icon="building" label="Firmy w rejestrze" value={m ? formatInt(m.totals.brands) : "-"} note="marki z ofertami w katalogu (bez odrzuconych)" href="/admin/portale" />
-        <StatTile icon="check" tone="good" label="Opublikowane profile" value={m ? formatInt(m.totals.published) : "-"} note="oferty ze statusem opublikowana" href="/admin/portale" />
+        <StatTile icon="building" label="Firmy w rejestrze" hint="Liczba różnych firm (marek) w katalogu, które mają co najmniej jedną ofertę nieodrzuconą i niewycofaną." value={m ? formatInt(m.totals.brands) : "-"} note="marki z ofertami w katalogu (bez odrzuconych)" href="/admin/portale" />
+        <StatTile icon="check" tone="good" label="Opublikowane profile" hint="Oferty firm widoczne na portalach. Jedna firma może mieć kilka ofert (miasta, branże)." value={m ? formatInt(m.totals.published) : "-"} note="oferty ze statusem opublikowana" href="/admin/portale" />
         <StatTile
           icon="database"
           tone="accent"
           label="Domeny"
+          hint="Strony internetowe, które robot znalazł jako możliwe biura. Statusy pokazują, ile jest zweryfikowanych, a ile jeszcze kandydatami."
           value={m ? formatInt(m.totals.domainsTotal) : "-"}
           note={m ? m.totals.domainsByStatus.map((d) => `${DOMAIN_STATUS_LABEL[d.status]}: ${formatInt(d.count)}`).join(", ") : undefined}
           href="/admin/robot"
@@ -80,33 +81,34 @@ export default async function AdminMaster() {
 
       <h2 className="sec">Widoczność w AI</h2>
       <div className="g4">
-        <StatTile icon="pulse" label="Odpowiedzi AI zmierzone" value={formatInt(done)} note={`ostatni pomiar: ${formatDateTime(o.lastMeasuredAt)}`} href="/admin/pomiary" />
-        <StatTile icon="link" tone="good" label="Cytowania naszych portali" value={formatInt(o.citations.ownPortal)} note={`cytowania razem: ${formatInt(o.citations.total)}`} href="/admin/zrodla" />
+        <StatTile icon="pulse" label="Odpowiedzi AI zmierzone" hint="Ile odpowiedzi sztucznej inteligencji zapisał robot pomiarów (Gemini, Google AI Mode, AI Overview)." value={formatInt(done)} note={`ostatni pomiar: ${formatDateTime(o.lastMeasuredAt)}`} href="/admin/pomiary" />
+        <StatTile icon="link" tone="good" label="Cytowania naszych portali" hint="Ile razy AI w odpowiedziach powołała się na któryś z naszych portali jako źródło." value={formatInt(o.citations.ownPortal)} note={`cytowania razem: ${formatInt(o.citations.total)}`} href="/admin/zrodla" />
         <StatTile icon="sparkle" tone="accent" label="Platformy z pomiarem" value={o.measurementsByPlatform.filter((p) => p.done > 0).length} note={o.measurementsByPlatform.filter((p) => p.done > 0).map((p) => PLATFORM_LABEL[p.platform] ?? p.platform).join(", ") || "brak"} href="/admin/ai" />
-        <StatTile icon="search" tone="warn" label="Kandydaci spoza katalogu" value={formatInt(o.mentions.unmatched)} note="wzmianki firm bez dopasowania" href="/admin/firmy?typ=unmatched" />
+        <StatTile icon="search" tone="warn" label="Kandydaci spoza katalogu" hint="Firmy, które AI poleca, a których nie ma jeszcze w naszym katalogu. Dobre kandydatki do dodania." value={formatInt(o.mentions.unmatched)} note="wzmianki firm bez dopasowania" href="/admin/firmy?typ=unmatched" />
       </div>
 
       <h2 className="sec">GeoTrace (biznes)</h2>
       <div className="g4">
         <StatTile icon="users" label="Użytkownicy" value={o.users.total} note={`konta firm: ${accounts}${plans ? ` (${plans})` : ""}`} href="/admin/uzytkownicy" />
         <StatTile icon="gift" tone="good" label="Partnerzy" value={`${o.affiliates.active} / ${o.affiliates.total}`} note={`aktywni / wszyscy, polecone konta: ${o.referrals}`} href="/admin/partnerzy" />
-        <StatTile icon="mail" tone="warn" label="Lista oczekujących" value={o.waitlist} href="/admin/lista" />
-        <StatTile icon="mail" tone="accent" label="Zapytania klientów (30 dni)" value={m ? formatInt(m.leads.leads30d) : "-"} note={m ? `zgłoszenia firm do obsługi: ${m.leads.requestsNew + m.leads.claimsNew}` : undefined} />
+        <StatTile icon="mail" tone="warn" label="Lista oczekujących" hint="Osoby, które zostawiły e-mail w formularzu GeoTrace i czekają na pakiety płatne." value={o.waitlist} href="/admin/lista" />
+        <StatTile icon="mail" tone="accent" label="Zapytania klientów (30 dni)" hint="Zgłoszenia z formularzy na portalach w ostatnich 30 dniach. Sama liczba, bez danych osobowych." value={m ? formatInt(m.leads.leads30d) : "-"} note={m ? `zgłoszenia firm do obsługi: ${m.leads.requestsNew + m.leads.claimsNew}` : undefined} />
       </div>
 
       <h2 className="sec">Ruch i koszty</h2>
       <div className="g4">
-        <StatTile icon="eye" label="Wejścia ludzi (30 dni)" value={traffic ? formatInt(traffic.humanViews30) : "-"} note={traffic ? `boty: ${formatInt(traffic.botViews30)}, portal nieruchomości` : undefined} href="/admin/ruch" />
+        <StatTile icon="eye" label="Wejścia ludzi (30 dni)" hint="Wejścia osób (nie botów) na portal nieruchomości, liczone przez nasz serwer." value={traffic ? formatInt(traffic.humanViews30) : "-"} note={traffic ? `boty: ${formatInt(traffic.botViews30)}, portal nieruchomości` : undefined} href="/admin/ruch" />
         <StatTile
           icon="bolt"
           tone="accent"
           label="Boty AI (7 dni)"
+          hint="Odwiedziny botów firm AI (OpenAI, Claude, Perplexity) na portalu w 7 dni. Szczegóły, na które strony wchodzą, są w Ruchu i botach."
           value={traffic ? formatInt(traffic.aiBots7.total) : "-"}
           note={traffic ? `OpenAI: ${traffic.aiBots7.groups.OpenAI}, Claude: ${traffic.aiBots7.groups.Claude}, Perplexity: ${traffic.aiBots7.groups.Perplexity}` : undefined}
           href="/admin/ruch"
         />
         <StatTile icon="wallet" tone="warn" label={`LiteScrape (${month})`} value={m ? formatInt(split.litescrape) : "-"} unit="zapytań" note={m ? `szacunek ${formatUsd(litescrapeCostUsd(split.litescrape))}` : undefined} href="/admin/koszty" />
-        <StatTile icon="database" label="Kolejka robota" value={m ? formatInt(m.totals.queueProbe + m.totals.queueVerify) : "-"} note={m ? `do sprawdzenia: ${m.totals.queueProbe}, do weryfikacji: ${m.totals.queueVerify}` : undefined} href="/admin/robot" />
+        <StatTile icon="database" label="Kolejka robota" hint="Domeny czekające na sprawdzenie strony albo na weryfikację, że to prawdziwe biuro. Duża kolejka to praca robota na zapas." value={m ? formatInt(m.totals.queueProbe + m.totals.queueVerify) : "-"} note={m ? `do sprawdzenia: ${m.totals.queueProbe}, do weryfikacji: ${m.totals.queueVerify}` : undefined} href="/admin/robot" />
       </div>
 
       <Card flush className="mt-16" title="Robot danych" sub="Ostatni przebieg każdego etapu" actions={<Link href="/admin/robot" className="btn ghost sm">Szczegóły</Link>}>

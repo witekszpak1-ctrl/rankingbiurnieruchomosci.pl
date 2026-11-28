@@ -356,3 +356,42 @@ export function dailySeries(rows: { day: string; value: number }[], now: Date, d
     return { day, value: by.get(day) ?? 0 };
   });
 }
+
+// ===== Strony odwiedzane przez boty i ludzi (widoki v_bot_pages_30d, v_human_pages_30d) =====
+
+export type BotPageRow = { bot: string; path: string; views7: number; views30: number };
+export type PagesRow = { path: string; views7: number; views30: number };
+export type BotPagesGroup = { bot: string; ai: AiBotGroup | null; views7: number; views30: number; pages: PagesRow[] };
+
+function sortPages(a: PagesRow, b: PagesRow): number {
+  return b.views30 - a.views30 || b.views7 - a.views7 || a.path.localeCompare(b.path);
+}
+
+/** Boty od najczęściej odwiedzających, każdy z najpopularniejszymi stronami (30 dni, obok 7 dni). */
+export function groupBotPages(rows: BotPageRow[], perBot = 8, maxBots = 10): BotPagesGroup[] {
+  const by = new Map<string, BotPageRow[]>();
+  for (const r of rows) by.set(r.bot, [...(by.get(r.bot) ?? []), r]);
+  return [...by.entries()]
+    .map(([bot, rs]) => ({
+      bot,
+      ai: aiBotGroup(bot),
+      views7: rs.reduce((s, r) => s + r.views7, 0),
+      views30: rs.reduce((s, r) => s + r.views30, 0),
+      pages: rs.map((r) => ({ path: r.path, views7: r.views7, views30: r.views30 })).sort(sortPages).slice(0, perBot),
+    }))
+    .sort((a, b) => b.views30 - a.views30 || a.bot.localeCompare(b.bot))
+    .slice(0, maxBots);
+}
+
+/** Strony łącznie dla wszystkich botów AI (OpenAI, Claude, Perplexity). */
+export function aiBotsPages(rows: BotPageRow[], limit = 15): PagesRow[] {
+  const by = new Map<string, PagesRow>();
+  for (const r of rows) {
+    if (!aiBotGroup(r.bot)) continue;
+    const cur = by.get(r.path) ?? { path: r.path, views7: 0, views30: 0 };
+    cur.views7 += r.views7;
+    cur.views30 += r.views30;
+    by.set(r.path, cur);
+  }
+  return [...by.values()].sort(sortPages).slice(0, limit);
+}

@@ -28,7 +28,7 @@ export default async function AdminOverview() {
 
   return (
     <AppShell user={me} current="/admin/ai">
-      <PageHeader eyebrow="Administracja" title="Widoczność AI - przegląd" sub="Dane z bazy, bez zapytań do dostawców AI. Odświeżane przy każdym wejściu." />
+      <PageHeader eyebrow="Administracja" title="Widoczność AI - przegląd" sub="Podsumowanie tego, co sztuczna inteligencja odpowiada klientom i jakie firmy poleca: liczba zmierzonych odpowiedzi, wzmianki firm, cytowane źródła. Dane z naszej bazy (pomiary zapisane przez robota), bez zapytań do dostawców AI. Odświeżane przy każdym wejściu." />
 
       <div className="g4">
         <StatTile icon="database" label="Pomiary gotowe" value={formatInt(done)} note={failed ? `${failed} z błędem` : "bez błędów"} href="/admin/pomiary" />

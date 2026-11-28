@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { CONSENT_COOKIE, CONSENT_MAX_AGE_DAYS, CONSENT_VERSION } from "@/lib/consent";
 import { track, type TrackName, type TrackOptions, type TrackParams } from "@/lib/track";
+import { allowedTools } from "@/lib/portal-tracking-gate";
 import { type PublicTracking, toolsIn, WITEKCRM } from "@/lib/tracking-tools";
 
 /**
@@ -99,9 +100,11 @@ function consentModeValues(c: Consent) {
 
 function loadTools(config: PublicTracking, c: Consent): void {
   const { ids } = config;
+  // Bramka zgody: narzędzie z listy poniżej ładuje się tylko wtedy, gdy jego kategoria ma zgodę (lib/portal-tracking-gate.ts).
+  const on = allowedTools(ids, c);
 
-  const googleIds = [c.statistics && ids.ga4, c.marketing && ids.googleAds].filter(Boolean) as string[];
-  const gtm = ids.gtm && (c.statistics || c.marketing) ? ids.gtm : null;
+  const googleIds = [on.has("ga4") && ids.ga4, on.has("googleAds") && ids.googleAds].filter(Boolean) as string[];
+  const gtm = on.has("gtm") ? ids.gtm : null;
   if (googleIds.length || gtm) {
     if (!loaded.has("gtag-base")) {
       addScript("gtag-base", {
@@ -128,12 +131,12 @@ function loadTools(config: PublicTracking, c: Consent): void {
       text: `(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:${ids.hotjar},hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');`,
     });
   }
-  if (c.marketing && ids.metaPixel) {
+  if (on.has("metaPixel")) {
     addScript("meta-pixel", {
       text: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${ids.metaPixel}');`,
     });
   }
-  if (c.marketing && ids.tiktok) {
+  if (on.has("tiktok")) {
     addScript("tiktok", {
       text: `!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load('${ids.tiktok}');ttq.page();}(window,document,'ttq');`,
     });

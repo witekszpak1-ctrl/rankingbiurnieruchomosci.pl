@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 
 import { query } from "./db";
+import { getPortalPixelIds, mergeIds } from "./portal-tracking";
 import { type CustomCode, type PublicTracking, TOOLS, type ToolKey } from "./tracking-tools";
 
 export type TrackingSettings = {
@@ -45,6 +46,20 @@ export async function getTracking(): Promise<TrackingSettings> {
   } catch {
     return EMPTY_TRACKING;
   }
+}
+
+/**
+ * Narzędzia faktycznie działające na stronie publicznej: ustawienia z panelu portalu (settings.tracking) uzupełnione o piksele
+ * z geo.portal_tracking (apps/geo, /admin/ustawienia). Panel analityki portalu nadal edytuje tylko settings.tracking (getTracking).
+ */
+export async function getEffectiveTracking(): Promise<TrackingSettings> {
+  const base = await getTracking();
+  const portal = await getPortalPixelIds();
+  if (Object.keys(portal).length === 0) return base;
+  const ids = mergeIds(base.ids, portal);
+  // Token Conversions API należy do piksela z ustawień ogólnych: przy innym pikselu portalu serwer nie wysyła zdarzeń CAPI.
+  const pixelChanged = ids.metaPixel !== base.ids.metaPixel;
+  return { ...base, ids, ...(pixelChanged ? { metaCapiToken: null, metaTestCode: null } : {}) };
 }
 
 /** Wersja konfiguracji: zmienia się, gdy dojdzie lub zniknie narzędzie, i wtedy baner pyta o zgodę ponownie. */

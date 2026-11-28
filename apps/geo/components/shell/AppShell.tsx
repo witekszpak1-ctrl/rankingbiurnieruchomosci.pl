@@ -47,6 +47,7 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
       ],
     },
     { title: "Ruch", items: [{ href: "/admin/ruch", label: "Ruch i boty", icon: "eye" }] },
+    { title: "Ustawienia", items: [{ href: "/admin/ustawienia", label: "Klucze API i piksele", icon: "settings" }] },
     {
       title: "Biznes",
       items: [

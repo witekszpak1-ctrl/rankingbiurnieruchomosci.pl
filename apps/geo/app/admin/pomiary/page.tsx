@@ -28,7 +28,7 @@ export default async function AdminMeasurements({ searchParams }: { searchParams
     buildQuery("/admin/pomiary", { miasto: f.city, platforma: f.platform, status: f.status, od: f.from, do: f.to, strona: page > 1 ? page : undefined });
   return (
     <AppShell user={me} current="/admin/pomiary">
-      <PageHeader eyebrow="Administracja" title="Pomiary" />
+      <PageHeader eyebrow="Administracja" title="Pomiary" sub="Sprawdzamy, co odpowiada sztuczna inteligencja (Gemini, Google AI Mode, AI Overview) na pytania klientów, np. 'jakie biuro nieruchomości polecacie w Krakowie'. Zapisujemy odpowiedź, wymienione firmy i źródła. Dane z naszej bazy, zapisane przez robota pomiarów; ta strona niczego nie odpytuje u dostawców." />
       <form method="get" action="/admin/pomiary" className="filters">
         <label>Miasto
           <select name="miasto" defaultValue={f.city}>
