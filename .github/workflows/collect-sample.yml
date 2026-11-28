@@ -42,7 +42,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       QUEUE_REPO_TOKEN: ${{ secrets.QUEUE_REPO_TOKEN }}
@@ -78,7 +78,7 @@ jobs:
         run: katalog cities --vertical "$VERTICAL"
       - name: S1 szukanie firm w miastach z kolejki (tylko LiteScrape)
         run: |
-          timeout 40m katalog discover-queue --provider litescrape --cities "$CITIES" --vertical "$VERTICAL" || echo "szukanie: limit czasu albo budżet"
+          timeout 100m katalog discover-queue --provider litescrape --cities "$CITIES" --vertical "$VERTICAL" || echo "szukanie: limit czasu albo budżet"
       - name: S3-S6
         run: |
           timeout 40m katalog probe --limit "$LIMIT" --vertical "$VERTICAL" || echo "probe: limit czasu"
