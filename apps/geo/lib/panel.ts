@@ -38,8 +38,8 @@ export function setupSteps(facts: PanelFacts, audit: AuditResult | null): SetupS
       title: "Dodaj domenę",
       hint: domain ? `Strona firmy: ${domain}` : "Podaj adres strony firmy, żebyśmy mogli dopasować pomiary.",
       done: Boolean(domain),
-      href: "/rejestracja",
-      action: domain ? "Zmień" : "Dodaj firmę",
+      href: "/panel/ustawienia",
+      action: domain ? "Zmień" : "Dodaj domenę",
     },
     {
       key: "audit",
@@ -79,7 +79,7 @@ export function attentionItems(facts: PanelFacts, audit: AuditResult | null): At
     return items;
   }
   if (!acc.domain) {
-    items.push({ tone: "warn", text: "Konto nie ma adresu strony firmy, więc nie pokażemy audytu.", href: "/rejestracja", action: "Dodaj domenę" });
+    items.push({ tone: "warn", text: "Konto nie ma adresu strony firmy, więc nie pokażemy audytu.", href: "/panel/ustawienia", action: "Dodaj domenę" });
     return items;
   }
   if (acc.status && acc.status !== "active" && acc.status !== "trialing") {
