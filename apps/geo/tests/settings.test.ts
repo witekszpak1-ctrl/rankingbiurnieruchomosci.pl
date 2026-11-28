@@ -49,7 +49,7 @@ describe("dane firmy", () => {
   });
   it("w komunikatach nie ma długich myślników", () => {
     const errors = [validateCompany({ name: "", domain: "", nip: "" }), validateCompany({ name: "a", domain: "x", nip: "" }), validateCompany({ name: "a", domain: "", nip: "1" })];
-    for (const e of errors) if (!e.ok) expect(e.error).not.toMatch(/[–—]/);
+    for (const e of errors) if (!e.ok) expect(e.error).not.toMatch(/[\u2013\u2014]/);
   });
 });
 
