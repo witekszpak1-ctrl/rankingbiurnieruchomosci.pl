@@ -455,7 +455,7 @@ h2.sec { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transfo
 /* ===== Administracja: filtry, paginacja ===== */
 form.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 0 0 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
 form.filters label { font-size: 12px; flex: 1 1 140px; min-width: 0; }
-form.filters input[type=date], form.filters select { padding: 9px 10px; }
+form.filters input[type=date], form.filters input:not([type]), form.filters input[type=text], form.filters select { padding: 9px 10px; width: 100%; }
 .pager { display: flex; gap: 12px; align-items: center; margin-top: 14px; }
 blockquote.answer { margin: 8px 0 0; padding: 12px 16px; border-left: 3px solid var(--brand); background: var(--sunken); border-radius: 0 var(--r-sm) var(--r-sm) 0; white-space: pre-wrap; font-size: 14px; }
 .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
@@ -534,3 +534,11 @@ blockquote.answer { margin: 8px 0 0; padding: 12px 16px; border-left: 3px solid 
 .secret-row code { font-family: var(--mono, ui-monospace, monospace); font-size: 13px; background: var(--brand-soft); padding: 2px 8px; border-radius: 6px; }
 .pixel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .inline-form { display: inline; }
+
+/* Zakładki szczegółów portalu (/admin/portale/<slug>/...): przewijane poziomo na telefonie */
+.ptabs { display: flex; gap: 2px; margin: 0 0 18px; padding: 3px; overflow-x: auto; background: var(--sunken); border: 1px solid var(--line); border-radius: 11px; width: fit-content; max-width: 100%; scrollbar-width: thin; }
+.ptabs a { flex: 0 0 auto; white-space: nowrap; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; }
+.ptabs a:hover { color: var(--ink); }
+.ptabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-sm); }
+.pager { display: flex; gap: 10px; align-items: center; margin: 14px 0 0; flex-wrap: wrap; }
+.ro-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }

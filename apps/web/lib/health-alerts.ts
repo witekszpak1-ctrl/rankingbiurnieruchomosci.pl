@@ -2,6 +2,7 @@
  * Alerty na górze panelu: co nie działa i od kiedy. Liczone z bazy przy każdym wejściu na Przegląd, bez osobnego automatu,
  * więc pokażą się nawet wtedy, gdy automat w ogóle się nie uruchamia.
  */
+import { brandScope, domainScope, runScope } from "./admin-scope";
 import { query } from "./db";
 
 export type HealthAlert = { level: "bad" | "warn"; text: string; href?: string };
@@ -59,15 +60,17 @@ export function buildAlerts(row: Row, now = Date.now()): HealthAlert[] {
 }
 
 export async function getHealthAlerts(): Promise<HealthAlert[]> {
+  const queueScope = `((qi.brand_id is not null and ${brandScope("qi.brand_id")})
+       or (qi.brand_id is null and exists (select 1 from domains d where d.id = qi.domain_id and ${domainScope("d")})))`;
   const rows = await query<Row>(
     `select
-       (select count(*) from queue_items where type = 'describe' and status = 'pending') as pending,
-       (select max(updated_at) from queue_items where type = 'describe' and status = 'done') as last_described,
-       (select max(started_at) from pipeline_runs where stage = 'claude_session' and status = 'ok') as last_session,
-       (select max(started_at) from pipeline_runs where stage <> 'claude_session') as last_run,
+       (select count(*) from queue_items qi where qi.type = 'describe' and qi.status = 'pending' and ${queueScope}) as pending,
+       (select max(qi.updated_at) from queue_items qi where qi.type = 'describe' and qi.status = 'done' and ${queueScope}) as last_described,
+       (select max(started_at) from pipeline_runs r where stage = 'claude_session' and status = 'ok' and ${runScope("r")}) as last_session,
+       (select max(started_at) from pipeline_runs r where stage <> 'claude_session' and ${runScope("r")}) as last_run,
        (select json_agg(json_build_object('stage', stage, 'n', n)) from (
-          select stage, count(*)::int as n from pipeline_runs
-           where status = 'failed' and started_at > now() - interval '24 hours' group by stage) f) as failed`,
+          select stage, count(*)::int as n from pipeline_runs r
+           where status = 'failed' and started_at > now() - interval '24 hours' and ${runScope("r")} group by stage) f) as failed`,
   );
   return rows[0] ? buildAlerts(rows[0]) : [];
 }

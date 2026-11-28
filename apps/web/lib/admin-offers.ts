@@ -1,3 +1,4 @@
+import { brandScope, domainScope, listingScope } from "./admin-scope";
 import { query } from "./db";
 
 export type AdminOfferFirm = {
@@ -37,13 +38,14 @@ export async function listOfferFirms(): Promise<AdminOfferFirm[]> {
             max(o.last_seen_at) as "lastSeenAt"
      from domains d
      join brands b on b.id = d.brand_id
-     left join lateral (select id, city_id, slug from listings where brand_id = b.id
+     left join lateral (select id, city_id, slug from listings where brand_id = b.id and ${listingScope("listings")}
                         order by (status = 'published') desc, created_at desc limit 1) l on true
      left join cities c on c.id = l.city_id
      left join offers o on o.domain_id = d.id
-     where (d.verification_status = 'verified'
+     where ${domainScope("d")}
+       and ((d.verification_status = 'verified'
             and exists (select 1 from listings x where x.brand_id = d.brand_id and x.status = 'published'))
-        or exists (select 1 from offers y where y.domain_id = d.id)
+        or exists (select 1 from offers y where y.domain_id = d.id))
      group by d.id, b.name, l.id, c.slug, c.name, l.slug
      order by active desc, b.name`,
   );
@@ -55,6 +57,6 @@ export async function listAdminOffers(): Promise<AdminOffer[]> {
     `select domain_id as "domainId", title, url, price_amount::float8 as "priceAmount", price_currency as "priceCurrency",
             price_period as "pricePeriod", is_active as "isActive", first_seen_at as "firstSeenAt",
             last_seen_at as "lastSeenAt"
-     from offers order by domain_id, is_active desc, position, first_seen_at desc`,
+     from offers o where ${brandScope("o.brand_id")} order by domain_id, is_active desc, position, first_seen_at desc`,
   );
 }

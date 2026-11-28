@@ -4,7 +4,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { requireAdmin, logout } from "@/lib/admin-auth";
+import { usesVerticalCities } from "@/lib/admin-scope";
 import { getFirm } from "@/lib/admin-data";
+import { verticalIdSql } from "@/lib/vertical-scope";
 import { writeAudit } from "@/lib/audit";
 import { query, withTransaction } from "@/lib/db";
 import { evaluateGate } from "@/lib/gate";
@@ -186,15 +188,30 @@ export async function cityAction(formData: FormData) {
     if (name.length < 2 || name.length > 60) back(path, "error", "Podaj nazwę miasta.");
     const slug = slugify(name);
     const inserted = await withTransaction(async (client) => {
+      // Miasta są wspólne dla branż; kolejka (włączenie, priorytet) jest per branża: nieruchomości w cities.*, reszta w vertical_cities.
+      const own = usesVerticalCities();
       const res = await client.query<{ id: string; inserted: boolean }>(
-        `insert into cities (name, slug, search_enabled, search_priority)
-         values ($1, $2, true, (select coalesce(max(search_priority), 0) + 1 from cities))
-         on conflict (slug) do update set search_enabled = true returning id, (xmax = 0) as inserted`,
+        own
+          ? `insert into cities (name, slug) values ($1, $2) on conflict (slug) do update set name = cities.name returning id, (xmax = 0) as inserted`
+          : `insert into cities (name, slug, search_enabled, search_priority)
+             values ($1, $2, true, (select coalesce(max(search_priority), 0) + 1 from cities))
+             on conflict (slug) do update set search_enabled = true returning id, (xmax = 0) as inserted`,
         [name, slug],
       );
       const row = res.rows[0];
+      let added = row.inserted;
+      if (own) {
+        const vc = await client.query<{ inserted: boolean }>(
+          `insert into vertical_cities (vertical_id, city_id, search_enabled, search_priority)
+           values (${verticalIdSql()}, $1, true,
+                   (select coalesce(max(search_priority), 0) + 1 from vertical_cities where vertical_id = ${verticalIdSql()}))
+           on conflict (vertical_id, city_id) do update set search_enabled = true returning (xmax = 0) as inserted`,
+          [row.id],
+        );
+        added = vc.rows[0]?.inserted ?? false;
+      }
       await writeAudit(client, { actor: admin, action: "city.add", entityType: "city", entityId: row.id, after: { name } });
-      return row.inserted;
+      return added;
     });
     revalidatePath(path);
     back(path, "ok", inserted ? `Dodano miasto ${name}.` : `Miasto ${name} już było na liście, szukanie włączone.`);
@@ -213,7 +230,20 @@ export async function cityAction(formData: FormData) {
   }
   if (!["enable", "disable", "next", "deep"].includes(action)) back(path, "error", "Nieznana akcja.");
   await withTransaction(async (client) => {
-    if (action === "deep") {
+    if (usesVerticalCities()) {
+      const v = verticalIdSql();
+      const base = `insert into vertical_cities (vertical_id, city_id) values (${v}, $1) on conflict (vertical_id, city_id) do update set`;
+      if (action === "deep") {
+        await client.query(`${base} search_enabled = true, deep_search = true, deep_requested_at = now()`, [id]);
+      } else if (action === "next") {
+        await client.query(
+          `${base} search_enabled = true, search_priority = (select coalesce(min(search_priority), 1) - 1 from vertical_cities where vertical_id = ${v})`,
+          [id],
+        );
+      } else {
+        await client.query(`${base} search_enabled = ${action === "enable" ? "true" : "false"}`, [id]);
+      }
+    } else if (action === "deep") {
       await client.query(
         "update cities set search_enabled = true, deep_search = true, deep_requested_at = now() where id = $1",
         [id],

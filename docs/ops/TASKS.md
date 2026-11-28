@@ -5,6 +5,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 ## Platforma GEO
 
+- [~] Szczegóły portalu w GeoTrace (`/admin/portale/<slug>/...`, gałąź `claude/portal-szczegoly`): zakładki firmy, domeny, miasta, przebiegi, zgłoszenia, oferty, ruch; migracja `db/geo/0007_portal_detail.sql` do nałożenia przez właściciela (`npm run migrate` w `apps/geo`); poprawiony zakres branży w panelu portali (`apps/web`)
 - [x] Schemat `geo`: użytkownicy, konta, pakiety z uprawnieniami w JSON, abonamenty, płatności, program partnerski
 - [x] Program partnerski: link, kliknięcia, przypisanie, prowizje 20% dożywotnio, zwroty, panel partnera, wypłaty
 - [x] Webhook Stripe (płatność, zwrot, obciążenie zwrotne), idempotentny

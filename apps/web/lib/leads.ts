@@ -1,3 +1,4 @@
+import { leadScope } from "./admin-scope";
 import { query } from "./db";
 import { currentPortal } from "./portal";
 
@@ -74,7 +75,7 @@ export async function listLeads(status: string): Promise<LeadRow[]> {
      left join brands b on b.id = le.brand_id
      left join listings l on l.id = le.listing_id
      left join cities c on c.id = l.city_id
-     where ($1::text = '' or le.status = $1)
+     where ($1::text = '' or le.status = $1) and ${leadScope("le")}
      order by (le.status = 'new') desc, le.created_at desc limit 300`,
     [status],
   );
@@ -83,7 +84,7 @@ export async function listLeads(status: string): Promise<LeadRow[]> {
 /** Liczba nowych zapytań do menu i przeglądu. Gdy tabeli jeszcze nie ma, zwraca 0. */
 export async function countNewLeads(): Promise<number> {
   try {
-    const rows = await query<{ n: number }>("select count(*)::int as n from leads where status = 'new'");
+    const rows = await query<{ n: number }>(`select count(*)::int as n from leads le where status = 'new' and ${leadScope("le")}`);
     return rows[0]?.n ?? 0;
   } catch {
     return 0;

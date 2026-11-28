@@ -1,3 +1,4 @@
+import { leadScope } from "./admin-scope";
 import { query } from "./db";
 import { isValidNip } from "./requests";
 
@@ -80,7 +81,7 @@ export async function listClaims(status: string): Promise<ClaimRow[]> {
      left join legal_entities le on le.id = b.legal_entity_id
      left join listings l on l.id = oc.listing_id
      left join cities c on c.id = l.city_id
-     where ($1::text = '' or oc.status = $1)
+     where ($1::text = '' or oc.status = $1) and ${leadScope("oc")}
      order by (oc.status = 'new') desc, oc.created_at desc limit 300`,
     [status],
   );
@@ -88,7 +89,7 @@ export async function listClaims(status: string): Promise<ClaimRow[]> {
 
 export async function countNewClaims(): Promise<number> {
   try {
-    const rows = await query<{ n: number }>("select count(*)::int as n from owner_claims where status = 'new'");
+    const rows = await query<{ n: number }>(`select count(*)::int as n from owner_claims oc where status = 'new' and ${leadScope("oc")}`);
     return rows[0]?.n ?? 0;
   } catch {
     return 0;
