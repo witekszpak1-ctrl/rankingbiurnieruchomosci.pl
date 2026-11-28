@@ -3,7 +3,7 @@
 # Opis, źródła danych i uwagi prawne: docs/geo/branze-3-8.md. Zmiany wersjonujemy w bazie (vertical_versions).
 slug: oze
 name: Fotowoltaika, pompy ciepła i klimatyzacja
-domain: TBD   # domenę kupuje właściciel, do tego czasu brak adresu portalu
+domain: portal-oze-witek1.vercel.app   # adres roboczy (unikalny w tabeli verticals); domenę kupuje właściciel
 
 registry:
   # Kody PKD tej branży są rozproszone, więc rejestr daje listę niekompletną i niepewną:

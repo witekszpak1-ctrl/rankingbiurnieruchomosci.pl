@@ -3,7 +3,7 @@
 # Opis, źródła danych i uwagi prawne: docs/geo/branze-3-8.md. Zmiany wersjonujemy w bazie (vertical_versions).
 slug: przeprowadzki
 name: Firmy przeprowadzkowe
-domain: TBD   # domenę kupuje właściciel, do tego czasu brak adresu portalu
+domain: portal-przeprowadzki-witek1.vercel.app   # adres roboczy (unikalny w tabeli verticals); domenę kupuje właściciel
 
 registry:
   # 49.42.Z (działalność usługowa związana z przeprowadzkami): kod właściwy dla branży, pewność wysoka.

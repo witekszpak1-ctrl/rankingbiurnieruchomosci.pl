@@ -3,7 +3,7 @@
 # właściciela na budżet. Zmiany wersjonujemy w bazie (vertical_versions).
 slug: rachunkowe
 name: Biura rachunkowe
-domain: TBD   # domenę kupuje właściciel, do tego czasu brak adresu portalu
+domain: portal-rachunkowe-witek1.vercel.app   # adres roboczy (unikalny w tabeli verticals); domenę kupuje właściciel
 
 registry:
   # Kod PKD 69.20.Z: działalność rachunkowo-księgowa, doradztwo podatkowe. Spółki: lista z KRS, JDG: CEIDG.

@@ -52,7 +52,7 @@ def test_rachunkowe_pack_loads():
     vertical = load_vertical("rachunkowe")
     assert vertical.slug == "rachunkowe"
     assert vertical.name == "Biura rachunkowe"
-    assert vertical.domain == "TBD"
+    assert vertical.domain == "portal-rachunkowe-witek1.vercel.app"
     assert vertical.registry.pkd == ["69.20.Z"]
     assert vertical.registry.expected_pkd == ["69.20.Z"]
     assert {"rachunkow", "księgow", "ksiegow", "kadry", "płace"} <= set(vertical.keywords)
@@ -191,7 +191,7 @@ def test_new_pack_loads(slug):
     pkd, _, _, _ = NEW_PACKS[slug]
     vertical = load_vertical(slug)
     assert vertical.slug == slug
-    assert vertical.domain == "TBD"
+    assert vertical.domain == f"portal-{slug}-witek1.vercel.app"
     assert vertical.registry.pkd == pkd
     assert vertical.registry.expected_pkd == pkd
     assert vertical.keywords and all(k == k.lower() for k in vertical.keywords)
