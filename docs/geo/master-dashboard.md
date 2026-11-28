@@ -150,3 +150,21 @@ przeglądzie, automacie, alertach, zgłoszeniach i licznikach. "Ruch" ma teraz k
 - `/admin/ruch`: filtr portalu (`?portal=<slug>`, Wszystkie + każdy portal), `/admin`: kafle "Ruch wg portali (30 dni)", `/admin/portale/<slug>/ruch` dla każdego portalu. Zapytania: `lib/traffic-sql.ts` (slug zawsze parametrem).
   Unikalni odwiedzający w widoku "Wszystkie" to suma po portalach (ta sama osoba na dwóch portalach liczy się dwa razy).
 - Konto zalogowane bez roli administratora pod `/admin*` widzi stronę "Brak uprawnień administratora" (`/admin/brak-uprawnien`, e-mail konta i przycisk do `/panel`) zamiast cichego przekierowania na `/`.
+
+## Automat po ludzku: "Co się dzieje teraz" (migracja `0009_automat_status.sql`)
+
+Właściciel nie musi znać nazw technicznych (discover, probe, bundle). Wszystkie etapy robota mają zwykłe polskie nazwy i jednozdaniowe wyjaśnienie
+(znak "?" po najechaniu): jedna wspólna mapa w `apps/geo/lib/stages.ts` (`stageLabel`, `stageHint`, `resultSentence`), nieznany etap wraca pod surową nazwą.
+Użyte w Przeglądzie całości, Robocie i kolejkach, przebiegach portalu, alertach i filtrach etapów.
+
+Karta "Co się dzieje teraz" (`components/automat/AutomatCard.tsx`) jest na `/admin`, `/admin/robot` (całość) i na przeglądzie portalu `/admin/portale/<slug>` (tylko ta branża):
+- zdanie "Teraz:" i tabela przebiegów w toku (od kiedy), alerty zwykłym językiem: "Opisy nie powstają od X godz., a czeka N firm", "Brak sesji Claude od X", "Robot nie działał od X",
+  "Przebieg zakończył się błędem", "krok trwa już X, możliwe, że się zawiesił" (progi w `lib/automat-status.ts`, jak w panelu nieruchomości: 14 godz. opisy i sesje, 6 godz. robot);
+- co czeka: strony do sprawdzenia, firmy do weryfikacji, firmy czekające na opis, opisy z ostatniej doby i czas ostatniego opisu;
+- harmonogram z ostatnim i następnym uruchomieniem liczonym po stronie serwera w Europe/Warsaw (`lib/schedule.ts`, stałe z komentarzem o plikach workflow): szukanie i weryfikacja co godzinę :17,
+  zapis opisów co godzinę :47, sesje Claude 6:41, 13:41 i 20:41, oferty 5:07 UTC, pomiar AI w poniedziałek 3:41 UTC, zbieranie nowej branży tylko ręcznie;
+- ostatni przebieg każdego kroku z wynikiem w zdaniu ("znaleziono 44 nowe strony, wykonano 15 wyszukiwań") i oś ostatnich 24 godzin.
+
+Migracja `db/geo/0009_automat_status.sql` (rola właściciela bazy, idempotentna) dodaje widok `geo.v_automat_queue`: per branża liczba opisów czekających i w pracy w kolejce, napisane opisy (razem i z 24 godzin), czas ostatniego opisu i zapisu.
+Tylko liczby i daty, `select` dla `geo_app`. Bez niej karta działa dalej (przebiegi, harmonogram), a zamiast liczb kolejki opisów pokazuje komunikat. Wyniki sesji czekające na zapis nie są w bazie (leżą w plikach kolejki), więc ich nie liczymy.
+Testy: `tests/stages.test.ts` (etykiety, zdania, harmonogram, alerty, oś czasu). Bez płatnych zapytań.

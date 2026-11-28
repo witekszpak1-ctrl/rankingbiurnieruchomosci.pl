@@ -93,3 +93,4 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 - [x] Neon: profile firm w pamięci podręcznej (ISR, wdrożone 28.11); minimum mocy 0,25 (inna sesja, 27.11)
 - [ ] Neon: strony miast nadal renderują się przy każdym wejściu (filtry w parametrach adresu); ocenić po raporcie zużycia z 29.11
+- [x] GeoTrace: automat po ludzku (28.11, gałąź `claude/automat-po-ludzku`): polskie nazwy etapów z wyjaśnieniem (`lib/stages.ts`), karta "Co się dzieje teraz" z harmonogramem, kolejkami, alertami i osią 24 godzin na `/admin`, `/admin/robot` i w portalu. Migracja `db/geo/0009_automat_status.sql` do nałożenia przez właściciela (przed nią karta działa bez liczb kolejki opisów).

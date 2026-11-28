@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { StageName } from "@/components/automat/StageName";
+import { stageLabel } from "@/lib/stages";
 import { PortalAdminLink, PortalFrame } from "@/components/portal/PortalFrame";
 import { ReadOnlyNote } from "@/components/portal/parts";
 import { type SP } from "@/components/Notice";
@@ -37,7 +39,7 @@ export default async function PortalRuns({ params, searchParams }: { params: Pro
               <label>Etap
                 <select name="etap" defaultValue={f.stage}>
                   <option value="">wszystkie</option>
-                  {stages.map((s) => <option key={s} value={s}>{s}</option>)}
+                  {stages.map((s) => <option key={s} value={s}>{stageLabel(s)}</option>)}
                 </select>
               </label>
               <label>Status
@@ -60,7 +62,7 @@ export default async function PortalRuns({ params, searchParams }: { params: Pro
               <DataTable
                 columns={[
                   { header: "Start", cell: (r: (typeof runs)[number]) => formatDateTime(r.startedAt) },
-                  { header: "Etap", cell: (r) => r.stage },
+                  { header: "Etap", cell: (r) => <StageName stage={r.stage} /> },
                   { header: "Status", cell: (r) => <Pill tone={runTone(r.status)} dot>{RUN_STATUS_LABEL[r.status] ?? r.status}</Pill> },
                   { header: "Czas", cell: (r) => formatDuration(r.startedAt, r.finishedAt) },
                   { header: "Liczniki", cell: (r) => <span className="small">{formatCounts(r.counts)}</span> },
@@ -75,7 +77,7 @@ export default async function PortalRuns({ params, searchParams }: { params: Pro
               <DataTable
                 columns={[
                   { header: "Start", cell: (r: (typeof failed)[number]) => formatDateTime(r.startedAt) },
-                  { header: "Etap", cell: (r) => r.stage },
+                  { header: "Etap", cell: (r) => <StageName stage={r.stage} /> },
                   { header: "Błąd", cell: (r) => <span className="small">{r.error}</span> },
                 ]}
                 rows={failed}
