@@ -10,11 +10,16 @@ const nextConfig = {
   // bez parametrów zostaje ISR. Przepisanie działa po sprawdzeniu tras statycznych (/ranking?strona=2 nie jest ruszane)
   // i przed trasami dynamicznymi; adres w przeglądarce i dla robotów się nie zmienia (docs/geo/profil-premium.md).
   async rewrites() {
-    return ["cel", "filtr", "strona"].map((key) => ({
+    // Ikony portalu z brand/<portal>/ (app/marka/[file]/route.ts).
+    const brand = ["favicon.ico", "icon.svg", "apple-icon.png", "icon-192.png", "icon-512.png"].map((file) => ({
+      source: `/${file}`,
+      destination: `/marka/${file}`,
+    }));
+    return [...brand, ...["cel", "filtr", "strona"].map((key) => ({
       source: "/:city",
       has: [{ type: "query", key }],
       destination: "/widok/:city",
-    }));
+    }))];
   },
   async headers() {
     return [

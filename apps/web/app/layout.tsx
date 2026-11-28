@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} w Polsce`, template: `%s | ${SITE_NAME}` },
   description: portal.texts.layoutDescription,
   applicationName: SITE_NAME,
-  // Ikony portalu: trasy app/icon.svg, favicon.ico, apple-icon.png wybierają pliki z brand/<portal>/.
+  // Ikony portalu: adresy /icon.svg, /favicon.ico, /apple-icon.png (app/marka/[file]) wybierają pliki z brand/<portal>/.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16", type: "image/x-icon" },

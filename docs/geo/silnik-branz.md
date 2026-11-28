@@ -257,8 +257,10 @@ portalu sprawdzone, bez przewijania poziomego.
 
 Każdy portal ma własny znak (kółko z ramką i prostym glifem w kolorach motywu), żeby serwisy nie wyglądały dla
 wyszukiwarki jak jeden szablon. Pliki leżą w `apps/web/brand/<slug>/`: `icon.svg`, `apple-icon.png` (180), `favicon.ico`
-(16/32/48), `icon-192.png`, `icon-512.png`. Trasy `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`,
-`app/icon-192.png`, `app/icon-512.png` (route handlery, statyczne) wybierają katalog według `currentPortal()` (`lib/brand-assets.ts`),
+(16/32/48), `icon-192.png`, `icon-512.png`. Jedna trasa `app/marka/[file]/route.ts` (statyczna, pięć plików)
+wybiera katalog według `currentPortal()` (`lib/brand-assets.ts`), a adresy `/favicon.ico`, `/icon.svg`, `/apple-icon.png`,
+`/icon-192.png`, `/icon-512.png` prowadzą do niej przez przepisanie w `next.config.mjs`. Nie używamy katalogów
+`app/favicon.ico` itd., bo Next bierze takie nazwy za pliki metadanych i build na Vercelu się wywracał (28.11),
 a `layout.tsx` wskazuje je w `metadata.icons`. Manifest bierze kolor tła z `brand/marks.json`.
 
 - Nieruchomości: pliki w `brand/nieruchomosci/` są te same bajt w bajt co przed zmianą (ręczny znak RBN, skrypty
