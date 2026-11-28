@@ -8,8 +8,7 @@ type Raw = Record<string, string | string[] | undefined>;
 
 export const PORTAL_PAGE_SIZE = 100;
 
-/** Portal nieruchomości ma ruch (tabela page_views nie ma kolumny z portalem) i oferty ze stron biur. */
-export const TRAFFIC_PORTAL = "nieruchomosci";
+/** Oferty ze stron biur ma tylko portal nieruchomości. Ruch (page_views.portal, db/geo/0008) ma każdy portal. */
 export const OFFERS_PORTALS: readonly string[] = ["nieruchomosci"];
 
 export type PortalTab = { key: string; label: string; path: string };
@@ -25,7 +24,7 @@ export function portalTabs(slug: string): PortalTab[] {
     { key: "zgloszenia", label: "Zgłoszenia", path: `${base}/zgloszenia` },
   ];
   if (OFFERS_PORTALS.includes(slug)) tabs.push({ key: "oferty", label: "Oferty", path: `${base}/oferty` });
-  if (slug === TRAFFIC_PORTAL) tabs.push({ key: "ruch", label: "Ruch", path: `${base}/ruch` });
+  tabs.push({ key: "ruch", label: "Ruch", path: `${base}/ruch` });
   return tabs;
 }
 

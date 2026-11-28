@@ -11,17 +11,17 @@ import {
 } from "@/lib/master";
 import {
   DOMAIN_STATUS_LABEL, listPortals, loadApiUsage, loadCatalogTotals, loadFailedMeasurements48h, loadFailedRuns24h, loadLastRunPerStage, loadLeadsAndRequests,
-  loadTraffic, MIGRATION_HINT, safely,
+  loadTraffic, loadTrafficByPortal, MIGRATION_HINT, safely,
 } from "@/lib/master-repo";
 
 export const metadata = { title: "Przegląd całości" };
 export const dynamic = "force-dynamic";
 
 async function loadMaster() {
-  const [portals, totals, lastRuns, failedRuns, failedMeasure, usage, traffic, leads] = await Promise.all([
-    listPortals(), loadCatalogTotals(), loadLastRunPerStage(), loadFailedRuns24h(), loadFailedMeasurements48h(), loadApiUsage(), loadTraffic(30), loadLeadsAndRequests(),
+  const [portals, totals, lastRuns, failedRuns, failedMeasure, usage, traffic, trafficByPortal, leads] = await Promise.all([
+    listPortals(), loadCatalogTotals(), loadLastRunPerStage(), loadFailedRuns24h(), loadFailedMeasurements48h(), loadApiUsage(), loadTraffic(30), loadTrafficByPortal(), loadLeadsAndRequests(),
   ]);
-  return { portals, totals, lastRuns, failedRuns, failedMeasure, usage, traffic, leads };
+  return { portals, totals, lastRuns, failedRuns, failedMeasure, usage, traffic, trafficByPortal, leads };
 }
 
 export default async function AdminMaster() {
@@ -97,12 +97,12 @@ export default async function AdminMaster() {
 
       <h2 className="sec">Ruch i koszty</h2>
       <div className="g4">
-        <StatTile icon="eye" label="Wejścia ludzi (30 dni)" hint="Wejścia osób (nie botów) na portal nieruchomości, liczone przez nasz serwer." value={traffic ? formatInt(traffic.humanViews30) : "-"} note={traffic ? `boty: ${formatInt(traffic.botViews30)}, portal nieruchomości` : undefined} href="/admin/ruch" />
+        <StatTile icon="eye" label="Wejścia ludzi (30 dni)" hint="Wejścia osób (nie botów) na wszystkie portale razem, liczone przez nasz serwer. Podział na portale jest niżej." value={traffic ? formatInt(traffic.humanViews30) : "-"} note={traffic ? `boty: ${formatInt(traffic.botViews30)}, wszystkie portale` : undefined} href="/admin/ruch" />
         <StatTile
           icon="bolt"
           tone="accent"
           label="Boty AI (7 dni)"
-          hint="Odwiedziny botów firm AI (OpenAI, Claude, Perplexity) na portalu w 7 dni. Szczegóły, na które strony wchodzą, są w Ruchu i botach."
+          hint="Odwiedziny botów firm AI (OpenAI, Claude, Perplexity) na portalach w 7 dni. Szczegóły, na które strony wchodzą, są w Ruchu i botach."
           value={traffic ? formatInt(traffic.aiBots7.total) : "-"}
           note={traffic ? `OpenAI: ${traffic.aiBots7.groups.OpenAI}, Claude: ${traffic.aiBots7.groups.Claude}, Perplexity: ${traffic.aiBots7.groups.Perplexity}` : undefined}
           href="/admin/ruch"
@@ -110,6 +110,28 @@ export default async function AdminMaster() {
         <StatTile icon="wallet" tone="warn" label={`LiteScrape (${month})`} value={m ? formatInt(split.litescrape) : "-"} unit="zapytań" note={m ? `szacunek ${formatUsd(litescrapeCostUsd(split.litescrape))}` : undefined} href="/admin/koszty" />
         <StatTile icon="database" label="Kolejka robota" hint="Domeny czekające na sprawdzenie strony albo na weryfikację, że to prawdziwe biuro. Duża kolejka to praca robota na zapas." value={m ? formatInt(m.totals.queueProbe + m.totals.queueVerify) : "-"} note={m ? `do sprawdzenia: ${m.totals.queueProbe}, do weryfikacji: ${m.totals.queueVerify}` : undefined} href="/admin/robot" />
       </div>
+
+      {m ? (
+        <>
+          <h2 className="sec">Ruch wg portali (30 dni)</h2>
+          <div className="g4">
+            {m.portals.filter((p) => p.status !== "planned").map((p) => {
+              const t = m.trafficByPortal.find((x) => x.portal === p.slug);
+              return (
+                <StatTile
+                  key={p.slug}
+                  icon="eye"
+                  label={p.name}
+                  hint="Wejścia osób (nie botów) na ten portal w 30 dni. Kliknij, żeby zobaczyć ruch i boty tego portalu."
+                  value={formatInt(t?.humanViews ?? 0)}
+                  note={`boty: ${formatInt(t?.botViews ?? 0)}`}
+                  href={`/admin/ruch?portal=${p.slug}`}
+                />
+              );
+            })}
+          </div>
+        </>
+      ) : null}
 
       <Card flush className="mt-16" title="Robot danych" sub="Ostatni przebieg każdego etapu" actions={<Link href="/admin/robot" className="btn ghost sm">Szczegóły</Link>}>
         {m ? (

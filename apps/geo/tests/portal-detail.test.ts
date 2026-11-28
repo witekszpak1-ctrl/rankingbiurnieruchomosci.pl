@@ -7,14 +7,15 @@ import {
 } from "../lib/portal-detail";
 
 describe("zakładki portalu", () => {
-  it("wszystkie portale mają przegląd, firmy, domeny, miasta, przebiegi i zgłoszenia", () => {
+  it("wszystkie portale mają przegląd, firmy, domeny, miasta, przebiegi, zgłoszenia i ruch", () => {
     const keys = portalTabs("rachunkowe").map((t) => t.key);
-    expect(keys).toEqual(["przeglad", "firmy", "domeny", "miasta", "przebiegi", "zgloszenia"]);
+    expect(keys).toEqual(["przeglad", "firmy", "domeny", "miasta", "przebiegi", "zgloszenia", "ruch"]);
     expect(portalTabs("rachunkowe")[1].path).toBe("/admin/portale/rachunkowe/firmy");
   });
-  it("ruch i oferty tylko dla nieruchomości", () => {
+  it("oferty tylko dla nieruchomości, ruch dla każdego portalu", () => {
     expect(portalTabs("nieruchomosci").map((t) => t.key)).toEqual(["przeglad", "firmy", "domeny", "miasta", "przebiegi", "zgloszenia", "oferty", "ruch"]);
-    expect(portalTabs("oze").map((t) => t.key)).not.toContain("ruch");
+    expect(portalTabs("oze").map((t) => t.key)).toContain("ruch");
+    expect(portalTabs("oze").map((t) => t.key)).not.toContain("oferty");
   });
 });
 

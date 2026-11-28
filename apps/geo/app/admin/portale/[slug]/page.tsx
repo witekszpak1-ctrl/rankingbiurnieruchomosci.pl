@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/auth";
 import { formatInt, shortDate } from "@/lib/chart";
 import { formatDuration, RUN_STATUS_LABEL, runTone } from "@/lib/master";
 import { DOMAIN_STATUS_LABEL, loadPortalDetail, safely } from "@/lib/master-repo";
-import { CLASSIFICATION_LABEL, FIRM_STATUS_LABEL, LISTING_STATUS_ORDER, listHref, TRAFFIC_PORTAL } from "@/lib/portal-detail";
+import { CLASSIFICATION_LABEL, FIRM_STATUS_LABEL, LISTING_STATUS_ORDER, listHref } from "@/lib/portal-detail";
 import { loadPortalCounts, loadPortalLastRuns, loadSubmissionCounts, MIGRATION_0007_HINT } from "@/lib/portal-detail-repo";
 import { Pill } from "@/components/ui/ui";
 
@@ -88,7 +88,7 @@ async function Overview({ slug, portal }: { slug: string; portal: { published: n
                 <StatTile label="Zapytania klientów" value={formatInt(totalCount(x.leads))} note={`nowych: ${formatInt(newCount(x.leads))}`} href={listHref(`${base}/zgloszenia`, { typ: "zapytania" })} />
                 <StatTile label="Zgłoszenia właścicieli" value={formatInt(totalCount(x.claims))} note={`nowych: ${formatInt(newCount(x.claims))}`} href={listHref(`${base}/zgloszenia`, { typ: "wlasciciele" })} />
                 <StatTile label="Wiadomości od firm" value={formatInt(totalCount(x.requests))} note={`nowych: ${formatInt(newCount(x.requests))}`} href={listHref(`${base}/zgloszenia`, { typ: "wiadomosci" })} />
-                {slug === TRAFFIC_PORTAL ? <StatTile label="Ruch na stronie" value="Ruch" note="ludzie i boty, 30 dni" href={`${base}/ruch`} /> : null}
+                <StatTile label="Ruch na stronie" value="Ruch" note="ludzie i boty, 30 dni" href={`${base}/ruch`} />
               </div>
             </>
           ) : null}
