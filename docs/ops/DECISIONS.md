@@ -38,6 +38,9 @@ w kodzie strony jest warunkiem portalu nr 2. Zbieranie firm każdej branży to p
 budżet na branżę wymaga zgody właściciela. Domeny kupuje właściciel.
 Zgoda 28.11.2026: próbki portali 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze) po ok. 0,7 USD
 na branżę, "rób od razu". Frazy wyszukiwania z pakietów branż zaakceptowane bez zmian.
+Decyzja 28.11.2026 wieczorem: opisy firm dla wszystkich portali; automatyczna publikacja (`settings.auto_publish_<branża>`)
+włączona dla rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki oraz, na wyraźne polecenie właściciela
+("włącz"), także dla weterynarzy mimo braku opinii prawnej (portal prywatny do czasu domeny).
 
 ## 28.11.2026 (pomiar AI po teście LiteScrape)
 
