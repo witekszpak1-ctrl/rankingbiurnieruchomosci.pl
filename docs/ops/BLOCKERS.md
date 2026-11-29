@@ -1,10 +1,10 @@
 # Blokery
 
-- 29.11.2026: pobieranie wstrzymane przez właściciela do przeniesienia na własny serwer (zbieranie firm, kontakty, logo, oceny Google, oferty, pomiary AI). Odblokowuje: decyzja właściciela o wznowieniu (kroki w `DECISIONS.md`, wpis z 29.11 07:15 UTC).
 Rzeczy, których agent nie zrobi sam. Przy każdej: czego brakuje, od kogo, co odblokowuje.
 
 | Od | Bloker | Kto | Odblokowuje |
 |---|---|---|---|
+| 29.11.2026 | Pobieranie wstrzymane do przeniesienia na własny serwer (zbieranie firm, kontakty, logo, oceny Google, oferty, pomiary AI) | właściciel | wznowienie według kroków w `DECISIONS.md` (wpis z 29.11 07:15 UTC); wpisy nowych branż przejdą bramkę po logo i Google |
 | 28.11 | Nazwa i domena platformy GEO | właściciel (zakup) | wdrożenie publiczne, linki partnerów |
 | 28.11 | Konto Stripe (tryb testowy wystarczy na start) | właściciel | płatności, prowizje na produkcji |
 | 28.11 | Konto DataForSEO i 50 USD zasilenia | właściciel | prawdziwe pomiary ChatGPT i Gemini |
