@@ -10,7 +10,7 @@ export const PER_PAGE = 20;
 // Cel klienta i filtry pochodzą z konfiguracji portalu (portals/*.ts, catalogView); grupy usług z lib/city-content.ts.
 // Wartość jest stała dla wdrożenia (zmienna PORTAL), więc wyliczamy ją raz.
 export const GOALS: Record<string, { label: string; group: string }> = currentPortal().catalogView.goals;
-export const FILTERS: Record<string, { label: string; group: string | null }> = currentPortal().catalogView.filters;
+export const FILTERS: Record<string, { label: string; group: string | null; trait?: string }> = currentPortal().catalogView.filters;
 export type Goal = string;
 export type Filter = string;
 export type View = { page: number; goal: Goal | null; filters: Filter[] };

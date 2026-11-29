@@ -32,6 +32,7 @@ export const STAGES: Record<string, StageInfo> = {
   contacts: { label: "Zbieranie kontaktów", hint: "Robot szuka na stronie firmy telefonu, firmowego adresu e-mail i profili w mediach społecznościowych." },
   google_reviews: REVIEWS,
   "google-reviews": REVIEWS,
+  details: { label: "Cenniki i cechy firm", hint: "Robot czyta strony firm i zapisuje cennik oraz informacje ważne dla klienta (np. gwarancja, auto zastępcze), inne w każdej branży." },
   offers: { label: "Oferty ze stron firm", hint: "Robot pobiera ze stron biur oferty nieruchomości razem z cenami." },
   "geo-measure": { label: "Pomiar widoczności w AI", hint: "Raz w tygodniu zadajemy pytania sztucznej inteligencji i sprawdzamy, czy poleca nasze portale i firmy z katalogu." },
   geo_measure: { label: "Pomiar widoczności w AI", hint: "Raz w tygodniu zadajemy pytania sztucznej inteligencji i sprawdzamy, czy poleca nasze portale i firmy z katalogu." },
@@ -162,6 +163,11 @@ export function resultSentence(stage: string, counts: Record<string, unknown> | 
       const ok = num(c.ok) ?? num(c.done) ?? num(c.firms);
       if (ok === null) break;
       return `pobrano oceny dla ${ok} ${plural(ok, "firmy", "firm", "firm")}`;
+    }
+    case "details": {
+      const n = num(c.checked);
+      if (n === null) break;
+      return `sprawdzono ${n} ${plural(n, "firmę", "firmy", "firm")}, z cennikiem: ${num(c.with_price_page) ?? 0}, z informacjami: ${num(c.with_features) ?? 0}`;
     }
     case "offers": {
       const fresh = num(c.offers_new);

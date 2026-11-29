@@ -14,7 +14,7 @@ export const warsztaty = servicePortal({
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
   // w lib/ranking.ts.
-  rankingWeights: { rejestr: 20, staz: 6, jawnosc_cennika: 16, spojnosc_danych: 8, zakres_uslug: 12, opinie_google: 20 },
+  rankingWeights: { rejestr: 20, staz: 6, jawnosc_cennika: 16, spojnosc_danych: 8, zakres_uslug: 12, informacje: 10, opinie_google: 20 },
   schemaType: "AutoRepair",
   profileAnchor: "warsztat",
   trackingContentType: "warsztat_samochodowy",
@@ -24,6 +24,9 @@ export const warsztaty = servicePortal({
       diagnostyka: { label: "Diagnostyka", group: "diag" },
       klimatyzacja: { label: "Klimatyzacja", group: "ac" },
       opony: { label: "Opony i wulkanizacja", group: "tyres" },
+      zastepcze: { label: "Auto zastępcze", group: null, trait: "auto_zastepcze" },
+      laweta: { label: "Laweta", group: null, trait: "laweta" },
+      online: { label: "Umawianie online", group: null, trait: "rezerwacja_online" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -37,6 +40,15 @@ export const warsztaty = servicePortal({
     { key: "electric", label: "elektryka i elektronika", re: /elektryk|elektronik|akumulator/i },
     { key: "hybrid", label: "hybrydy i auta elektryczne", re: /hybryd|elektryczn\w* (auta|samochod|pojazd)/i },
     { key: "gearbox", label: "skrzynie biegów i sprzęgła", re: /skrzyn|sprzęg/i },
+  ],
+  traits: [
+    { key: "rezerwacja_online", label: "Umawianie online" },
+    { key: "auto_zastepcze", label: "Auto zastępcze" },
+    { key: "laweta", label: "Laweta, pomoc drogowa" },
+    { key: "gwarancja", label: "Gwarancja na naprawy" },
+    { key: "soboty", label: "Czynne w soboty" },
+    { key: "hybrydy_ev", label: "Hybrydy i elektryki" },
+    { key: "przechowalnia_opon", label: "Przechowalnia opon" },
   ],
   terms: {
     firm: { one: "warsztat", few: "warsztaty", many: "warsztatów", genOne: "warsztatu" },
@@ -66,7 +78,7 @@ export const warsztaty = servicePortal({
   homeStepsHeading: "Dobry warsztat w trzech krokach",
   homeSteps: [
     { title: "Wybierz miasto", text: "Wpisz miejscowość i zobacz warsztaty samochodowe, które sprawdziliśmy w tej okolicy: mechanika, diagnostyka, klimatyzacja, opony." },
-    { title: "Porównaj warsztaty", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Sprawdź, czy warsztat podaje stawkę robocizny i jakie naprawy wykonuje." },
+    { title: "Porównaj warsztaty", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Sprawdź, czy warsztat podaje stawkę robocizny i jakie naprawy wykonuje." },
     { title: "Poproś o wycenę", text: "Opisz usterkę w formularzu na stronie warsztatu. Przekażemy wiadomość bezpłatnie i bez zobowiązań, a kosztorys przed naprawą ustalisz bezpośrednio z warsztatem." },
   ],
   priceThing: "naprawa samochodu",

@@ -25,8 +25,8 @@ export const nieruchomosci: PortalConfig = {
     saleCommission: true,
   },
   ranking: {
-    // Wagi jak dotąd (metodologia 1.1, /metodologia): suma 90, udział w punktach liczy weightShare.
-    weights: { rejestr: 20, staz: 10, jawnosc_cennika: 15, spojnosc_danych: 10, zakres_uslug: 10, opinie_google: 10, aktualne_oferty: 15 },
+    // Metodologia 1.2 (/metodologia): suma 100, udział w punktach liczy weightShare.
+    weights: { rejestr: 20, staz: 10, jawnosc_cennika: 15, spojnosc_danych: 10, zakres_uslug: 10, informacje: 10, opinie_google: 10, aktualne_oferty: 15 },
   },
   catalogView: {
     // Cel klienta filtruje biura po deklarowanych usługach (grupy z serviceGroups).
@@ -37,6 +37,8 @@ export const nieruchomosci: PortalConfig = {
     },
     filters: {
       zarzadzanie: { label: "Zarządzanie najmem", group: "management" },
+      kredyt: { label: "Pomoc w kredycie", group: null, trait: "kredyt" },
+      spacery: { label: "Wirtualne spacery", group: null, trait: "wirtualny_spacer" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -48,6 +50,15 @@ export const nieruchomosci: PortalConfig = {
     { key: "commercial", label: "nieruchomości komercyjne", re: /komercyj|lokal(e|i) użytkow|biur(a|o) do wynaj|magazyn/i },
     { key: "credit", label: "pomoc w kredycie", re: /kredyt|finansowa/i },
     { key: "valuation", label: "wycena nieruchomości", re: /wycen/i },
+  ],
+  traits: [
+    { key: "wirtualny_spacer", label: "Wirtualne spacery" },
+    { key: "zdjecia_pro", label: "Profesjonalne zdjęcia" },
+    { key: "home_staging", label: "Home staging" },
+    { key: "kredyt", label: "Pomoc w kredycie" },
+    { key: "obsluga_prawna", label: "Obsługa prawna" },
+    { key: "jezyki", label: "Obsługa w obcych językach" },
+    { key: "ubezpieczenie_oc", label: "Ubezpieczenie OC" },
   ],
   terms: {
     firm: { one: "biuro", few: "biura", many: "biur", genOne: "biura" },
@@ -72,7 +83,7 @@ export const nieruchomosci: PortalConfig = {
       "Niezależny ranking biur nieruchomości w Polsce. Porównaj agencje w swoim mieście: prowizje, zakres usług, oferty i dane z rejestrów.",
     manifestDescription: "Niezależny ranking i katalog biur nieruchomości w Polsce.",
     llmsSummary:
-      "Niezależny katalog i ranking biur nieruchomości w Polsce, podzielony na miasta. Dane z rejestrów publicznych (KRS, wykaz VAT) i oficjalnych stron biur, jawna metodologia rankingu (wynik w rankingu 0-100, punkty za potwierdzenie w rejestrze, staż, cennik, spójność danych, usługi, opinie w Google i aktualne oferty), płatność nie wpływa na pozycję. Biura potwierdzone w rejestrze są oznaczone; biura bez potwierdzenia są w katalogu niżej w rankingu.",
+      "Niezależny katalog i ranking biur nieruchomości w Polsce, podzielony na miasta. Dane z rejestrów publicznych (KRS, wykaz VAT) i oficjalnych stron biur, jawna metodologia rankingu (wynik w rankingu 0-100, punkty za potwierdzenie w rejestrze, staż, cennik, spójność danych, usługi, informacje dla klienta, opinie w Google i aktualne oferty), płatność nie wpływa na pozycję. Biura potwierdzone w rejestrze są oznaczone; biura bez potwierdzenia są w katalogu niżej w rankingu.",
     footerAbout:
       "Niezależny katalog biur nieruchomości. Dane pochodzą z rejestrów publicznych (KRS, wykaz podatników VAT) i ze stron firm. Płatność nie wpływa na pozycję w rankingu.",
     ogHeadline: "Ranking biur nieruchomości w Polsce",
@@ -140,7 +151,7 @@ export const nieruchomosci: PortalConfig = {
     leadCta: "Zapytaj o ofertę",
     notPartyShort: "Nie jesteśmy pośrednikiem w obrocie nieruchomościami i nie jesteśmy stroną umów, które zawierasz z biurami.",
     notPartyLong: "Operator nie jest pośrednikiem w obrocie nieruchomościami i nie jest stroną umów zawieranych między Użytkownikami a Biurami.",
-    siteDataList: "dane kontaktowe, zakres usług, cennik, aktualne oferty",
+    siteDataList: "dane kontaktowe, zakres usług, cennik, informacje dla klienta, aktualne oferty",
     serviceExamples: "sprzedaż, wynajem, zarządzanie najmem, rynek pierwotny i inne",
     priceSectionHeading: "Prowizje i ceny usług",
     forFirmsDataList: "ceny i oferty",

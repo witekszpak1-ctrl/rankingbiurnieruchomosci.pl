@@ -68,7 +68,7 @@ describe("scoreListing", () => {
   });
 
   it("wagi parametrów zgadzają się z opisem metodologii", () => {
-    expect(PARAMETERS.map((p) => p.weight)).toEqual([20, 10, 15, 10, 10, 10, 15]);
+    expect(PARAMETERS.map((p) => p.weight)).toEqual([20, 10, 15, 10, 10, 10, 10, 15]);
   });
 });
 

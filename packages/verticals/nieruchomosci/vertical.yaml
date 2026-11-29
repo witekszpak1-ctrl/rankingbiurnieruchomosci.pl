@@ -79,3 +79,33 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepsze biuro nieruchomości {city}", without: "najlepsze biuro nieruchomości {city}"}
   - {intent: price, with_loc: "ile kosztuje pośrednik nieruchomości {loc}", without: "prowizja pośrednika nieruchomości {city}"}
   - {intent: comparison, with_loc: "które biuro nieruchomości {loc} ma najlepsze opinie", without: "biuro nieruchomości {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  wirtualny_spacer:
+    - 'wirtualn\w+\s+spacer'
+    - 'spacer\w*\s+(?:wirtualn|3d)'
+    - 'matterport'
+  zdjecia_pro:
+    - 'profesjonaln\w+\s+(?:zdj[ęe]c|sesj\w+\s+zdj|fotografi)'
+    - 'zdj[ęe]ci\w+\s+z\s+(?:powietrza|drona)'
+    - '(?:filmy|uj[ęe]cia)\s+z\s+drona'
+  home_staging:
+    - 'home\s?staging'
+  kredyt:
+    - 'doradc\w+\s+kredytow'
+    - 'ekspert\w*\s+kredytow'
+    - 'pomoc\w*\s+(?:w\s+)?(?:uzyskani\w+\s+|za[łl]atwi\w+\s+)?kredyt'
+  obsluga_prawna:
+    - 'obs[łl]ug\w+\s+prawn'
+    - 'pomoc\w*\s+prawn'
+    - 'wsparci\w+\s+prawn'
+  jezyki:
+    - '(?:obs[łl]ug\w+|m[óo]wimy|rozmawiamy|pomagamy)\s+(?:\w+\s+){0,3}(?:po\s+angielsku|po\s+ukrai[ńn]sku|po\s+niemiecku|w\s+j[ęe]zyku\s+(?:angielskim|ukrai[ńn]skim|niemieckim))'
+    - 'english[- ]speaking'
+    - 'we\s+speak\s+english'
+  ubezpieczenie_oc:
+    - 'ubezpiecz\w+\s+(?:\w+\s+){0,3}(?-i:OC)\b'
+    - 'polis\w+\s+(?:\w+\s+){0,2}(?-i:OC)\b'
+    - 'ubezpiecze\w+\s+odpowiedzialno[śs]ci\s+cywilnej'

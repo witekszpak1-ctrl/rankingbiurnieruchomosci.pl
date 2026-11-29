@@ -13,7 +13,7 @@ import { homeMeta } from "@/lib/meta-texts";
 import { inCity } from "@/lib/cities";
 import { ORG_ID, organizationLd, pageMetadata, SITE_ID } from "@/lib/seo";
 import { nBiur, nMiast, nOfert, offersLabel, plural } from "@/lib/plural";
-import { rankListings, type RankingInput } from "@/lib/ranking";
+import { cardRankingInput, rankListings, type RankingInput } from "@/lib/ranking";
 import { GOALS, type Goal } from "@/lib/city-view";
 import { BlogLinks } from "@/components/BlogLinks";
 import { latestBlogLinks } from "@/lib/blog-links";
@@ -42,16 +42,7 @@ type Props = { searchParams?: Promise<Record<string, string | string[] | undefin
 // Na stronie głównej największe miasta, pełna lista na /miasta.
 const HOME_CITIES = 30;
 
-const toInput = (l: TopListing): RankingInput => ({
-  startDate: l.startDate,
-  hasPublicPrices: l.hasPublicPrices,
-  verificationScore: l.verificationScore,
-  registryConfirmed: l.registryConfirmed,
-  servicesCount: l.servicesCount,
-  offersCount: l.offersCount,
-  googleRating: l.googleRating,
-  googleCount: l.googleCount,
-});
+const toInput = (l: TopListing): RankingInput => cardRankingInput(l);
 
 const FAQ = texts.homeFaq;
 

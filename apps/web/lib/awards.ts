@@ -5,7 +5,9 @@
  */
 
 import { LOGO_FRAME_SIZE, LOGO_FRAME_STROKE, LOGO_RBN } from "./logo-paths";
-import { CITY_RANKING_MIN, rankListings, type RankingInput, type Ranked } from "./ranking";
+import { CITY_RANKING_MIN, cardRankingInput, rankListings, type Ranked } from "./ranking";
+
+export { cardRankingInput };
 
 export const AWARD = {
   edition: 2026,
@@ -30,22 +32,10 @@ export type RankingFields = {
   offersCount?: number;
   googleRating?: number | null;
   googleCount?: number | null;
+  traits?: string[] | null;
 };
 
 export type RankableCard = RankingFields & { cityName: string; citySlug: string };
-
-export function cardRankingInput(card: RankingFields): RankingInput {
-  return {
-    startDate: card.startDate,
-    hasPublicPrices: card.hasPublicPrices,
-    verificationScore: card.verificationScore,
-    registryConfirmed: card.registryConfirmed,
-    servicesCount: card.servicesCount,
-    offersCount: card.offersCount,
-    googleRating: card.googleRating,
-    googleCount: card.googleCount,
-  };
-}
 
 export type CityLeaders<T extends RankableCard> = {
   cityName: string;

@@ -14,7 +14,7 @@ export const budowlane = servicePortal({
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
   // w lib/ranking.ts.
-  rankingWeights: { rejestr: 20, staz: 10, jawnosc_cennika: 12, spojnosc_danych: 6, zakres_uslug: 10, opinie_google: 10 },
+  rankingWeights: { rejestr: 20, staz: 10, jawnosc_cennika: 12, spojnosc_danych: 6, zakres_uslug: 10, informacje: 10, opinie_google: 10 },
   schemaType: "GeneralContractor",
   profileAnchor: "firma",
   trackingContentType: "firma_budowlana",
@@ -23,6 +23,8 @@ export const budowlane = servicePortal({
     filters: {
       podklucz: { label: "Dom pod klucz", group: "turnkey" },
       surowy: { label: "Stan surowy", group: "shell" },
+      gwarancja: { label: "Gwarancja", group: null, trait: "gwarancja" },
+      wycena: { label: "Darmowa wycena", group: null, trait: "wycena" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -35,6 +37,15 @@ export const budowlane = servicePortal({
     { key: "energy", label: "domy energooszczędne", re: /energooszcz|pasywn|niskoenerget/i },
     { key: "design", label: "projekt i kierownik budowy", re: /projekt|kierownik\w* budowy|nadzór/i },
     { key: "finishing", label: "wykończenie wnętrz", re: /wykończ/i },
+  ],
+  traits: [
+    { key: "gwarancja", label: "Gwarancja" },
+    { key: "wycena", label: "Darmowa wycena" },
+    { key: "pod_klucz", label: "Domy pod klucz" },
+    { key: "stan_surowy", label: "Stan surowy" },
+    { key: "projekt", label: "Projekty domów" },
+    { key: "kosztorys", label: "Kosztorys budowy" },
+    { key: "realizacje", label: "Pokazane realizacje" },
   ],
   terms: {
     firm: { one: "firma", few: "firmy", many: "firm", genOne: "firmy" },
@@ -64,7 +75,7 @@ export const budowlane = servicePortal({
   homeStepsHeading: "Dobra firma budowlana w trzech krokach",
   homeSteps: [
     { title: "Wybierz miasto i etap budowy", text: "Wpisz miejscowość i zobacz firmy budowlane i generalnych wykonawców, którzy działają w tej okolicy: stan surowy, stan deweloperski, dom pod klucz." },
-    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Sprawdź, które etapy budowy firma wykonuje sama." },
+    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Sprawdź, które etapy budowy firma wykonuje sama." },
     { title: "Poproś o wycenę", text: "Opisz projekt i działkę w formularzu na stronie firmy. Przekażemy wiadomość bezpłatnie i bez zobowiązań, a wycenę na piśmie i harmonogram prac ustalisz bezpośrednio z firmą." },
   ],
   priceThing: "budowa domu",

@@ -30,6 +30,7 @@ LOGGED = {
     "offers": "offers",
     "contacts": "contacts",
     "google-reviews": "google_reviews",
+    "details": "details",
 }
 
 
@@ -290,6 +291,16 @@ def cmd_contacts(args) -> int:
         with _litescrape(ctx) as ls:
             _print(stage_contacts(ctx, _fetcher(settings, ls), args.limit, only_new=args.only_new,
                                  published_only=args.published_only, ready_only=args.ready_only))
+    return 0
+
+
+def cmd_details(args) -> int:
+    from .pipeline import stage_details
+
+    with connect() as conn:
+        ctx, settings = _context(args, conn)
+        # Zawsze własne, darmowe pobieranie: ten krok nie może zużywać zapytań LiteScrape.
+        _print(stage_details(ctx, _fetcher(settings), args.limit, max_age_days=args.max_age_days, only_new=args.only_new))
     return 0
 
 
@@ -693,6 +704,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only-new", action="store_true", help="tylko firmy jeszcze niesprawdzone (po każdym przebiegu)")
     p.add_argument("--published-only", action="store_true", help="tylko firmy z opublikowanym wpisem (uzupełnienie wstecz)")
     p.add_argument("--ready-only", action="store_true", help="tylko firmy z wpisem opublikowanym albo gotowym do publikacji (zwalidowany opis)")
+    p = add("details", cmd_details, "cennik i cechy firm z ich stron (darmowe pobieranie)")
+    p.add_argument("--limit", type=int, default=100)
+    p.add_argument("--max-age-days", type=int, default=30, help="odczytaj ponownie firmy sprawdzone dawniej niż tyle dni")
+    p.add_argument("--only-new", action="store_true", help="tylko firmy jeszcze niesprawdzone")
     p = add("publish-ready", cmd_publish_ready, "opublikuj wpisy spełniające bramkę (gdy auto_publish = true)")
     p.add_argument("--limit", type=int, default=200)
     add(

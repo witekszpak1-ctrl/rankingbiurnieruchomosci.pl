@@ -10,7 +10,7 @@ import { absoluteUrl, formatDate } from "@/lib/format";
 import { nFirmUnits, plural } from "@/lib/plural";
 import { capitalize, firmPhrase, nFirmPhrase, currentPortal } from "@/lib/portal";
 import { unitForms } from "@/lib/unit";
-import { rankListings, type RankingInput } from "@/lib/ranking";
+import { cardRankingInput, rankListings, type RankingInput } from "@/lib/ranking";
 import { breadcrumbLd, pageMetadata, websiteRef } from "@/lib/seo";
 
 // Dane z bazy przy każdym wejściu (bez prerenderu w czasie budowania, kiedy baza jest niedostępna).
@@ -22,16 +22,7 @@ const u = unitForms();
 const MIN_FOR_INDEX = 10;
 const TOP = 50;
 
-const toInput = (l: TopListing): RankingInput => ({
-  startDate: l.startDate,
-  hasPublicPrices: l.hasPublicPrices,
-  verificationScore: l.verificationScore,
-  registryConfirmed: l.registryConfirmed,
-  servicesCount: l.servicesCount,
-  offersCount: l.offersCount,
-  googleRating: l.googleRating,
-  googleCount: l.googleCount,
-});
+const toInput = (l: TopListing): RankingInput => cardRankingInput(l);
 
 const citiesLabel = (n: number) => `${n} ${n === 1 ? "miasta" : "miast"}`;
 
@@ -41,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const year = new Date().getFullYear();
   return pageMetadata({
     title: `Najlepsze ${firmPhrase("few")} w Polsce ${year} | Ranking ogólnopolski`,
-    description: `Ogólnopolskie zestawienie ${nFirmPhrase(all.length)} z ${citiesLabel(cities)}, ocenianych według jednej jawnej metodologii: rejestr, staż, cennik, zakres usług${currentPortal().features.offers ? " i oferty" : ""}.`,
+    description: `Ogólnopolskie zestawienie ${nFirmPhrase(all.length)} z ${citiesLabel(cities)}, ocenianych według jednej jawnej metodologii: rejestr, staż, cennik, zakres usług, informacje dla klienta${currentPortal().features.offers ? " i oferty" : ""}.`,
     path: "/ranking",
     noindex: all.length < MIN_FOR_INDEX,
   });
@@ -65,7 +56,7 @@ export default async function NationalRankingPage() {
       <h1>Najlepsze {firmPhrase("few")} w Polsce {year}</h1>
       <p>
         Zestawienie obejmuje {nFirmPhrase(all.length)} z {citiesLabel(cities.length)}, ocenianych według tej samej{" "}
-        <Link href="/metodologia">jawnej metodologii</Link>: potwierdzenie w rejestrze, staż, jawność cennika, zakres usług
+        <Link href="/metodologia">jawnej metodologii</Link>: potwierdzenie w rejestrze, staż, jawność cennika, zakres usług, informacje dla klienta
         {currentPortal().features.offers ? " i aktualne oferty" : ""}. {confirmed} z nich {plural(confirmed, "ma", "mają", "ma")} potwierdzenie w rejestrach publicznych, a {withPrices}{" "}
         {plural(withPrices, "publikuje", "publikują", "publikuje")} cennik.
         Pokazujemy {Math.min(TOP, ranked.length)}{` najwyżej ocenionych. ${u.cap(u.sg.nom)} wybiera się zwykle lokalnie, dlatego pełne porównanie znajdziesz na stronach miast. Dane zaktualizowaliśmy `}{formatDate(updated)}.

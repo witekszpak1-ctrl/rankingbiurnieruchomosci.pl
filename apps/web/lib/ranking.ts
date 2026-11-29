@@ -12,10 +12,11 @@ export const PRICE_STAT_MIN = 3; // minimalna próba do publikacji mediany prowi
 const PARAMETER_DEFS = [
   { key: "rejestr", label: "Potwierdzenie w rejestrze", whenMissing: "0 punktów: brak potwierdzenia to wynik sprawdzenia", description: "Firma potwierdzona w KRS albo w wykazie podatników VAT (NIP ze strony zgodny z rejestrem). Firmy bez potwierdzenia są w katalogu, ale niżej w rankingu." },
   { key: "staz", label: "Staż w rejestrze", whenMissing: "pomijany (brak daty wpisu do rejestru)", description: "Lata od wpisu do rejestru (pełna punktacja od 15 lat)." },
-  { key: "jawnosc_cennika", label: "Jawność cennika", whenMissing: "0 punktów: strona nie podaje cen", description: "Firma publikuje ceny usług na swojej stronie." },
+  { key: "jawnosc_cennika", label: "Jawność cennika", whenMissing: "0 punktów: strona nie podaje cen", description: "Firma publikuje ceny usług na swojej stronie (przy opisie usług albo na osobnej stronie z cennikiem)." },
   { key: "spojnosc_danych", label: "Spójność danych", whenMissing: "pomijany (brak wyniku weryfikacji)", description: "Zgodność strony firmy z danymi rejestrów (NIP, nazwa, adres)." },
   { key: "zakres_uslug", label: "Zakres usług", whenMissing: "0 punktów: strona nie wymienia usług", description: "Liczba usług, które firma wprost wymienia (pełna punktacja od 6)." },
   { key: "opinie_google", label: "Opinie w Google", whenMissing: `pomijany (${unitForms().sg.nom} bez profilu w Google nie traci punktów)`, description: "Średnia ocena w Google, z wagą rosnącą do 30 opinii." },
+  { key: "informacje", label: "Informacje dla klienta", whenMissing: "pomijany do czasu odczytania strony; po odczytaniu brak takich informacji to 0 punktów", description: "Ile ważnych dla klienta informacji firma podaje na swojej stronie (pełna punktacja od 4). Listę dla tej branży podajemy niżej." },
   { key: "aktualne_oferty", label: "Aktualne oferty", whenMissing: "0 punktów: brak ofert na stronie", description: "Oferty nieruchomości widoczne na stronie firmy, sprawdzane zwykle co 1-2 dni. Robot pobiera najwyżej 20 najnowszych ogłoszeń, więc parametr mierzy, czy biuro publikuje aktualne oferty (pełna punktacja od 20), a nie całkowitą liczbę jego ofert." },
 ] as const;
 
@@ -37,10 +38,11 @@ export const PARAMETERS: Parameter[] = buildParameters(currentPortal().ranking.w
 
 /** Wersja metodologii i historia zmian (strona /metodologia). Każda zmiana wag lub parametrów dostaje wpis. */
 export const METHODOLOGY = {
-  version: "1.1",
+  version: "1.2",
   published: "2026-11-10",
-  modified: "2026-11-14",
+  modified: "2026-11-30",
   changes: [
+    { version: "1.2", date: "2026-11-30", text: "Nowy parametr „Informacje dla klienta” (lista zależy od branży i jest widoczna na profilu). Jawność cennika obejmuje także cennik na osobnej podstronie firmy." },
     { version: "1.1", date: "2026-11-14", text: `Wagi pokazane jako udział w 100 punktach (bez zmiany wyników), opis parametrów pomijanych i ocenianych na 0, przykład wyliczenia dla prawdziwego ${unitForms().sg.gen}, opinie z Google na profilach.` },
     { version: "1.0", date: "2026-11-10", text: `Pierwsza wersja: potwierdzenie w rejestrze, staż, jawność cennika, spójność danych, zakres usług, opinie w Google${currentPortal().features.offers ? ", aktualne oferty" : ""}.` },
   ],
@@ -62,7 +64,27 @@ export type RankingInput = {
   offersCount?: number;
   googleRating?: number | null;
   googleCount?: number | null;
+  /** Liczba informacji dla klienta znalezionych na stronie; null albo brak = strony jeszcze nie odczytano. */
+  traitsCount?: number | null;
 };
+
+/** Od tylu informacji dla klienta parametr "Informacje dla klienta" ma pełną punktację. */
+export const TRAITS_FULL = 4;
+
+/** Wejście rankingu z karty wpisu: jedno miejsce dla wszystkich stron, żeby pozycje i wyniki były wszędzie te same. */
+export function cardRankingInput(card: Omit<RankingInput, "traitsCount"> & { traits?: readonly string[] | null }): RankingInput {
+  return {
+    startDate: card.startDate,
+    hasPublicPrices: card.hasPublicPrices,
+    verificationScore: card.verificationScore,
+    registryConfirmed: card.registryConfirmed,
+    servicesCount: card.servicesCount,
+    offersCount: card.offersCount,
+    googleRating: card.googleRating,
+    googleCount: card.googleCount,
+    traitsCount: card.traits ? card.traits.length : null,
+  };
+}
 
 export type BreakdownItem = { key: string; label: string; value: number; weight: number };
 export type Scored = { score: number; breakdown: BreakdownItem[] };
@@ -85,6 +107,7 @@ export function scoreListing(input: RankingInput, now: Date = new Date(), parame
       input.googleRating && input.googleCount
         ? clamp01((input.googleRating - 1) / 4) * clamp01(input.googleCount / 30)
         : null,
+    informacje: input.traitsCount == null ? null : clamp01(input.traitsCount / TRAITS_FULL),
   };
   if (input.startDate) {
     const start = new Date(input.startDate);

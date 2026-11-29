@@ -13,7 +13,7 @@ export const remonty = servicePortal({
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
   // w lib/ranking.ts.
-  rankingWeights: { rejestr: 20, staz: 8, jawnosc_cennika: 18, spojnosc_danych: 8, zakres_uslug: 12, opinie_google: 12 },
+  rankingWeights: { rejestr: 20, staz: 8, jawnosc_cennika: 18, spojnosc_danych: 8, zakres_uslug: 12, informacje: 10, opinie_google: 12 },
   schemaType: "GeneralContractor",
   profileAnchor: "firma",
   trackingContentType: "firma_remontowa",
@@ -22,6 +22,8 @@ export const remonty = servicePortal({
     filters: {
       lazienki: { label: "Remonty łazienek", group: "bath" },
       podklucz: { label: "Wykończenie pod klucz", group: "turnkey" },
+      gwarancja: { label: "Gwarancja na prace", group: null, trait: "gwarancja" },
+      wycena: { label: "Darmowa wycena", group: null, trait: "wycena" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -34,6 +36,14 @@ export const remonty = servicePortal({
     { key: "install", label: "instalacje", re: /instalac|elektryk|hydraul|wod-kan/i },
     { key: "carpentry", label: "stolarka i zabudowy", re: /stolark|okn|drzwi|zabudow/i },
     { key: "developer", label: "wykończenie lokali od dewelopera", re: /deweloper/i },
+  ],
+  traits: [
+    { key: "gwarancja", label: "Gwarancja na prace" },
+    { key: "wycena", label: "Darmowa wycena" },
+    { key: "pod_klucz", label: "Wykończenia pod klucz" },
+    { key: "projekt_wnetrz", label: "Projekt wnętrz" },
+    { key: "kosztorys", label: "Kosztorys przed pracami" },
+    { key: "umowa", label: "Prace na umowę" },
   ],
   terms: {
     firm: { one: "firma", few: "firmy", many: "firm", genOne: "firmy" },
@@ -63,7 +73,7 @@ export const remonty = servicePortal({
   homeStepsHeading: "Dobra firma remontowa w trzech krokach",
   homeSteps: [
     { title: "Wybierz miasto i zakres prac", text: "Wpisz miejscowość i zobacz firmy remontowe i wykończeniowe, które sprawdziliśmy w tej okolicy: od malowania i łazienek po wykończenie pod klucz." },
-    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Sprawdź, czy firma podaje stawki za robociznę albo ceny za metr kwadratowy." },
+    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Sprawdź, czy firma podaje stawki za robociznę albo ceny za metr kwadratowy." },
     { title: "Poproś o wycenę", text: "Opisz zakres prac w formularzu na stronie firmy. Przekażemy wiadomość bezpłatnie i bez zobowiązań, a wycenę na piśmie ustalisz bezpośrednio z firmą." },
   ],
   priceThing: "remont wnętrza",

@@ -160,11 +160,11 @@ export default async function CityRatingsPost() {
     },
     {
       q: "Jakie biuro nieruchomości w moim mieście jest najlepsze?",
-      a: "Jedna liczba tego nie rozstrzygnie. Na stronie miasta pokazujemy ranking biur liczony z rejestru, stażu, cennika, zakresu usług, spójności danych, ofert i opinii Google. Porównaj dwa lub trzy biura z czołówki.",
+      a: "Jedna liczba tego nie rozstrzygnie. Na stronie miasta pokazujemy ranking biur liczony z rejestru, stażu, cennika, zakresu usług, informacji dla klienta, spójności danych, ofert i opinii Google. Porównaj dwa lub trzy biura z czołówki.",
       node: (
         <>
           Jedna liczba tego nie rozstrzygnie. Na stronie miasta pokazujemy ranking biur liczony z rejestru, stażu, cennika,
-          zakresu usług, spójności danych, ofert i opinii Google. Porównaj dwa lub trzy biura z czołówki w{" "}
+          zakresu usług, informacji dla klienta, spójności danych, ofert i opinii Google. Porównaj dwa lub trzy biura z czołówki w{" "}
           <Link href="/porownaj">porównywarce</Link>. Najlepsze biura w miastach są w{" "}
           <Link href="/wyroznienia-2026">wyróżnieniach 2026</Link>.
         </>
@@ -421,7 +421,7 @@ export default async function CityRatingsPost() {
             : ""}
         </li>
         <li>
-          <b>Ocena to nie cały ranking.</b> W rankingu biur liczymy też rejestr, staż, cennik, zakres usług, spójność danych
+          <b>Ocena to nie cały ranking.</b> W rankingu biur liczymy też rejestr, staż, cennik, zakres usług, informacje dla klienta, spójność danych
           i oferty. Zasady opisujemy w <Link href="/metodologia">metodologii</Link>.
         </li>
       </ul>

@@ -128,3 +128,32 @@ geo_prompts:
   - {intent: recommendation, with_loc: "weterynarz całodobowy {city}", without: "weterynarz całodobowy {city}"}
   - {intent: price, with_loc: "ile kosztuje wizyta u weterynarza {loc}", without: "cennik wizyty u weterynarza {city}"}
   - {intent: comparison, with_loc: "która klinika weterynaryjna {loc} ma najlepsze opinie", without: "klinika weterynaryjna {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  calodobowo:
+    # Strony przychodni często odsyłają w nocy do cudzej kliniki całodobowej, więc samo słowo "całodobowa" nie wystarcza.
+    - '!(?:zg[łl]osi\w+\s+si[ęe]|najbli[żz]sz|polecamy|kontakt\w*\s+(?:si[ęe]\s+)?z\s)'
+    - '(?:dy[żz]ur\w*|czynn\w*|otwart\w*|przyjmujemy|pracujemy|dzia[łl]amy)\s+(?:\w+\s+){0,3}(?:ca[łl]odobow|24\s?h\b|24\s?/\s?7)'
+    - '(?:przychodnia|lecznica|klinika|gabinet|weterynarz)\s+(?:weterynaryjn\w+\s+)?(?:ca[łl]odobow|24\s?h\b|24\s?/\s?7)'
+    - 'ca[łl]odobow\w*\s+(?:dy[żz]ur|opiek|pomoc)'
+    - 'dy[żz]ur\w*\s+nocn'
+  rezerwacja_online:
+    - '(?:rezerwacj\w+|um[óo]w\w*(?:\s+si[ęe])?)\s+(?:\w+\s+){0,2}online'
+    - 'online\s+(?:rezerwacj|um[óo]w|zapisy)'
+    - '(?:rezerwacj\w+|zapisy)\s+internetow'
+  wizyty_domowe:
+    - 'wizyt\w+\s+domow'
+  egzotyczne:
+    - '(?:zwierz[ęe]ta|pacjent\w+|leczymy)\s+(?:\w+\s+){0,2}egzotyczn'
+    - 'zwierz[ąa]t\s+egzotyczn'
+  diagnostyka:
+    - '\busg\b'
+    - '\brtg\b'
+    - 'rentgen'
+  chirurgia:
+    - 'chirurgi'
+  szpital:
+    - 'szpital\w*\s+(?:dla\s+)?zwierz'
+    - 'hospitalizacj'

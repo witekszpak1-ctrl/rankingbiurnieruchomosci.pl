@@ -27,6 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 from .bundle import ContactLeakError, Fact, build_classify_bundle, build_describe_bundle, facts_from_pages, write_bundle
 from .classify import DEFAULT_BLOCKLIST, Classification, classify_page
+from .details import Details, Page, price_page_urls, read_details, visible_text
 from .discovery import discover
 from .names import better_name, is_bad_name, is_catalog_host, name_from_registry, name_from_titles, registrable_domain, title_segments
 from .city import SOURCE_LABEL, AddressHit, CityDecision, decide_city, known_cities, parse_address_fact
@@ -1301,6 +1302,50 @@ def stage_contacts(
 
 
 # ----------------------------------------------------------------------------- opinie Google
+
+
+def stage_details(
+    ctx: Context, fetcher: PoliteFetcher, limit: int = 100, max_age_days: int = 30, only_new: bool = False,
+    max_pages: int = 4,
+) -> dict:
+    """Cennik i cechy ze stron firm branży ctx (lista cech: vertical.yaml, traits). Pobiera stronę główną, najwyżej
+    2 podstrony cennika i `max_pages` innych (oferta, usługi, o nas, kontakt). Własne, darmowe pobieranie."""
+    repo = ctx.repo
+    counts: Counter = Counter()
+    rows = repo.domains_for_details(limit, ctx.vertical_id, max_age_days=max_age_days, only_new=only_new)
+
+    def work(f: PoliteFetcher, row: dict) -> Details | None:
+        home = f.fetch(row["canonical_url"] or f"https://{row['host']}/")
+        if not home.ok:
+            return None
+        first = extract_page(home.text, home.final_url)
+        prices = price_page_urls(first.links, home.final_url)
+        pages = [Page(home.final_url, visible_text(home.text), home.text)]
+        seen = {canonical_url(home.final_url)}
+        others = [u for u in pick_pages(first.links, home.final_url, limit=max_pages + len(prices)) if not is_legal_url(u)]
+        for url in [*prices, *[u for u in others if u not in prices][:max_pages]]:
+            if url in seen or url.lower().split("?")[0].endswith(".pdf"):
+                continue
+            seen.add(url)
+            result = f.fetch(url)
+            if result.ok:
+                pages.append(Page(url, visible_text(result.text), result.text))
+        return read_details(pages, prices, ctx.vertical.traits, percent_counts=ctx.is_default)
+
+    for row, details in _fetch_parallel(fetcher, rows, work):
+        brand_id = str(row["brand_id"])
+        if details is None:
+            repo.mark_details_unreachable(brand_id, ctx.vertical_id)
+            counts["home_failed"] += 1
+        else:
+            repo.save_brand_details(brand_id, ctx.vertical_id, details.features, details.price_url, details.price_rows)
+            counts["checked"] += 1
+            counts["with_features"] += bool(details.features)
+            counts["with_price_page"] += bool(details.price_url)
+            counts["with_price_rows"] += bool(details.price_rows)
+            counts.update(f"feature_{x['key']}" for x in details.features)
+        repo.conn.commit()
+    return dict(counts)
 
 
 def stage_google_reviews(

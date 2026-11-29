@@ -117,3 +117,27 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepsze biuro rachunkowe {city}", without: "najlepsze biuro rachunkowe {city}"}
   - {intent: price, with_loc: "ile kosztuje obsługa księgowa firmy {loc}", without: "cennik biura rachunkowego {city}"}
   - {intent: comparison, with_loc: "które biuro rachunkowe {loc} ma najlepsze opinie", without: "biuro rachunkowe {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  online:
+    - 'ksi[ęe]gowo[śs][ćc]\w*\s+(?:online|on-line|internetow|przez internet)'
+    - '(?:obs[łl]ug\w+|biuro)\s+(?:ksi[ęe]gow\w+\s+)?(?:online|on-line|zdaln)'
+    - 'zdaln\w+\s+(?:obs[łl]ug|ksi[ęe]gow|wsp[óo][łl]prac)'
+  ksef:
+    - '\bksef\b'
+  oc:
+    - 'ubezpiecz\w+\s+(?:\w+\s+){0,3}(?-i:OC)\b'
+    - 'polis\w+\s+(?:\w+\s+){0,2}(?-i:OC)\b'
+    - 'ubezpiecze\w+\s+odpowiedzialno[śs]ci\s+cywilnej'
+  jezyki:
+    - '(?:obs[łl]ug\w+|m[óo]wimy|rozmawiamy|ksi[ęe]gowo[śs][ćc])\s+(?:\w+\s+){0,3}(?:po\s+angielsku|po\s+ukrai[ńn]sku|po\s+niemiecku|w\s+j[ęe]zyku\s+(?:angielskim|ukrai[ńn]skim|niemieckim))'
+    - 'english[- ]speaking'
+    - 'accounting\s+(?:office|services)'
+  kadry_place:
+    - 'kadr\w*\s+i\s+p[łl]ac'
+    - 'kadrowo[- ]p[łl]acow'
+  start_firmy:
+    - 'zak[łl]adani\w+\s+(?:firm|dzia[łl]alno|sp[óo][łl]ek)'
+    - 'rejestracj\w+\s+(?:sp[óo][łl]ek|sp[óo][łl]ki|firmy|dzia[łl]alno)'

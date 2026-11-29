@@ -124,3 +124,27 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepsza firma remontowa {city}", without: "najlepsza firma remontowa {city}"}
   - {intent: price, with_loc: "ile kosztuje remont mieszkania {loc}", without: "cena remontu mieszkania {city}"}
   - {intent: comparison, with_loc: "która firma remontowa {loc} ma najlepsze opinie", without: "firma remontowa {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  gwarancja:
+    - '!(?:fabryczn|ustawow|producent|r[ęe]kojmi)'
+    - '(?:udzielamy|dajemy|zapewniamy|oferujemy|obj[ęe]t\w+)\s+(?:\w+\s+){0,3}gwarancj'
+    - 'gwarancj\w+\s+na\s+(?:\w+\s+)?(?:wykonan|prac|us[łl]ug|monta|robot|napraw|cz[ęe][śs]ci|instalacj)'
+    - '\d+\s*(?:lat|lata|letni\w+|miesi[ęe]cy)\s+gwarancj'
+    - 'gwarancj\w+\s+(?:do\s+)?\d+\s*(?:lat|lata|miesi)'
+  wycena:
+    - '(?:bezp[łl]atn|darmow)\w*\s+(?:\w+\s+)?wycen'
+    - 'wycen\w*\s+(?:jest\s+)?(?:bezp[łl]atn|darmow|za darmo|gratis)'
+  pod_klucz:
+    - '(?:wyko[ńn]czeni\w+|remont\w*|mieszka\w+|dom\w*)\s+(?:\w+\s+){0,2}pod\s+klucz'
+  projekt_wnetrz:
+    - 'projekt\w*\s+wn[ęe]trz'
+    - 'projektowani\w+\s+wn[ęe]trz'
+    - 'wizualizacj\w+\s+(?:3d|wn[ęe]trz)'
+  kosztorys:
+    - '(?:przygotowujemy|sporz[ąa]dzamy|otrzymasz|bezp[łl]atny|szczeg[óo][łl]owy)\s+(?:\w+\s+){0,2}kosztorys'
+  umowa:
+    - '(?:podpisujemy|na\s+podstawie|zawieramy)\s+(?:\w+\s+){0,2}umow'
+    - 'prac\w+\s+(?:\w+\s+){0,2}na\s+umow[ęe]'

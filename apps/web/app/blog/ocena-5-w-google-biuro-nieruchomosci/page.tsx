@@ -605,7 +605,7 @@ export default async function FiveStarsPost() {
         </ul>
         <p>
           Biuro z idealną oceną z trzech opinii dostaje dużo mniej punktów niż biura z niższą oceną, ale większą
-          liczbą opinii. Resztę wyniku dają rejestr, staż, cennik, zakres usług, spójność danych i oferty.
+          liczbą opinii. Resztę wyniku dają rejestr, staż, cennik, zakres usług, informacje dla klienta, spójność danych i oferty.
         </p>
       </Example>
       <p>

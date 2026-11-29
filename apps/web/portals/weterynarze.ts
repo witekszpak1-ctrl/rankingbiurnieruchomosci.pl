@@ -15,7 +15,7 @@ export const weterynarze = servicePortal({
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
   // w lib/ranking.ts.
-  rankingWeights: { rejestr: 20, staz: 6, jawnosc_cennika: 14, spojnosc_danych: 6, zakres_uslug: 16, opinie_google: 14 },
+  rankingWeights: { rejestr: 20, staz: 6, jawnosc_cennika: 14, spojnosc_danych: 6, zakres_uslug: 16, informacje: 10, opinie_google: 14 },
   schemaType: "VeterinaryCare",
   profileAnchor: "klinika",
   trackingContentType: "klinika_weterynaryjna",
@@ -24,6 +24,8 @@ export const weterynarze = servicePortal({
     filters: {
       nagle: { label: "Nagłe przypadki i dyżury", group: "emergency" },
       domowe: { label: "Wizyty domowe", group: "home" },
+      calodobowo: { label: "Dyżur całodobowy", group: null, trait: "calodobowo" },
+      online: { label: "Umawianie online", group: null, trait: "rezerwacja_online" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -36,6 +38,15 @@ export const weterynarze = servicePortal({
     { key: "exotic", label: "zwierzęta egzotyczne", re: /egzotyc|gryzoni|ptak|ptac|gad\b|fretk/i },
     { key: "home", label: "wizyty domowe", re: /domow|dojazd/i },
     { key: "hospital", label: "hospitalizacja", re: /hospitaliz|stacjonar|obserwac/i },
+  ],
+  traits: [
+    { key: "calodobowo", label: "Dyżur całodobowy" },
+    { key: "rezerwacja_online", label: "Umawianie online" },
+    { key: "wizyty_domowe", label: "Wizyty domowe" },
+    { key: "egzotyczne", label: "Zwierzęta egzotyczne" },
+    { key: "diagnostyka", label: "USG lub RTG" },
+    { key: "chirurgia", label: "Chirurgia" },
+    { key: "szpital", label: "Szpital dla zwierząt" },
   ],
   terms: {
     firm: { one: "klinika", few: "kliniki", many: "klinik", genOne: "kliniki" },
@@ -69,9 +80,9 @@ export const weterynarze = servicePortal({
     { title: "Zadzwoń lub umów wizytę", text: "Zadzwoń do kliniki albo wyślij zapytanie o wizytę przez formularz na jej profilu. W nagłym przypadku dzwoń bezpośrednio do placówki." },
   ],
   methodologyNote:
-    "Ranking nie ocenia jakości leczenia ani kwalifikacji lekarzy weterynarii i nie zastępuje porady lekarskiej. Opisuje wyłącznie dane ze stron placówek, z rejestrów publicznych i z Map Google: staż, jawność cennika, zakres usług i opinie.",
+    "Ranking nie ocenia jakości leczenia ani kwalifikacji lekarzy weterynarii i nie zastępuje porady lekarskiej. Opisuje wyłącznie dane ze stron placówek, z rejestrów publicznych i z Map Google: staż, jawność cennika, zakres usług, informacje dla klienta i opinie.",
   extraFaq: [
-    { q: "Czy ranking ocenia jakość leczenia?", a: "Nie. Ranking opisuje dane ze stron i rejestrów: staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Nie ocenia jakości leczenia i nie zastępuje porady lekarza weterynarii." },
+    { q: "Czy ranking ocenia jakość leczenia?", a: "Nie. Ranking opisuje dane ze stron i rejestrów: staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Nie ocenia jakości leczenia i nie zastępuje porady lekarza weterynarii." },
   ],
   priceThing: "wizyta u weterynarza",
   noRatesTail: "cenę wizyty i zabiegów trzeba ustalić bezpośrednio z placówką.",

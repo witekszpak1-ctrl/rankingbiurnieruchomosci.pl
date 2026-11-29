@@ -21,7 +21,7 @@ import {
   type CityExtra,
 } from "@/lib/pair-content";
 import { nBiur, nBiurGen, nOpinii, plural } from "@/lib/plural";
-import { CITY_RANKING_MIN, PRICE_STAT_MIN, rankListings, type RankingInput } from "@/lib/ranking";
+import { cardRankingInput, CITY_RANKING_MIN, PRICE_STAT_MIN, rankListings, type RankingInput } from "@/lib/ranking";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
@@ -60,16 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-const toInput = (l: ListingCard): RankingInput => ({
-  startDate: l.startDate,
-  hasPublicPrices: l.hasPublicPrices,
-  verificationScore: l.verificationScore,
-  registryConfirmed: l.registryConfirmed,
-  servicesCount: l.servicesCount,
-  offersCount: l.offersCount,
-  googleRating: l.googleRating,
-  googleCount: l.googleCount,
-});
+const toInput = (l: ListingCard): RankingInput => cardRankingInput(l);
 
 /** Dane jednego miasta spoza statystyk bloga: usługi (odsetek wpisów), TOP 3 rankingu miasta i opis redakcyjny. */
 async function cityExtra(c: CityStats): Promise<CityExtra> {

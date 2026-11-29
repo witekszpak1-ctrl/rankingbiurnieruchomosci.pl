@@ -13,7 +13,7 @@ export const przeprowadzki = servicePortal({
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
   // w lib/ranking.ts.
-  rankingWeights: { rejestr: 20, staz: 8, jawnosc_cennika: 20, spojnosc_danych: 8, zakres_uslug: 12, opinie_google: 14 },
+  rankingWeights: { rejestr: 20, staz: 8, jawnosc_cennika: 20, spojnosc_danych: 8, zakres_uslug: 12, informacje: 10, opinie_google: 14 },
   schemaType: "MovingCompany",
   profileAnchor: "firma",
   trackingContentType: "firma_przeprowadzkowa",
@@ -22,6 +22,8 @@ export const przeprowadzki = servicePortal({
     filters: {
       firmowe: { label: "Przeprowadzki firmowe", group: "office" },
       pianina: { label: "Pianina i ciężkie rzeczy", group: "piano" },
+      ubezpieczenie: { label: "Ubezpieczenie przewozu", group: null, trait: "ubezpieczenie" },
+      wycena: { label: "Darmowa wycena", group: null, trait: "wycena" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -34,6 +36,15 @@ export const przeprowadzki = servicePortal({
     { key: "intl", label: "przeprowadzki zagraniczne", re: /międzynarod|zagranic|europ/i },
     { key: "disposal", label: "wywóz i utylizacja mebli", re: /utyliz|wywóz|wywoz|gabaryt/i },
     { key: "carry", label: "wnoszenie i dźwig", re: /wnosz|wniesien|dźwig|winda/i },
+  ],
+  traits: [
+    { key: "ubezpieczenie", label: "Ubezpieczenie przewozu" },
+    { key: "pakowanie", label: "Pakowanie rzeczy" },
+    { key: "miedzynarodowe", label: "Przeprowadzki zagraniczne" },
+    { key: "winda_meblowa", label: "Winda meblowa" },
+    { key: "magazynowanie", label: "Przechowanie mebli" },
+    { key: "wycena", label: "Darmowa wycena" },
+    { key: "calodobowo", label: "Dostępni całą dobę" },
   ],
   terms: {
     firm: { one: "firma", few: "firmy", many: "firm", genOne: "firmy" },
@@ -63,7 +74,7 @@ export const przeprowadzki = servicePortal({
   homeStepsHeading: "Dobra firma przeprowadzkowa w trzech krokach",
   homeSteps: [
     { title: "Wybierz miasto", text: "Wpisz miejscowość i zobacz firmy przeprowadzkowe, które sprawdziliśmy w tej okolicy: przeprowadzki domowe i firmowe, transport mebli, pakowanie." },
-    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Sprawdź, czy firma podaje cennik i co obejmuje wycena." },
+    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Sprawdź, czy firma podaje cennik i co obejmuje wycena." },
     { title: "Poproś o wycenę", text: "Podaj trasę, termin i zakres przeprowadzki w formularzu na stronie firmy. Przekażemy wiadomość bezpłatnie i bez zobowiązań, a wycenę na piśmie ustalisz bezpośrednio z firmą." },
   ],
   priceThing: "przeprowadzka domowa",

@@ -7,12 +7,12 @@ import { formatDate } from "@/lib/format";
 import { currentPortal, firmPhrase } from "@/lib/portal";
 import { unitForms } from "@/lib/unit";
 import { articleLd, pageMetadata } from "@/lib/seo";
-import { CITY_RANKING_MIN, METHODOLOGY, PARAMETERS, PRICE_STAT_MIN, rankListings, type RankingInput, weightShare } from "@/lib/ranking";
+import { cardRankingInput, CITY_RANKING_MIN, METHODOLOGY, PARAMETERS, PRICE_STAT_MIN, rankListings, type RankingInput, weightShare } from "@/lib/ranking";
 
 // Przykład wyliczenia korzysta z aktualnych danych, odświeżany raz na dobę.
 export const revalidate = 86400;
 
-const { features, texts } = currentPortal();
+const { features, texts, traits } = currentPortal();
 const u = unitForms();
 
 export const metadata: Metadata = pageMetadata({
@@ -21,16 +21,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/metodologia",
 });
 
-const toInput = (l: ListingCard): RankingInput => ({
-  startDate: l.startDate,
-  hasPublicPrices: l.hasPublicPrices,
-  verificationScore: l.verificationScore,
-  registryConfirmed: l.registryConfirmed,
-  servicesCount: l.servicesCount,
-  offersCount: l.offersCount,
-  googleRating: l.googleRating,
-  googleCount: l.googleCount,
-});
+const toInput = (l: ListingCard): RankingInput => cardRankingInput(l);
 
 const pts = (n: number) => n.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -177,6 +168,14 @@ export default async function MethodologyPage() {
           </p>
         </>
       )}
+
+      <h2 id="informacje">Informacje dla klienta</h2>
+      <p>{`Robot czyta stronę firmy i sprawdza, czy ${u.sg.nom} pisze tam o rzeczach z tej listy. Liczy się to, co firma sama podaje; nie sprawdzamy, jak wygląda to w praktyce. Cztery pozycje dają pełną punktację.`}</p>
+      <ul className="plain">
+        {traits.map((t) => (
+          <li key={t.key}>{t.label}</li>
+        ))}
+      </ul>
 
       <h2>Kiedy publikujemy ranking</h2>
       <p>

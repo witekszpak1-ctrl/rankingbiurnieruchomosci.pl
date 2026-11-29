@@ -20,7 +20,9 @@ import { BlogLinks } from "@/components/BlogLinks";
 import { blogPairLinks, firmBlogLinks } from "@/lib/blog-links";
 import { getBlogOverrides } from "@/lib/blog-overrides";
 import { breadcrumbLd, postalAddressLd, websiteRef } from "@/lib/seo";
-import { CITY_RANKING_MIN, PARAMETERS, rankListings, scoreListing, weightShare } from "@/lib/ranking";
+import { cardRankingInput as rankingInput, CITY_RANKING_MIN, PARAMETERS, rankListings, scoreListing, weightShare } from "@/lib/ranking";
+
+export { rankingInput };
 import { capitalize, currentPortal, firmPhrase } from "@/lib/portal";
 import { unitForms } from "@/lib/unit";
 
@@ -34,21 +36,6 @@ const u = unitForms(portal);
 const { features } = portal;
 
 const pts = (n: number) => n.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-export function rankingInput(
-  listing: Pick<ListingCard, "startDate" | "hasPublicPrices" | "verificationScore" | "registryConfirmed" | "servicesCount" | "offersCount" | "googleRating" | "googleCount">,
-) {
-  return {
-    startDate: listing.startDate,
-    hasPublicPrices: listing.hasPublicPrices,
-    verificationScore: listing.verificationScore,
-    registryConfirmed: listing.registryConfirmed,
-    servicesCount: listing.servicesCount,
-    offersCount: listing.offersCount,
-    googleRating: listing.googleRating,
-    googleCount: listing.googleCount,
-  };
-}
 
 /** 3-5 biur z tego samego miasta o najbliższym wyniku w rankingu (sąsiedzi na liście). */
 function similarFirms<T extends { listingId: string; position: number; name: string; slug: string | null; score: number }>(id: string, ranked: T[]): T[] {
@@ -93,6 +80,11 @@ const SOCIAL: Record<string, { label: string; path: string }> = {
  */
 export async function FirmProfile({ listing, premium = null, preview = false }: { listing: ListingDetail; premium?: Premium | null; preview?: boolean }) {
   const visiblePrices = listing.prices.filter(isShownOnFirmPage);
+  const details = listing.details;
+  const found = new Set(details?.features.map((x) => x.key) ?? []);
+  const traits = portal.traits.filter((t) => found.has(t.key));
+  // Pozycje z cennika firmy pokazujemy tylko, gdy nie mamy cen sprawdzonych przy opisie.
+  const siteRows = visiblePrices.length === 0 ? (details?.priceRows ?? []) : [];
   const { breakdown, score } = scoreListing(rankingInput(listing));
   const cityListings = await listCityListings(listing.citySlug).catch(() => []);
   const cityRanked = cityListings.length >= CITY_RANKING_MIN ? rankListings(cityListings, rankingInput) : null;
@@ -124,6 +116,8 @@ export async function FirmProfile({ listing, premium = null, preview = false }: 
     phone: listing.phone,
     services: listing.services,
     prices: visiblePrices,
+    priceRows: siteRows,
+    priceUrl: details?.priceUrl ?? null,
     registryConfirmed: listing.registryConfirmed,
     registryYears: listing.registryConfirmed ? yearsSince(listing.startDate) : null,
     offersCount: listing.offersCount,
@@ -341,6 +335,20 @@ export async function FirmProfile({ listing, premium = null, preview = false }: 
               </section>
             )}
 
+            {traits.length > 0 && details && (
+              <section className="profile-section" id="informacje">
+                <h2>{`Co ${u.sg.nom} podaje na swojej stronie`}</h2>
+                <ul className="service-chips">
+                  {traits.map((t) => (
+                    <li key={t.key}>{`✓ ${t.label}`}</li>
+                  ))}
+                </ul>
+                <p className="note">
+                  {`Odczytane automatycznie ze strony ${u.sg.gen}, sprawdzone ${formatDate(details.checkedAt)}. Warunki potwierdź przed zamówieniem.`}
+                </p>
+              </section>
+            )}
+
             <section className="profile-section">
               <h2>{portal.texts.priceSectionHeading}</h2>
               {visiblePrices.length > 0 ? (
@@ -361,8 +369,31 @@ export async function FirmProfile({ listing, premium = null, preview = false }: 
                     {formatDate(newest(visiblePrices.map((p) => p.observedAt)))}. Mogły się zmienić.
                   </p>
                 </>
+              ) : siteRows.length > 0 && details ? (
+                <>
+                  <div className="price-boxes">
+                    {siteRows.map((row) => (
+                      <div key={`${row.label}-${row.price}`} className="price-box">
+                        <span>{row.label}</span>
+                        <b>{row.price}</b>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="note">
+                    {`Pozycje przepisane z cennika na stronie ${u.sg.gen}, sprawdzone ${formatDate(details.checkedAt)}. Mogły się zmienić.`}
+                  </p>
+                </>
+              ) : details?.priceUrl ? (
+                <p>{`${u.Sg.nom} publikuje cennik na swojej stronie.`}</p>
               ) : (
                 <p>{`${u.Sg.nom} nie publikuje cen na swojej stronie i ustala je indywidualnie.`}</p>
+              )}
+              {details?.priceUrl && (
+                <p>
+                  <a href={details.priceUrl} rel="noopener nofollow" target="_blank">
+                    {`Zobacz cały cennik na stronie ${u.sg.gen}`}
+                  </a>
+                </p>
               )}
             </section>
 
@@ -439,7 +470,7 @@ export async function FirmProfile({ listing, premium = null, preview = false }: 
             <section className="profile-section">
               <h2>Wynik w rankingu: {score}/100</h2>
               <p className="note">
-                {`Wynik w rankingu mierzy, jak kompletne i sprawdzalne są dane ${u.sg.gen} (rejestr, cennik, usługi`}{features.offers ? ", oferty" : ""}).
+                {`Wynik w rankingu mierzy, jak kompletne i sprawdzalne są dane ${u.sg.gen} (rejestr, cennik, usługi, informacje dla klienta`}{features.offers ? ", oferty" : ""}).
                 {listing.googleRating && listing.googleCount
                   ? ` Ocena w Google (${listing.googleRating.toFixed(1)}, ${nOpinii(listing.googleCount)}) to opinie klientów i wchodzi do wyniku tylko jako jeden z parametrów, więc to dwie różne miary.`
                   : ` Opinie klientów w Google, gdy ${u.sg.nom} ma tam profil, są jednym z parametrów wyniku.`}

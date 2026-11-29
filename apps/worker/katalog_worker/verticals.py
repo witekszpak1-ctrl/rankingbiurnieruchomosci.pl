@@ -98,6 +98,8 @@ class VerticalConfig(BaseModel):
     blocklist: dict[str, str] = Field(default_factory=dict)
     # Pytania pomiaru widoczności w AI (GeoTrace). Puste = pomiar tej branży niemożliwy (geo_measure zgłosi błąd).
     geo_prompts: list[GeoPrompt] = Field(default_factory=list)
+    # Cechy rozpoznawane na stronie firmy (krok "details"): klucz -> wzorce (re, bez rozróżniania wielkości liter).
+    traits: dict[str, list[str]] = Field(default_factory=dict)
 
 
 def verticals_dir() -> Path:

@@ -3,8 +3,9 @@
  * raz. Przy zmianie harmonogramu zmień też tu:
  *  - serwer właściciela (Coolify, zadania cykliczne w czasie polskim):
  *      pipeline  co 2 godziny o :13 (nieruchomości: szukanie 3 miast, weryfikacja, paczki do opisu, publikacja)
- *      import    co pół godziny, o :17 i :47 (opisy z kolejki, kontakty i oceny nowych branż, publikacja)
- *      offers    codziennie 5:07 czasu polskiego
+ *      import    co pół godziny, o :17 i :47 (opisy z kolejki, kontakty i oceny nowych branż, cenniki i cechy nowych
+ *                firm, publikacja)
+ *      offers    codziennie 5:07 czasu polskiego (oferty i oceny nieruchomości; cenniki i cechy wszystkich portali co 30 dni)
  *      collect   co 2 godziny o :13, wszystkie pozostałe branże z packages/verticals, po 3 miasta (nowa branża włącza
  *                się sama). Dla właściciela pipeline i collect to jeden krok: szukanie nowych firm na wszystkich portalach.
  *      saldo     co godzinę o :05 (zapas zapytań LiteScrape i e-mail, gdy się kończy)
@@ -57,8 +58,8 @@ export const SEARCH_SPEC: ScheduleSpec = { kind: "warsaw_daily", times: Array.fr
 export const SCHEDULE: ScheduleItem[] = [
   { key: "search", label: "1. Szukanie nowych firm", what: "Szuka firm w Google, sprawdza ich strony i rejestry (KRS, VAT) i przygotowuje dane do opisu.", when: "co 2 godziny o :13", limit: "po 3 miasta na każdy portal", spec: SEARCH_SPEC, stages: [...PIPELINE_STAGES, "publish", "contacts"], runsOn: "serwer", portals: "wszystkie" },
   { key: "sessions", label: "2. Claude pisze opisy", what: "Claude (Sonnet) pisze opisy przygotowanych firm, najpierw tam, gdzie czeka ich najwięcej.", when: "co pół godziny, o :05 i :35", limit: "do 45 firm na turę", spec: { kind: "hourly_at", minutes: [5, 35] }, stages: ["claude_session"], runsOn: "claude", portals: "wszystkie" },
-  { key: "import", label: "3. Publikacja na stronie", what: "Sprawdza i zapisuje napisane opisy, dobiera kontakty i oceny, po czym wystawia firmy na portalach.", when: "co pół godziny, o :17 i :47", limit: "do 1500 zapytań LiteScrape na przebieg", spec: { kind: "hourly_at", minutes: [17, 47] }, stages: ["import"], runsOn: "serwer", portals: "wszystkie" },
-  { key: "offers", label: "Dodatkowo: oferty i oceny firm", what: "Oferty ze stron firm, kontakty i oceny z Map Google.", when: "codziennie rano", limit: "400 ocen, 300 ofert, 300 kontaktów", spec: { kind: "warsaw_daily", times: [[5, 7]] }, stages: ["offers"], runsOn: "serwer", portals: "nieruchomosci" },
+  { key: "import", label: "3. Publikacja na stronie", what: "Sprawdza i zapisuje napisane opisy, dobiera kontakty i oceny, czyta cenniki i cechy nowych firm, po czym wystawia je na portalach.", when: "co pół godziny, o :17 i :47", limit: "do 1500 zapytań LiteScrape na przebieg", spec: { kind: "hourly_at", minutes: [17, 47] }, stages: ["import"], runsOn: "serwer", portals: "wszystkie" },
+  { key: "offers", label: "Dodatkowo: oferty, oceny i cenniki firm", what: "Biura nieruchomości: oferty, kontakty i oceny z Map Google. Wszystkie portale: ponowny odczyt cenników i cech firm raz na 30 dni.", when: "codziennie rano", limit: "400 ocen, 300 ofert, 300 kontaktów, po 400 cenników na portal", spec: { kind: "warsaw_daily", times: [[5, 7]] }, stages: ["offers"], runsOn: "serwer", portals: "wszystkie" },
   { key: "saldo", label: "Dodatkowo: zapas zapytań LiteScrape", what: "Sprawdza zapas zapytań (bez opłat) i wysyła e-mail, gdy się kończy.", when: "co godzinę o :05", spec: { kind: "hourly", minute: 5 }, stages: ["saldo"], runsOn: "serwer", portals: "wszystkie" },
   { key: "measure", label: "Monitoring AI", what: "Pytania do sztucznej inteligencji o firmy i portale.", when: "wyłączony (decyzja właściciela, 29.11)", spec: { kind: "manual" }, stages: ["geo-measure"], runsOn: "wylaczone", portals: "wszystkie" },
 ];

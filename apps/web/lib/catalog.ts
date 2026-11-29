@@ -30,7 +30,23 @@ export type ListingCard = {
   googleCount: number | null;
   description: string | null;
   publishedAt: Date | null;
+  /** Klucze informacji dla klienta znalezionych na stronie firmy; null = strony jeszcze nie odczytano. */
+  traits: string[] | null;
 };
+
+/** Cennik i informacje odczytane ze strony firmy (krok "details" robota). */
+export type SiteDetails = {
+  features: { key: string; quote: string; url: string }[];
+  priceUrl: string | null;
+  priceRows: { label: string; price: string }[];
+  checkedAt: Date;
+};
+
+/** Firma publikuje ceny: ceny zapisane przy opisie albo cennik na osobnej podstronie jej strony. */
+const hasPricesSql = (brand: string, vertical: string) =>
+  `(exists (select 1 from price_items p where p.brand_id = ${brand} and p.is_current)
+     or exists (select 1 from brand_details bp where bp.brand_id = ${brand} and bp.vertical_id = ${vertical}
+       and bp.reachable and bp.price_url is not null))`;
 
 export type GoogleReview = {
   author: string;
@@ -81,6 +97,7 @@ export type ListingDetail = ListingCard & {
   socials: { network: string; url: string }[];
   google: { mapsUrl: string | null } | null;
   updatedAt: Date;
+  details: SiteDetails | null;
   /** Wszystkie miasta, w których firma ma opublikowany wpis (pierwszy = główny, kanoniczny). */
   cities: { name: string; path: string }[];
 };
@@ -95,7 +112,9 @@ const cardSql = () => `
     le.start_date as "startDate", d.verification_score as "verificationScore",
     (b.legal_entity_id is not null) as "registryConfirmed",
     (select count(*)::int from facts f where f.brand_id = b.id and f.type = 'service' and f.is_current) as "servicesCount",
-    exists (select 1 from price_items p where p.brand_id = b.id and p.is_current) as "hasPublicPrices",
+    ${hasPricesSql("b.id", "l.vertical_id")} as "hasPublicPrices",
+    (select jsonb_path_query_array(bd.features, '$[*].key') from brand_details bd
+       where bd.brand_id = b.id and bd.vertical_id = l.vertical_id and bd.reachable) as traits,
     (select count(*)::int from offers o where o.brand_id = b.id and o.is_active
        and o.last_seen_at > now() - interval '14 days') as "offersCount",
     (select x.body from descriptions x where x.brand_id = b.id and x.status in ('validated', 'published')
@@ -149,7 +168,7 @@ export async function getPublishedListing(citySlug: string, firmSlug: string): P
   );
   const card = cards[0];
   if (!card) return null;
-  const [prices, services, descriptionDates, offers, offerSources, phones, addresses, socials, google, cities] = await Promise.all([
+  const [prices, services, descriptionDates, offers, offerSources, phones, addresses, socials, google, cities, details] = await Promise.all([
     query<PriceRow>(
       `select service, unit, amount_min::float8 as "amountMin", amount_max::float8 as "amountMax",
               tax_mode as "taxMode", quote, source_url as "sourceUrl", observed_at as "observedAt"
@@ -200,6 +219,11 @@ export async function getPublishedListing(citySlug: string, firmSlug: string): P
        order by l.published_at nulls last, l.created_at`,
       [card.brandId, card.verticalId],
     ),
+    query<SiteDetails>(
+      `select features, price_url as "priceUrl", price_rows as "priceRows", checked_at as "checkedAt"
+       from brand_details where brand_id = $1 and vertical_id = $2 and reachable`,
+      [card.brandId, card.verticalId],
+    ),
   ]);
   const dates = [card.publishedAt, descriptionDates[0]?.createdAt, ...prices.map((p) => p.observedAt)]
     .filter((d): d is Date => d instanceof Date)
@@ -217,6 +241,7 @@ export async function getPublishedListing(citySlug: string, firmSlug: string): P
     google: google[0] ?? null,
     address: addresses[0] ? addressText(addresses[0].value) : null,
     updatedAt: new Date(Math.max(0, ...dates)),
+    details: details[0] ?? null,
     cities,
   };
 }
@@ -277,7 +302,7 @@ export async function commissionReport(): Promise<CommissionReport> {
   const [firms, rates] = await Promise.all([
     query<{ brandId: string; name: string; slug: string; hasPrices: boolean }>(
       `select l.brand_id as "brandId", c.name, c.slug,
-              exists (select 1 from price_items p where p.brand_id = l.brand_id and p.is_current) as "hasPrices"
+              ${hasPricesSql("l.brand_id", "l.vertical_id")} as "hasPrices"
        from listings l join cities c on c.id = l.city_id
        where l.status = 'published' and ${inVertical("l")} and l.id = (
          select l1.id from listings l1 where l1.brand_id = l.brand_id and l1.vertical_id = l.vertical_id and l1.status = 'published' and l1.slug is not null
@@ -454,8 +479,8 @@ export async function homeStats(): Promise<{ firms: number; cities: number; offe
             (select count(*)::int from offers o
               where o.is_active and o.last_seen_at > now() - interval '14 days'
                 and exists (select 1 from listings l where l.brand_id = o.brand_id and l.status = 'published' and ${inVertical("l")})) as offers,
-            (select count(distinct p.brand_id)::int from price_items p
-              join listings l on l.brand_id = p.brand_id and l.status = 'published' and ${inVertical("l")} where p.is_current) as "withPrices"`,
+            (select count(distinct l.brand_id)::int from listings l
+              where l.status = 'published' and ${inVertical("l")} and ${hasPricesSql("l.brand_id", "l.vertical_id")}) as "withPrices"`,
   );
   return rows[0] ?? { firms: 0, cities: 0, offers: 0, withPrices: 0 };
 }

@@ -17,7 +17,7 @@ import { nBiur, nBiurGen, nOpinii, plural } from "@/lib/plural";
 import { cityMeta } from "@/lib/meta-texts";
 import { breadcrumbLd, pageMetadata, websiteRef } from "@/lib/seo";
 import { FILTERS, GOALS, PER_PAGE, viewHref, type Filter, type Goal, type View } from "@/lib/city-view";
-import { CITY_RANKING_MIN, PRICE_STAT_MIN, rankListings, type RankingInput } from "@/lib/ranking";
+import { cardRankingInput, CITY_RANKING_MIN, PRICE_STAT_MIN, rankListings, type RankingInput } from "@/lib/ranking";
 import { BlogLinks } from "@/components/BlogLinks";
 import { blogPairLinks, cityBlogLinks } from "@/lib/blog-links";
 import { getBlogOverrides } from "@/lib/blog-overrides";
@@ -46,16 +46,7 @@ const nationalCommission = unstable_cache(
   { revalidate: 3600 },
 );
 
-const toInput = (l: ListingCard): RankingInput => ({
-  startDate: l.startDate,
-  hasPublicPrices: l.hasPublicPrices,
-  verificationScore: l.verificationScore,
-  registryConfirmed: l.registryConfirmed,
-  servicesCount: l.servicesCount,
-  offersCount: l.offersCount,
-  googleRating: l.googleRating,
-  googleCount: l.googleCount,
-});
+const toInput = (l: ListingCard): RankingInput => cardRankingInput(l);
 
 async function load(slug: string) {
   const city = await getCity(slug);
@@ -121,7 +112,11 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
   const matching = rows.filter(
     (r) =>
       (!goalGroup || groups.get(r.brandId)?.has(goalGroup)) &&
-      view.filters.every((f) => (f === "cennik" ? r.hasPublicPrices : groups.get(r.brandId)?.has(FILTERS[f].group ?? ""))),
+      view.filters.every((f) => {
+        if (f === "cennik") return r.hasPublicPrices;
+        const { trait, group } = FILTERS[f];
+        return trait ? Boolean(r.traits?.includes(trait)) : Boolean(groups.get(r.brandId)?.has(group ?? ""));
+      }),
   );
   const pages = Math.max(1, Math.ceil(matching.length / PER_PAGE));
   if (view.page > pages) notFound();
@@ -268,7 +263,7 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
       </nav>
       {filtered && (
         <p className="note">
-          {`Pasujące ${u.pl.nom}: `}{matching.length} z {nBiurGen(listings.length)}{`. Filtry działają na usługach i cenach, które ${u.pl.nom} podają na swoich stronach.`}
+          {`Pasujące ${u.pl.nom}: `}{matching.length} z {nBiurGen(listings.length)}{`. Filtry działają na usługach, cenach i informacjach, które ${u.pl.nom} podają na swoich stronach.`}
         </p>
       )}
       {!ranked && (
@@ -319,6 +314,12 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
                       <li>Bez potwierdzenia w rejestrze</li>
                     )}
                     {row.hasPublicPrices && <li className="y">Jawny cennik</li>}
+                    {portal.traits
+                      .filter((t) => row.traits?.includes(t.key))
+                      .slice(0, 3)
+                      .map((t) => (
+                        <li key={t.key}>{t.label}</li>
+                      ))}
                     {row.offersCount > 0 && (
                       <li className="fc-mobile-only">
                         {row.offersCount} {plural(row.offersCount, "oferta", "oferty", "ofert")}

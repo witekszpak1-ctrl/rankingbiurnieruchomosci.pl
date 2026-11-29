@@ -7,7 +7,7 @@ import { compareCards, type CompareCard } from "@/lib/catalog";
 import { formatYear } from "@/lib/format";
 import { nOfert, nOpinii } from "@/lib/plural";
 import { currentPortal, firmPhrase } from "@/lib/portal";
-import { scoreListing } from "@/lib/ranking";
+import { cardRankingInput, scoreListing } from "@/lib/ranking";
 import { unitForms } from "@/lib/unit";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,16 +28,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 function score(c: CompareCard): number {
-  return scoreListing({
-    startDate: c.startDate,
-    hasPublicPrices: c.hasPublicPrices,
-    verificationScore: c.verificationScore,
-    registryConfirmed: c.registryConfirmed,
-    servicesCount: c.servicesCount,
-    offersCount: c.offersCount,
-    googleRating: c.googleRating,
-    googleCount: c.googleCount,
-  }).score;
+  return scoreListing(cardRankingInput(c)).score;
 }
 
 export default async function ComparePage({ searchParams }: Props) {
@@ -50,6 +41,10 @@ export default async function ComparePage({ searchParams }: Props) {
   const rows: { label: string; value: (c: CompareCard) => React.ReactNode }[] = [
     { label: "Miasto", value: (c) => c.cityName },
     { label: "Wynik w rankingu", value: (c) => `${score(c)}/100` },
+    {
+      label: "Na stronie firmy",
+      value: (c) => currentPortal().traits.filter((t) => c.traits?.includes(t.key)).map((t) => t.label).join(", ") || "brak danych",
+    },
     ...(currentPortal().features.saleCommission
       ? [
           {

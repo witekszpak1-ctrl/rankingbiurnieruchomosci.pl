@@ -120,3 +120,37 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepsza firma przeprowadzkowa {city}", without: "najlepsza firma przeprowadzkowa {city}"}
   - {intent: price, with_loc: "ile kosztuje przeprowadzka mieszkania {loc}", without: "cena przeprowadzki mieszkania {city}"}
   - {intent: comparison, with_loc: "która firma przeprowadzkowa {loc} ma najlepsze opinie", without: "firma przeprowadzkowa {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  ubezpieczenie:
+    - 'ubezpiecz\w+\s+(?:\w+\s+){0,2}(?:mienia|przewozu|przeprowadz|[łl]adunk|transport)'
+    - '(?:przewo[źz]|transport|mienie|[łl]adunek)\s+(?:jest\s+)?ubezpieczon'
+    - 'ubezpiecz\w+\s+(?:\w+\s+){0,3}(?-i:OC)\b'
+    - 'polis\w+\s+(?:\w+\s+){0,2}(?-i:OC)\b'
+    - 'ubezpiecze\w+\s+odpowiedzialno[śs]ci\s+cywilnej'
+  pakowanie:
+    - '(?:us[łl]ug\w+\s+)?pakowani\w+\s+(?:i\s+)?(?:rzeczy|mienia|mebli|dobytku|karton)'
+    - 'pakujemy'
+    - 'zapewniamy\s+(?:\w+\s+){0,2}karton'
+    - 'us[łl]ug\w+\s+pakowani'
+  miedzynarodowe:
+    - 'przeprowadzk\w+\s+(?:\w+\s+)?(?:mi[ęe]dzynarodow|zagraniczn)'
+    - 'mi[ęe]dzynarodow\w+\s+przeprowad'
+    - 'przeprowadzk\w+\s+(?:do|z)\s+(?:niemiec|anglii|holandii|norwegii|zagranic)'
+  winda_meblowa:
+    - 'wind\w+\s+(?:meblow|zewn[ęe]trzn|dekarsk)'
+    - 'd[źz]wig\w*\s+(?:do\s+)?(?:mebl|przeprowadz)'
+    - 'podno[śs]nik\w*\s+meblow'
+  magazynowanie:
+    - 'magazynowani\w+\s+(?:mebli|rzeczy|mienia|dobytku)'
+    - 'przechowywani\w+\s+(?:mebli|rzeczy|mienia|dobytku)'
+    - 'self[- ]?storage'
+  wycena:
+    - '(?:bezp[łl]atn|darmow)\w*\s+(?:\w+\s+)?wycen'
+    - 'wycen\w*\s+(?:jest\s+)?(?:bezp[łl]atn|darmow|za darmo|gratis)'
+  calodobowo:
+    - '24\s?/\s?7'
+    - 'ca[łl]odobow'
+    - '24\s?h\s+na\s+dob'

@@ -1,0 +1,94 @@
+"""Cennik i cechy ze strony firmy (details.py)."""
+
+from katalog_worker.details import Page, find_features, is_price_page, price_page_urls, price_rows, read_details
+from katalog_worker.verticals import load_vertical, verticals_dir
+
+BASE = "https://firma.pl/"
+
+
+def test_price_page_candidates_skip_offers_blog_and_home():
+    links = [
+        ("/cennik/", "Cennik"),
+        ("/uslugi/stawki", "Ile to kosztuje"),
+        ("/blog/cennik-remontu-2026", "Cennik remontu"),
+        ("/oferty/dom-na-sprzedaz", "0% prowizji, dom z ogrodem w świetnej lokalizacji blisko centrum"),
+        ("/", "Cennik"),
+        ("/kontakt?tytul=0%25+prowizji", "Zapytaj"),
+        ("https://inna.pl/cennik", "Cennik"),
+    ]
+    assert price_page_urls(links, BASE) == ["https://firma.pl/cennik/", "https://firma.pl/uslugi/stawki"]
+
+
+def test_price_rows_from_table_list_and_cards():
+    html = """
+    <table><tr><th>Usługa</th><th>Cena</th></tr>
+      <tr><td>Wymiana oleju z filtrem</td><td>od 150 zł</td></tr>
+      <tr><td>Dwie usługi</td><td>38 zł 48 zł</td></tr></table>
+    <ul><li>Diagnostyka komputerowa – 100 zł</li><li>Mieszkanie w centrum 450 000 zł</li></ul>
+    <h3>Pakiet Standard</h3><p>499 zł / miesiąc</p>
+    <p><span>Zarezerwuj</span> 200 zł</p>
+    <p>Zadzwoń 600 123 456, dojazd 50 zł</p>
+    """
+    rows = price_rows(html)
+    assert {"label": "Wymiana oleju z filtrem", "price": "od 150 zł"} in rows
+    assert {"label": "Diagnostyka komputerowa", "price": "100 zł"} in rows
+    assert {"label": "Pakiet Standard", "price": "499 zł / miesiąc"} in rows
+    labels = " ".join(r["label"] for r in rows)
+    assert "Dwie" not in labels and "Mieszkanie" not in labels and "Zarezerwuj" not in labels
+    assert "600 123 456" not in labels
+
+
+def test_ambiguous_and_broken_rows_are_cleaned():
+    html = """<ul><li>Każda godzina pracy 160 zł</li><li>Każda godzina pracy 200 zł</li>
+              <li>Relokacja w całej Polsce (2 zł/km)</li><li>Dojazd 50 zł</li></ul>"""
+    assert price_rows(html) == [
+        {"label": "Relokacja w całej Polsce", "price": "2 zł/km"},
+        {"label": "Dojazd", "price": "50 zł"},
+    ]
+
+
+def test_price_page_needs_real_prices():
+    assert is_price_page("https://firma.pl/cennik", "A 10 zł B 20 zł C 30 zł")
+    assert not is_price_page("https://firma.pl/cennik", "Wycena indywidualna, od 100 zł")
+    assert not is_price_page("https://firma.pl/blog/cennik", "A 10 zł B 20 zł C 30 zł")
+    assert is_price_page("https://firma.pl/cennik", "Nasza prowizja wynosi 2,5%", percent_counts=True)
+    assert not is_price_page("https://firma.pl/cennik", "Nasza prowizja wynosi 2,5%")
+
+
+def test_features_need_a_real_statement():
+    patterns = load_vertical("warsztaty").traits
+    yes = Page(BASE, "Oferujemy samochód zastępczy. Na wykonane naprawy udzielamy gwarancji.")
+    keys = {f["key"] for f in find_features([yes], patterns)}
+    assert {"auto_zastepcze", "gwarancja"} <= keys
+    no = Page(BASE, "Nie oferujemy auta zastępczego. Czy mogę umówić się na wizytę online? Zadzwoń. 2 lata gwarancji producenta.")
+    assert find_features([no], patterns) == []
+
+
+def test_quote_hides_contacts():
+    found = find_features([Page(BASE, "Pomoc drogowa 600 123 456 biuro@firma.pl")], {"laweta": ["pomoc drogow"]})
+    assert "600 123 456" not in found[0]["quote"] and "biuro@firma.pl" not in found[0]["quote"]
+
+
+def test_night_clinic_referral_is_not_a_feature():
+    patterns = {"calodobowo": load_vertical("weterynarze").traits["calodobowo"]}
+    referral = Page(BASE, "W nocy prosimy zgłosić się do najbliższej lecznicy. Przychodnia całodobowa przy ul. Innej.")
+    own = Page(BASE, "Dyżurujemy: czynne całodobowo przez 7 dni w tygodniu.")
+    assert find_features([referral], patterns) == []
+    assert [f["key"] for f in find_features([own], patterns)] == ["calodobowo"]
+
+
+def test_every_vertical_has_compilable_traits():
+    slugs = sorted(p.parent.name for p in verticals_dir().glob("*/vertical.yaml"))
+    for slug in slugs:
+        traits = load_vertical(slug).traits
+        assert traits, slug
+        find_features([Page(BASE, "tekst")], traits)
+
+
+def test_read_details_takes_the_price_page_only_when_it_has_prices():
+    home = Page(BASE, "Witamy")
+    empty = Page("https://firma.pl/cennik", "Wycena indywidualna", "<p>Wycena indywidualna</p>")
+    full = Page("https://firma.pl/stawki", "A 10 zł B 20 zł C 30 zł", "<ul><li>Mycie okna 10 zł</li></ul>")
+    got = read_details([home, empty, full], [empty.url, full.url], {})
+    assert got.price_url == full.url
+    assert got.price_rows == [{"label": "Mycie okna", "price": "10 zł"}]

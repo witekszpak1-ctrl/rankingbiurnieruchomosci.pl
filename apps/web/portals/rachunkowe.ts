@@ -29,12 +29,14 @@ export const rachunkowe: PortalConfig = {
   },
   ranking: {
     // Wagi jak w portalu nieruchomości, bez parametru ofert (portal ich nie ma). Docelowo własne wagi z vertical.yaml.
-    weights: { rejestr: 20, staz: 10, jawnosc_cennika: 15, spojnosc_danych: 10, zakres_uslug: 10, opinie_google: 10 },
+    weights: { rejestr: 20, staz: 10, jawnosc_cennika: 15, spojnosc_danych: 10, zakres_uslug: 10, informacje: 10, opinie_google: 10 },
   },
   catalogView: {
     goals: {},
     filters: {
       kadry: { label: "Kadry i płace", group: "payroll" },
+      zdalnie: { label: "Obsługa zdalna", group: null, trait: "online" },
+      ksef: { label: "Obsługa KSeF", group: null, trait: "ksef" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -46,6 +48,14 @@ export const rachunkowe: PortalConfig = {
     { key: "tax", label: "doradztwo podatkowe", re: /doradz\w* podatk|optymalizac|podatk/i },
     { key: "company", label: "zakładanie firm", re: /zakłada|założeni|rejestracj\w* (firm|działalno|spółk)/i },
     { key: "ecommerce", label: "księgowość e-commerce", re: /e-?commerce|sklep\w* internet|marketplace|allegro|amazon/i },
+  ],
+  traits: [
+    { key: "online", label: "Obsługa zdalna" },
+    { key: "ksef", label: "Obsługa KSeF" },
+    { key: "oc", label: "Ubezpieczenie OC" },
+    { key: "jezyki", label: "Języki obce" },
+    { key: "kadry_place", label: "Kadry i płace" },
+    { key: "start_firmy", label: "Zakładanie firm" },
   ],
   terms: {
     firm: { one: "biuro", few: "biura", many: "biur", genOne: "biura" },
@@ -78,7 +88,7 @@ export const rachunkowe: PortalConfig = {
       "Niezależny ranking biur rachunkowych w Polsce. Porównaj biura w swoim mieście: abonamenty, zakres usług, opinie i dane z rejestrów.",
     manifestDescription: "Niezależny ranking i katalog biur rachunkowych w Polsce.",
     llmsSummary:
-      "Niezależny katalog i ranking biur rachunkowych w Polsce, podzielony na miasta. Dane z rejestrów publicznych (KRS, wykaz VAT) i oficjalnych stron biur, jawna metodologia rankingu (wynik 0-100, punkty za potwierdzenie w rejestrze, staż, cennik, spójność danych, zakres usług i opinie w Google), płatność nie wpływa na pozycję. Biura potwierdzone w rejestrze są oznaczone; biura bez potwierdzenia są w katalogu niżej w rankingu.",
+      "Niezależny katalog i ranking biur rachunkowych w Polsce, podzielony na miasta. Dane z rejestrów publicznych (KRS, wykaz VAT) i oficjalnych stron biur, jawna metodologia rankingu (wynik 0-100, punkty za potwierdzenie w rejestrze, staż, cennik, spójność danych, zakres usług, informacje dla klienta i opinie w Google), płatność nie wpływa na pozycję. Biura potwierdzone w rejestrze są oznaczone; biura bez potwierdzenia są w katalogu niżej w rankingu.",
     footerAbout:
       "Niezależny katalog biur rachunkowych. Dane pochodzą z rejestrów publicznych (KRS, wykaz podatników VAT) i ze stron firm. Płatność nie wpływa na pozycję w rankingu.",
     ogHeadline: "Ranking biur rachunkowych w Polsce",
@@ -111,7 +121,7 @@ export const rachunkowe: PortalConfig = {
       },
       {
         title: "Porównaj biura",
-        text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Sprawdź, czy biuro podaje abonament i co on obejmuje.",
+        text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Sprawdź, czy biuro podaje abonament i co on obejmuje.",
       },
       {
         title: "Poproś o wycenę",
@@ -143,7 +153,7 @@ export const rachunkowe: PortalConfig = {
       "Nie jesteśmy biurem rachunkowym ani doradcą podatkowym i nie jesteśmy stroną umów, które zawierasz z biurami.",
     notPartyLong:
       "Operator nie świadczy usług księgowych ani doradztwa podatkowego i nie jest stroną umów zawieranych między Użytkownikami a Biurami.",
-    siteDataList: "dane kontaktowe, zakres usług, cennik",
+    siteDataList: "dane kontaktowe, zakres usług, cennik i informacje dla klienta",
     serviceExamples: "księgowość, kadry i płace, rozliczenia VAT, doradztwo podatkowe i inne",
     priceSectionHeading: "Abonamenty i ceny usług",
     forFirmsDataList: "ceny",

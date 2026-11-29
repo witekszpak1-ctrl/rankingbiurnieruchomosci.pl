@@ -27,7 +27,7 @@ describe("wagi rankingu z konfiguracji portalu", () => {
     });
   });
 
-  it("wagi nieruchomości: te same parametry, kolejność i wartości co dotąd, suma 90", () => {
+  it("wagi nieruchomości: dotychczasowe wartości plus informacje dla klienta, suma 100", () => {
     const params = buildParameters(nieruchomosci.ranking.weights);
     expect(params.map((p) => [p.key, p.weight])).toEqual([
       ["rejestr", 20],
@@ -36,9 +36,10 @@ describe("wagi rankingu z konfiguracji portalu", () => {
       ["spojnosc_danych", 10],
       ["zakres_uslug", 10],
       ["opinie_google", 10],
+      ["informacje", 10],
       ["aktualne_oferty", 15],
     ]);
-    expect(params.reduce((sum, p) => sum + p.weight, 0)).toBe(90);
+    expect(params.reduce((sum, p) => sum + p.weight, 0)).toBe(100);
     // PARAMETERS to wynik dla portalu ze zmiennej PORTAL (domyślnie nieruchomości).
     expect(PARAMETERS.map((p) => p.key)).toEqual(params.map((p) => p.key));
   });

@@ -1012,6 +1012,46 @@ class Repo:
             (only_new, *params, limit),
         ).fetchall()
 
+    def domains_for_details(
+        self, limit: int, vertical_id: str, max_age_days: int = 30, only_new: bool = False,
+    ) -> list[dict]:
+        """Firmy branży (wpis opublikowany albo gotowy do publikacji) do odczytu cennika i cech: najpierw nigdy
+        niesprawdzone, potem sprawdzone dawniej niż max_age_days; only_new = tylko nigdy niesprawdzone."""
+        scope, params = self.domain_scope(vertical_id)
+        return self.conn.execute(
+            f"""select * from (
+                 select distinct on (d.brand_id) d.id, d.host, d.canonical_url, d.brand_id, bd.checked_at
+                 from domains d
+                 left join brand_details bd on bd.brand_id = d.brand_id and bd.vertical_id = %s
+                 where d.verification_status in ('verified', 'needs_review')
+                   and exists (select 1 from listings l where l.brand_id = d.brand_id and l.vertical_id = %s
+                               and {self._READY_LISTING})
+                   and (bd.brand_id is null or (not %s and bd.checked_at < now() - make_interval(days => %s)))
+                   and {scope}
+                 order by d.brand_id, d.verification_score desc nulls last
+               ) x order by checked_at nulls first limit %s""",
+            (str(vertical_id), str(vertical_id), only_new, max_age_days, *params, limit),
+        ).fetchall()
+
+    def save_brand_details(
+        self, brand_id: str, vertical_id: str, features: list[dict], price_url: str | None, price_rows: list[dict],
+    ) -> None:
+        self.conn.execute(
+            """insert into brand_details (brand_id, vertical_id, features, price_url, price_rows)
+               values (%s, %s, %s, %s, %s)
+               on conflict (brand_id, vertical_id) do update set checked_at = now(), reachable = true,
+                 features = excluded.features, price_url = excluded.price_url, price_rows = excluded.price_rows""",
+            (brand_id, str(vertical_id), Jsonb(features), price_url, Jsonb(price_rows)),
+        )
+
+    def mark_details_unreachable(self, brand_id: str, vertical_id: str) -> None:
+        """Strona nie odpowiada: zapamiętujemy próbę, a wcześniej odczytane dane zostają bez zmian."""
+        self.conn.execute(
+            """insert into brand_details (brand_id, vertical_id, reachable) values (%s, %s, false)
+               on conflict (brand_id, vertical_id) do update set checked_at = now()""",
+            (brand_id, str(vertical_id)),
+        )
+
     def save_contacts(self, brand_id: str, found: dict) -> None:
         """Zastępuje telefony, e-maile i profile społecznościowe marki tymi z ostatniego odczytu strony."""
         self.conn.execute("delete from contacts where brand_id = %s", (brand_id,))

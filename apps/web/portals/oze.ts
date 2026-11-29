@@ -15,7 +15,7 @@ export const oze = servicePortal({
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
   // w lib/ranking.ts.
-  rankingWeights: { rejestr: 20, staz: 8, jawnosc_cennika: 15, spojnosc_danych: 5, zakres_uslug: 12, opinie_google: 10 },
+  rankingWeights: { rejestr: 20, staz: 8, jawnosc_cennika: 15, spojnosc_danych: 5, zakres_uslug: 12, informacje: 10, opinie_google: 10 },
   schemaType: "HomeAndConstructionBusiness",
   profileAnchor: "firma",
   trackingContentType: "firma_instalacyjna",
@@ -26,6 +26,8 @@ export const oze = servicePortal({
       pompy: { label: "Pompy ciepła", group: "heatpump" },
       klimatyzacja: { label: "Klimatyzacja", group: "ac" },
       magazyny: { label: "Magazyny energii", group: "storage" },
+      dotacje: { label: "Pomoc w dotacjach", group: null, trait: "dofinansowanie" },
+      gwarancja: { label: "Gwarancja", group: null, trait: "gwarancja" },
       cennik: { label: "Jawny cennik", group: null },
     },
   },
@@ -37,6 +39,15 @@ export const oze = servicePortal({
     { key: "service", label: "serwis i przeglądy", re: /serwis|przegl|konserwac/i },
     { key: "ev", label: "ładowarki aut elektrycznych", re: /ładowark|wallbox|elektromobil/i },
     { key: "formalities", label: "pomoc w formalnościach", re: /formalno|dotacj|dofinansow|zgłoszeni/i },
+  ],
+  traits: [
+    { key: "dofinansowanie", label: "Pomoc w dotacjach" },
+    { key: "audyt", label: "Audyt energetyczny" },
+    { key: "gwarancja", label: "Gwarancja" },
+    { key: "serwis", label: "Serwis i przeglądy" },
+    { key: "uprawnienia", label: "Uprawnienia UDT lub F-gazowe" },
+    { key: "raty", label: "Raty lub leasing" },
+    { key: "wycena", label: "Darmowa wycena" },
   ],
   terms: {
     firm: { one: "firma", few: "firmy", many: "firm", genOne: "firmy" },
@@ -66,7 +77,7 @@ export const oze = servicePortal({
   homeStepsHeading: "Dobra firma instalacyjna w trzech krokach",
   homeSteps: [
     { title: "Wybierz miasto i rodzaj instalacji", text: "Wpisz miejscowość i zobacz firmy, które montują fotowoltaikę, pompy ciepła, klimatyzację lub magazyny energii i które sprawdziliśmy w tej okolicy." },
-    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług i opinie z Map Google. Sprawdź, czy firma podaje ceny instalacji i jakie systemy montuje." },
+    { title: "Porównaj firmy", text: "Ranking pokazuje staż w rejestrze, jawność cennika, zakres usług, informacje dla klienta i opinie z Map Google. Sprawdź, czy firma podaje ceny instalacji i jakie systemy montuje." },
     { title: "Poproś o wycenę", text: "Opisz budynek i swoje potrzeby w formularzu na stronie firmy. Przekażemy wiadomość bezpłatnie i bez zobowiązań, a ofertę dopracujesz bezpośrednio z wykonawcą." },
   ],
   priceThing: "instalacja fotowoltaiczna, pompa ciepła czy klimatyzacja",

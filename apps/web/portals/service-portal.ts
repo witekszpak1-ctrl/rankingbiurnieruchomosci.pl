@@ -16,6 +16,7 @@ import type {
   PortalLeadTexts,
   PortalServiceGroup,
   PortalTerms,
+  PortalTrait,
 } from "../lib/portal";
 
 type LeadTopic = "kupno" | "sprzedaz" | "wynajem" | "najem" | "wycena" | "inne";
@@ -44,6 +45,7 @@ export type ServicePortalSpec = {
   trackingContentType: string;
   catalogView: PortalCatalogView;
   serviceGroups: PortalServiceGroup[];
+  traits: PortalTrait[];
   terms: PortalTerms;
   /** Przycisk w nagłówku (biernik: "Znajdź warsztat", "Znajdź klinikę"). */
   headerCta: string;
@@ -155,6 +157,7 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
     },
     catalogView: spec.catalogView,
     serviceGroups: spec.serviceGroups,
+    traits: spec.traits,
     terms: spec.terms,
     schema: {
       firmType: spec.schemaType,
@@ -165,7 +168,7 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
       siteDescription: `Niezależny katalog i ranking ${many} w Polsce oparty na danych z rejestrów publicznych i stron firm.`,
       layoutDescription: `Niezależny ranking ${many} w Polsce. Porównaj ${few} w swoim mieście: ${t.fee.nomPl}, zakres usług, opinie i dane z rejestrów.`,
       manifestDescription: `Niezależny ranking i katalog ${many} w Polsce.`,
-      llmsSummary: `Niezależny katalog i ranking ${many} w Polsce, podzielony na miasta. Dane z rejestrów publicznych (KRS, wykaz VAT) i oficjalnych stron firm, jawna metodologia rankingu (wynik 0-100, punkty za potwierdzenie w rejestrze, staż, cennik, spójność danych, zakres usług i opinie w Google), płatność nie wpływa na pozycję. Firmy potwierdzone w rejestrze są oznaczone; firmy bez potwierdzenia są w katalogu niżej w rankingu.`,
+      llmsSummary: `Niezależny katalog i ranking ${many} w Polsce, podzielony na miasta. Dane z rejestrów publicznych (KRS, wykaz VAT) i oficjalnych stron firm, jawna metodologia rankingu (wynik 0-100, punkty za potwierdzenie w rejestrze, staż, cennik, spójność danych, zakres usług, informacje dla klienta i opinie w Google), płatność nie wpływa na pozycję. Firmy potwierdzone w rejestrze są oznaczone; firmy bez potwierdzenia są w katalogu niżej w rankingu.`,
       footerAbout: `Niezależny katalog ${many}. Dane pochodzą z rejestrów publicznych (KRS, wykaz podatników VAT) i ze stron firm. Płatność nie wpływa na pozycję w rankingu.`,
       ogHeadline: `Ranking ${many} w Polsce`,
       ogSubline: `Porównaj ${few} w swoim mieście: ${t.fee.nomPl}, zakres usług, opinie i dane z rejestrów.`,
@@ -197,7 +200,7 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
       leadCta: spec.leadCta,
       notPartyShort: spec.notPartyShort,
       notPartyLong: spec.notPartyLong,
-      siteDataList: "dane kontaktowe, zakres usług, cennik",
+      siteDataList: "dane kontaktowe, zakres usług, cennik i informacje dla klienta",
       serviceExamples: spec.serviceExamples,
       priceSectionHeading: spec.priceSectionHeading,
       forFirmsDataList: "ceny",

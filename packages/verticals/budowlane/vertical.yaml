@@ -128,3 +128,32 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepsza firma budująca domy pod klucz {city}", without: "najlepsza firma budująca domy pod klucz {city}"}
   - {intent: price, with_loc: "ile kosztuje budowa domu pod klucz {loc}", without: "cena budowy domu pod klucz {city}"}
   - {intent: comparison, with_loc: "która firma budowlana {loc} ma najlepsze opinie", without: "firma budowlana {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  gwarancja:
+    - '!(?:fabryczn|ustawow|producent|r[ęe]kojmi)'
+    - '(?:udzielamy|dajemy|zapewniamy|oferujemy|obj[ęe]t\w+)\s+(?:\w+\s+){0,3}gwarancj'
+    - 'gwarancj\w+\s+na\s+(?:\w+\s+)?(?:wykonan|prac|us[łl]ug|monta|robot|napraw|cz[ęe][śs]ci|instalacj)'
+    - '\d+\s*(?:lat|lata|letni\w+|miesi[ęe]cy)\s+gwarancj'
+    - 'gwarancj\w+\s+(?:do\s+)?\d+\s*(?:lat|lata|miesi)'
+  wycena:
+    - '(?:bezp[łl]atn|darmow)\w*\s+(?:\w+\s+)?wycen'
+    - 'wycen\w*\s+(?:jest\s+)?(?:bezp[łl]atn|darmow|za darmo|gratis)'
+  pod_klucz:
+    - '(?:dom\w*|budow\w+)\s+(?:\w+\s+){0,2}pod\s+klucz'
+  stan_surowy:
+    - 'stan\w*\s+surow'
+  projekt:
+    - 'projekt\w*\s+dom[óu]w'
+    - 'indywidualn\w+\s+projekt'
+    - 'projekt\w*\s+(?:gotow|indywidualn)'
+    - 'adaptacj\w+\s+projekt'
+  kosztorys:
+    - 'kosztorys\w*\s+(?:budow|domu|prac)'
+    - '(?:przygotowujemy|sporz[ąa]dzamy|bezp[łl]atny|szczeg[óo][łl]owy)\s+(?:\w+\s+){0,2}kosztorys'
+  realizacje:
+    - 'nasze\s+realizacje'
+    - 'zrealizowane\s+(?:projekty|inwestycje|budowy)'
+    - 'galeria\s+realizacji'

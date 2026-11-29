@@ -133,3 +133,32 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepszy warsztat samochodowy {city}", without: "najlepszy warsztat samochodowy {city}"}
   - {intent: price, with_loc: "ile kosztuje naprawa samochodu u mechanika {loc}", without: "cennik warsztatu samochodowego {city}"}
   - {intent: comparison, with_loc: "który warsztat samochodowy {loc} ma najlepsze opinie", without: "warsztat samochodowy {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  rezerwacja_online:
+    - '(?:rezerwacj\w+|um[óo]w\w*(?:\s+si[ęe])?)\s+(?:\w+\s+){0,2}online'
+    - 'online\s+(?:rezerwacj|um[óo]w|zapisy)'
+    - '(?:rezerwacj\w+|zapisy)\s+internetow'
+  auto_zastepcze:
+    - '(?:samoch[óo]d\w*|auto|pojazd\w*)\s+zast[ęe]pcz'
+  laweta:
+    - 'lawet'
+    - 'pomoc\w*\s+drogow'
+    - 'holowani'
+  gwarancja:
+    - '!(?:fabryczn|ustawow|producent|r[ęe]kojmi)'
+    - '(?:udzielamy|dajemy|zapewniamy|oferujemy|obj[ęe]t\w+)\s+(?:\w+\s+){0,3}gwarancj'
+    - 'gwarancj\w+\s+na\s+(?:\w+\s+)?(?:wykonan|prac|us[łl]ug|monta|robot|napraw|cz[ęe][śs]ci|instalacj)'
+    - '\d+\s*(?:lat|lata|letni\w+|miesi[ęe]cy)\s+gwarancj'
+    - 'gwarancj\w+\s+(?:do\s+)?\d+\s*(?:lat|lata|miesi)'
+  soboty:
+    - 'sobot\w*\s*[:\-–]?\s*(?:od\s+)?\d{1,2}[:.]\d{2}'
+    - 'sobot\w*\s*[:\-–]?\s*\d{1,2}\s?[-–]\s?\d{1,2}'
+    - '(?:czynne|pracujemy|otwarte)\s+(?:\w+\s+){0,3}w\s+sobot'
+  hybrydy_ev:
+    - '(?:serwis|napraw|obs[łl]ug|diagnost)\w*\s+(?:\w+\s+){0,3}(?:hybryd|(?:samoch[óo]d\w*|aut\w*|pojazd\w*)\s+elektryczn)'
+  przechowalnia_opon:
+    - 'przechowalni\w+\s+opon'
+    - 'przechowywani\w+\s+opon'

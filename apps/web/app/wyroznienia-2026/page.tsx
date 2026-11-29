@@ -109,7 +109,7 @@ export default async function AwardsPage() {
       <ul>
         <li>
           Liczy się wynik według <Link href="/metodologia">metodologii katalogu</Link>: potwierdzenie w rejestrze, staż,
-          jawność cennika, spójność danych, zakres usług, opinie w Google i aktualne oferty.
+          jawność cennika, spójność danych, zakres usług, informacje dla klienta, opinie w Google i aktualne oferty.
         </li>
         <li>Wyróżniamy pierwszą trójkę w mieście, ale tylko tam, gdzie oceniamy co najmniej {CITY_RANKING_MIN} biur.</li>
         <li>Kolejność aktualizujemy codziennie, razem z rankingiem. Płatność nie wpływa na wynik.</li>

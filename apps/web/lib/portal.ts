@@ -192,8 +192,12 @@ export type PortalFeatures = {
 /** Pozycja listy "cel klienta" i filtra na stronie miasta: etykieta i grupa usług z `serviceGroups`. */
 export type PortalCatalogView = {
   goals: Record<string, { label: string; group: string }>;
-  filters: Record<string, { label: string; group: string | null }>;
+  /** Filtr po grupie usług (`group`) albo po informacji ze strony firmy (`trait`); "cennik" działa na cenach. */
+  filters: Record<string, { label: string; group: string | null; trait?: string }>;
 };
+
+/** Informacja dla klienta rozpoznawana na stronie firmy; klucze jak w packages/verticals/<branża>/vertical.yaml. */
+export type PortalTrait = { key: string; label: string };
 
 /** Grupa usług deklarowanych przez firmy: rozpoznawana wyrażeniem regularnym po nazwie usługi. */
 export type PortalServiceGroup = { key: string; label: string; re: RegExp };
@@ -229,11 +233,12 @@ export type PortalConfig = {
   /**
    * Wagi rankingu tego portalu (klucz parametru -> waga). Parametry bez wpisu nie istnieją w tym portalu. Klucze to
    * parametry silnika w lib/ranking.ts (rejestr, staz, jawnosc_cennika, spojnosc_danych, zakres_uslug, opinie_google,
-   * aktualne_oferty). Płatność nie jest parametrem i nie może nim zostać (test w tests/ranking-config.test.ts).
+   * informacje, aktualne_oferty). Płatność nie jest parametrem i nie może nim zostać (test w tests/ranking-config.test.ts).
    */
   ranking: PortalRanking;
   catalogView: PortalCatalogView;
   serviceGroups: PortalServiceGroup[];
+  traits: PortalTrait[];
   terms: PortalTerms;
   schema: PortalSchema;
   texts: PortalTexts;

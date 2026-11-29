@@ -17,6 +17,9 @@ export type FirmFaqInput = {
   phone: string | null;
   services: string[];
   prices: { service: string; unit: "percent" | "pln" | "pln_per_month" | "other" | null; amountMin: number | null; amountMax: number | null; taxMode: "net" | "gross" | "plus_vat" | "unknown" | null }[];
+  /** Pozycje i adres cennika odczytane ze strony firmy (gdy nie ma cen przy opisie). */
+  priceRows?: { label: string; price: string }[];
+  priceUrl?: string | null;
   registryConfirmed: boolean;
   registryYears: number | null;
   offersCount: number;
@@ -47,7 +50,14 @@ export function firmFaq(f: FirmFaqInput): FaqItem[] {
             .slice(0, 3)
             .map((p) => `${p.service}: ${formatPrice(p)}${priceBasis(p) ? ` ${priceBasis(p)}` : ""}`)
             .join("; ")}. Ostateczne wynagrodzenie określa ${currentPortal().texts.contractName}.`
-        : currentPortal().texts.firmNoRates(f.name),
+        : f.priceRows && f.priceRows.length > 0
+          ? `Według cennika na stronie ${unitForms().sg.gen}: ${f.priceRows
+              .slice(0, 3)
+              .map((r) => `${r.label}: ${r.price}`)
+              .join("; ")}. Ostateczne wynagrodzenie określa ${currentPortal().texts.contractName}.`
+          : f.priceUrl
+            ? `${f.name} publikuje cennik na swojej stronie; odnośnik do niego jest na tym profilu.`
+            : currentPortal().texts.firmNoRates(f.name),
   });
   faq.push({
     q: `Czy ${f.name} jest firmą wpisaną do rejestru?`,

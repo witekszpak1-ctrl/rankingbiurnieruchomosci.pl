@@ -124,3 +124,31 @@ geo_prompts:
   - {intent: recommendation, with_loc: "najlepsza firma instalująca pompy ciepła {city}", without: "najlepsza firma instalująca pompy ciepła {city}"}
   - {intent: price, with_loc: "ile kosztuje instalacja fotowoltaiki {loc}", without: "cena instalacji fotowoltaiki {city}"}
   - {intent: comparison, with_loc: "która firma fotowoltaiczna {loc} ma najlepsze opinie", without: "firma fotowoltaiczna {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucz i wzorce. Etykiety i filtry są w konfiguracji portalu
+# (apps/web/portals), klucze muszą się zgadzać (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  dofinansowanie:
+    - '(?:pomagamy|pomoc\w*|za[łl]atwiamy|przygotujemy)\s+(?:\w+\s+){0,4}(?:dofinansowan|dotacj|czyste powietrze|m[óo]j pr[ąa]d)'
+    - '(?:dofinansowan\w+|dotacj\w+)\s+(?:\w+\s+){0,2}(?:za[łl]atwi|pomagamy|formalno)'
+  audyt:
+    - 'audyt(?:u|em|y|[óo]w)?\s+energetycz'
+    - 'bezp[łl]atn\w+\s+audyt'
+  gwarancja:
+    - '!(?:fabryczn|ustawow|producent|r[ęe]kojmi)'
+    - '(?:udzielamy|dajemy|zapewniamy|oferujemy|obj[ęe]t\w+)\s+(?:\w+\s+){0,3}gwarancj'
+    - 'gwarancj\w+\s+na\s+(?:\w+\s+)?(?:wykonan|prac|us[łl]ug|monta|robot|napraw|cz[ęe][śs]ci|instalacj)'
+    - '\d+\s*(?:lat|lata|letni\w+|miesi[ęe]cy)\s+gwarancj'
+    - 'gwarancj\w+\s+(?:do\s+)?\d+\s*(?:lat|lata|miesi)'
+  serwis:
+    - 'serwis\w*\s+(?:\w+\s+){0,2}(?:instalacji|fotowoltai|pomp|klimatyz)'
+    - 'przegl[ąa]d\w*\s+(?:\w+\s+){0,2}(?:instalacji|okresow|klimatyz|pomp)'
+  uprawnienia:
+    - '(?-i:\bUDT\b)'
+    - 'f-?gaz'
+    - 'certyfikowan\w+\s+(?:instalator|monta[żz])'
+  raty:
+    - '(?:na\s+raty|systemie\s+ratalnym|finansowani\w+\s+ratalne|monta[żz]\w*\s+na\s+raty|leasing\w*\s+(?:instalacji|fotowoltai|pomp))'
+  wycena:
+    - '(?:bezp[łl]atn|darmow)\w*\s+(?:\w+\s+)?wycen'
+    - 'wycen\w*\s+(?:jest\s+)?(?:bezp[łl]atn|darmow|za darmo|gratis)'
