@@ -133,7 +133,7 @@ export type ScheduleRow = { key: string; label: string; what: string; when: stri
 /** Harmonogram z ostatnim i następnym uruchomieniem (godziny w czasie tajskim). */
 export function buildScheduleRows(i: AutomatInput, items?: ScheduleItem[]): ScheduleRow[] {
   const now = i.now ?? new Date();
-  items ??= i.scope ? scheduleForPortal(i.scope, now) : SCHEDULE;
+  items ??= i.scope ? scheduleForPortal() : SCHEDULE;
   return items.map((it) => {
     const runs = i.lastPerStage.filter((r) => it.stages.includes(r.stage));
     const lastRun = runs.reduce<StatusRun | null>((m, r) => (m === null || r.startedAt > m.startedAt ? r : m), null);

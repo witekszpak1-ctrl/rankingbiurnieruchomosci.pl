@@ -99,13 +99,12 @@ describe("harmonogram", () => {
     expect(nextRun(spec, new Date("2026-11-28T12:05:00Z"))?.toISOString()).toBe("2026-11-28T12:35:00.000Z");
     expect(nextRun(spec, new Date("2026-11-28T23:40:00Z"))?.toISOString()).toBe("2026-11-29T00:05:00.000Z");
   });
-  it("harmonogram portalu: opisy co pół godziny i zbieranie", () => {
-    const rem = scheduleForPortal("remonty", NOW);
-    expect(rem.map((i) => i.key)).toEqual(["sessions", "collect", "import", "offers", "measure"]);
-    expect(rem[0].when).toBe("co pół godziny, o :05 i :35");
-    expect(rem[1].when).toBe("codziennie 0:13, 6:13, 12:13, 18:13 (czas tajski)");
-    expect(scheduleForPortal("remonty", new Date("2026-07-10T12:00:00Z"))[1].when).toBe("codziennie 5:13, 11:13, 17:13, 23:13 (czas tajski)");
-    expect(scheduleForPortal("nieruchomosci", NOW).map((i) => i.key)).toEqual(["pipeline", "sessions", "import", "offers", "measure"]);
+  it("harmonogram portalu: szukanie co 2 godziny wszędzie, opisy co pół godziny", () => {
+    const items = scheduleForPortal();
+    expect(items.map((i) => i.key)).toEqual(["search", "sessions", "import", "offers", "measure"]);
+    expect(items[0].when).toBe("co 2 godziny o :13");
+    expect(items[1].when).toBe("co pół godziny, o :05 i :35");
+    expect(nextRun(items[0].spec, NOW)?.toISOString()).toBe("2026-11-28T13:13:00.000Z"); // 14:13 w Warszawie
     const rows = buildScheduleRows(input({ scope: "remonty" }));
     expect(rows.find((r) => r.key === "sessions")!.next?.toISOString()).toBe("2026-11-28T12:05:00.000Z");
   });
@@ -126,7 +125,7 @@ describe("harmonogram", () => {
     expect(sessions.next?.toISOString()).toBe("2026-11-28T12:05:00.000Z");
     expect(sessions.nextText).toBe("dziś 19:05");
     expect(sessions.last).toEqual(ago(5));
-    expect(rows.find((r) => r.key === "collect")!.nextText).toBe("jutro 00:13");
+    expect(rows.find((r) => r.key === "search")!.nextText).toBe("dziś 20:13");
     expect(rows.find((r) => r.key === "measure")!.last).toEqual(ago(48));
   });
 });

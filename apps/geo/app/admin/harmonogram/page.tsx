@@ -16,7 +16,6 @@ import { formatWhen, PORTALS_LABEL, RUNS_ON_LABEL, SCHEDULE } from "@/lib/schedu
 export const metadata = { title: "Harmonogram" };
 export const dynamic = "force-dynamic";
 
-const REAL_ESTATE = "nieruchomosci";
 const TONE = { serwer: "good", claude: "brand", wylaczone: "neutral" } as const;
 
 type Row = ScheduleRow & { item: (typeof SCHEDULE)[number] };
@@ -28,10 +27,9 @@ const latest = (dates: (Date | null | undefined)[]): Date | null =>
 async function mechanisms(now: Date, portals: PortalMatrixRow[]): Promise<Row[]> {
   const [data, balance] = await Promise.all([loadAutomatData(null), safely(loadLiteScrapeBalance)]);
   const input: AutomatInput = { now, scope: null, running: data.running, lastPerStage: data.lastPerStage, recent: data.recent, failed24h: data.failed24h, queue: data.queue, domainsToProbe: data.domainsToProbe, domainsToVerify: data.domainsToVerify, lastMeasuredAt: data.lastMeasuredAt, verticalNames: data.verticalNames };
-  // Szukanie nieruchomości i nowych branż ma te same etapy, więc "ostatnio" bierzemy z portali, których dotyczy.
+  // "Ostatnio" bierzemy z portali: przebiegi różnych mechanizmów mają częściowo te same etapy.
   const override: Record<string, Date | null> = {
-    pipeline: latest(portals.filter((p) => p.slug === REAL_ESTATE).map((p) => p.lastSearch)),
-    collect: latest(portals.filter((p) => p.slug !== REAL_ESTATE).map((p) => p.lastSearch)),
+    search: latest(portals.map((p) => p.lastSearch)),
     sessions: latest(portals.map((p) => p.lastDescribed)),
     saldo: balance.ok ? (balance.value.samples[0]?.checkedAt ?? null) : null,
   };
@@ -85,7 +83,7 @@ export default async function AdminHarmonogram({ searchParams }: { searchParams:
 
   return (
     <AppShell user={me} current="/admin/harmonogram">
-      <PageHeader eyebrow="Dane" title="Harmonogram" sub="Co się uruchamia, kiedy, który mechanizm za to odpowiada i na których portalach. Niżej historia do analizy. Godziny w czasie tajskim." />
+      <PageHeader eyebrow="Dane" title="Harmonogram" sub="Po kolei: 1. robot szuka nowych firm, 2. Claude pisze o nich opisy, 3. serwer wystawia je na portalach. Niżej historia do analizy. Godziny w czasie tajskim." />
       {!d ? <p className="error" role="alert">{MIGRATION_0011_HINT}</p> : null}
 
       {d ? (
@@ -109,8 +107,8 @@ export default async function AdminHarmonogram({ searchParams }: { searchParams:
             <DataTable
               columns={[
                 { header: "Portal", cell: (p: PortalMatrixRow) => (p.slug ? <Link href={`/admin/portale/${p.slug}`}><PortalTag slug={p.slug} name={p.name} /></Link> : <strong>{p.name}</strong>) },
-                { header: "Szukanie firm", cell: (p) => (<>{p.slug === REAL_ESTATE ? "serwer, co godzinę o :17" : p.slug ? "serwer, co 6 godzin" : "serwer"}<span className="cell-sub">ostatnio: {formatWhen(p.lastSearch, now)}</span></>) },
-                { header: "Pisanie opisów", cell: (p) => (<>{p.slug ? "Claude, co pół godziny" : "Claude"}<span className="cell-sub">ostatni zapis: {formatWhen(p.lastDescribed, now)}</span></>) },
+                { header: "1. Szukanie nowych firm", cell: (p) => (<>{p.slug ? "serwer, co 2 godziny o :13" : "serwer"}<span className="cell-sub">ostatnio: {formatWhen(p.lastSearch, now)}</span></>) },
+                { header: "2. Opisy", cell: (p) => (<>{p.slug ? "Claude, co pół godziny" : "Claude"}<span className="cell-sub">ostatni zapis: {formatWhen(p.lastDescribed, now)}</span></>) },
                 { header: "Czeka na opis", num: true, cell: (p) => formatInt(p.pending) },
                 { header: "Na stronie", num: true, cell: (p) => formatInt(p.published) },
                 { header: "Doba: nowe strony", num: true, cell: (p) => formatInt(p.newDomains24h) },
