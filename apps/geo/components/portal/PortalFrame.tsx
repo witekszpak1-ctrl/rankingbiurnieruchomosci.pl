@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/shell/AppShell";
 import { PageHeader, Pill } from "@/components/ui/ui";
 import type { User } from "@/lib/auth";
-import { PORTAL_STATUS_LABEL, portalTone, vercelProjectUrl } from "@/lib/master";
+import { PORTAL_STATUS_LABEL, portalTone } from "@/lib/master";
 import { getPortal, MIGRATION_HINT, safely } from "@/lib/master-repo";
 import { portalAdminUrl, portalTabs } from "@/lib/portal-detail";
 
@@ -16,7 +16,7 @@ export function validSlug(slug: string): boolean {
 }
 
 /**
- * Wspólna rama stron szczegółów portalu: powłoka, nagłówek z przyciskami (portal, panel portalu, Vercel) i zakładki.
+ * Wspólna rama stron szczegółów portalu: powłoka, nagłówek z przyciskami (portal, panel portalu) i zakładki.
  * Zakładki to osobne adresy (/admin/portale/<slug>/firmy itd.). Wszystko jest podglądem tylko do odczytu: decyzje
  * (zatwierdzanie, odrzucanie, publikacja) zostają w panelu samego portalu.
  */
@@ -25,8 +25,8 @@ export async function PortalFrame({ me, slug, tab, children, eyebrowExtra }: { m
   const pres = await safely(() => getPortal(slug));
   if (pres.ok && !pres.value) notFound();
   const portal = pres.ok ? pres.value : null;
-  const vercel = vercelProjectUrl(portal?.vercelProject);
-  const adminUrl = portalAdminUrl(portal?.url);
+  // Logowanie do panelu portalu wymaga HTTPS (kopie testowe bez domeny są po HTTP).
+  const adminUrl = portal?.url?.startsWith("https://") ? portalAdminUrl(portal.url) : null;
   const tabs = portalTabs(slug);
   const content = portal ? await children(portal) : null;
   return (
@@ -39,7 +39,6 @@ export async function PortalFrame({ me, slug, tab, children, eyebrowExtra }: { m
           <>
             {adminUrl ? <a className="btn sm" href={adminUrl} target="_blank" rel="noopener noreferrer">Otwórz panel portalu</a> : null}
             {portal?.url ? <a className="btn ghost sm" href={portal.url} target="_blank" rel="noopener noreferrer">Portal</a> : null}
-            {vercel ? <a className="btn ghost sm" href={vercel} target="_blank" rel="noopener noreferrer">Vercel</a> : null}
           </>
         }
       />

@@ -26,7 +26,7 @@ export function isUndefinedColumn(error: unknown): boolean {
 
 export function trafficDailySql(days: number, portal: string | null): Built {
   const params: unknown[] = [days];
-  let where = `day > (now() at time zone 'UTC')::date - $1::int`;
+  let where = `day > (now() at time zone 'Asia/Bangkok')::date - $1::int`;
   if (portal) {
     params.push(portal);
     where += ` and portal = $2`;
@@ -68,7 +68,7 @@ export function trafficByPortalSql(): Built {
                  coalesce(sum(views) filter (where not is_bot), 0)::int as human_views,
                  coalesce(sum(views) filter (where is_bot), 0)::int as bot_views
             from geo.v_traffic_daily
-           where day > (now() at time zone 'UTC')::date - 30
+           where day > (now() at time zone 'Asia/Bangkok')::date - 30
            group by portal order by portal`,
     params: [],
   };

@@ -90,9 +90,9 @@ describe("harmonogram", () => {
   it("harmonogram portalu: własne godziny opisów i zbieranie", () => {
     const rem = scheduleForPortal("remonty", NOW);
     expect(rem.map((i) => i.key)).toEqual(["sessions", "collect", "import", "offers", "measure"]);
-    expect(rem[0].when).toBe("co 4 godziny: 3:17, 7:17, 11:17, 15:17, 19:17, 23:17 (czas polski)");
-    expect(rem[1].when).toBe("co 4 godziny: 1:26, 5:26, 9:26, 13:26, 17:26, 21:26 (czas polski), gdy brakuje firm do opisu");
-    expect(scheduleForPortal("remonty", new Date("2026-07-10T12:00:00Z"))[0].when).toContain("4:17, 8:17");
+    expect(rem[0].when).toBe("co 4 godziny: 1:17, 5:17, 9:17, 13:17, 17:17, 21:17 (czas tajski)");
+    expect(rem[1].when).toBe("codziennie 0:13, 6:13, 12:13, 18:13 (czas tajski)");
+    expect(scheduleForPortal("remonty", new Date("2026-07-10T12:00:00Z"))[1].when).toBe("codziennie 5:13, 11:13, 17:13, 23:13 (czas tajski)");
     expect(scheduleForPortal("nieruchomosci", NOW).map((i) => i.key)).toEqual(["pipeline", "sessions", "import", "offers", "measure"]);
     const rows = buildScheduleRows(input({ scope: "remonty" }));
     expect(rows.find((r) => r.key === "sessions")!.next?.toISOString()).toBe("2026-11-28T14:17:00.000Z");
@@ -103,18 +103,18 @@ describe("harmonogram", () => {
     expect(nextRun({ kind: "manual" }, NOW)).toBeNull();
   });
   it("formatuje termin po ludzku", () => {
-    expect(formatWhen(new Date("2026-11-28T12:17:00Z"), NOW)).toBe("dziś 13:17");
-    expect(formatWhen(new Date("2026-11-29T05:41:00Z"), NOW)).toBe("jutro 06:41");
-    expect(formatWhen(new Date("2026-11-27T20:40:00Z"), NOW)).toBe("wczoraj 21:40");
+    expect(formatWhen(new Date("2026-11-28T12:17:00Z"), NOW)).toBe("dziś 19:17");
+    expect(formatWhen(new Date("2026-11-29T05:41:00Z"), NOW)).toBe("jutro 12:41");
+    expect(formatWhen(new Date("2026-11-27T10:40:00Z"), NOW)).toBe("wczoraj 17:40");
     expect(formatWhen(null, NOW)).toBe("brak");
   });
   it("wiersze harmonogramu z ostatnim i następnym", () => {
     const rows = buildScheduleRows(input());
     const sessions = rows.find((r) => r.key === "sessions")!;
     expect(sessions.next?.toISOString()).toBe("2026-11-28T12:17:00.000Z"); // weterynarze, najbliższy portal
-    expect(sessions.nextText).toBe("dziś 13:17 (weterynarze)");
+    expect(sessions.nextText).toBe("dziś 19:17 (weterynarze)");
     expect(sessions.last).toEqual(ago(5));
-    expect(rows.find((r) => r.key === "collect")!.nextText).toBe("dziś 13:26");
+    expect(rows.find((r) => r.key === "collect")!.nextText).toBe("jutro 00:13");
     expect(rows.find((r) => r.key === "measure")!.last).toEqual(ago(48));
   });
 });
@@ -124,7 +124,7 @@ describe("zdania stanu i alerty", () => {
     expect(runSentence(run({ stage: "search", counts: { new_domains: 44, queries: 3 } }), NOW)).toBe("Szukanie firm w Google: znaleziono 44 nowe strony, wykonano 3 wyszukiwania");
     expect(runSentence(run({ stage: "verify", status: "failed", error: "KRS 503" }), NOW)).toBe("Weryfikacja w rejestrach (KRS, VAT): zakończone błędem (KRS 503)");
     expect(runSentence(run({ stage: "bundle" }), NOW)).toBe("Przygotowanie danych do opisu: zakończone");
-    expect(runSentence(run({ stage: "probe", status: "running", startedAt: ago(1) }), NOW)).toContain("trwa od dziś 12:00");
+    expect(runSentence(run({ stage: "probe", status: "running", startedAt: ago(1) }), NOW)).toContain("trwa od dziś 18:00");
   });
   it("zdrowy stan: brak alertów", () => {
     expect(buildAutomatAlerts(input())).toEqual([]);

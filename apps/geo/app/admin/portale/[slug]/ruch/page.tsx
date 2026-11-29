@@ -2,10 +2,10 @@ import Link from "next/link";
 
 import { PortalFrame } from "@/components/portal/PortalFrame";
 import { ReadOnlyNote } from "@/components/portal/parts";
-import { LineChart } from "@/components/ui/LineChart";
-import { BarList, Card, EmptyState, Pill, StatTile } from "@/components/ui/ui";
+import { DailyVisits } from "@/components/ui/DailyVisits";
+import { BarList, Card, Pill, StatTile } from "@/components/ui/ui";
 import { requireAdmin } from "@/lib/auth";
-import { formatInt, shortDate } from "@/lib/chart";
+import { formatInt } from "@/lib/chart";
 import { summarizeTraffic, topBots, trafficSeries } from "@/lib/master";
 import { loadReferrers, loadTraffic, MIGRATION_HINT, safely } from "@/lib/master-repo";
 
@@ -24,7 +24,6 @@ export default async function PortalTraffic({ params }: { params: Promise<{ slug
         const { traffic, referrers } = res.value;
         const sum = summarizeTraffic(traffic, now);
         const series = trafficSeries(traffic, now, 30);
-        const humanTotal = series.reduce((s, p) => s + p.human, 0);
         const bots = topBots(traffic, now, 7, 8);
         const maxBot = Math.max(...bots.map((b) => b.views), 1);
         const maxRef = Math.max(...referrers.map((r) => r.views), 1);
@@ -32,18 +31,12 @@ export default async function PortalTraffic({ params }: { params: Promise<{ slug
           <>
             <ReadOnlyNote>Ruch liczy nasz serwer przy każdym wejściu na ten portal, bez adresów IP i danych osobowych. Pełny widok ze stronami i botami: <Link href={`/admin/ruch?portal=${slug}`}>Ruch i boty</Link>.</ReadOnlyNote>
             <div className="g4">
-              <StatTile icon="eye" tone="good" label="Wejścia ludzi (30 dni)" value={formatInt(sum.humanViews30)} />
+              <StatTile icon="eye" tone="good" label="Odsłony ludzi (30 dni)" value={formatInt(sum.humanViews30)} />
               <StatTile icon="bolt" label="Wejścia botów (30 dni)" value={formatInt(sum.botViews30)} />
               <StatTile icon="users" tone="accent" label="Unikalni odwiedzający" value={formatInt(sum.humanVisitors30)} note="suma dziennych unikalnych, ludzie" />
               <StatTile icon="sparkle" tone="warn" label="Boty AI (7 dni)" value={formatInt(sum.aiBots7.total)} />
             </div>
-            <Card className="mt-16" title="Wejścia ludzi na dzień" sub={`Ostatnie 30 dni, razem ${formatInt(humanTotal)}`}>
-              {humanTotal > 0 ? (
-                <LineChart ariaLabel="Wejścia ludzi na dzień w ostatnich 30 dniach" format="int" yLabel="Wejścia ludzi" points={series.map((p) => ({ date: p.day, value: p.human, title: `${shortDate(p.day)}: ${p.human}` }))} />
-              ) : (
-                <EmptyState icon="eye" title="Brak wejść ludzi w ostatnich 30 dniach" />
-              )}
-            </Card>
+            <DailyVisits series={series} />
             <div className="g2 mt-16">
               <Card title="Najczęstsze boty (7 dni)" sub="Boty AI oznaczone">
                 <BarList ranked empty="Brak wejść botów." items={bots.map((b) => ({ key: b.bot, label: b.bot, valueText: formatInt(b.views), ratio: b.views / maxBot, badge: b.ai ? <Pill tone="brand">AI: {b.ai}</Pill> : undefined, highlight: Boolean(b.ai) }))} />

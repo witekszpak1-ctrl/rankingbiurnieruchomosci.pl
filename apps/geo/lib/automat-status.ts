@@ -8,7 +8,7 @@ import { plural, resultSentence, stageLabel } from "./stages";
 
 /** Opisy nie powstają dłużej niż tyle godzin przy niepustej kolejce: sesje są 3 razy dziennie (przerwa do 11 godz.). */
 export const DESCRIBE_MAX_HOURS = 14;
-/** Robot (godzinowy workflow) nie działał dłużej niż tyle godzin. */
+/** Robot (godzinowe zadanie na serwerze) nie działał dłużej niż tyle godzin. */
 export const ROBOT_MAX_HOURS = 6;
 /** Przebieg w toku dłuższy niż tyle godzin uznajemy za podejrzany. */
 export const RUNNING_SUSPECT_HOURS = 3;
@@ -128,9 +128,9 @@ export function buildTimeline(i: AutomatInput, max = 20): TimelineItem[] {
   return items.sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, max);
 }
 
-export type ScheduleRow = { key: string; label: string; what: string; when: string; last: Date | null; lastStatus: string | null; next: Date | null; nextText: string; lastText: string };
+export type ScheduleRow = { key: string; label: string; what: string; when: string; limit: string; last: Date | null; lastStatus: string | null; next: Date | null; nextText: string; lastText: string };
 
-/** Harmonogram z ostatnim i następnym uruchomieniem (następne liczone w strefie Europe/Warsaw). */
+/** Harmonogram z ostatnim i następnym uruchomieniem (godziny w czasie tajskim). */
 export function buildScheduleRows(i: AutomatInput, items?: ScheduleItem[]): ScheduleRow[] {
   const now = i.now ?? new Date();
   items ??= i.scope ? scheduleForPortal(i.scope, now) : SCHEDULE;
@@ -152,7 +152,7 @@ export function buildScheduleRows(i: AutomatInput, items?: ScheduleItem[]): Sche
       }
     }
     return {
-      key: it.key, label: it.label, what: it.what, when: it.when, last, lastStatus, next,
+      key: it.key, label: it.label, what: it.what, when: it.when, limit: it.limit ?? "", last, lastStatus, next,
       nextText: next ? `${formatWhen(next, now)}${portalNote ? ` (${portalNote})` : ""}` : "tylko ręcznie",
       lastText: last ? `${formatWhen(last, now)} (${formatAge(ageHours(last, now))})` : "brak",
     };

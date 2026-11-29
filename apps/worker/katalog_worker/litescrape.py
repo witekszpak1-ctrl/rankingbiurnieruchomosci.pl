@@ -338,8 +338,15 @@ def robots_token(user_agent: str) -> str:
     return token or "KatalogBot"
 
 
+def worth_paying(result: FetchResult) -> bool:
+    """Czy płatna próba ma sens po nieudanym darmowym pobraniu: blokada albo awaria, nie brak strony i nie robots.txt."""
+    error = result.error or ""
+    return result.robots_allowed and (error.startswith("network:") or error in ("http_403", "http_429") or error.startswith("http_5"))
+
+
 class LiteScrapeFetcher:
-    """Pobiera strony biur przez LiteScrape, a gdy się nie uda, własnym fetcherem (zapas, ten sam serwer co dotąd).
+    """Pobiera strony biur własnym fetcherem (za darmo), a przez LiteScrape tylko, gdy darmowe pobranie zawiodło
+    z powodu blokady albo awarii (zob. worth_paying).
 
     Zasady zostają: LiteScrape sprawdza robots.txt dla naszego robota (robots_txt) i przedstawia się naszym
     User-Agentem, a odstęp między zapytaniami do jednego hosta pilnuje ten sam licznik co we własnym fetcherze.
@@ -356,16 +363,15 @@ class LiteScrapeFetcher:
         return LiteScrapeFetcher(self._client, self._fallback.clone(), self._ua, self._max_bytes)
 
     def fetch(self, url: str) -> FetchResult:
-        if self._client.available:
-            self._fallback._wait(urlsplit(url).netloc)
-            try:
-                data = self._client.fetch(url, user_agent=self._ua, robots_token=self._robots)
-            except LiteScrapeError:
-                data = None
-            result = result_from_fetch(url, data, self._max_bytes) if data else None
-            if result:
-                return result
-        return self._fallback.fetch(url)
+        own = self._fallback.fetch(url)
+        if own.ok or not self._client.available or not worth_paying(own):
+            return own
+        self._fallback._wait(urlsplit(url).netloc)
+        try:
+            data = self._client.fetch(url, user_agent=self._ua, robots_token=self._robots)
+        except LiteScrapeError:
+            return own
+        return (result_from_fetch(url, data, self._max_bytes) if data else None) or own
 
     def allowed(self, url: str) -> bool:
         return self._fallback.allowed(url)

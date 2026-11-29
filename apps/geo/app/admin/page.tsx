@@ -1,3 +1,4 @@
+import { LiteScrapeCard } from "@/components/automat/LiteScrapeCard";
 import Link from "next/link";
 
 import { AutomatCard } from "@/components/automat/AutomatCard";
@@ -51,6 +52,8 @@ export default async function AdminMaster() {
       <PageHeader eyebrow="Master Dashboard" title="Przegląd całości" sub="Portale, wspólny rejestr firm, robot danych, pomiary AI i biznes GeoTrace w jednym miejscu. Liczby pochodzą z naszej bazy (katalog firm, zapisane pomiary AI, przebiegi robota, odwiedziny portalu, liczniki kosztów); strona nie wysyła płatnych zapytań. Najedź na znak ? przy kaflu, żeby zobaczyć, co liczy." />
 
       {!m ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
+
+      <LiteScrapeCard compact />
 
       {m ? (
         <Card title="Wymaga uwagi" sub="Wyliczane z danych przy każdym wejściu">

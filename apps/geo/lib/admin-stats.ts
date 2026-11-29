@@ -170,12 +170,12 @@ export function toCsv(header: string[], rows: (string | number | Date | null | u
   return `﻿${lines.join("\r\n")}\r\n`;
 }
 
-/** Data i godzina w czasie polskim. */
+/** Data i godzina w czasie tajskim. */
 export function formatDateTime(d: Date | string | null | undefined): string {
   if (!d) return "-";
   const date = d instanceof Date ? d : new Date(d);
   if (Number.isNaN(date.getTime())) return "-";
-  return new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Warsaw" }).format(date);
+  return new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(date);
 }
 
 // ===== Szeregi czasowe do wykresów =====
@@ -197,5 +197,5 @@ export function formatDate(d: Date | string | null | undefined): string {
   if (!d) return "-";
   const date = d instanceof Date ? d : new Date(d);
   if (Number.isNaN(date.getTime())) return "-";
-  return new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeZone: "Europe/Warsaw" }).format(date);
+  return new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeZone: "Asia/Bangkok" }).format(date);
 }

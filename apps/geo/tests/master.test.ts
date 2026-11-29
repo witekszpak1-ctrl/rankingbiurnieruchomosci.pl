@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   aiBotGroup, ageHours, buildAlerts, dailySeries, formatAge, formatCounts, formatDuration, formatUsd, groupUsage, litescrapeCostUsd, parsePortalForm, parseRunFilters,
-  splitUsage, summarizeTraffic, topBots, trafficSeries, vercelProjectUrl, type AlertInput,
+  splitUsage, summarizeTraffic, topBots, trafficSeries, type AlertInput,
 } from "@/lib/master";
 
 const NOW = new Date("2026-11-28T12:00:00Z");
@@ -169,7 +169,7 @@ describe("boty i ruch", () => {
   it("szereg dzienny uzupełnia zerami", () => {
     const s = trafficSeries(rows, NOW, 30);
     expect(s).toHaveLength(30);
-    expect(s[29]).toEqual({ day: "2026-11-28", human: 100, bot: 0 });
+    expect(s[29]).toEqual({ day: "2026-11-28", human: 100, bot: 0, visitors: 40 });
     expect(s[0].day).toBe("2026-10-30");
     const d = dailySeries([{ day: "2026-11-28", value: 2 }, { day: "2026-11-28", value: 3 }], NOW, 3);
     expect(d).toEqual([{ day: "2026-11-26", value: 0 }, { day: "2026-11-27", value: 0 }, { day: "2026-11-28", value: 5 }]);
@@ -186,9 +186,5 @@ describe("formularze i filtry", () => {
   it("filtry przebiegów odrzucają nieznane wartości", () => {
     expect(parseRunFilters({ etap: "search", status: "failed", branza: "rachunkowe" })).toEqual({ stage: "search", status: "failed", vertical: "rachunkowe" });
     expect(parseRunFilters({ etap: "x'; drop", status: "zly", branza: ["a"] })).toEqual({ stage: "", status: "", vertical: "" });
-  });
-  it("adres projektu Vercel", () => {
-    expect(vercelProjectUrl("portal-oze")).toBe("https://vercel.com/witek1/portal-oze");
-    expect(vercelProjectUrl(null)).toBeNull();
   });
 });

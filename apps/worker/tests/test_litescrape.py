@@ -158,8 +158,9 @@ def test_auto_provider_falls_back_to_serper_after_litescrape_error():
 
 
 class OwnFetcher:
-    def __init__(self):
+    def __init__(self, errors=None):
         self.urls = []
+        self.errors = errors or {}
 
     def _wait(self, host):
         pass
@@ -169,10 +170,13 @@ class OwnFetcher:
 
     def fetch(self, url):
         self.urls.append(url)
+        error = next((e for part, e in self.errors.items() if part in url), None)
+        if error:
+            return FetchResult(url, url, None, "", "", 0, True, error=error)
         return FetchResult(url, url, 200, "text/html", "<html>own</html>", 16, True)
 
 
-def test_fetcher_uses_litescrape_html_and_falls_back_to_own_server():
+def test_fetcher_pays_only_when_own_fetch_is_blocked():
     def handler(request):
         import json
 
@@ -182,14 +186,17 @@ def test_fetcher_uses_litescrape_html_and_falls_back_to_own_server():
         assert params["user_agent"].startswith("KatalogBot/") and params["assert_status_code"] == 200
         if "broken" in params["url"]:
             return httpx.Response(503, json={"error_code": "service_unavailable"})
-        return httpx.Response(200, json={"url": "https://www.przyklad.pl/", "html": "<html><body>" + "x" * 60 + "</body></html>"})
+        return httpx.Response(200, json={"url": "https://www.blokada.pl/", "html": "<html><body>" + "x" * 60 + "</body></html>"})
 
-    own = OwnFetcher()
-    fetcher = LiteScrapeFetcher(client_for(handler), own, "KatalogBot/0.1 (+https://rankingbiurnieruchomosci.pl/bot)")
-    ok = fetcher.fetch("https://przyklad.pl/")
-    assert ok.ok and ok.via == "litescrape" and ok.final_url == "https://www.przyklad.pl/" and own.urls == []
-    backup = fetcher.fetch("https://broken.pl/")
-    assert backup.via == "httpx" and own.urls == ["https://broken.pl/"]
+    own = OwnFetcher({"blokada": "http_403", "broken": "network:ConnectError", "brak": "http_404"})
+    client = client_for(handler)
+    fetcher = LiteScrapeFetcher(client, own, "KatalogBot/0.1 (+https://rankingbiurnieruchomosci.pl/bot)")
+    free = fetcher.fetch("https://przyklad.pl/")
+    assert free.ok and free.via == "httpx" and client.total == 0
+    assert fetcher.fetch("https://brak.pl/").error == "http_404" and client.total == 0
+    paid = fetcher.fetch("https://blokada.pl/")
+    assert paid.ok and paid.via == "litescrape" and paid.final_url == "https://www.blokada.pl/"
+    assert fetcher.fetch("https://broken.pl/").error == "network:ConnectError"
     assert robots_token("") == "KatalogBot"
 
 

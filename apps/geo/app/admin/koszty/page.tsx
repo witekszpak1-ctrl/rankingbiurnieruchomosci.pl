@@ -1,3 +1,4 @@
+import { LiteScrapeCard } from "@/components/automat/LiteScrapeCard";
 import { AppShell } from "@/components/shell/AppShell";
 import { BarList, Card, DataTable, EmptyState, PageHeader, StatTile } from "@/components/ui/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -22,8 +23,10 @@ export default async function AdminCosts() {
 
   return (
     <AppShell user={me} current="/admin/koszty">
-      <PageHeader eyebrow="Dane" title="Koszty API" sub="Ile płatnych zapytań wysłał robot do zewnętrznych usług (LiteScrape, wyszukiwarki) i ile to mniej więcej kosztuje. Dane z liczników zapisywanych przez robota (ustawienie api_usage); koszt to szacunek, saldo sprawdzamy u dostawcy. Tylko odczyt: nic tu nie wysyła zapytań." />
+      <PageHeader eyebrow="Dane" title="Koszty API" sub="Ile płatnych zapytań wysłał robot do zewnętrznych usług (LiteScrape, wyszukiwarki) i ile to mniej więcej kosztuje. Dane z liczników zapisywanych przez robota (ustawienie api_usage); koszt to szacunek, saldo robot sprawdza co godzinę u dostawcy. Tylko odczyt: nic tu nie wysyła płatnych zapytań." />
       {!usage ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
+
+      <LiteScrapeCard />
 
       {usage ? (
         <>
@@ -74,13 +77,6 @@ export default async function AdminCosts() {
             />
           </Card>
 
-          <Card className="mt-16" title="Neon i Vercel">
-            <p className="small">Koszty bazy danych i hostingu nie trafiają do naszych liczników. Sprawdzaj je w panelach dostawców.</p>
-            <p className="small">
-              <a href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">Neon (konsola)</a>{" | "}
-              <a href="https://vercel.com/witek1/~/usage" target="_blank" rel="noopener noreferrer">Vercel (zużycie)</a>
-            </p>
-          </Card>
           {!months.length ? <EmptyState icon="info" title="Licznik api_usage jest pusty">Robot zapisze zużycie po pierwszym płatnym zapytaniu.</EmptyState> : null}
         </>
       ) : null}

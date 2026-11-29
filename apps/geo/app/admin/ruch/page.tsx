@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/shell/AppShell";
+import { DailyVisits } from "@/components/ui/DailyVisits";
 import { LineChart } from "@/components/ui/LineChart";
 import { BarList, Card, DataTable, EmptyState, PageHeader, Pill, Segmented, StatTile } from "@/components/ui/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -32,7 +33,6 @@ export default async function AdminTraffic({ searchParams }: { searchParams: Pro
   const bots = d ? topBots(d.traffic, now, 7, 10) : [];
   const maxBot = Math.max(...bots.map((b) => b.views), 1);
   const maxRef = Math.max(...(d?.referrers.map((r) => r.views) ?? [1]), 1);
-  const humanTotal = series.reduce((s, p) => s + p.human, 0);
   const botTotal = series.reduce((s, p) => s + p.bot, 0);
 
   return (
@@ -44,28 +44,21 @@ export default async function AdminTraffic({ searchParams }: { searchParams: Pro
       {d && sum ? (
         <>
           <div className="g4">
-            <StatTile icon="eye" tone="good" label="Wejścia ludzi (30 dni)" value={formatInt(sum.humanViews30)} note="pełne wejścia i przejścia w serwisie" hint="Wejścia osób (nie botów) w ostatnich 30 dniach: pełne otwarcia strony i przejścia między stronami serwisu." />
+            <StatTile icon="eye" tone="good" label="Odsłony ludzi (30 dni)" value={formatInt(sum.humanViews30)} note="pełne wejścia i przejścia w serwisie" hint="Wejścia osób (nie botów) w ostatnich 30 dniach: pełne otwarcia strony i przejścia między stronami serwisu." />
             <StatTile icon="bolt" label="Wejścia botów (30 dni)" value={formatInt(sum.botViews30)} note="wyszukiwarki, boty AI, podglądy linków" hint="Automaty rozpoznane po nazwie przeglądarki: Googlebot, Bingbot, boty AI (OpenAI, Claude, Perplexity) i podglądy linków. To nie są klienci." />
             <StatTile icon="users" tone="accent" label="Unikalni odwiedzający" value={formatInt(sum.humanVisitors30)} note="suma dziennych unikalnych, ludzie" hint="Osoby liczone osobno każdego dnia (skrót zmienia się co dobę), więc ta sama osoba w dwa dni liczy się dwa razy." />
             <StatTile icon="sparkle" tone="warn" label="Boty AI (7 dni)" value={formatInt(sum.aiBots7.total)} note={`OpenAI: ${sum.aiBots7.groups.OpenAI}, Claude: ${sum.aiBots7.groups.Claude}, Perplexity: ${sum.aiBots7.groups.Perplexity}`} hint="Odwiedziny botów firm AI (OAI-SearchBot, ChatGPT-User, GPTBot, Claude, Perplexity) w 7 dni. Im częściej, tym większa szansa, że AI zna nasze strony." />
           </div>
 
-          <div className="g2 mt-16">
-            <Card title="Wejścia ludzi na dzień" sub={`Ostatnie 30 dni, razem ${formatInt(humanTotal)}`}>
-              {humanTotal > 0 ? (
-                <LineChart ariaLabel="Wejścia ludzi na dzień w ostatnich 30 dniach" format="int" yLabel="Wejścia ludzi" points={series.map((p) => ({ date: p.day, value: p.human, title: `${shortDate(p.day)}: ${p.human}` }))} />
-              ) : (
-                <EmptyState icon="eye" title="Brak wejść ludzi w ostatnich 30 dniach" />
-              )}
-            </Card>
-            <Card title="Wejścia botów na dzień" sub={`Ostatnie 30 dni, razem ${formatInt(botTotal)}`}>
-              {botTotal > 0 ? (
-                <LineChart ariaLabel="Wejścia botów na dzień w ostatnich 30 dniach" format="int" yLabel="Wejścia botów" points={series.map((p) => ({ date: p.day, value: p.bot, title: `${shortDate(p.day)}: ${p.bot}` }))} />
-              ) : (
-                <EmptyState icon="bolt" title="Brak wejść botów w ostatnich 30 dniach" />
-              )}
-            </Card>
-          </div>
+          <DailyVisits series={series} />
+
+          <Card className="mt-16" title="Wejścia botów na dzień" sub={`Ostatnie 30 dni, razem ${formatInt(botTotal)}`}>
+            {botTotal > 0 ? (
+              <LineChart ariaLabel="Wejścia botów na dzień w ostatnich 30 dniach" format="int" yLabel="Wejścia botów" points={series.map((p) => ({ date: p.day, value: p.bot, title: `${shortDate(p.day)}: ${p.bot}` }))} />
+            ) : (
+              <EmptyState icon="bolt" title="Brak wejść botów w ostatnich 30 dniach" />
+            )}
+          </Card>
 
           <div className="g2 mt-16">
             <Card title="Najczęstsze boty (7 dni)" sub="Boty AI oznaczone">

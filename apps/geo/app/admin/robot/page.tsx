@@ -1,3 +1,5 @@
+import { CatalogTable } from "@/components/automat/CatalogTable";
+import { LiteScrapeCard } from "@/components/automat/LiteScrapeCard";
 import Link from "next/link";
 
 import { AutomatCard } from "@/components/automat/AutomatCard";
@@ -32,10 +34,12 @@ export default async function AdminRobot({ searchParams }: { searchParams: SP })
 
   return (
     <AppShell user={me} current="/admin/robot">
-      <PageHeader eyebrow="Dane" title="Robot i kolejki" sub="Robot to program w GitHub Actions, który codziennie szuka stron firm, sprawdza je i uzupełnia katalog. Tu widać jego przebiegi, błędy, liczbę wyszukiwań na dzień i kolejki domen do sprawdzenia. Dane z tabeli przebiegów w bazie; tylko odczyt." />
+      <PageHeader eyebrow="Dane" title="Robot i kolejki" sub="Robot działa na naszym serwerze: szuka stron firm, sprawdza je i uzupełnia katalogi. Tu widać, co i kiedy się uruchamia, wyniki na katalogi, przebiegi, błędy i kolejki. Godziny w czasie tajskim." />
       {!d ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
+      <LiteScrapeCard compact />
       <AutomatCard scope={null} />
+      <CatalogTable />
 
       {d ? (
         <>

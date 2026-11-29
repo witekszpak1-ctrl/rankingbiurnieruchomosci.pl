@@ -71,13 +71,14 @@ export async function AutomatCard({ scope }: { scope: string | null }) {
       <DataTable
         columns={[
           { header: "Krok i termin", cell: (s: (typeof schedule)[number]) => <span title={s.what}>{s.label}<br /><span className="muted small">{s.when}</span></span> },
+          { header: "Ile na przebieg", cell: (s) => <span className="small">{s.limit}</span> },
           { header: "Ostatnio", cell: (s) => <span className="small">{s.lastText}</span> },
           { header: "Następne", cell: (s) => <strong>{s.nextText}</strong> },
         ]}
         rows={schedule}
         rowKey={(s) => s.key}
       />
-      <p className="note">Godziny w czasie polskim. Zbieranie nowych firm uruchamia się tylko wtedy, gdy portalowi brakuje firm do opisu, więc czasem termin mija bez przebiegu.</p>
+      <p className="note">Godziny w czasie tajskim. Zadania robota działają na naszym serwerze, opisy pisze Claude.</p>
 
       <h3 className="sec">Ostatni przebieg każdego kroku</h3>
       <DataTable

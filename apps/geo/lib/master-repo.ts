@@ -191,6 +191,43 @@ export async function loadQueues(): Promise<QueueRow[]> {
   return rows;
 }
 
+// ===== Saldo LiteScrape i katalogi (db/geo/0010) =====
+
+export async function loadLiteScrapeBalance(): Promise<{ samples: { remaining: number; status: string | null; checkedAt: Date }[]; calls7d: number }> {
+  const [rows, calls] = await Promise.all([
+    query<{ remaining: string; status: string | null; checked_at: Date }>(
+      `select remaining::text as remaining, status, checked_at from geo.provider_balance
+        where service = 'litescrape' and checked_at > now() - interval '48 hours' order by checked_at desc limit 200`,
+    ),
+    query<{ n: number }>(`select coalesce(sum((counts->>'litescrape_calls')::int), 0)::int as n from geo.v_pipeline_runs where started_at > now() - interval '7 days' and counts ? 'litescrape_calls'`),
+  ]);
+  return { samples: rows.map((r) => ({ remaining: Number(r.remaining), status: r.status, checkedAt: r.checked_at })), calls7d: calls[0]?.n ?? 0 };
+}
+
+export type CatalogRow = { slug: string; name: string; domains: number; newDomains7d: number; described24h: number; describePending: number; published: number; calls24h: number; calls7d: number };
+
+export async function loadCatalogSummary(): Promise<CatalogRow[]> {
+  return query<CatalogRow>(
+    `with calls as (
+       select coalesce(vertical, 'nieruchomosci') as slug,
+              coalesce(sum((counts->>'litescrape_calls')::int) filter (where started_at > now() - interval '24 hours'), 0)::int as c24,
+              coalesce(sum((counts->>'litescrape_calls')::int), 0)::int as c7
+         from geo.v_pipeline_runs where started_at > now() - interval '7 days' and counts ? 'litescrape_calls' group by 1
+     ), fresh as (
+       select slug, sum(new_domains)::int as n from geo.v_domains_daily where day > (now() at time zone 'UTC')::date - 7 group by slug
+     )
+     select s.slug, coalesce(p.name, s.vertical_name) as name, s.domains_total::int as domains, coalesce(f.n, 0) as "newDomains7d",
+            coalesce(q.described_24h, 0)::int as "described24h", coalesce(q.describe_pending, 0)::int as "describePending",
+            s.listings_published::int as published, coalesce(c.c24, 0) as "calls24h", coalesce(c.c7, 0) as "calls7d"
+       from geo.v_portal_stats s
+       left join geo.portals p on p.slug = s.slug
+       left join geo.v_automat_queue q on q.vertical = s.slug
+       left join calls c on c.slug = s.slug
+       left join fresh f on f.slug = s.slug
+      order by coalesce(p.sort_order, 999), s.slug`,
+  );
+}
+
 // ===== Koszty =====
 
 export async function loadApiUsage(): Promise<{ rows: UsageRow[]; limits: { service: string; limit: number | null }[] }> {
@@ -227,7 +264,7 @@ export async function loadTraffic(days = 30, portal: string | null = null): Prom
   const rows = await trafficRows<{ day: string; is_bot: boolean; bot: string | null; views: number; visitors: number }>(
     trafficDailySql(days, portal),
     {
-      sql: `select day::text as day, is_bot, bot, views, visitors from geo.v_traffic_daily where day > (now() at time zone 'UTC')::date - $1::int order by day`,
+      sql: `select day::text as day, is_bot, bot, views, visitors from geo.v_traffic_daily where day > (now() at time zone 'Asia/Bangkok')::date - $1::int order by day`,
       params: [days],
     },
     portal,
@@ -254,7 +291,7 @@ export async function loadTrafficByPortal(): Promise<{ portal: string; humanView
     if (!isUndefinedColumn(error)) throw error;
     const rows = await query<{ human_views: number; bot_views: number }>(
       `select coalesce(sum(views) filter (where not is_bot), 0)::int as human_views, coalesce(sum(views) filter (where is_bot), 0)::int as bot_views
-         from geo.v_traffic_daily where day > (now() at time zone 'UTC')::date - 30`,
+         from geo.v_traffic_daily where day > (now() at time zone 'Asia/Bangkok')::date - 30`,
     );
     return [{ portal: LEGACY_TRAFFIC_PORTAL, humanViews: rows[0]?.human_views ?? 0, botViews: rows[0]?.bot_views ?? 0 }];
   }

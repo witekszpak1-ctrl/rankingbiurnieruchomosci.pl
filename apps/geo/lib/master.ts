@@ -222,10 +222,6 @@ export function portalTone(status: string): Tone | "brand" {
   return "neutral";
 }
 
-/** Adres projektu Vercel (zespół witek1). */
-export function vercelProjectUrl(project: string | null | undefined): string | null {
-  return project ? `https://vercel.com/witek1/${encodeURIComponent(project)}` : null;
-}
 
 const DOMAIN_RE = /^(?=.{4,253}$)([a-z0-9-]+\.)+[a-z]{2,}$/;
 
@@ -248,6 +244,11 @@ export function dayKey(now: Date, offset = 0): string {
   return new Date(now.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
 }
 
+/** Dzień "RRRR-MM-DD" w czasie tajskim (widok ruchu liczy dni w tej strefie, db/geo/0010). */
+export function trafficDayKey(now: Date, offset = 0): string {
+  return new Date(now.getTime() + offset * 86_400_000).toLocaleDateString("sv-SE", { timeZone: "Asia/Bangkok" });
+}
+
 export type TrafficSummary = {
   humanViews30: number;
   botViews30: number;
@@ -258,8 +259,8 @@ export type TrafficSummary = {
 
 /** Ludzie i boty z 30 dni oraz boty AI z 7 dni (dzisiejszy dzień i 6 poprzednich). */
 export function summarizeTraffic(rows: TrafficPoint[], now: Date = new Date()): TrafficSummary {
-  const from30 = dayKey(now, -29);
-  const from7 = dayKey(now, -6);
+  const from30 = trafficDayKey(now, -29);
+  const from7 = trafficDayKey(now, -6);
   const out: TrafficSummary = { humanViews30: 0, botViews30: 0, humanVisitors30: 0, aiBots7: { total: 0, groups: { OpenAI: 0, Claude: 0, Perplexity: 0 } } };
   for (const r of rows) {
     if (r.day >= from30) {
@@ -282,7 +283,7 @@ export function summarizeTraffic(rows: TrafficPoint[], now: Date = new Date()): 
 
 /** Najczęstsze boty z ostatnich `days` dni (od najliczniejszego); wpisy bez nazwy łączymy jako "(bez nazwy)". */
 export function topBots(rows: TrafficPoint[], now: Date, days: number, limit = 10): { bot: string; views: number; ai: AiBotGroup | null }[] {
-  const from = dayKey(now, -(days - 1));
+  const from = trafficDayKey(now, -(days - 1));
   const by = new Map<string, number>();
   for (const r of rows) {
     if (!r.isBot || r.day < from) continue;
@@ -296,17 +297,20 @@ export function topBots(rows: TrafficPoint[], now: Date, days: number, limit = 1
 }
 
 /** Szereg dzienny ludzie/boty dla `days` dni kończących się na dziś (brakujące dni = 0). */
-export function trafficSeries(rows: TrafficPoint[], now: Date, days: number): { day: string; human: number; bot: number }[] {
-  const out = new Map<string, { day: string; human: number; bot: number }>();
+export function trafficSeries(rows: TrafficPoint[], now: Date, days: number): { day: string; human: number; bot: number; visitors: number }[] {
+  const out = new Map<string, { day: string; human: number; bot: number; visitors: number }>();
   for (let i = days - 1; i >= 0; i--) {
-    const day = dayKey(now, -i);
-    out.set(day, { day, human: 0, bot: 0 });
+    const day = trafficDayKey(now, -i);
+    out.set(day, { day, human: 0, bot: 0, visitors: 0 });
   }
   for (const r of rows) {
     const p = out.get(r.day);
     if (!p) continue;
     if (r.isBot) p.bot += r.views;
-    else p.human += r.views;
+    else {
+      p.human += r.views;
+      p.visitors += r.visitors;
+    }
   }
   return [...out.values()];
 }

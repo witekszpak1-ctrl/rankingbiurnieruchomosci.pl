@@ -1062,6 +1062,7 @@ _FOREIGN_LOGO_WORDS = frozenset("""
     booksy znanylekarz oferteo fixly oferia
     castorama leroy merlin bricoman ikea
     solaredge fronius huawei growatt enphase jinko longi viessmann vaillant buderus junkers bosch mitsubishi
+    foxess mdv gree haier sofar solax deye goodwe daikin rotenso
     panasonic samsung fujitsu toshiba hitachi stiebel nibe
     ue eu unia unijne europejska europejskie fundusz fundusze feng fepz fers pfr pfrn parp ncbr bgk arimr zus krus
     certyfikat certificate certyfikaty nagroda nagrody award awards laur laurel rzetelna rzetelnafirma
@@ -1121,6 +1122,14 @@ def _is_home_link(href: str | None, page_url: str) -> bool:
     return same_host and target.path.rstrip("/") in ("", "/index.html", "/index.php", "/pl", "/home", "/start")
 
 
+_FB_FILE = re.compile(r"(?i)(^|[_-])fb([_.-]|$)")
+
+
+def is_foreign_cover(url: str, page_url: str) -> bool:
+    """Zdjęcie, które nie pokazuje tej firmy: logo producenta albo partnera, grafika do udostępniania na Facebooku."""
+    return is_foreign_logo(url, page_url) or bool(_FB_FILE.search(urlsplit(url).path.rsplit("/", 1)[-1]))
+
+
 def pick_images(html: str, page_url: str) -> dict:
     """Logo (do kółka) i zdjęcie (do banera) ze strony głównej biura.
 
@@ -1176,7 +1185,7 @@ def pick_images(html: str, page_url: str) -> dict:
         if looks_logo and not _photo_not_logo(og):
             if not is_foreign_logo(og, page_url):
                 logo = logo or og
-        else:
+        elif not is_foreign_cover(og, page_url):
             cover = og
 
     images = soup.find_all("img")
@@ -1210,7 +1219,7 @@ def pick_images(html: str, page_url: str) -> dict:
         for node in soup.select("[style*='background']"):
             if _HERO_HINT.search(" ".join(node.get("class") or []) + " " + str(node.get("id", ""))):
                 match = re.search(r"url\(['\"]?([^'\")]+)", str(node.get("style", "")))
-                if match and (url := ok(match.group(1))) and not _LOGO_HINT.search(url):
+                if match and (url := ok(match.group(1))) and not _LOGO_HINT.search(url) and not is_foreign_cover(url, page_url):
                     cover = url
                     break
     if not cover:
@@ -1230,7 +1239,7 @@ def pick_images(html: str, page_url: str) -> dict:
                     continue
                 if not in_hero and not _PHOTO_EXT.search(str(src)):
                     continue
-                if url := ok(src):
+                if (url := ok(src)) and not is_foreign_cover(url, page_url):
                     yield url
         cover = next(candidates(True), None) or next(candidates(False), None)
 

@@ -594,6 +594,21 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_balance(args) -> int:
+    from .balance import check
+    from .db import connect
+    from .litescrape import open_client
+    from .repo import Repo
+
+    with connect() as conn:
+        client, _ = open_client(Repo(conn))
+        if client is None:
+            _print({"skipped": "brak klucza LiteScrape"})
+            return 0
+        _print(check(conn, client))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="katalog", description="Worker katalogu firm")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -606,6 +621,7 @@ def build_parser() -> argparse.ArgumentParser:
         return p
 
     add("migrate", cmd_migrate, "zastosuj migracje bazy", vertical=False)
+    add("balance", cmd_balance, "saldo LiteScrape: próbka dla panelu i ostrzeżenie e-mail", vertical=False)
     p = add("queries", cmd_queries, "pokaż zapytania wyszukiwarki dla miasta")
     p.add_argument("--city", required=True)
     p.add_argument("--limit", type=int)
