@@ -121,12 +121,12 @@ def _crawler_workers() -> int:
         return 8
 
 
-def _fetch_parallel(fetcher, items: Iterable, work: Callable) -> Iterator[tuple]:
+def _fetch_parallel(fetcher, items: Iterable, work: Callable, max_workers: int = 32) -> Iterator[tuple]:
     """Wywołuje work(fetcher_wątku, item) dla każdej pozycji w kilku wątkach i zwraca (item, wynik) w kolejności
     ukończenia. work może tylko pobierać strony i je analizować: zapis do bazy robi wywołujący w głównym wątku.
     Fetcher bez metody clone (np. testowy) albo CRAWLER_WORKERS=1 oznacza pracę po kolei."""
     items = list(items)
-    workers = _crawler_workers()
+    workers = min(_crawler_workers(), max_workers)
     if workers == 1 or len(items) <= 1 or not hasattr(fetcher, "clone"):
         for item in items:
             yield item, work(fetcher, item)
@@ -1304,6 +1304,9 @@ def stage_contacts(
 # ----------------------------------------------------------------------------- opinie Google
 
 
+DETAILS_WORKERS = 4
+
+
 def stage_details(
     ctx: Context, fetcher: PoliteFetcher, limit: int = 100, max_age_days: int = 30, only_new: bool = False,
     max_pages: int = 4,
@@ -1332,7 +1335,8 @@ def stage_details(
                 pages.append(Page(url, visible_text(result.text), result.text))
         return read_details(pages, prices, ctx.vertical.traits, percent_counts=ctx.is_default)
 
-    for row, details in _fetch_parallel(fetcher, rows, work):
+    # Wiele małych stron stoi u tych samych hostingów: przy większej liczbie wątków potrafią zablokować adres serwera.
+    for row, details in _fetch_parallel(fetcher, rows, work, max_workers=DETAILS_WORKERS):
         brand_id = str(row["brand_id"])
         if details is None:
             repo.mark_details_unreachable(brand_id, ctx.vertical_id)

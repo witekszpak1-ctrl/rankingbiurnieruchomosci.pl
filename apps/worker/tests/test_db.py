@@ -206,3 +206,30 @@ def test_rename_brand_keeps_old_name_when_sibling_brand_has_it(db):
     repo.rename_brand(str(second), "Agent Nieruchomości Żywiec")
     assert db.execute("select name from brands where id = %s", (second,)).fetchone()["name"] == "Agent Nieruchomości Żywiec"
     assert db.execute("select name from brands where id = %s", (first,)).fetchone()["name"] == "Kufel Nieruchomości"
+
+
+def test_details_queue_retries_unreachable_sites_after_a_day(db):
+    from katalog_worker.repo import Repo
+
+    vertical = db.execute("insert into verticals (slug, name) values ('warsztaty', 'Warsztaty') returning id").fetchone()["id"]
+    brand = db.execute("insert into brands (name) values ('Warsztat') returning id").fetchone()["id"]
+    city = db.execute("insert into cities (name, slug) values ('Płock', 'plock') returning id").fetchone()["id"]
+    db.execute(
+        """insert into domains (host, canonical_url, brand_id, vertical_id, verification_status)
+           values ('warsztat.pl', 'https://warsztat.pl/', %s, %s, 'verified')""",
+        (brand, vertical),
+    )
+    db.execute(
+        "insert into listings (brand_id, vertical_id, city_id, status) values (%s, %s, %s, 'published')",
+        (brand, vertical, city),
+    )
+    repo = Repo(db)
+    queued = lambda: [str(r["brand_id"]) for r in repo.domains_for_details(10, vertical, only_new=True)]  # noqa: E731
+    assert queued() == [str(brand)]
+    repo.mark_details_unreachable(brand, vertical)
+    assert queued() == []
+    db.execute("update brand_details set checked_at = now() - interval '2 days'")
+    assert queued() == [str(brand)]
+    repo.save_brand_details(brand, vertical, [], None, [])
+    db.execute("update brand_details set checked_at = now() - interval '2 days'")
+    assert queued() == []

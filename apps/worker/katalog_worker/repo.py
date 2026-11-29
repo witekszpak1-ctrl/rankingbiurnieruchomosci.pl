@@ -1016,7 +1016,8 @@ class Repo:
         self, limit: int, vertical_id: str, max_age_days: int = 30, only_new: bool = False,
     ) -> list[dict]:
         """Firmy branży (wpis opublikowany albo gotowy do publikacji) do odczytu cennika i cech: najpierw nigdy
-        niesprawdzone, potem sprawdzone dawniej niż max_age_days; only_new = tylko nigdy niesprawdzone."""
+        niesprawdzone, potem sprawdzone dawniej niż max_age_days; only_new = tylko nigdy niesprawdzone.
+        Firma, której strony nie udało się ani razu pobrać, wraca po dobie (hostingi potrafią chwilowo blokować)."""
         scope, params = self.domain_scope(vertical_id)
         return self.conn.execute(
             f"""select * from (
@@ -1026,7 +1027,9 @@ class Repo:
                  where d.verification_status in ('verified', 'needs_review')
                    and exists (select 1 from listings l where l.brand_id = d.brand_id and l.vertical_id = %s
                                and {self._READY_LISTING})
-                   and (bd.brand_id is null or (not %s and bd.checked_at < now() - make_interval(days => %s)))
+                   and (bd.brand_id is null
+                        or (not bd.reachable and bd.checked_at < now() - interval '1 day')
+                        or (not %s and bd.checked_at < now() - make_interval(days => %s)))
                    and {scope}
                  order by d.brand_id, d.verification_score desc nulls last
                ) x order by checked_at nulls first limit %s""",
