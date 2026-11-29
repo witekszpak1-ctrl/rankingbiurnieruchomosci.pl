@@ -79,6 +79,13 @@ jobs:
       - name: S1 szukanie firm w miastach z kolejki (tylko LiteScrape)
         run: |
           timeout 100m katalog discover-queue --provider litescrape --cities "$CITIES" --vertical "$VERTICAL" || echo "szukanie: limit czasu albo budżet"
+      # Zadania opisów bez pliku paczki (runner z paczkami zginął przed wysyłką) wracają do kolejki. Tylko tu, po pobraniu
+      # kolejki i przed budowaniem paczek tej branży: w import.yml byłoby to wyścigiem z trwającym zbieraniem, którego
+      # paczki leżą jeszcze na jego runnerze (zadania wyglądałyby na zgubione).
+      - name: Odtworzenie zadań bez plików paczek
+        run: |
+          bash scripts/queue_sync.sh pull
+          katalog requeue-lost --vertical "$VERTICAL"
       - name: S3-S6
         run: |
           timeout 40m katalog probe --limit "$LIMIT" --vertical "$VERTICAL" || echo "probe: limit czasu"
