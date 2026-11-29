@@ -35,6 +35,10 @@ bash scripts/queue_sync.sh pull
    `{"reason": "krótki powód"}`. Import zamknie wtedy to zadanie i paczka nie wróci następnego dnia.
 3. Po zakończeniu agentów sprawdź sam każdy wynik walidatorem. Wyniki niepoprawne usuń (paczka wróci jutro).
 4. `bash scripts/queue_sync.sh push-results`
+5. Opisy pozostałych portali (rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze): wykonaj
+   "Krok 2" z `packages/verticals/DAILY_ALL.md` (nieruchomości są już zrobione, więc bez jego kroku 1), a w sekcji 4
+   uruchom dodatkowo `import.yml` dla każdej branży z nowymi wynikami, jak w "Krok 4" tego pliku. Jeśli pracujesz
+   już według `DAILY_ALL.md`, pomiń ten punkt: krok 2 zrobisz tam.
 
 ## 2. Szukanie nowych biur
 
