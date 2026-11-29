@@ -15,6 +15,31 @@ from .registry.base import RegistryEntity
 from .verticals import VerticalConfig
 
 
+# Przebiegi rozpoczęte w tym procesie i jeszcze niezamknięte. Przy zatrzymaniu procesu (limit czasu, anulowanie)
+# cli zamyka je osobnym połączeniem, żeby w panelu nie wisiały jako "trwa".
+OPEN_RUNS: set[str] = set()
+STALE_RUN_HOURS = 5
+STALE_RUN_MESSAGE = "przebieg przerwany bez zapisu końca (limit czasu zadania), zapisane wyniki zostają; czas końca nieznany"
+TIME_LIMIT_MESSAGE = "zatrzymany po limicie czasu, to co zrobiono do tej chwili jest zapisane"
+
+
+def close_open_runs(conn: psycopg.Connection, run_ids: set[str] | list[str], message: str = TIME_LIMIT_MESSAGE) -> int:
+    """Zamyka wskazane przebiegi jako zatrzymane po limicie czasu (status failed z licznikiem time_limit)."""
+    ids = [str(i) for i in run_ids]
+    if not ids:
+        return 0
+    rows = conn.execute(
+        """update pipeline_runs
+              set status = 'failed', finished_at = clock_timestamp(),
+                  counts = counts || '{"time_limit": 1}'::jsonb,
+                  errors = errors || %s
+            where id = any(%s::uuid[]) and status = 'running'
+        returning id""",
+        (Jsonb([{"message": message}]), ids),
+    ).fetchall()
+    return len(rows)
+
+
 def slugify(text: str) -> str:
     text = text.replace("ł", "l").replace("Ł", "L")
     folded = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
@@ -182,6 +207,7 @@ class Repo:
             "insert into pipeline_runs (stage, vertical_id, started_at) values (%s, %s, clock_timestamp()) returning id",
             (stage, vertical_id),
         ).fetchone()
+        OPEN_RUNS.add(str(row["id"]))
         return str(row["id"])
 
     def finish_run(self, run_id: str, status: str, counts: dict, cost_usd: float = 0.0, errors: list | None = None) -> None:
@@ -190,6 +216,23 @@ class Repo:
                where id = %s""",
             (status, Jsonb(counts), cost_usd, Jsonb(errors or []), run_id),
         )
+        OPEN_RUNS.discard(str(run_id))
+
+    def close_stale_runs(self, hours: int = STALE_RUN_HOURS) -> int:
+        """Przebiegi "trwa" starsze niż `hours` godzin oznacza jako zatrzymane. Najdłuższe zadanie GitHub ma limit 4 godzin,
+        więc taki przebieg na pewno już nie działa (proces ubity bez zapisu końca). Czas końca nieznany: wpisujemy górną
+        granicę, czyli start + limit zadania."""
+        rows = self.conn.execute(
+            """update pipeline_runs
+                  set status = 'failed',
+                      finished_at = least(clock_timestamp(), started_at + interval '4 hours'),
+                      counts = counts || '{"time_limit": 1}'::jsonb,
+                      errors = errors || %s
+                where status = 'running' and started_at < clock_timestamp() - make_interval(hours => %s)
+            returning id""",
+            (Jsonb([{"message": STALE_RUN_MESSAGE}]), hours),
+        ).fetchall()
+        return len(rows)
 
     def known_session_files(self) -> set[str]:
         """Nazwy plików raportów sesji Claude, które już są w pipeline_runs (jedno zapytanie zamiast jednego na plik)."""

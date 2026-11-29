@@ -208,3 +208,45 @@ def test_classifier_rejects_appraisers_developers_and_software_but_keeps_agencie
     assert classify_page(agency, kw).label != "irrelevant"
     official = extract_page(fixture_text("agency_official.html"), "https://przyklad-nieruchomosci.pl/")
     assert classify_page(official, kw).label == "official"
+
+
+def test_stop_signal_closes_open_runs_as_time_limit(db, db_url, monkeypatch):
+    """Limit czasu (`timeout` wysyła SIGTERM) nie zostawia przebiegu jako "trwa": zamykamy go jako zatrzymany."""
+    import os
+    import signal
+
+    from katalog_worker import repo as repo_mod
+
+    monkeypatch.setenv("DATABASE_URL", db_url)
+
+    def slow(args):
+        from katalog_worker.db import connect
+
+        with connect() as conn:
+            # Drugi przebieg otwarty w trakcie pracy (jak discover, probe, verify w pipeline.py).
+            Repo(conn).start_run("verify", None)
+            conn.commit()
+        os.kill(os.getpid(), signal.SIGTERM)
+        raise AssertionError("sygnał powinien przerwać pracę")
+
+    parser_main = cli.build_parser
+    monkeypatch.setattr(cli, "build_parser", lambda: _with_func(parser_main(), "bundle", slow))
+    assert cli.main(["bundle"]) == 124
+    db.commit()
+    rows = db.execute("select stage, status, counts, finished_at from pipeline_runs order by stage").fetchall()
+    assert [r["stage"] for r in rows] == ["bundle", "verify"]
+    assert all(r["status"] == "failed" and r["counts"]["time_limit"] == 1 and r["finished_at"] for r in rows)
+    assert repo_mod.OPEN_RUNS == set()
+    assert signal.getsignal(signal.SIGTERM) is signal.SIG_DFL
+
+
+def test_stale_running_runs_are_closed(db):
+    repo = Repo(db)
+    old = repo.start_run("search", None)
+    fresh = repo.start_run("search", None)
+    db.execute("update pipeline_runs set started_at = now() - interval '9 hours' where id = %s", (old,))
+    assert repo.close_stale_runs() == 1
+    rows = {str(r["id"]): r for r in db.execute("select id, status, counts, finished_at, started_at from pipeline_runs")}
+    assert rows[old]["status"] == "failed" and rows[old]["counts"]["time_limit"] == 1
+    assert (rows[old]["finished_at"] - rows[old]["started_at"]).total_seconds() == 4 * 3600
+    assert rows[fresh]["status"] == "running"

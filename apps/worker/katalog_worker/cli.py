@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
 import sys
 from contextlib import contextmanager
 from pathlib import Path
@@ -704,6 +705,35 @@ def _numeric(data: dict) -> dict:
     return {k: v for k, v in data.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
 
 
+class Stopped(BaseException):
+    """Proces dostał sygnał zatrzymania (limit czasu `timeout`, anulowanie zadania). BaseException, a nie Exception,
+    żeby nie połknęły go bloki `except Exception` w etapach, które tolerują pojedyncze błędy."""
+
+
+def _raise_stopped(signum, _frame) -> None:
+    raise Stopped(signal.Signals(signum).name)
+
+
+def _close_open_runs_after_stop() -> int:
+    """Zamyka osobnym połączeniem przebiegi tego procesu, które zostały otwarte (połączenie robocze może być w połowie
+    transakcji). Krótkie limity, bo po sygnale zostaje mało czasu."""
+    from .repo import OPEN_RUNS, close_open_runs
+
+    if not OPEN_RUNS:
+        return 0
+    try:
+        with connect() as conn:
+            conn.execute("set lock_timeout = '5s'")
+            conn.execute("set statement_timeout = '10s'")
+            closed = close_open_runs(conn, OPEN_RUNS)
+            conn.commit()
+            OPEN_RUNS.clear()
+            return closed
+    except Exception as exc:  # noqa: BLE001 - przy zatrzymaniu nic więcej nie zrobimy, sprzątanie dokończy close_stale_runs
+        print(f"nie udało się zamknąć przebiegów po zatrzymaniu: {exc}", file=sys.stderr)
+        return 0
+
+
 def _run_logged(args) -> int:
     """Zapisuje start polecenia od razu (widać go w panelu jako trwające), a po końcu wynik albo błąd."""
     from .repo import Repo
@@ -715,6 +745,12 @@ def _run_logged(args) -> int:
         log_conn.commit()
     except Exception:  # noqa: BLE001 - brak bazy nie może zatrzymać właściwej pracy
         return args.func(args)
+    try:
+        # Sprzątanie po przebiegach ubitych bez zapisu końca (np. utrata maszyny), żeby panel nie pokazywał ich jako "trwa".
+        repo.close_stale_runs()
+        log_conn.commit()
+    except Exception:  # noqa: BLE001 - sprzątanie nie może zatrzymać właściwej pracy
+        log_conn.rollback()
     _LAST.clear()
     try:
         code = args.func(args)
@@ -731,9 +767,20 @@ def _run_logged(args) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.cmd in LOGGED and not getattr(args, "dry_run", False):
-        return _run_logged(args)
-    return args.func(args)
+    previous = {sig: signal.signal(sig, _raise_stopped) for sig in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        if args.cmd in LOGGED and not getattr(args, "dry_run", False):
+            return _run_logged(args)
+        return args.func(args)
+    except Stopped as stop:
+        for sig, handler in previous.items():
+            signal.signal(sig, signal.SIG_IGN)
+        closed = _close_open_runs_after_stop()
+        print(f"zatrzymane ({stop}), przebiegi zamknięte jako 'limit czasu': {closed}", file=sys.stderr)
+        return 124
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
 
 
 if __name__ == "__main__":

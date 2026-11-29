@@ -165,3 +165,13 @@ describe("zdania stanu i alerty", () => {
     expect(nowSentence(input({ running: [run({ stage: "probe", status: "running", startedAt: ago(1) })] }))).toBe("Sprawdzanie, czy strona to firma (od 1 godz.)");
   });
 });
+
+describe("przebieg zatrzymany po limicie czasu", () => {
+  it("nie jest błędem ani zawieszeniem", async () => {
+    const { runSentence, stoppedByTimeLimit } = await import("../lib/automat-status");
+    const run = { id: "1", stage: "search", vertical: "oze", status: "failed", startedAt: new Date("2026-11-29T01:00:00Z"), finishedAt: new Date("2026-11-29T02:40:00Z"), counts: { time_limit: 1 }, error: "zatrzymany po limicie czasu" };
+    expect(stoppedByTimeLimit(run)).toBe(true);
+    expect(runSentence(run, new Date("2026-11-29T03:00:00Z"))).toContain("zatrzymane po limicie czasu");
+    expect(stoppedByTimeLimit({ ...run, counts: {} })).toBe(false);
+  });
+});

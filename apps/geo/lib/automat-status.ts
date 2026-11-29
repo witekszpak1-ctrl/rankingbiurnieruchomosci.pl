@@ -52,10 +52,17 @@ export function runWhere(r: StatusRun, names?: Record<string, string>): string {
   return names?.[v] ?? v;
 }
 
+/** Przebieg zatrzymany przez limit czasu zadania (robot zapisuje wtedy w liczbach `time_limit`). To nie błąd: szukanie ma
+ * celowo limit minut, a wyniki zebrane do tej chwili zostają w bazie. */
+export function stoppedByTimeLimit(r: Pick<StatusRun, "status" | "counts">): boolean {
+  return r.status === "failed" && Number(r.counts?.time_limit ?? 0) > 0;
+}
+
 /** Jedno zdanie o przebiegu: "Szukanie firm w Google: znaleziono 44 nowe strony". */
 export function runSentence(r: StatusRun, now: Date = new Date()): string {
   const label = stageLabel(r.stage);
   if (r.status === "running") return `${label}: trwa od ${formatWhen(r.startedAt, now)}`;
+  if (stoppedByTimeLimit(r)) return `${label}: zatrzymane po limicie czasu, zrobione do tej chwili jest zapisane`;
   if (r.status === "failed") return `${label}: zakończone błędem${r.error ? ` (${r.error.slice(0, 140)})` : ""}`;
   const res = resultSentence(r.stage, r.counts);
   return res ? `${label}: ${res}` : `${label}: zakończone`;
@@ -112,7 +119,7 @@ export function buildTimeline(i: AutomatInput, max = 20): TimelineItem[] {
     .filter((r) => now.getTime() - r.startedAt.getTime() <= 24 * 3_600_000)
     .map((r) => ({
       at: r.startedAt,
-      tone: r.status === "failed" ? ("bad" as const) : r.status === "running" ? ("warn" as const) : ("good" as const),
+      tone: stoppedByTimeLimit(r) ? ("warn" as const) : r.status === "failed" ? ("bad" as const) : r.status === "running" ? ("warn" as const) : ("good" as const),
       text: `${runSentence(r, now)}${i.scope === null ? ` (${runWhere(r, i.verticalNames)})` : ""}`,
     }));
   if (i.queue?.lastDescribedAt && i.queue.described24h > 0 && now.getTime() - i.queue.lastDescribedAt.getTime() <= 24 * 3_600_000) {
