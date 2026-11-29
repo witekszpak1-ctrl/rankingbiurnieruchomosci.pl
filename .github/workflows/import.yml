@@ -44,16 +44,17 @@ jobs:
       - name: Pobranie kolejki z repozytorium kolejki
         run: bash scripts/queue_sync.sh pull
       # Jedno zadanie, pętla po branżach (concurrency katalog-db: zadania na bazie się nie nakładają). Błąd jednej branży
-      # nie zatrzymuje pozostałych, ale kończy przebieg kodem błędu. Publikacja: auto_publish (nieruchomości) albo
-      # auto_publish_<branża> (domyślnie wyłączone, patrz stage_publish_ready).
+      # nie zatrzymuje pozostałych, ale kończy przebieg kodem błędu. Każde polecenie ma własny limit 10 minut (razem
+      # najwyżej 20 minut na branżę): zawieszona branża nie zabiera czasu następnym. Nieruchomości są pierwsze.
+      # Publikacja: auto_publish (nieruchomości) albo auto_publish_<branża> (domyślnie wyłączone, patrz stage_publish_ready).
       - name: S7 import i publikacja wpisów spełniających bramkę (po branżach)
         run: |
           if [ "$VERTICAL" = "all" ]; then verticals="$ALL_VERTICALS"; else verticals="$VERTICAL"; fi
           failed=0
           for v in $verticals; do
             echo "::group::import $v"
-            katalog import --vertical "$v" || { echo "::error::import $v nieudany"; failed=1; }
-            katalog publish-ready --vertical "$v" || { echo "::error::publish-ready $v nieudane"; failed=1; }
+            timeout 10m katalog import --vertical "$v" || { echo "::error::import $v nieudany"; failed=1; }
+            timeout 10m katalog publish-ready --vertical "$v" || { echo "::error::publish-ready $v nieudane"; failed=1; }
             echo "::endgroup::"
           done
           exit "$failed"

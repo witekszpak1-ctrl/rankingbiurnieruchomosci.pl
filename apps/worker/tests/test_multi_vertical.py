@@ -423,3 +423,100 @@ def test_backlog_and_status_commands_take_the_vertical(discovered, db_url, monke
     assert "brak wiersza branży" in capsys.readouterr().out
     assert main(["indexnow", "--vertical", "rachunkowe"]) == 0
     assert "skipped" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------ import i publish-ready: szybkie wyjście, bez blokad
+
+
+def test_ensure_vertical_does_not_lock_unchanged_row(db, db_url):
+    """Import czekał kilkanaście minut na wiersz branży zablokowany przez długą transakcję szukania (collect-sample)."""
+    from katalog_worker.db import connect
+
+    cfg = load_vertical("rachunkowe")
+    repo = Repo(db)
+    vid = repo.ensure_vertical(cfg)
+    db.commit()
+    with connect(db_url) as holder:
+        # Szukanie: ma otwartą transakcję z zapisem w wierszu branży (jak dawny upsert przy każdym wywołaniu).
+        holder.execute("update verticals set name = name where id = %s", (vid,))
+        with connect(db_url) as reader:
+            reader.execute("set lock_timeout = '1s'")
+            assert Repo(reader).ensure_vertical(cfg) == vid  # bez zmian: bez zapisu, bez czekania
+            reader.rollback()
+        holder.rollback()
+
+
+def test_ensure_vertical_updates_changed_name_and_creates_missing(db):
+    repo = Repo(db)
+    cfg = load_vertical("rachunkowe")
+    vid = repo.ensure_vertical(cfg)
+    db.execute("update verticals set name = 'stara nazwa' where id = %s", (vid,))
+    assert repo.ensure_vertical(cfg) == vid
+    assert db.execute("select name from verticals where id = %s", (vid,)).fetchone()["name"] == cfg.name
+    assert repo.vertical_id_by_slug("oze") is None
+    assert repo.ensure_vertical(load_vertical("oze")) != vid
+
+
+def make_ready_listing(ctx, host: str, nip_prefix: str, status: str = "validated") -> str:
+    """Wpis branży ctx z domeną zweryfikowaną, 8 faktami i opisem w podanym statusie (bramka publikacji spełniona)."""
+    conn = ctx.repo.conn
+    vid = ctx.vertical_id
+    city = conn.execute("insert into cities (name, slug) values ('Wrocław', 'wroclaw') on conflict (slug) do update set name = 'Wrocław' returning id").fetchone()["id"]
+    entity = conn.execute("insert into legal_entities (nip, name) values (%s, %s) returning id", (nip_prefix + "0", host)).fetchone()["id"]
+    brand = conn.execute("insert into brands (legal_entity_id, name) values (%s, %s) returning id", (entity, f"Firma {host}")).fetchone()["id"]
+    conn.execute("insert into domains (host, brand_id, vertical_id, verification_status, city_hint) values (%s, %s, %s, 'verified', 'Wrocław')", (host, brand, vid))
+    for i in range(8):
+        conn.execute("insert into facts (brand_id, type, value, method) values (%s, %s, %s::jsonb, 'regex')", (brand, f"f{i}", '"x"'))
+    conn.execute("insert into descriptions (brand_id, version, body, author, status) values (%s, 1, 'opis', 'claude_code', %s)", (brand, status))
+    lid = conn.execute("insert into listings (brand_id, vertical_id, city_id, status, slug) values (%s, %s, %s, 'verified', %s) returning id", (brand, vid, city, host)).fetchone()["id"]
+    conn.commit()
+    return str(lid)
+
+
+def enable_publish(conn, *keys: str) -> None:
+    for key in keys:
+        conn.execute("insert into settings (key, value) values (%s, 'true') on conflict (key) do update set value = 'true'", (key,))
+    conn.commit()
+
+
+def test_publish_ready_exits_early_without_validated_descriptions(ra_ctx, monkeypatch):
+    """Branża bez zwalidowanych opisów: puste {} bez liczenia miast i decyzji o mieście (zob. przebieg import 28.11)."""
+    enable_publish(ra_ctx.repo.conn, "auto_publish_rachunkowe")
+    make_ready_listing(ra_ctx, "ra-bez-opisu.pl", "526025101", status="draft")
+
+    def boom(*args, **kwargs):
+        raise AssertionError("nie powinno się wykonać")
+
+    monkeypatch.setattr("katalog_worker.pipeline.known_cities", boom)
+    monkeypatch.setattr("katalog_worker.pipeline.brand_city_decision", boom)
+    monkeypatch.setattr(ra_ctx.repo, "city_names", boom)
+    monkeypatch.setattr(ra_ctx.repo, "listings_ready_to_publish", boom)
+    assert stage_publish_ready(ra_ctx) == {}
+
+
+def test_publish_ready_takes_only_own_vertical(re_ctx, ra_ctx):
+    """Gotowy wpis innej branży nie wchodzi do wyników ani nie jest publikowany przez cudzy wyłącznik."""
+    enable_publish(re_ctx.repo.conn, "auto_publish", "auto_publish_rachunkowe")
+    ra_listing = make_ready_listing(ra_ctx, "ra-gotowe.pl", "526025102")
+    assert re_ctx.repo.listings_ready_to_publish(6, 50, re_ctx.vertical_id) == []
+    assert not re_ctx.repo.has_validated_description(re_ctx.vertical_id)
+    assert stage_publish_ready(re_ctx) == {}
+    status = lambda: re_ctx.repo.conn.execute("select status from listings where id = %s", (ra_listing,)).fetchone()["status"]
+    assert status() == "verified"
+    assert [str(r["id"]) for r in ra_ctx.repo.listings_ready_to_publish(6, 50, ra_ctx.vertical_id)] == [ra_listing]
+    assert stage_publish_ready(ra_ctx) == {"published": 1}
+    assert status() == "published"
+
+
+def test_import_sessions_reads_each_report_once(db, tmp_path):
+    import json as _json
+
+    from katalog_worker.pipeline import import_sessions
+
+    ctx = Context(Repo(db), load_vertical("rachunkowe"), tmp_path / "snap", tmp_path / "queue")
+    folder = tmp_path / "queue" / "results" / "sessions"
+    folder.mkdir(parents=True)
+    (folder / "a.json").write_text(_json.dumps({"started_at": "2026-11-28T10:00:00Z", "described": 2}), encoding="utf-8")
+    assert import_sessions(ctx) == 1
+    (folder / "a.json").write_text("nie json", encoding="utf-8")  # już zapisany: plik nie jest nawet czytany
+    assert import_sessions(ctx) == 0
