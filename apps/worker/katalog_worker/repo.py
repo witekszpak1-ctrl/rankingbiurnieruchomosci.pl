@@ -797,8 +797,20 @@ class Repo:
             (str(vertical_id),),
         ).fetchone() is not None
 
-    def listings_ready_to_publish(self, min_facts: int, limit: int, vertical_id: str | None = None) -> list[dict]:
-        """Wpisy spełniające bramkę publikacji: domena zweryfikowana, zwalidowany opis, minimum faktów."""
+    def listings_ready_to_publish(
+        self, min_facts: int, limit: int, vertical_id: str | None = None, require_checks: bool = False,
+    ) -> list[dict]:
+        """Wpisy spełniające bramkę publikacji: domena zweryfikowana, zwalidowany opis, minimum faktów.
+
+        require_checks (nowe branże): dodatkowo firma ma sprawdzone logo i zdjęcie (brands.image_checked_at, ustawia
+        je krok contacts także gdy nic nie znalazł) oraz sprawdzone oceny Google (wiersz google_places ze statusem ok
+        albo not_found; status error znaczy, że zapytanie się nie udało, więc firma czeka na ponowną próbę).
+        Bramka pyta o sprawdzenie, nie o wynik: firma bez logo albo bez profilu Google po sprawdzeniu jest publikowana."""
+        checks = (
+            """and b.image_checked_at is not null
+                 and exists (select 1 from google_places g where g.brand_id = b.id and g.status in ('ok', 'not_found'))"""
+            if require_checks else ""
+        )
         listing_scope, listing_params = ("true", ()) if vertical_id is None else ("l.vertical_id = %s", (str(vertical_id),))
         return self.conn.execute(
             f"""select l.id, l.vertical_id, l.city_id, l.slug, c.name as city_name, b.id as brand_id, b.name as brand_name,
@@ -816,6 +828,7 @@ class Repo:
                  and (select x.status from descriptions x where x.brand_id = b.id and x.status <> 'rejected'
                        order by x.version desc limit 1) = 'validated'
                  and (select count(*) from facts f where f.brand_id = b.id and f.is_current) >= %s
+                 {checks}
                  and {listing_scope}
                order by l.created_at limit %s""",
             (min_facts, *listing_params, limit),
@@ -966,17 +979,32 @@ class Repo:
         ).rowcount
         return counts
 
-    def domains_for_contacts(self, limit: int, only_new: bool = False, vertical_id: str | None = None) -> list[dict]:
+    # Wpis firmy "gotowy": opublikowany albo (zweryfikowany/do przeglądu) ze zwalidowanym opisem, czyli taki, który
+    # po sprawdzeniu logo i ocen przejdzie bramkę publikacji. Firmy bez opisu nie kosztują płatnych zapytań.
+    _READY_LISTING = """(l.status = 'published' or (l.status in ('verified', 'needs_review')
+                          and exists (select 1 from descriptions x where x.brand_id = l.brand_id and x.status = 'validated')))"""
+
+    def domains_for_contacts(
+        self, limit: int, only_new: bool = False, vertical_id: str | None = None,
+        published_only: bool = False, ready_only: bool = False,
+    ) -> list[dict]:
         """Zweryfikowane domeny marek z wpisem w katalogu albo w przygotowaniu, jedna domena na markę.
-        Najpierw marki jeszcze nigdy niesprawdzone; only_new = tylko takie (szybkie uzupełnienie nowych firm)."""
+        Najpierw marki jeszcze nigdy niesprawdzone; only_new = tylko takie (szybkie uzupełnienie nowych firm).
+        published_only: tylko marki z opublikowanym wpisem (uzupełnienie wstecz); ready_only: tylko marki z wpisem
+        opublikowanym albo gotowym do publikacji (zwalidowany opis)."""
         scope, params = self.domain_scope(vertical_id)
+        if published_only:
+            statuses = "l.status = 'published'"
+        elif ready_only:
+            statuses = self._READY_LISTING
+        else:
+            statuses = "l.status in ('published', 'verified', 'needs_review')"
         return self.conn.execute(
             f"""select * from (
                  select distinct on (d.brand_id) d.id, d.host, d.canonical_url, d.brand_id, b.image_checked_at
                  from domains d join brands b on b.id = d.brand_id
                  where d.verification_status in ('verified', 'needs_review')
-                   and exists (select 1 from listings l where l.brand_id = d.brand_id
-                               and l.status in ('published', 'verified', 'needs_review'))
+                   and exists (select 1 from listings l where l.brand_id = d.brand_id and {statuses})
                    and (not %s or b.image_checked_at is null)
                    and {scope}
                  order by d.brand_id, d.verification_score desc nulls last
@@ -1006,18 +1034,34 @@ class Repo:
                 (brand_id, network, url, source),
             )
 
-    def brands_for_google_reviews(self, limit: int, max_age_days: int, vertical_id: str | None = None) -> list[dict]:
+    def brands_for_google_reviews(
+        self, limit: int, max_age_days: int, vertical_id: str | None = None, for_publication: bool = False,
+    ) -> list[dict]:
+        """Firmy do pobrania ocen Google: nigdy niepobrane, potem najdawniej odświeżane (jedna pozycja na firmę).
+        Firma sprawdzona (google_places.fetched_at) młodsza niż max_age_days jest pomijana.
+
+        for_publication (nowe branże): także firmy z wpisem gotowym do publikacji (zwalidowany opis), bo bramka
+        publikacji wymaga sprawdzonych ocen, a wpis jest publikowany dopiero po nich; opublikowane idą pierwsze.
+        Wiersz ze statusem error (zapytanie się nie udało) jest ponawiany po dobie, a nie po max_age_days."""
         listing_scope, listing_params = ("true", ()) if vertical_id is None else ("l.vertical_id = %s", (str(vertical_id),))
+        statuses = self._READY_LISTING if for_publication else "l.status = 'published'"
+        stale = "g.fetched_at < now() - make_interval(days => %s)"
+        if for_publication:
+            stale = f"({stale} or (g.status = 'error' and g.fetched_at < now() - interval '1 day'))"
         return self.conn.execute(
-            f"""select b.id as brand_id, b.name, c.name as city, d.canonical_url as website from listings l
-               join brands b on b.id = l.brand_id join cities c on c.id = l.city_id
-               left join lateral (select canonical_url from domains where brand_id = b.id
-                                  order by verification_score desc nulls last limit 1) d on true
-               left join google_places g on g.brand_id = b.id
-               where l.status = 'published'
-                 and (g.fetched_at is null or g.fetched_at < now() - make_interval(days => %s))
-                 and {listing_scope}
-               order by g.fetched_at nulls first limit %s""",
+            f"""select * from (
+                 select distinct on (b.id) b.id as brand_id, b.name, c.name as city, d.canonical_url as website,
+                        g.fetched_at, (l.status = 'published') as is_published
+                 from listings l
+                 join brands b on b.id = l.brand_id join cities c on c.id = l.city_id
+                 left join lateral (select canonical_url from domains where brand_id = b.id
+                                    order by verification_score desc nulls last limit 1) d on true
+                 left join google_places g on g.brand_id = b.id
+                 where {statuses}
+                   and (g.fetched_at is null or {stale})
+                   and {listing_scope}
+                 order by b.id, (l.status = 'published') desc, l.created_at
+               ) x order by is_published desc, fetched_at nulls first limit %s""",
             (max_age_days, *listing_params, limit),
         ).fetchall()
 

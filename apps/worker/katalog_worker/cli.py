@@ -288,7 +288,8 @@ def cmd_contacts(args) -> int:
     with connect() as conn:
         ctx, settings = _context(args, conn)
         with _litescrape(ctx) as ls:
-            _print(stage_contacts(ctx, _fetcher(settings, ls), args.limit, only_new=args.only_new))
+            _print(stage_contacts(ctx, _fetcher(settings, ls), args.limit, only_new=args.only_new,
+                                 published_only=args.published_only, ready_only=args.ready_only))
     return 0
 
 
@@ -448,7 +449,8 @@ def cmd_google_reviews(args) -> int:
     with connect() as conn:
         ctx, _ = _context(args, conn)
         with _litescrape(ctx) as (client, config):
-            _print(stage_google_reviews(ctx, client, config, args.limit, args.max_age_days))
+            _print(stage_google_reviews(ctx, client, config, args.limit, args.max_age_days,
+                                        ready_only=True if args.ready_only else None))
     return 0
 
 
@@ -668,9 +670,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("google-reviews", cmd_google_reviews, "ocena i opinie z Map Google (LiteScrape, klucz w panelu)")
     p.add_argument("--limit", type=int, default=400)
     p.add_argument("--max-age-days", type=int, default=30, help="odśwież firmy pobrane dawniej niż tyle dni (0 = wszystkie)")
+    p.add_argument("--ready-only", action="store_true",
+                   help="także firmy z wpisem gotowym do publikacji (domyślnie włączone w nowych branżach)")
     p = add("contacts", cmd_contacts, "telefon, e-mail firmowy i social media ze stron biur")
     p.add_argument("--limit", type=int, default=300)
     p.add_argument("--only-new", action="store_true", help="tylko firmy jeszcze niesprawdzone (po każdym przebiegu)")
+    p.add_argument("--published-only", action="store_true", help="tylko firmy z opublikowanym wpisem (uzupełnienie wstecz)")
+    p.add_argument("--ready-only", action="store_true", help="tylko firmy z wpisem opublikowanym albo gotowym do publikacji (zwalidowany opis)")
     p = add("publish-ready", cmd_publish_ready, "opublikuj wpisy spełniające bramkę (gdy auto_publish = true)")
     p.add_argument("--limit", type=int, default=200)
     add(

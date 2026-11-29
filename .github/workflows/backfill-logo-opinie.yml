@@ -1,0 +1,59 @@
+# Jednorazowe uzupełnienie logo, zdjęć, kontaktów i ocen Google dla firm nowych branż, które są już opublikowane
+# (albo gotowe do publikacji) bez tych danych. Uruchamiane ręcznie, po zgodzie właściciela na koszt (płatne zapytania
+# LiteScrape: strony biur i Mapy Google). Nie ma harmonogramu.
+#
+# Kolejność: najpierw firmy z opublikowanym wpisem (contacts --published-only, google-reviews zaczyna od opublikowanych),
+# potem reszta kolejki. Przebieg można powtarzać: firmy już sprawdzone są pomijane (contacts --only-new, oceny: max-age 30 dni).
+# Szacunek zapytań na firmę: contacts 2-4 pobrania strony (strona główna + do 3 podstron kontaktowych), google-reviews 1-2
+# zapytania Map (wyszukiwanie, plus opinie, gdy firma je ma). Budżet przebiegu LITESCRAPE_RUN_BUDGET jest twardy.
+name: backfill-logo-opinie
+
+on:
+  workflow_dispatch:
+    inputs:
+      vertical:
+        description: "Branża (rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze)"
+        type: choice
+        options: [rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze]
+        default: rachunkowe
+      limit:
+        description: "Ile firm na polecenie (contacts i google-reviews osobno)"
+        default: "300"
+      budget:
+        description: "Twardy budżet zapytań LiteScrape na cały przebieg"
+        default: "1500"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: katalog-backfill-logo-opinie
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CRAWLER_USER_AGENT: ${{ vars.CRAWLER_USER_AGENT }}
+      LITESCRAPE_RUN_BUDGET: ${{ inputs.budget }}
+      LITESCRAPE_BUDGET_FILE: ./litescrape-budget.json
+      # Celowo bez SERPER_API_KEY i BRAVE_API_KEY: zapas wyszukiwania jest płatny i poza budżetem LiteScrape.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e apps/worker
+      - name: Kontakty, logo i zdjęcia opublikowanych firm
+        run: katalog contacts --published-only --only-new --limit "${{ inputs.limit }}" --vertical "${{ inputs.vertical }}"
+      - name: Oceny Google (opublikowane pierwsze, potem gotowe do publikacji)
+        run: katalog google-reviews --limit "${{ inputs.limit }}" --vertical "${{ inputs.vertical }}"
+      - name: Kontakty firm gotowych do publikacji
+        run: katalog contacts --ready-only --only-new --limit "${{ inputs.limit }}" --vertical "${{ inputs.vertical }}"
+      - name: Zużycie
+        if: ${{ !cancelled() }}
+        run: cat "$LITESCRAPE_BUDGET_FILE" 2>/dev/null || true

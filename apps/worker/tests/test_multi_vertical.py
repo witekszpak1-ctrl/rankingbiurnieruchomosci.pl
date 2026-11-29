@@ -473,6 +473,18 @@ def make_ready_listing(ctx, host: str, nip_prefix: str, status: str = "validated
     return str(lid)
 
 
+def mark_checked(ctx, listing_id: str, google: str | None = "not_found", image: bool = True) -> str:
+    """Oznacza markę wpisu jako sprawdzoną (logo/zdjęcie i oceny Google), bez wyniku: bramka pyta o sprawdzenie."""
+    conn = ctx.repo.conn
+    brand = str(conn.execute("select brand_id from listings where id = %s", (listing_id,)).fetchone()["brand_id"])
+    if image:
+        conn.execute("update brands set image_checked_at = now() where id = %s", (brand,))
+    if google:
+        conn.execute("insert into google_places (brand_id, status) values (%s, %s)", (brand, google))
+    conn.commit()
+    return brand
+
+
 def enable_publish(conn, *keys: str) -> None:
     for key in keys:
         conn.execute("insert into settings (key, value) values (%s, 'true') on conflict (key) do update set value = 'true'", (key,))
@@ -503,7 +515,8 @@ def test_publish_ready_takes_only_own_vertical(re_ctx, ra_ctx):
     assert stage_publish_ready(re_ctx) == {}
     status = lambda: re_ctx.repo.conn.execute("select status from listings where id = %s", (ra_listing,)).fetchone()["status"]
     assert status() == "verified"
-    assert [str(r["id"]) for r in ra_ctx.repo.listings_ready_to_publish(6, 50, ra_ctx.vertical_id)] == [ra_listing]
+    mark_checked(ra_ctx, ra_listing)
+    assert [str(r["id"]) for r in ra_ctx.repo.listings_ready_to_publish(6, 50, ra_ctx.vertical_id, require_checks=True)] == [ra_listing]
     assert stage_publish_ready(ra_ctx) == {"published": 1}
     assert status() == "published"
 
