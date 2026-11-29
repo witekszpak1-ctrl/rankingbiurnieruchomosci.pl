@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { isKnownStage, plural, resultSentence, stageHint, stageLabel, STAGES } from "@/lib/stages";
 import { buildAutomatAlerts, buildScheduleRows, buildTimeline, nowSentence, runSentence, type AutomatInput, type StatusRun } from "@/lib/automat-status";
-import { formatWhen, nextRun } from "@/lib/schedule";
+import { formatWhen, nextRun, scheduleForPortal } from "@/lib/schedule";
 
 const NOW = new Date("2026-11-28T12:00:00Z"); // 13:00 w Warszawie (czas zimowy)
 const ago = (h: number) => new Date(NOW.getTime() - h * 3_600_000);
@@ -79,6 +79,24 @@ describe("harmonogram", () => {
     expect(nextRun(spec, new Date("2026-11-28T20:00:00Z"))?.toISOString()).toBe("2026-11-29T05:41:00.000Z");
     expect(nextRun(spec, new Date("2026-07-10T05:00:00Z"))?.toISOString()).toBe("2026-07-10T11:41:00.000Z");
   });
+  it("godziny UTC: najbliższy termin i przejście przez północ", () => {
+    const spec = { kind: "utc_hours" as const, minute: 17, hours: [2, 6, 10, 14, 18, 22] };
+    expect(nextRun(spec, NOW)?.toISOString()).toBe("2026-11-28T14:17:00.000Z");
+    expect(nextRun(spec, new Date("2026-11-28T14:17:00Z"))?.toISOString()).toBe("2026-11-28T18:17:00.000Z");
+    expect(nextRun(spec, new Date("2026-11-28T22:30:00Z"))?.toISOString()).toBe("2026-11-29T02:17:00.000Z");
+    expect(nextRun(spec, new Date("2026-12-31T23:00:00Z"))?.toISOString()).toBe("2027-01-01T02:17:00.000Z");
+    expect(nextRun({ kind: "utc_hours", minute: 47, hours: [23, 1] }, new Date("2026-11-28T23:50:00Z"))?.toISOString()).toBe("2026-11-29T01:47:00.000Z");
+  });
+  it("harmonogram portalu: własne godziny opisów i zbieranie", () => {
+    const rem = scheduleForPortal("remonty", NOW);
+    expect(rem.map((i) => i.key)).toEqual(["sessions", "collect", "import", "offers", "measure"]);
+    expect(rem[0].when).toBe("co 4 godziny: 3:17, 7:17, 11:17, 15:17, 19:17, 23:17 (czas polski)");
+    expect(rem[1].when).toBe("co 4 godziny: 1:26, 5:26, 9:26, 13:26, 17:26, 21:26 (czas polski), gdy brakuje firm do opisu");
+    expect(scheduleForPortal("remonty", new Date("2026-07-10T12:00:00Z"))[0].when).toContain("4:17, 8:17");
+    expect(scheduleForPortal("nieruchomosci", NOW).map((i) => i.key)).toEqual(["pipeline", "sessions", "import", "offers", "measure"]);
+    const rows = buildScheduleRows(input({ scope: "remonty" }));
+    expect(rows.find((r) => r.key === "sessions")!.next?.toISOString()).toBe("2026-11-28T14:17:00.000Z");
+  });
   it("tygodniowy pomiar w poniedziałek 3:41 UTC i dzienne oferty 5:07 UTC", () => {
     expect(nextRun({ kind: "utc_weekly", weekday: 1, hour: 3, minute: 41 }, NOW)?.toISOString()).toBe("2026-11-30T03:41:00.000Z");
     expect(nextRun({ kind: "utc_daily", hour: 5, minute: 7 }, NOW)?.toISOString()).toBe("2026-11-29T05:07:00.000Z");
@@ -93,9 +111,10 @@ describe("harmonogram", () => {
   it("wiersze harmonogramu z ostatnim i następnym", () => {
     const rows = buildScheduleRows(input());
     const sessions = rows.find((r) => r.key === "sessions")!;
-    expect(sessions.next?.toISOString()).toBe("2026-11-28T12:41:00.000Z");
+    expect(sessions.next?.toISOString()).toBe("2026-11-28T12:17:00.000Z"); // weterynarze, najbliższy portal
+    expect(sessions.nextText).toBe("dziś 13:17 (weterynarze)");
     expect(sessions.last).toEqual(ago(5));
-    expect(rows.find((r) => r.key === "collect")!.nextText).toBe("tylko ręcznie");
+    expect(rows.find((r) => r.key === "collect")!.nextText).toBe("dziś 13:26");
     expect(rows.find((r) => r.key === "measure")!.last).toEqual(ago(48));
   });
 });

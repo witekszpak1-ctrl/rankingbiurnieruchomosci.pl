@@ -89,7 +89,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
   - [x] Opisy firm dla wszystkich portali (28.11, gałąź `claude/opisy-branze`): poprawione `prompts/daily.md` branż 2-8 (ścieżki z prefiksem branży, prompt z pakietu zamiast promptu z panelu, listy pominięć per branża), sesja zbiorcza `packages/verticals/DAILY_ALL.md`, `import.yml` co godzinę dla wszystkich branż, testy `test_daily_paths.py`
   - [x] Włączenie `settings.auto_publish_<slug>` dla branż 2-8 (decyzja właściciela 28.11, weterynarze na wyraźne polecenie)
   - [~] Zapełnianie portali 2-8 (od 29.11): opisy w zadaniu każdego portalu co 4 godziny, zbieranie z zadania sesji głównej, gdy na opis czeka mniej niż 90 firm; po ok. 300 opisach portal na raz dziennie (`docs/ops/AUTOMAT.md`)
-  - [~] Harmonogram per portal w GeoTrace ("Co się dzieje teraz", gałąź `claude/harmonogram-portali`)
+  - [x] Harmonogram per portal w GeoTrace ("Co się dzieje teraz", 29.11): opisy każdego portalu co 4 godziny, zbieranie co 4 godziny o :26 UTC, gdy brakuje firm do opisu (`apps/geo/lib/schedule.ts`, `scheduleForPortal`). Do decyzji: próg alertu "brak opisów" 14 godzin jest luźny przy opisach co 4 godziny
   - [x] Logo, ikony i obrazek do udostępniania per portal 3-8 (`apps/web/brand/<slug>/`, `docs/geo/silnik-branz.md`); teksty wspólnych stron poprawione 28.11
   - [!] Domeny i nazwy marek portali 3-8 (właściciel)
   - [x] Próbki portali 3-8 (zgoda właściciela 28.11 na ok. 0,7 USD na branżę): `collect-sample.yml` dla każdej branży (gałęzie run/collect-<branża>, 1 miasto, twardy limit 3000 zapytań na przebieg), uruchomione 28.11; dalej raport jakości per branża
