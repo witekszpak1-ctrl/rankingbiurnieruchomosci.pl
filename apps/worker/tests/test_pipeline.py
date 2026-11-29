@@ -1188,6 +1188,13 @@ def test_bad_names_and_better_name_sources():
         assert is_bad_name(bad), bad
     for good in ("Home Estate", "Home Experts", "Mieszkanie.com", "GRUPA.PRO", "Lokalizacja", "Bracia Sadurscy"):
         assert not is_bad_name(good), good
+    # Nowe branże (29.11): słowo branży, nazwa z szablonu strony, słowo małymi literami z numerem.
+    for bad in ("przeprowadzki3", "serwis500", "small business", "Twoja Firma Remontowo Budowlana", "Biuro rachunkowe",
+                "Pompy ciepła", "PRZYCHODNIA WETERYNARYJNA", "Firma Budowlana", "Wulkanizacja"):
+        assert is_bad_name(bad), bad
+    for good in ("Przeprowadzki 777", "AUTOHELP24", "AutoPunkt 24", "Remonty Gdańsk", "Mechanik samochodowy Poznań",
+                 "Biuro Księgowe Liber", "Nr1 Przeprowadzki Wrocław", "Go! Przeprowadzki", "VETMEDICA"):
+        assert not is_bad_name(good), good
     assert is_catalog_host("nieruchomosci-ursus.indexfirm.pl") and not is_catalog_host("homeexperts.pl")
     titles = ["Kupuj i sprzedawaj z siłą grupy | Home", "Dołącz do nas | Home Estate", "Kariera | Home Estate"]
     assert better_name("Home", "home-estate.pl", titles) == ("Home Estate", "tytuły stron")

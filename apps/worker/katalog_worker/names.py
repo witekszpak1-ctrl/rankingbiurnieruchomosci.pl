@@ -28,6 +28,23 @@ CATALOG_DOMAINS = frozenset({
     "gowork.pl", "otodom.pl", "olx.pl", "morizon.pl", "gratka.pl", "domiporta.pl", "nieruchomosci-online.pl",
     "adresowo.pl", "sprzedajemy.pl", "lento.pl", "tablica.pl",
 })
+# Nazwy ogólne pozostałych branż (samo słowo branży to opis usługi, nie nazwa firmy) i nazwy z szablonów stron.
+GENERIC_SERVICE_NAMES = frozenset({
+    "przeprowadzki", "firma przeprowadzkowa", "transport", "przewozy", "uslugi transportowe",
+    "remonty", "firma remontowa", "firma budowlana", "uslugi remontowe", "uslugi budowlane", "budownictwo",
+    "wykonczenia wnetrz", "remonty mieszkan", "budowa domow",
+    "warsztat", "warsztat samochodowy", "mechanik", "mechanik samochodowy", "serwis", "serwis samochodowy",
+    "wulkanizacja", "auto serwis", "autoserwis",
+    "weterynarz", "gabinet weterynaryjny", "przychodnia weterynaryjna", "klinika weterynaryjna", "lecznica weterynaryjna",
+    "biuro rachunkowe", "biuro ksiegowe", "ksiegowosc", "uslugi ksiegowe", "doradztwo podatkowe",
+    "fotowoltaika", "pompy ciepla", "klimatyzacja", "instalacje", "odnawialne zrodla energii",
+    "small business", "my business", "business", "lorem ipsum", "my site", "my blog", "wordpress",
+    "just another wordpress site",
+})
+# Początek nazwy z szablonu strony ("Twoja Firma Remontowo Budowlana", "Nazwa firmy").
+_TEMPLATE_PREFIXES = ("twoja firma", "moja firma", "nazwa firmy", "your company", "company name", "your business")
+# Słowo pisane małymi literami z numerem na końcu ("przeprowadzki3", "serwis500"): nazwa pliku albo konta, nie firmy.
+_LOWER_WORD_NUMBER = re.compile(r"^[a-ząćęłńóśźż]+[0-9]+$")
 _DOMAIN_LIKE = re.compile(r"^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$")
 # Separatory członów tytułu: |, •, ·, dwukropek, myślniki z odstępami (także półpauza i pauza).
 _TITLE_SEPARATORS = re.compile(r"\s*[|•·:]\s*|\s+[-–—]\s+")
@@ -66,7 +83,9 @@ def is_bad_name(name: str | None, host: str | None = None) -> bool:
         return True
     stripped = name.strip()
     folded = " ".join(fold(stripped).replace("-", " ").split())
-    if folded in GENERIC_NAMES or folded.startswith("strona glowna"):
+    if folded in GENERIC_NAMES or folded in GENERIC_SERVICE_NAMES or folded.startswith("strona glowna"):
+        return True
+    if folded.startswith(_TEMPLATE_PREFIXES) or _LOWER_WORD_NUMBER.match(stripped):
         return True
     if _DOMAIN_LIKE.match(stripped):
         return True  # sam adres strony małymi literami ("officelist.pl"); "Mieszkanie.com" czy "GRUPA.PRO" zostają

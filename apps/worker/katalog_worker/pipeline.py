@@ -1367,6 +1367,7 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
 
     Bramka jak w panelu: domena zweryfikowana NIP-em, zwalidowany opis, minimum faktów (publish_min_facts).
     Nowe branże (nie nieruchomości): dodatkowo firma ma sprawdzone logo/zdjęcie i oceny Google (zob. publish_requires_checks).
+    Wpis firmy ze złą nazwą (is_bad_name) czeka na poprawę nazwy.
     Przy publikacji poprawia miasto wpisu na miasto z wyszukiwania, jeśli fakty o firmie je wymieniają.
     Każda publikacja zapisuje wpis w audit_log (aktor: pipeline). Wpis można wycofać w panelu.
     """
@@ -1390,6 +1391,11 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
         return {}
     known = known_cities(repo.city_names())
     for row in rows:
+        if is_bad_name(row["brand_name"]):
+            # Nazwa strony, słowo branży albo nazwa z szablonu ("small business"): wpis czeka na poprawną nazwę
+            # (names-report), zamiast trafić na portal pod złą nazwą.
+            counts["bad_name"] += 1
+            continue
         city_id, city_name = str(row["city_id"]), row["city_name"]
         decision = brand_city_decision(repo, str(row["brand_id"]), row["city_hint"], row["brand_name"], known)
         target = decision.city if decision.source in STRONG_CITY_SOURCES else None

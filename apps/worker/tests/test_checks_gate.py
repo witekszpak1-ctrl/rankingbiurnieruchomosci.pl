@@ -107,6 +107,19 @@ def test_gate_allows_checked_brand_without_logo_or_google_profile(ra_ctx, google
     assert _status(ra_ctx, listing) == "published"
 
 
+def test_gate_holds_listing_with_bad_name(ra_ctx):
+    """Wpis firmy z nazwą z szablonu strony nie trafia na portal, nawet gdy reszta bramki jest spełniona."""
+    enable_publish(ra_ctx.repo.conn, "auto_publish_rachunkowe")
+    bad = make_ready_listing(ra_ctx, "ra-szablon.pl", "526025113")
+    mark_checked(ra_ctx, bad)
+    ra_ctx.repo.conn.execute(
+        "update brands set name = 'small business' where id = (select brand_id from listings where id = %s)", (bad,))
+    good = make_ready_listing(ra_ctx, "ra-dobra.pl", "526025114")
+    mark_checked(ra_ctx, good)
+    assert stage_publish_ready(ra_ctx) == {"bad_name": 1, "published": 1}
+    assert _status(ra_ctx, bad) == "verified" and _status(ra_ctx, good) == "published"
+
+
 def test_gate_real_estate_unchanged_and_configurable(re_ctx, ra_ctx):
     enable_publish(re_ctx.repo.conn, "auto_publish", "auto_publish_rachunkowe")
     assert publish_requires_checks(ra_ctx) is True and publish_requires_checks(re_ctx) is False
