@@ -37,6 +37,10 @@ jobs:
       # wyczerpaniu nic nie jest wysyłane, a polecenia kończą się bez błędu. Klucz jest w panelu (settings.litescrape).
       LITESCRAPE_RUN_BUDGET: "1500"
       LITESCRAPE_BUDGET_FILE: ./litescrape-budget.json
+      # Wstrzymanie pobierania (decyzja właściciela 29.11: pobieranie przechodzi na własny serwer). "1" = bez contacts i
+      # google-reviews, tylko import opisów, kontrola i publikacja. Wpisy nowych branż czekają wtedy na bramce (logo i
+      # Google niesprawdzone), nieruchomości publikują się jak dotąd. Wznowienie: "0".
+      SCRAPING_PAUSED: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,8 +71,12 @@ jobs:
             # niesprawdzone (--only-new, ocena: max-age 30 dni), z opublikowanym albo gotowym wpisem (--ready-only).
             # Błąd nie zatrzymuje pętli. Nieruchomości mają własne przebiegi (offers.yml, pipeline.yml).
             if [ "$v" != "nieruchomosci" ]; then
-              timeout 10m katalog contacts --only-new --ready-only --limit 150 --vertical "$v" || echo "::warning::contacts $v nieudane"
-              timeout 10m katalog google-reviews --ready-only --limit 150 --vertical "$v" || echo "::warning::google-reviews $v nieudane"
+              if [ "$SCRAPING_PAUSED" = "1" ]; then
+                echo "pobieranie wstrzymane (SCRAPING_PAUSED): bez contacts i google-reviews dla $v"
+              else
+                timeout 10m katalog contacts --only-new --ready-only --limit 150 --vertical "$v" || echo "::warning::contacts $v nieudane"
+                timeout 10m katalog google-reviews --ready-only --limit 150 --vertical "$v" || echo "::warning::google-reviews $v nieudane"
+              fi
               # Kontrola po przebiegu (skoki liczby firm, złe nazwy, duplikaty NIP): przy problemie ustawia blokadę, a
               # publish-ready poniżej nic nie publikuje. Kod błędu oznacza przebieg jako nieudany (powiadomienie).
               timeout 10m katalog guard --vertical "$v" || { echo "::error::guard $v: publikacja wstrzymana"; failed=1; }

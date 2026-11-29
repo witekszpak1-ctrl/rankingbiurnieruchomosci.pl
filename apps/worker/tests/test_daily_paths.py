@@ -140,6 +140,9 @@ def test_import_workflow_fetches_logos_and_reviews_before_publishing_new_vertica
             assert "timeout 10m" in line and "|| echo" in line  # błąd nie zatrzymuje pętli
     env = _workflow("import.yml")["jobs"]["run"]["env"]
     assert int(env["LITESCRAPE_RUN_BUDGET"]) <= 2000 and env["LITESCRAPE_BUDGET_FILE"]
+    # Wyłącznik pobierania: przy "1" import tylko wgrywa opisy i publikuje (bez płatnych zapytań).
+    assert env["SCRAPING_PAUSED"] in ("0", "1")
+    assert text.index('if [ "$SCRAPING_PAUSED" = "1" ]') < text.index(contacts)
 
 
 # ------------------------------------------------------------------ queue_sync.sh (zagnieżdżone ścieżki)

@@ -2,6 +2,21 @@
 
 Jedno źródło prawdy dla agentów. Nowa decyzja na górze, z datą i źródłem.
 
+## 29.11.2026 07:15 UTC (właściciel: wstrzymanie pobierania)
+
+"Na razie wstrzymaj wszystkie scrapy. Przeniosę na nowy serwer. Rób jedynie opisy Claudem." Do odwołania przez
+właściciela działa tylko pisanie opisów (sesja robocza, Sonnet) i `import.yml` (wgranie opisów, kontrola, publikacja).
+Wykonane:
+- wyłączone w GitHub (`gh workflow disable`): `pipeline.yml`, `offers.yml`, `collect-sample.yml`, `collect-scheduled.yml`,
+  `geo-measure.yml`, `backfill-logo-opinie.yml`, `litescrape-check.yml`, `ai-check.yml`; anulowane trwające przebiegi
+  `import` 46236875690 i `pipeline` 46235068609, 46237191995;
+- `import.yml`: `SCRAPING_PAUSED: "1"` pomija `contacts` i `google-reviews`;
+- `settings.api_usage.limits`: litescrape 0, serper 0, brave 0 (wpis `settings.api_usage.pause` w `audit_log`), więc żadne
+  polecenie robota, także z sesji, nie wyśle płatnego zapytania;
+- instrukcje sesji opisów (`packages/verticals/DAILY_ALL.md`, `nieruchomosci/prompts/daily.md`): bez zbierania, tylko import.
+Skutek: wpisy nowych branż z opisem czekają na bramce (logo i Google niesprawdzone), nieruchomości publikują się jak dotąd.
+Wznowienie: `gh workflow enable` dla tych plików, `SCRAPING_PAUSED: "0"`, limity w `/admin/koszty`, usunięcie uwag z instrukcji.
+
 ## 28.11.2026 (właściciel: budżety)
 
 - Pomiary widoczności w AI (LiteScrape: Gemini, Google AI Mode, AI Overview): bez limitu budżetu. Technicznie bezpiecznik

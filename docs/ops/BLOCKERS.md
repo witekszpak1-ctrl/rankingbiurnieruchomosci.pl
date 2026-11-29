@@ -1,5 +1,6 @@
 # Blokery
 
+- 29.11.2026: pobieranie wstrzymane przez właściciela do przeniesienia na własny serwer (zbieranie firm, kontakty, logo, oceny Google, oferty, pomiary AI). Odblokowuje: decyzja właściciela o wznowieniu (kroki w `DECISIONS.md`, wpis z 29.11 07:15 UTC).
 Rzeczy, których agent nie zrobi sam. Przy każdej: czego brakuje, od kogo, co odblokowuje.
 
 | Od | Bloker | Kto | Odblokowuje |

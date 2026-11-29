@@ -52,6 +52,8 @@ gdzie `described` i `skipped` to sumy ze wszystkich branż. Potem `bash scripts/
 
 ## Krok 4. Uruchomienie automatów GitHub
 
+**Pobieranie wstrzymane (29.11.2026, decyzja właściciela, do przeniesienia na własny serwer):** sesja robi tylko opisy. Nie uruchamiaj `pipeline.yml`, `offers.yml`, `collect-sample.yml` ani innego zbierania (są wyłączone w GitHub, limit LiteScrape, Serper i Brave w `settings.api_usage` wynosi 0) i nie zbieraj kandydatów przez WebSearch. Po wysłaniu wyników uruchom tylko `import.yml` (także dla `nieruchomosci`: `-f 'inputs[vertical]=nieruchomosci'`), który wgrywa opisy i publikuje bez płatnych zapytań. Ta uwaga obowiązuje, dopóki właściciel jej nie usunie.
+
 Najpierw reguły z sekcji 4 `nieruchomosci/prompts/daily.md` (bez zmian):
 
 - `pipeline.yml` (przez REST): `gh api -X POST repos/witekszpak1-ctrl/rankingbiurnieruchomosci.pl/actions/workflows/pipeline.yml/dispatches -f ref=main`
