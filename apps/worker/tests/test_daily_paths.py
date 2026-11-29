@@ -129,7 +129,11 @@ def test_import_workflow_fetches_logos_and_reviews_before_publishing_new_vertica
     contacts = 'katalog contacts --only-new --ready-only --limit 150 --vertical "$v"'
     reviews = 'katalog google-reviews --ready-only --limit 150 --vertical "$v"'
     publish = 'katalog publish-ready --vertical "$v"'
-    assert text.index(contacts) < text.index(reviews) < text.index(publish)
+    guard = 'katalog guard --vertical "$v"'
+    assert text.index(contacts) < text.index(reviews) < text.index(guard) < text.index(publish)
+    assert "requeue-lost" not in text  # wyścig z trwającym zbieraniem (zob. collect-sample.yml)
+    sample = (REPO / ".github" / "workflows" / "collect-sample.yml").read_text(encoding="utf-8")
+    assert sample.index("queue_sync.sh pull") < sample.index('katalog requeue-lost --vertical "$VERTICAL"') < sample.index("katalog bundle")
     assert text.index('if [ "$v" != "nieruchomosci" ]') < text.index(contacts)
     for line in text.splitlines():
         if "katalog contacts" in line or "katalog google-reviews" in line:
