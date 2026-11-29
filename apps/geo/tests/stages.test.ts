@@ -64,6 +64,12 @@ describe("zdania wyniku", () => {
   it("nieznane liczniki: skrót z surowymi kluczami albo pusto", () => {
     expect(resultSentence("bundle", { bundled: 4, skipped: 1 })).toBe("bundled: 4, skipped: 1");
     expect(resultSentence("bundle", {})).toBe("");
+    expect(resultSentence("verify", { bad_name: 107, mf_requests: 0 })).toBe("nazwy firm do poprawy: 107");
+    expect(resultSentence("bundle", { describe: 9, describe_new: 9 })).toBe("przygotowano do opisu 9 nowych firm");
+    expect(resultSentence("crawl_deep", { pages: 27, domains: 9 })).toBe("pobrano 27 podstron z 9 stron firm");
+    expect(resultSentence("import", { waiting: 201, claude_sessions: 0 })).toBe("nie było nowych opisów do zapisania, na napisanie czeka 201");
+    expect(resultSentence("contacts", { domains: 3, with_logo: 3 })).toBe("sprawdzono kontakty na 3 stronach, z logo: 3");
+    expect(resultSentence("offers", { domains: 300, offers_new: 310 })).toBe("nowych ofert: 310, sprawdzono 300 stron");
     expect(resultSentence("search", null)).toBe("");
   });
 });

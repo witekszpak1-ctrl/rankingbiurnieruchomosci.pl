@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { auditFormAction } from "@/app/actions";
 import { Notice, one, type SP } from "@/components/Notice";
@@ -7,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { BarList, Card, Gauge, Pill } from "@/components/ui/ui";
 import { formatInt } from "@/lib/chart";
 import { currentTerms } from "@/lib/affiliate-repo";
+import { currentUser } from "@/lib/auth";
 import { MIN_SAMPLE } from "@/lib/measure";
 import { loadLanding, type LandingData } from "@/lib/landing-repo";
 import { formatPlanPrice, loadPublicPlans } from "@/lib/plans";
@@ -106,6 +108,9 @@ const FAQ = [
 
 export default async function Home({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
+  // Właściciel, który wpisze sam adres domeny, ma trafić prosto do pulpitu (to domena do zarządzania rankingami).
+  const me = await currentUser().catch(() => null);
+  if (me?.isAdmin) redirect("/admin");
   const [data, plans, terms] = await Promise.all([
     loadLanding(),
     loadPublicPlans(),

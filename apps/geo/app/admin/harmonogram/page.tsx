@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { type SP } from "@/components/Notice";
 import { AppShell } from "@/components/shell/AppShell";
+import { PortalTag } from "@/components/ui/PortalTag";
 import { Card, DataTable, PageHeader, Pill } from "@/components/ui/ui";
 import { bucketLabel, parseActivityFilters, SKIP_CATEGORIES, skipCategory } from "@/lib/activity";
 import { loadActivity, loadPortalMatrix, loadSkipped, MIGRATION_0011_HINT, type ActivityRow, type PortalMatrixRow, type SkippedRow } from "@/lib/activity-repo";
@@ -42,14 +43,14 @@ async function mechanisms(now: Date, portals: PortalMatrixRow[]): Promise<Row[]>
 }
 
 function activityColumns(all: boolean) {
-  const num = (header: string, pick: (r: ActivityRow) => number) => ({ header, num: true, cell: (r: ActivityRow) => (pick(r) ? formatInt(pick(r)) : <span className="muted">0</span>) });
+  const num = (header: string, pick: (r: ActivityRow) => number, tone = "") => ({ header, num: true, cell: (r: ActivityRow) => (pick(r) ? <span className={`n ${tone}`}>{formatInt(pick(r))}</span> : <span className="zero">0</span>) });
   return [
     { header: "Kiedy", cell: (r: ActivityRow) => <strong>{bucketLabel(r.bucket)}</strong> },
-    ...(all ? [num("Tury Claude", (r) => r.turns), num("Napisane przez Claude", (r) => r.written)] : []),
-    num("Opisy zapisane w bazie", (r) => r.descriptions),
-    num("Opublikowane firmy", (r) => r.published),
-    num("Nowe strony firm", (r) => r.newDomains),
-    num("Zapytania LiteScrape", (r) => r.calls),
+    ...(all ? [num("Tury Claude", (r) => r.turns, "v"), num("Napisane przez Claude", (r) => r.written, "v")] : []),
+    num("Opisy zapisane w bazie", (r) => r.descriptions, "g"),
+    num("Opublikowane firmy", (r) => r.published, "b"),
+    num("Nowe strony firm", (r) => r.newDomains, "t"),
+    num("Zapytania LiteScrape", (r) => r.calls, "w"),
     num("Przebiegi robota", (r) => r.runs),
     { header: "Błędy", num: true, cell: (r: ActivityRow) => (r.failed ? <Pill tone="bad">{r.failed}</Pill> : <span className="muted">0</span>) },
   ];
@@ -107,7 +108,7 @@ export default async function AdminHarmonogram({ searchParams }: { searchParams:
           <Card flush className="mt-16" title="Portale" sub="Co robi się na każdej stronie i ile przybyło w ostatniej dobie">
             <DataTable
               columns={[
-                { header: "Portal", cell: (p: PortalMatrixRow) => (p.slug ? <Link href={`/admin/portale/${p.slug}`}>{p.name}</Link> : <strong>{p.name}</strong>) },
+                { header: "Portal", cell: (p: PortalMatrixRow) => (p.slug ? <Link href={`/admin/portale/${p.slug}`}><PortalTag slug={p.slug} name={p.name} /></Link> : <strong>{p.name}</strong>) },
                 { header: "Szukanie firm", cell: (p) => (<>{p.slug === REAL_ESTATE ? "serwer, co godzinę o :17" : p.slug ? "serwer, co 6 godzin" : "serwer"}<span className="cell-sub">ostatnio: {formatWhen(p.lastSearch, now)}</span></>) },
                 { header: "Pisanie opisów", cell: (p) => (<>{p.slug ? "Claude, co pół godziny" : "Claude"}<span className="cell-sub">ostatni zapis: {formatWhen(p.lastDescribed, now)}</span></>) },
                 { header: "Czeka na opis", num: true, cell: (p) => formatInt(p.pending) },
@@ -119,6 +120,7 @@ export default async function AdminHarmonogram({ searchParams }: { searchParams:
               ]}
               rows={[...d.portals, total]}
               rowKey={(p) => p.slug || "razem"}
+              rowClass={(p) => (p.slug ? undefined : "row-total")}
               empty="Brak katalogów."
             />
           </Card>
@@ -160,7 +162,7 @@ export default async function AdminHarmonogram({ searchParams }: { searchParams:
             <DataTable
               columns={[
                 { header: "Kiedy", cell: (s: SkippedRow) => formatWhen(s.at, now) },
-                { header: "Portal", cell: (s) => names[s.slug] ?? s.slug },
+                { header: "Portal", cell: (s) => <PortalTag slug={s.slug} name={names[s.slug]} /> },
                 { header: "Firma", cell: (s) => (<><strong>{s.firm}</strong>{s.host ? <span className="cell-sub">{s.host}</span> : null}</>) },
                 { header: "Dlaczego", cell: (s) => <span className="small">{s.reason || "brak opisu powodu"}</span> },
               ]}

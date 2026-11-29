@@ -96,6 +96,8 @@ export function resultSentence(stage: string, counts: Record<string, unknown> | 
       const v = num(c.verified);
       const r = num(c.rejected);
       const rv = (num(c.needs_review) ?? 0) + (num(c.probable) ?? 0);
+      const bad = num(c.bad_name);
+      if (v === null && r === null && rv === 0 && bad) return `nazwy firm do poprawy: ${bad}`;
       if (v === null && r === null && rv === 0) break;
       const parts: string[] = [];
       if (v !== null) parts.push(`potwierdzono ${v} ${plural(v, "firmę", "firmy", "firm")}`);
@@ -103,9 +105,22 @@ export function resultSentence(stage: string, counts: Record<string, unknown> | 
       if (rv > 0) parts.push(`do przeglądu ${rv}`);
       return parts.join(", ");
     }
+    case "bundle": {
+      const n = num(c.describe_new);
+      if (n === null) break;
+      return `przygotowano do opisu ${n} ${plural(n, "nową firmę", "nowe firmy", "nowych firm")}`;
+    }
+    case "crawl_deep": {
+      const pages = num(c.pages);
+      const domains = num(c.domains);
+      if (pages === null || domains === null) break;
+      return `pobrano ${pages} ${plural(pages, "podstronę", "podstrony", "podstron")} z ${domains} ${domains === 1 ? "strony firmy" : "stron firm"}`;
+    }
     case "import": {
       const d = num(c.done);
       const r = num(c.rejected);
+      const w = num(c.waiting);
+      if (d === null && r === null && w !== null) return `nie było nowych opisów do zapisania, na napisanie czeka ${w}`;
       if (d === null && r === null) break;
       return `zapisano ${d ?? 0} ${plural(d ?? 0, "opis", "opisy", "opisów")}${r ? `, odrzucono ${r}` : ""}`;
     }
@@ -133,17 +148,27 @@ export function resultSentence(stage: string, counts: Record<string, unknown> | 
       return parts.join(", ");
     }
     case "contacts": {
+      const n = num(c.domains);
+      if (n !== null) {
+        const logo = num(c.with_logo);
+        return `sprawdzono kontakty na ${n} ${n === 1 ? "stronie" : "stronach"}${logo ? `, z logo: ${logo}` : ""}`;
+      }
       const parts = Object.entries(c).filter(([, v]) => num(v) !== null).slice(0, 3).map(([k, v]) => `${k}: ${v}`);
       if (!parts.length) break;
       return `zebrano kontakty (${parts.join(", ")})`;
     }
     case "google_reviews":
     case "google-reviews": {
-      const ok = num(c.ok) ?? num(c.done);
+      const ok = num(c.ok) ?? num(c.done) ?? num(c.firms);
       if (ok === null) break;
       return `pobrano oceny dla ${ok} ${plural(ok, "firmy", "firm", "firm")}`;
     }
     case "offers": {
+      const fresh = num(c.offers_new);
+      if (fresh !== null) {
+        const seen = num(c.domains);
+        return `nowych ofert: ${fresh}${seen !== null ? `, sprawdzono ${seen} ${plural(seen, "stronę", "strony", "stron")}` : ""}`;
+      }
       const o = num(c.offers);
       if (o === null) break;
       return `znaleziono ${o} ${plural(o, "ofertę", "oferty", "ofert")}`;

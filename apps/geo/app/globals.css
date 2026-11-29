@@ -222,12 +222,18 @@ kbd { font-family: var(--f-mono); font-size: 11px; padding: 1px 6px; border: 1px
 /* ===== Tabele ===== */
 .tw { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: none; background: var(--surface-2); white-space: nowrap; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line-strong); vertical-align: middle; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--brand) 5%, var(--surface)); }
+td { color: var(--ink); }
+td .muted, td .small.muted { color: var(--ink-2); }
+th { color: var(--brand-ink); font-weight: 700; font-size: 12px; text-transform: none; background: var(--brand-soft); border-bottom: 2px solid var(--brand-line); white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
-tbody tr:hover td { background: color-mix(in srgb, var(--brand) 3%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--brand) 11%, var(--surface)); }
+tbody tr.row-bad td { background: var(--bad-soft); }
+tbody tr.row-warn td { background: var(--warn-soft); }
+tbody tr.row-total td { background: var(--brand-soft); font-weight: 700; border-top: 2px solid var(--brand-line); }
 td.num, th.num { text-align: right; }
-td .cell-sub { display: block; font-size: 12px; color: var(--muted); }
+td .cell-sub { display: block; font-size: 12px; color: var(--ink-2); }
 tr.own td { background: color-mix(in srgb, var(--good) 8%, transparent); }
 .card.flush table th:first-child, .card.flush table td:first-child { padding-left: 20px; }
 .card.flush table th:last-child, .card.flush table td:last-child { padding-right: 20px; }
@@ -543,3 +549,25 @@ blockquote.answer { margin: 8px 0 0; padding: 12px 16px; border-left: 3px solid 
 .ptabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-sm); }
 .pager { display: flex; gap: 10px; align-items: center; margin: 14px 0 0; flex-wrap: wrap; }
 .ro-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+/* Kolory portali i liczb w tabelach: ciemny tekst na jasnym tle, żeby był czytelny. */
+.ptag { display: inline-block; padding: 3px 9px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700; line-height: 1.35; border: 1px solid currentColor; }
+.ptag.p-nieruchomosci { color: #3730a3; background: #e0e7ff; }
+.ptag.p-rachunkowe { color: #115e59; background: #ccfbf1; }
+.ptag.p-oze { color: #854d0e; background: #fef08a; }
+.ptag.p-remonty { color: #9f1239; background: #ffe4e6; }
+.ptag.p-budowlane { color: #9a3412; background: #ffedd5; }
+.ptag.p-warsztaty { color: #1e40af; background: #dbeafe; }
+.ptag.p-przeprowadzki { color: #6b21a8; background: #f3e8ff; }
+.ptag.p-weterynarze { color: #166534; background: #dcfce7; }
+.ptag.p-inne { color: #334155; background: #e2e8f0; }
+.hosts { display: flex; flex-wrap: wrap; gap: 4px; max-width: 360px; }
+.host { font-family: var(--f-mono); font-size: 12px; background: var(--sunken); color: var(--ink); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+.host.more { font-family: inherit; background: transparent; color: var(--ink-2); }
+.n { font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+.n.v { color: #6b21a8; background: #f3e8ff; }
+.n.g { color: #166534; background: #dcfce7; }
+.n.b { color: #3730a3; background: #e0e7ff; }
+.n.t { color: #115e59; background: #ccfbf1; }
+.n.w { color: #854d0e; background: #fef9c3; }
+.zero { color: var(--muted); }

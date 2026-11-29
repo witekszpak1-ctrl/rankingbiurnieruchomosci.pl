@@ -1,12 +1,18 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { loginAction } from "@/app/actions";
 import { Notice, one, type SP } from "@/components/Notice";
+import { currentUser } from "@/lib/auth";
+import { loggedInTarget } from "@/lib/login-target";
 
 export const metadata = { title: "Logowanie" };
 
 export default async function LoginPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
+  // Zalogowanemu nie pokazujemy formularza: sesja trwa 30 dni, więc od razu idzie tam, dokąd chciał.
+  const me = await currentUser().catch(() => null);
+  if (me) redirect(loggedInTarget(one(sp.next), me.isAdmin));
   return (
     <div className="auth">
       <div className="card">
