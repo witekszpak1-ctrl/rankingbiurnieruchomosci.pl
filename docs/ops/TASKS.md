@@ -5,16 +5,16 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 ## Platforma GEO
 
-- [~] Import i publish-ready bez zawieszeń (gałąź `claude/import-szybciej`): `ensure_vertical` nie blokuje już wiersza branży, wcześniejsze wyjście publish-ready, limit 10 minut na polecenie w `import.yml`, bez migracji i bez płatnych zapytań; do scalenia i sprawdzenia na przebiegu godzinowym
-- [~] Ruch per portal (gałąź `claude/ruch-portale`): `page_views.portal` (migracja `db/migrations/0023_page_views_portal.sql`, właściciel tabeli, przed wdrożeniem kodu), widoki `db/geo/0008_traffic_per_portal.sql` (właściciel bazy, `npm run migrate` w `apps/geo`), filtr portalu w `/admin/ruch`, kafle w przeglądzie, ruch w każdym portalu, strona "Brak uprawnień administratora"
-- [~] Szczegóły portalu w GeoTrace (`/admin/portale/<slug>/...`, gałąź `claude/portal-szczegoly`): zakładki firmy, domeny, miasta, przebiegi, zgłoszenia, oferty, ruch; migracja `db/geo/0007_portal_detail.sql` do nałożenia przez właściciela (`npm run migrate` w `apps/geo`); poprawiony zakres branży w panelu portali (`apps/web`)
+- [x] Import i publish-ready bez zawieszeń (scalone 29.11): `ensure_vertical` nie blokuje już wiersza branży, wcześniejsze wyjście publish-ready, limit 10 minut na polecenie, własna kolejka `katalog-import`; import wszystkich branż 29.11 04:06 UTC w 5 minut
+- [x] Ruch per portal (scalone, 0023 i 0008 na produkcji): `page_views.portal` (migracja `db/migrations/0023_page_views_portal.sql`, właściciel tabeli, przed wdrożeniem kodu), widoki `db/geo/0008_traffic_per_portal.sql` (właściciel bazy, `npm run migrate` w `apps/geo`), filtr portalu w `/admin/ruch`, kafle w przeglądzie, ruch w każdym portalu, strona "Brak uprawnień administratora"
+- [x] Szczegóły portalu w GeoTrace (`/admin/portale/<slug>/...`, scalone, 0007 na produkcji): zakładki firmy, domeny, miasta, przebiegi, zgłoszenia, oferty, ruch; migracja `db/geo/0007_portal_detail.sql` do nałożenia przez właściciela (`npm run migrate` w `apps/geo`); poprawiony zakres branży w panelu portali (`apps/web`)
 - [x] Schemat `geo`: użytkownicy, konta, pakiety z uprawnieniami w JSON, abonamenty, płatności, program partnerski
 - [x] Program partnerski: link, kliknięcia, przypisanie, prowizje 20% dożywotnio, zwroty, panel partnera, wypłaty
 - [x] Webhook Stripe (płatność, zwrot, obciążenie zwrotne), idempotentny
 - [x] Logowanie i rejestracja firm i partnerów
 - [x] Wdrożenie: projekt Vercel `geotrace` (katalog `apps/geo`, region fra1, prywatny do czasu domeny,
       adres https://geotrace-witek1.vercel.app), schemat `geo` 0001-0003 na bazie produkcyjnej, rola `geo_app`
-- [ ] Pierwsze konto administratora GeoTrace (właściciel zakłada konto, potem `is_admin = true`)
+- [x] Pierwsze konto administratora GeoTrace (właściciel ma dostęp do `/admin`)
 - [x] Nazwa robocza GeoTrace (geotrace.pl wolna 28.11, niekupiona)
 - [x] Rejestr pytań i pomiarów AI (`db/geo/0002_measurements.sql`), klucz pamięci podręcznej i wskaźniki z przedziałem niepewności (`apps/geo/lib/measure.ts`)
 - [!] Adapter DataForSEO LLM Scraper (konto i 50 USD)
@@ -87,10 +87,12 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
   - [ ] Warsztaty bez własnej strony: etap odkrywania firm z Map Google i wpis firmy bez domeny i NIP (zmiana schematu: właściciel bazy), po pomiarze odsetka firm ze stroną w 1 mieście
   - [ ] Weterynarze: opinia prawna (reklama i ranking lekarzy weterynarii) przed publikacją
   - [x] Opisy firm dla wszystkich portali (28.11, gałąź `claude/opisy-branze`): poprawione `prompts/daily.md` branż 2-8 (ścieżki z prefiksem branży, prompt z pakietu zamiast promptu z panelu, listy pominięć per branża), sesja zbiorcza `packages/verticals/DAILY_ALL.md`, `import.yml` co godzinę dla wszystkich branż, testy `test_daily_paths.py`
-  - [ ] Włączenie `settings.auto_publish_<slug>` per branża po przeglądzie jakości opisów (decyzja właściciela; weterynarze po opinii prawnej)
+  - [x] Włączenie `settings.auto_publish_<slug>` dla branż 2-8 (decyzja właściciela 28.11, weterynarze na wyraźne polecenie)
+  - [~] Zapełnianie portali 2-8 (od 29.11): opisy w zadaniu każdego portalu co 4 godziny, zbieranie z zadania sesji głównej, gdy na opis czeka mniej niż 90 firm; po ok. 300 opisach portal na raz dziennie (`docs/ops/AUTOMAT.md`)
+  - [~] Harmonogram per portal w GeoTrace ("Co się dzieje teraz", gałąź `claude/harmonogram-portali`)
   - [x] Logo, ikony i obrazek do udostępniania per portal 3-8 (`apps/web/brand/<slug>/`, `docs/geo/silnik-branz.md`); teksty wspólnych stron poprawione 28.11
   - [!] Domeny i nazwy marek portali 3-8 (właściciel)
-  - [~] Próbki portali 3-8 (zgoda właściciela 28.11 na ok. 0,7 USD na branżę): `collect-sample.yml` dla każdej branży (gałęzie run/collect-<branża>, 1 miasto, twardy limit 3000 zapytań na przebieg), uruchomione 28.11; dalej raport jakości per branża
+  - [x] Próbki portali 3-8 (zgoda właściciela 28.11 na ok. 0,7 USD na branżę): `collect-sample.yml` dla każdej branży (gałęzie run/collect-<branża>, 1 miasto, twardy limit 3000 zapytań na przebieg), uruchomione 28.11; dalej raport jakości per branża
 
 - [ ] Panel portalu (`apps/web/lib/automat-plan.ts`): plan dnia zakłada sesje Claude co 2 godziny i pipeline co 3 godziny, a naprawdę sesje są 3 razy dziennie (6:41, 13:41, 20:41) i pipeline co godzinę (:17); poprawić stałe i testy przypisywania przebiegów (`tests/automat-plan.test.ts`)
 
