@@ -8,8 +8,8 @@ schemat jest ten sam: nowy portal to pakiet branży, projekt Vercel z `PORTAL=<b
 
 | Co | Gdzie | Jak często |
 |---|---|---|
-| Zbieranie firm (Google przez LiteScrape, sprawdzenie stron, weryfikacja w rejestrach, paczki do opisu) | GitHub Actions `collect-sample.yml`, osobna kolejka na branżę | z zadania portalu co 4 godziny, zapas `collect-scheduled.yml` co 6 godzin |
-| Opisy firm (Claude Sonnet, po 3 paczki na pomocnika, walidator `katalog validate`) | zadanie portalu w sesji roboczej "Portale: opisy i zbieranie firm (Sonnet)" | co 4 godziny na portal (nieruchomości 3 razy dziennie), limit 45 paczek na turę |
+| Zbieranie firm (Google przez LiteScrape, sprawdzenie stron, weryfikacja w rejestrach, paczki do opisu) | GitHub Actions `collect-sample.yml`, osobna kolejka na branżę | z zadania sesji głównej co 4 godziny, gdy na opis czeka mniej niż 90 firm; zapas `collect-scheduled.yml` co 6 godzin |
+| Opisy firm (Claude Sonnet, po 3 paczki na pomocnika, walidator `katalog validate`) | zadanie portalu w sesji roboczej "Portale: opisy i zbieranie firm (Sonnet)", bez płatnych zapytań | co 4 godziny na portal (nieruchomości 3 razy dziennie), limit 45 paczek na turę |
 | Zapis opisów w bazie i publikacja | GitHub Actions `import.yml`, własna kolejka `katalog-import`, limit 10 minut na krok i branżę | z zadania portalu po każdej turze opisów |
 | Przegląd stanu | GeoTrace `/admin` ("Co się dzieje teraz") i `/admin/portale/<branża>` | na żywo |
 
@@ -31,6 +31,10 @@ z 28.11), dlatego zadania portali trafiają do jednej stałej sesji roboczej na 
 - Import we wspólnej kolejce z pipeline: oczekujący import anulowany przez kolejny pipeline.
 - Blokada wiersza branży przez zbieranie: import czekał i przekraczał czas.
 - Harmonogram GitHub w tym repozytorium odpala nieregularnie: zegarem są zadania sesji, nie cron GitHub.
+- Zbieranie w zadaniu portalu: sesja robocza wstrzymywała całe tury (także darmowe opisy), bo płatnego kroku
+  nie zatwierdzono w jej rozmowie. Zbieranie przeszło do sesji głównej, zadania portali robią opisy i import.
+- Stare przebiegi zbierania (sprzed poprawki z 01:13) trzymały blokadę do 03:00, import warsztatów z 02:38
+  przekroczył 10 minut. Po ich zakończeniu import ponowiony.
 
 ## Nazwy w raportach
 

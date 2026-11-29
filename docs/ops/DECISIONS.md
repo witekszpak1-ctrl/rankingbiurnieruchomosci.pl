@@ -41,6 +41,11 @@ na branżę, "rób od razu". Frazy wyszukiwania z pakietów branż zaakceptowane
 Decyzja 28.11.2026 wieczorem: opisy firm dla wszystkich portali; automatyczna publikacja (`settings.auto_publish_<branża>`)
 włączona dla rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki oraz, na wyraźne polecenie właściciela
 ("włącz"), także dla weterynarzy mimo braku opinii prawnej (portal prywatny do czasu domeny).
+Decyzja 29.11.2026 w nocy: zbieranie firm ma chodzić często, żeby szybko zapełnić portale ("Zrób, aby scraper
+chodził często", "niech on sobie chodzi i zbiera dane, a potem może raz dziennie"). W fazie zapełniania przebieg
+`collect-sample.yml` na branżę co ok. 4-6 godzin (4 miasta, budżet 400 zapytań, limit 300 firm, ok. 0,06 USD), potem raz
+dziennie. Uruchamia go sesja główna (zadanie co 4 godziny, tylko gdy na opis czeka mniej niż 90 firm) i zapas
+`collect-scheduled.yml`. Zadania portali w sesji roboczej robią tylko opisy i import, bez płatnych zapytań.
 
 ## 28.11.2026 (pomiar AI po teście LiteScrape)
 
