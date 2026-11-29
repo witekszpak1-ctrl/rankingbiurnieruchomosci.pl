@@ -124,6 +124,20 @@ def test_import_workflow_covers_all_verticals():
     assert 'katalog import --vertical "$v"' in text and 'katalog publish-ready --vertical "$v"' in text
 
 
+def test_import_workflow_fetches_logos_and_reviews_before_publishing_new_verticals():
+    text = (REPO / ".github" / "workflows" / "import.yml").read_text(encoding="utf-8")
+    contacts = 'katalog contacts --only-new --ready-only --limit 150 --vertical "$v"'
+    reviews = 'katalog google-reviews --ready-only --limit 150 --vertical "$v"'
+    publish = 'katalog publish-ready --vertical "$v"'
+    assert text.index(contacts) < text.index(reviews) < text.index(publish)
+    assert text.index('if [ "$v" != "nieruchomosci" ]') < text.index(contacts)
+    for line in text.splitlines():
+        if "katalog contacts" in line or "katalog google-reviews" in line:
+            assert "timeout 10m" in line and "|| echo" in line  # błąd nie zatrzymuje pętli
+    env = _workflow("import.yml")["jobs"]["run"]["env"]
+    assert int(env["LITESCRAPE_RUN_BUDGET"]) <= 2000 and env["LITESCRAPE_BUDGET_FILE"]
+
+
 # ------------------------------------------------------------------ queue_sync.sh (zagnieżdżone ścieżki)
 
 

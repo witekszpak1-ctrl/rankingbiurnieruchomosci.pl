@@ -74,6 +74,10 @@ class GeoPrompt(BaseModel):
 
 class PublicationConfig(BaseModel):
     min_facts: int = 6
+    # Bramka "sprawdzone": wpis jest publikowany dopiero, gdy firma ma sprawdzone logo/zdjęcie i oceny Google (sprawdzone,
+    # nie: znalezione). Brak wartości = domyślnie włączona dla nowych branż, wyłączona dla nieruchomości.
+    # Nadpisanie bez zmiany pliku: ustawienie publish_require_checks_<branża> (true/false) w tabeli settings.
+    require_checks: bool | None = None
 
 
 class RankingConfig(BaseModel):

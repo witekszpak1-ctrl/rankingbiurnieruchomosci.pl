@@ -1155,15 +1155,29 @@ def pick_images(html: str, page_url: str) -> dict:
     return {"logo": logo, "cover": cover}
 
 
-def stage_contacts(ctx: Context, fetcher: PoliteFetcher, limit: int = 300, only_new: bool = False) -> dict:
-    """Telefon, e-mail firmowy i profile społecznościowe ze strony głównej i podstrony Kontakt zweryfikowanych biur."""
+def stage_contacts(
+    ctx: Context, fetcher: PoliteFetcher, limit: int = 300, only_new: bool = False,
+    published_only: bool = False, ready_only: bool = False,
+) -> dict:
+    """Telefon, e-mail firmowy i profile społecznościowe ze strony głównej i podstrony Kontakt zweryfikowanych biur.
+
+    Dotyczy tylko firm branży ctx. Do 1 + 3 pobrań stron na firmę (strona główna i najwyżej 3 podstrony kontaktowe).
+    Firma jest "sprawdzona" (brands.image_checked_at), gdy odczyt strony głównej się udał; w nowych branżach także gdy
+    się nie udał (bramka publikacji pyta o sprawdzenie, a firma bez działającej strony nie może blokować wpisu ani
+    kosztować kolejnego pobrania przy każdym przebiegu --only-new)."""
     repo = ctx.repo
     counts: Counter = Counter()
-    for row in repo.domains_for_contacts(limit, only_new=only_new, vertical_id=ctx.vertical_id):
+    rows = repo.domains_for_contacts(
+        limit, only_new=only_new, vertical_id=ctx.vertical_id, published_only=published_only, ready_only=ready_only,
+    )
+    for row in rows:
         home_url = row["canonical_url"] or f"https://{row['host']}/"
         home = fetcher.fetch(home_url)
         if not home.ok:
             counts["home_failed"] += 1
+            if not ctx.is_default:
+                repo.save_brand_image(str(row["brand_id"]), None)  # tylko image_checked_at; poprzednie dane zostają
+                repo.conn.commit()
             continue
         pages = [extract_page(home.text, home.final_url)]
         for url in contact_page_urls(pages[0].links, home.final_url, limit=3):
@@ -1192,9 +1206,16 @@ def stage_contacts(ctx: Context, fetcher: PoliteFetcher, limit: int = 300, only_
 # ----------------------------------------------------------------------------- opinie Google
 
 
-def stage_google_reviews(ctx: Context, client, config, limit: int = 400, max_age_days: int = 30) -> dict:
+def stage_google_reviews(
+    ctx: Context, client, config, limit: int = 400, max_age_days: int = 30, ready_only: bool | None = None,
+) -> dict:
     """Ocena i opinie z Map Google (LiteScrape) dla firm w katalogu: najpierw nigdy niepobrane, potem najdawniej
     odświeżane. Dwa zapytania na firmę (miejsce i opinie), kilka firm naraz. Bez klucza LiteScrape nic nie robi.
+
+    Dotyczy tylko firm branży ctx. Firma sprawdzona (wiersz google_places, także ze statusem not_found) wraca do
+    kolejki dopiero po max_age_days; wiersz z błędem po dobie (tylko ready_only).
+    ready_only (domyślnie włączone w nowych branżach, wyłączone w nieruchomościach): także firmy z wpisem gotowym do
+    publikacji, bo bramka publikacji wymaga sprawdzonych ocen przed publikacją.
 
     Google Places API jest wyłączone (za drogie). Zużycie liczy klient LiteScrape, zapis w liczniku robi wywołujący.
     """
@@ -1205,7 +1226,9 @@ def stage_google_reviews(ctx: Context, client, config, limit: int = 400, max_age
     if not config.use_maps:
         return {"skipped": "oceny z Map Google wyłączone w panelu"}
     repo = ctx.repo
-    rows = list(repo.brands_for_google_reviews(limit, max_age_days, ctx.vertical_id))
+    if ready_only is None:
+        ready_only = not ctx.is_default
+    rows = list(repo.brands_for_google_reviews(limit, max_age_days, ctx.vertical_id, for_publication=ready_only))
     counts: Counter = Counter()
 
     def work(row: dict):
@@ -1240,10 +1263,22 @@ def stage_google_reviews(ctx: Context, client, config, limit: int = 400, max_age
 # ----------------------------------------------------------------------------- publikacja
 
 
+def publish_requires_checks(ctx: Context) -> bool:
+    """Czy bramka publikacji wymaga sprawdzonych logo i ocen Google. Kolejność: ustawienie
+    publish_require_checks_<branża>, potem publication.require_checks z vertical.yaml, na końcu domyślnie: włączona
+    dla nowych branż, wyłączona dla nieruchomości (ich dotychczasowe zachowanie i bramka bez zmian)."""
+    override = ctx.repo.setting(f"publish_require_checks_{ctx.vertical.slug}", None)
+    if isinstance(override, bool):
+        return override
+    configured = ctx.vertical.publication.require_checks
+    return configured if configured is not None else not ctx.is_default
+
+
 def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
     """Publikuje wpisy spełniające bramkę (gdy w ustawieniach auto_publish = true).
 
     Bramka jak w panelu: domena zweryfikowana NIP-em, zwalidowany opis, minimum faktów (publish_min_facts).
+    Nowe branże (nie nieruchomości): dodatkowo firma ma sprawdzone logo/zdjęcie i oceny Google (zob. publish_requires_checks).
     Przy publikacji poprawia miasto wpisu na miasto z wyszukiwania, jeśli fakty o firmie je wymieniają.
     Każda publikacja zapisuje wpis w audit_log (aktor: pipeline). Wpis można wycofać w panelu.
     """
@@ -1262,7 +1297,7 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
         return {}  # żaden wpis tej branży nie ma zwalidowanego opisu: bramka nie przepuści nic, nie liczymy reszty
     min_facts = int(repo.setting("publish_min_facts", 6))
     counts: Counter = Counter()
-    rows = repo.listings_ready_to_publish(min_facts, limit, vertical_id)
+    rows = repo.listings_ready_to_publish(min_facts, limit, vertical_id, require_checks=publish_requires_checks(ctx))
     if not rows:
         return {}
     known = known_cities(repo.city_names())

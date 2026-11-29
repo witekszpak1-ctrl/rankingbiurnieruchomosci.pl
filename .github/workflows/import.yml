@@ -33,6 +33,10 @@ jobs:
       # Z harmonogramu inputs jest puste, więc importujemy wszystkie branże (opisy piszą sesje Claude dla każdej z nich).
       VERTICAL: ${{ inputs.vertical || 'all' }}
       ALL_VERTICALS: "nieruchomosci rachunkowe oze remonty budowlane warsztaty przeprowadzki weterynarze"
+      # Twardy budżet zapytań LiteScrape na cały przebieg (contacts i google-reviews wszystkich branż razem). Po jego
+      # wyczerpaniu nic nie jest wysyłane, a polecenia kończą się bez błędu. Klucz jest w panelu (settings.litescrape).
+      LITESCRAPE_RUN_BUDGET: "1500"
+      LITESCRAPE_BUDGET_FILE: ./litescrape-budget.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +53,7 @@ jobs:
       # Jedno zadanie, pętla po branżach (concurrency katalog-db: zadania na bazie się nie nakładają). Błąd jednej branży
       # nie zatrzymuje pozostałych, ale kończy przebieg kodem błędu. Każde polecenie ma własny limit 10 minut (razem
       # najwyżej 20 minut na branżę): zawieszona branża nie zabiera czasu następnym. Nieruchomości są pierwsze.
+      # Nowe branże dostają przed publikacją logo, kontakty i oceny Google (contacts, google-reviews), do 150 firm na branżę i przebieg.
       # Publikacja: auto_publish (nieruchomości) albo auto_publish_<branża> (domyślnie wyłączone, patrz stage_publish_ready).
       - name: S7 import i publikacja wpisów spełniających bramkę (po branżach)
         run: |
@@ -57,6 +62,14 @@ jobs:
           for v in $verticals; do
             echo "::group::import $v"
             timeout 10m katalog import --vertical "$v" || { echo "::error::import $v nieudany"; failed=1; }
+            # Nowe branże: logo, kontakty i oceny Google przed publikacją (bramka publikacji wymaga ich sprawdzenia, zob.
+            # stage_publish_ready). Płatne zapytania LiteScrape, więc małe limity na przebieg i tylko firmy dotąd
+            # niesprawdzone (--only-new, ocena: max-age 30 dni), z opublikowanym albo gotowym wpisem (--ready-only).
+            # Błąd nie zatrzymuje pętli. Nieruchomości mają własne przebiegi (offers.yml, pipeline.yml).
+            if [ "$v" != "nieruchomosci" ]; then
+              timeout 10m katalog contacts --only-new --ready-only --limit 150 --vertical "$v" || echo "::warning::contacts $v nieudane"
+              timeout 10m katalog google-reviews --ready-only --limit 150 --vertical "$v" || echo "::warning::google-reviews $v nieudane"
+            fi
             timeout 10m katalog publish-ready --vertical "$v" || { echo "::error::publish-ready $v nieudane"; failed=1; }
             echo "::endgroup::"
           done
