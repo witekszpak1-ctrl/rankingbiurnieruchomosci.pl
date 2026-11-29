@@ -85,6 +85,12 @@ def test_every_vertical_has_compilable_traits():
         find_features([Page(BASE, "tekst")], traits)
 
 
+def test_saturday_hours_with_any_dash():
+    patterns = {"soboty": load_vertical("warsztaty").traits["soboty"]}
+    for text in ("sobota: 8:00", "Sobota \u2013 9-14", "sob. sobota 8 \u2013 14"):
+        assert find_features([Page(BASE, text)], patterns), text
+
+
 def test_read_details_takes_the_price_page_only_when_it_has_prices():
     home = Page(BASE, "Witamy")
     empty = Page("https://firma.pl/cennik", "Wycena indywidualna", "<p>Wycena indywidualna</p>")
