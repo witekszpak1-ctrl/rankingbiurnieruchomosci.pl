@@ -38,8 +38,6 @@ bash scripts/queue_sync.sh pull
 
 ## 2. Szukanie nowych biur
 
-Przy wstrzymanym pobieraniu (sekcja 4) pomijasz ten krok w całości.
-
 Nie szukasz. Biura w kolejnych miastach wyszukuje automat GitHub przez LiteScrape (wyniki Google, w zapasie Serper),
 15 miast na przebieg.
 Plik kandydatów zbierasz narzędziem WebSearch według `prompts/candidates.md` tylko wtedy, gdy w `queue/cities.json`
@@ -68,7 +66,7 @@ w `errors` (lista obiektów `{"message": "..."}`). Potem `bash scripts/queue_syn
 
 ## 4. Uruchomienie automatu GitHub
 
-**Pobieranie wstrzymane (29.11.2026, decyzja właściciela, do przeniesienia na własny serwer):** sesja robi tylko opisy. Nie uruchamiaj `pipeline.yml`, `offers.yml`, `collect-sample.yml` ani innego zbierania (są wyłączone w GitHub, limit LiteScrape, Serper i Brave w `settings.api_usage` wynosi 0) i nie zbieraj kandydatów przez WebSearch. Po wysłaniu wyników uruchom tylko `import.yml` (także dla `nieruchomosci`: `-f 'inputs[vertical]=nieruchomosci'`), który wgrywa opisy i publikuje bez płatnych zapytań. Ta uwaga obowiązuje, dopóki właściciel jej nie usunie.
+**Automat działa na własnym serwerze właściciela (od 29.11.2026), nie w GitHub Actions.** Nie uruchamiaj żadnych workflow (`import.yml`, `pipeline.yml`, `offers.yml`, `collect-sample.yml` i pozostałe są wyłączone i mają takie zostać, pisałyby do starej bazy). Po wysłaniu wyników do repozytorium kolejki nic więcej nie rób: serwer importuje je co godzinę, publikuje i sam zbiera firmy. Komendy `gh api` w tej instrukcji są nieaktualne i zostają tylko jako zapas na wypadek decyzji właściciela. Ta uwaga ma pierwszeństwo przed resztą instrukcji.
 
 Harmonogram GitHub Actions w tym repozytorium się nie uruchamia, więc to sesja go zastępuje. Na koniec, po wysłaniu
 wyników, uruchom workflow `pipeline.yml` przez REST API (GraphQL jest niedostępny):

@@ -2,6 +2,25 @@
 
 Jedno źródło prawdy dla agentów. Nowa decyzja na górze, z datą i źródłem.
 
+## 29.11.2026 po południu (właściciel: własny serwer, wznowienie pobierania)
+
+Właściciel: aistats.pl to główna domena do zarządzania wszystkimi rankingami i monitoringu AI; uruchomić LiteScrape
+i pisanie wpisów, wszystko na nowym serwerze, baza też. Pobieranie wznowione bez limitu. Monitoring AI: na razie
+nie włączamy.
+
+Stan:
+- automaty rankingów (pipeline, import co godzinę razem z kontaktami i ocenami Google, offers, collect) działają na
+  serwerze właściciela; workflow w GitHub Actions są wyłączone i mają takie zostać;
+- baza rankingów i GEO przeniesiona z Neona na serwer; baza `katalog` w Neonie jest nieaktualna (nie czytać z niej
+  stanu, nic do niej nie zapisywać);
+- monitoring AI (`geo-measure`) wyłączony do decyzji właściciela;
+- limity płatnych API zdjęte (wpis `settings.api_usage.resume` w `audit_log`);
+- obecny stan katalogu zatwierdzony w kontroli jakości, publikacja działa;
+- panel GEO: https://aistats.pl; ranking nieruchomości przenoszony z Vercela na serwer;
+- sesje opisów: tylko repozytorium kolejki, bez uruchamiania workflow.
+
+Zastępuje wpis "29.11.2026 07:15 UTC (właściciel: wstrzymanie pobierania)".
+
 ## 29.11.2026 07:15 UTC (właściciel: wstrzymanie pobierania)
 
 "Na razie wstrzymaj wszystkie scrapy. Przeniosę na nowy serwer. Rób jedynie opisy Claudem." Do odwołania przez

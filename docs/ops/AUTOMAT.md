@@ -1,8 +1,8 @@
 # Automat portali (stan 29.11.2026)
 
-**Od 29.11.2026 07:15 UTC pobieranie jest wstrzymane** (decyzja właściciela, przeniesienie na własny serwer, szczegóły i
-wznowienie w `DECISIONS.md`). Działają tylko opisy i `import.yml`; zbieranie, oferty, kontakty, oceny Google i pomiary AI
-są wyłączone, a limity płatnych API w `settings.api_usage` wynoszą 0. Tabela niżej opisuje stan przed wstrzymaniem.
+**Od 29.11.2026 automaty działają na własnym serwerze właściciela** (szczegóły w `DECISIONS.md`). Workflow w GitHub
+Actions są wyłączone i mają takie zostać. Baza przeniesiona z Neona na serwer. Monitoring AI jest wyłączony. Panel:
+https://aistats.pl. Tabela niżej opisuje stan sprzed przenosin: zbieranie i zapis opisów robi teraz serwer.
 
 Jeden kod (`apps/web`, `apps/worker`, pakiety `packages/verticals/<branża>`) obsługuje wszystkie portale. Każdy portal
 ma własne zaplanowane zadanie i własną kolejkę przebiegów, więc portale nie blokują się nawzajem. Przy 20 portalach

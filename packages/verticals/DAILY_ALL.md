@@ -52,7 +52,7 @@ gdzie `described` i `skipped` to sumy ze wszystkich branż. Potem `bash scripts/
 
 ## Krok 4. Uruchomienie automatów GitHub
 
-**Pobieranie wstrzymane (29.11.2026, decyzja właściciela, do przeniesienia na własny serwer):** sesja robi tylko opisy. Nie uruchamiaj `pipeline.yml`, `offers.yml`, `collect-sample.yml` ani innego zbierania (są wyłączone w GitHub, limit LiteScrape, Serper i Brave w `settings.api_usage` wynosi 0) i nie zbieraj kandydatów przez WebSearch. Po wysłaniu wyników uruchom tylko `import.yml` (także dla `nieruchomosci`: `-f 'inputs[vertical]=nieruchomosci'`), który wgrywa opisy i publikuje bez płatnych zapytań. Ta uwaga obowiązuje, dopóki właściciel jej nie usunie.
+**Automat działa na własnym serwerze właściciela (od 29.11.2026), nie w GitHub Actions.** Nie uruchamiaj żadnych workflow (`import.yml`, `pipeline.yml`, `offers.yml`, `collect-sample.yml` i pozostałe są wyłączone i mają takie zostać, pisałyby do starej bazy). Po wysłaniu wyników do repozytorium kolejki nic więcej nie rób: serwer importuje je co godzinę, publikuje i sam zbiera firmy. Komendy `gh api` w tej instrukcji są nieaktualne i zostają tylko jako zapas na wypadek decyzji właściciela. Ta uwaga ma pierwszeństwo przed resztą instrukcji.
 
 Najpierw reguły z sekcji 4 `nieruchomosci/prompts/daily.md` (bez zmian):
 

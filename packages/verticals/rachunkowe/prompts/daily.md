@@ -51,7 +51,7 @@ bash scripts/queue_sync.sh pull
 
 ## 2. Szukanie nowych firm
 
-Nie szukasz. Firmy w kolejnych miastach zbiera automat GitHub (workflow `collect-sample.yml` i pipeline), za zgodą
+Nie szukasz. Firmy w kolejnych miastach zbiera automat na serwerze właściciela, za zgodą
 właściciela na budżet. Pliku kandydatów i `queue/cities.json` (kolejka miast tylko pierwszego portalu) w tej branży nie ruszasz.
 
 ## 3. Raport sesji
@@ -62,6 +62,8 @@ Przy sesji zbiorczej raport (jeden na sesję) zapisuje `DAILY_ALL.md`. Przy samo
 potem `bash scripts/queue_sync.sh push-results`.
 
 ## 4. Import wyników
+
+**Automat działa na własnym serwerze właściciela (od 29.11.2026), nie w GitHub Actions.** Nie uruchamiaj żadnych workflow (`import.yml`, `pipeline.yml`, `offers.yml`, `collect-sample.yml` i pozostałe są wyłączone i mają takie zostać, pisałyby do starej bazy). Po wysłaniu wyników do repozytorium kolejki nic więcej nie rób: serwer importuje je co godzinę, publikuje i sam zbiera firmy. Komendy `gh api` w tej instrukcji są nieaktualne i zostają tylko jako zapas na wypadek decyzji właściciela. Ta uwaga ma pierwszeństwo przed resztą instrukcji.
 
 Harmonogram GitHub Actions w tym repozytorium się nie uruchamia, więc po wysłaniu wyników uruchom import tej branży
 przez REST API (GraphQL jest niedostępny):
