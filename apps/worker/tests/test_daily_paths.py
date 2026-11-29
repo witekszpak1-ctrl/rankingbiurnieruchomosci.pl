@@ -117,7 +117,7 @@ def test_import_workflow_covers_all_verticals():
     options = wf["on"]["workflow_dispatch"]["inputs"]["vertical"]["options"]
     assert set(ALL) <= set(options) and "all" in options
     assert wf["on"]["schedule"]
-    assert wf["concurrency"]["group"] == "katalog-db"
+    assert wf["concurrency"]["group"] == "katalog-import"  # własna kolejka: wspólna z pipeline anulowała oczekujący import
     env = wf["jobs"]["run"]["env"]
     assert "|| 'all'" in env["VERTICAL"] and set(env["ALL_VERTICALS"].split()) == set(ALL)
     text = (REPO / ".github" / "workflows" / "import.yml").read_text(encoding="utf-8")
