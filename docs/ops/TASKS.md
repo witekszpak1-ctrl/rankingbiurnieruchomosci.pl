@@ -5,6 +5,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 ## Platforma GEO
 
+- [ ] Szybsze `katalog contacts` dla nowych branż: dziś strony pobierane po kolei, ok. 40 s na firmę, w imporcie limit 10 minut daje ok. 15 firm na branżę na przebieg (29.11). Równoległe pobieranie różnych domen (np. 4 naraz, ta sama liczba płatnych zapytań), z zachowaniem odstępu w obrębie jednej domeny i osobnym połączeniem do bazy na wątek. Testy w `apps/worker/tests`.
 - [x] Import i publish-ready bez zawieszeń (scalone 29.11): `ensure_vertical` nie blokuje już wiersza branży, wcześniejsze wyjście publish-ready, limit 10 minut na polecenie, własna kolejka `katalog-import`; import wszystkich branż 29.11 04:06 UTC w 5 minut
 - [x] Ruch per portal (scalone, 0023 i 0008 na produkcji): `page_views.portal` (migracja `db/migrations/0023_page_views_portal.sql`, właściciel tabeli, przed wdrożeniem kodu), widoki `db/geo/0008_traffic_per_portal.sql` (właściciel bazy, `npm run migrate` w `apps/geo`), filtr portalu w `/admin/ruch`, kafle w przeglądzie, ruch w każdym portalu, strona "Brak uprawnień administratora"
 - [x] Szczegóły portalu w GeoTrace (`/admin/portale/<slug>/...`, scalone, 0007 na produkcji): zakładki firmy, domeny, miasta, przebiegi, zgłoszenia, oferty, ruch; migracja `db/geo/0007_portal_detail.sql` do nałożenia przez właściciela (`npm run migrate` w `apps/geo`); poprawiony zakres branży w panelu portali (`apps/web`)
