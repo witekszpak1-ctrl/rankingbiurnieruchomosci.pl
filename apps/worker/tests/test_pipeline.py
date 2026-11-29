@@ -778,6 +778,55 @@ def test_pick_images_separates_logo_from_cover_photo():
     assert pick_images(square_og, base) == {"logo": "https://przyklad.pl/share/x.png", "cover": None}
 
 
+def test_pick_images_skips_partner_and_institution_logos():
+    """Logo producenta, sklepu, portalu ogłoszeń albo funduszu UE na stronie firmy nie jest jej logo (29.11: SolarEdge,
+    Castorama, ue_logo na nowych portalach, otodom i Facebook w nieruchomościach)."""
+    from katalog_worker.pipeline import pick_images
+
+    base = "https://ekotechsun.pl/"
+    html = """<html><body>
+      <section class="partnerzy"><img src="/u/fronius-logo.png" alt="Fronius"></section>
+      <div class="content"><img src="/u/SolarEdge_logo.png" alt="logo"></div>
+      <footer><img src="/img/ue_logo.png" alt="Unia Europejska logo"></footer>
+    </body></html>"""
+    assert pick_images(html, base)["logo"] is None
+    own = html.replace("</body>", '<div class="brand"><img src="/u/logo-ekotech.png" alt="Eko-Tech"></div></body>')
+    assert pick_images(own, base)["logo"] == "https://ekotechsun.pl/u/logo-ekotech.png"
+    # Logo w sekcji klientów nie przechodzi, nawet z ogólną nazwą pliku.
+    clients = '<html><body><div class="nasi-klienci"><img src="/k/logo1.png" alt="logo"></div></body></html>'
+    assert pick_images(clients, base)["logo"] is None
+
+
+def test_pick_images_prefers_header_home_link_logo_over_earlier_matches():
+    from katalog_worker.pipeline import pick_images
+
+    base = "https://www.remonter.com.pl/"
+    html = """<html><body class="header-sticky partners-page">
+      <div class="top"><img src="/img/logo-castorama-partner.png" alt="logo"></div>
+      <div class="intro"><img src="/img/logo-gwarancja.png" alt="logo"></div>
+      <header class="site-header"><a href="/"><img src="/img/znak.png" alt="Remonter"></a></header>
+    </body></html>"""
+    assert pick_images(html, base)["logo"] == "https://www.remonter.com.pl/img/znak.png"
+
+
+def test_pick_images_photo_is_not_logo_and_own_partner_name_is_kept():
+    from katalog_worker.pipeline import is_foreign_logo, pick_images
+
+    base = "https://domdobrejenergii.pl/"
+    ld = ('<html><head><script type="application/ld+json">{"@type": "Organization", '
+          '"logo": "https://domdobrejenergii.pl/u/budowa-domow-Szczecin.jpg"}</script></head>'
+          '<body><header><img src="/u/logo-dde.png" alt="logo"></header></body></html>')
+    assert pick_images(ld, base)["logo"] == "https://domdobrejenergii.pl/u/logo-dde.png"
+    square_photo = ('<html><head><meta property="og:image" content="/share/salon.jpg">'
+                    '<meta property="og:image:width" content="600"><meta property="og:image:height" content="600"></head></html>')
+    assert pick_images(square_photo, base) == {"logo": None, "cover": "https://domdobrejenergii.pl/share/salon.jpg"}
+    assert not is_foreign_logo("https://partner-dom.pl/u/favicon-partner-dom.png", "https://partner-dom.pl/")
+    assert not is_foreign_logo("https://rentpartner.com.pl/u/Logo-Rent-partner.webp", "https://rentpartner.com.pl/")
+    assert not is_foreign_logo("https://bosch-serwis.pl/u/bosch-logo.png", "https://bosch-serwis.pl/")
+    assert is_foreign_logo("https://whitewood.pl/i/logo_otodom_black.png", "https://whitewood.pl/")
+    assert is_foreign_logo("https://swiat.nieruchomosci.pl/img/Facebook_Logo_Secondary.png", "https://swiat.nieruchomosci.pl/")
+
+
 def test_agency_without_any_nip_gets_unconfirmed_brand_listing_and_bundle(ctx):
     pages = _agency_without_nip_pages()
     pages[AGENCY + "polityka-prywatnosci"] = "<html><body><h1>Polityka prywatności</h1><p>Dane są bezpieczne.</p></body></html>"

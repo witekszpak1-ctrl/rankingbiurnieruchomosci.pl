@@ -1052,6 +1052,73 @@ _LOGO_HINT = re.compile(r"(?i)logo|brand|znak")
 _ICON_HINT = re.compile(r"(?i)icon|favicon|sprite|avatar|flag|flaga|loader|spinner|pixel|placeholder|blank|arrow|strzal")
 _HERO_HINT = re.compile(r"(?i)hero|slider|slide|banner|baner|carousel|swiper|header-bg|top-bg|main-photo|cover|jumbotron")
 _PHOTO_EXT = re.compile(r"(?i)\.(jpe?g|webp|avif)(?:$|\?)")
+_JPEG_EXT = re.compile(r"(?i)\.jpe?g(?:$|\?)")
+# Logo innej firmy albo instytucji na stronie biura: portale ogłoszeń, media społecznościowe, sklepy i producenci,
+# fundusze unijne, certyfikaty i nagrody, płatności. Sprawdzane po słowach nazwy pliku (np. "logo_otodom_black.png",
+# "castorama-logo.png", "ue_logo.png", "SolarEdge_logo.png"), chyba że nazwa pliku zawiera nazwę domeny firmy.
+_FOREIGN_LOGO_WORDS = frozenset("""
+    otodom morizon gratka olx domiporta adresowo nieruchomosci-online szybko sprzedajemy allegro
+    facebook instagram linkedin youtube tiktok twitter pinterest messenger google
+    booksy znanylekarz oferteo fixly oferia
+    castorama leroy merlin bricoman ikea
+    solaredge fronius huawei growatt enphase jinko longi viessmann vaillant buderus junkers bosch mitsubishi
+    panasonic samsung fujitsu toshiba hitachi stiebel nibe
+    ue eu unia unijne europejska europejskie fundusz fundusze feng fepz fers pfr pfrn parp ncbr bgk arimr zus krus
+    certyfikat certificate certyfikaty nagroda nagrody award awards laur laurel rzetelna rzetelnafirma
+    partner partnerzy partners sponsor sponsorzy klient klienci client clients
+    payu przelewy24 przelewy visa mastercard blik paypal stripe dotpay tpay
+""".split())
+# Sekcje z logotypami innych firm: partnerzy, klienci, certyfikaty, producenci, "zaufali nam".
+_FOREIGN_SECTION = re.compile(
+    r"(?i)partner|klien|client|certyf|certif|nagrod|award|sponsor|fundusz|dofinans|unij|producen|logotyp|logos\b|brands|"
+    r"marki|zaufali|wspolprac|współprac|trusted|referenc"
+)
+_HEADER_HINT = re.compile(r"(?i)header|navbar|nav-|menu|masthead|topbar|top-bar|site-branding|branding")
+_GENERIC_HOST_LABELS = frozenset({"www", "com", "net", "org", "biz", "info", "pl", "eu", "nieruchomosci", "waw", "home"})
+
+
+def _host_tokens(page_url: str) -> list[str]:
+    """Nazwy z domeny firmy do rozpoznania jej własnego logo (np. "salondaikin", "partner-dom" -> "partnerdom")."""
+    host = (urlsplit(page_url).hostname or "").lower()
+    labels = host.split(".")[:-1] if "." in host else [host]
+    return [t for label in labels if label not in _GENERIC_HOST_LABELS
+            for t in [re.sub(r"[^a-z0-9]", "", label)] if len(t) >= 4]
+
+
+def is_foreign_logo(url: str, page_url: str) -> bool:
+    """Czy obrazek wygląda na logo innej firmy lub instytucji, a nie firmy, do której należy strona."""
+    name = unicodedata.normalize("NFKD", urlsplit(url).path.rsplit("/", 1)[-1].lower())
+    name = "".join(c for c in name if not unicodedata.combining(c))
+    flat = re.sub(r"[^a-z0-9]", "", name)
+    tokens = _host_tokens(page_url)
+    if any(token in flat for token in tokens):
+        return False
+    host_flat = "".join(tokens)
+    words = set(re.findall(r"[a-z]+(?:[0-9]+)?", name))
+    # Słowo z listy, którego nie ma w domenie firmy ("partner-dom.pl" z plikiem "partner-dom.png" to jej logo).
+    return any(word not in host_flat for word in words & _FOREIGN_LOGO_WORDS)
+
+
+def _banner_file(url: str) -> bool:
+    """Nazwa pliku banera lub slidera bez słowa "logo" ("baner.jpg", "hero-szczecin.webp"); katalog się nie liczy
+    ("/topBanner/img/logoProperty.gif" to logo)."""
+    name = urlsplit(url).path.rsplit("/", 1)[-1]
+    return bool(_HERO_HINT.search(name)) and not _LOGO_HINT.search(name)
+
+
+def _photo_not_logo(url: str) -> bool:
+    """Zdjęcie JPG bez cech logo albo baner/slider: nie nadaje się do kółka z logo."""
+    path = urlsplit(url).path
+    return _banner_file(url) or (bool(_JPEG_EXT.search(path)) and not _LOGO_HINT.search(path))
+
+
+def _is_home_link(href: str | None, page_url: str) -> bool:
+    if not href:
+        return False
+    target = urlsplit(urljoin(page_url, href))
+    base = urlsplit(page_url)
+    same_host = (target.hostname or "").removeprefix("www.") == (base.hostname or "").removeprefix("www.")
+    return same_host and target.path.rstrip("/") in ("", "/index.html", "/index.php", "/pl", "/home", "/start")
 
 
 def pick_images(html: str, page_url: str) -> dict:
@@ -1094,7 +1161,9 @@ def pick_images(html: str, page_url: str) -> dict:
                     value = item.get("logo")
                     if isinstance(value, dict):
                         value = value.get("url")
-                    logo = ok(value if isinstance(value, str) else None)
+                    candidate = ok(value if isinstance(value, str) else None)
+                    if candidate and not is_foreign_logo(candidate, page_url) and not _photo_not_logo(candidate):
+                        logo = candidate
 
     og = ok(meta("og:image:secure_url", "og:image", "twitter:image"))
     if og:
@@ -1104,20 +1173,39 @@ def pick_images(html: str, page_url: str) -> dict:
         except ValueError:
             width = height = 0
         looks_logo = bool(_LOGO_HINT.search(og)) or (width and height and width / max(height, 1) < 1.25)
-        if looks_logo:
-            logo = logo or og
+        if looks_logo and not _photo_not_logo(og):
+            if not is_foreign_logo(og, page_url):
+                logo = logo or og
         else:
             cover = og
 
     images = soup.find_all("img")
     if not logo:
-        for img in images:
+        # Obrazki z cechą logo; pierwszeństwo: w linku do strony głównej, w nagłówku lub menu, z nazwą domeny w pliku.
+        # Pomijamy logo innych firm (po nazwie pliku) i obrazki z sekcji partnerów, klientów, certyfikatów.
+        best: tuple[int, int, str] | None = None
+        host_tokens = _host_tokens(page_url)
+        for position, img in enumerate(images):
+            parents = [p for p in img.parents if p.name and p.name not in ("html", "body", "[document]")]
+            # Najbliższe 8 przodków bez body (klasy body w WordPressie mówią o całej stronie, nie o sekcji).
+            parent_hint = " ".join(" ".join(p.get("class") or []) + " " + str(p.get("id") or "") for p in parents[:8])
             hint = " ".join([str(img.get("src", "")), " ".join(img.get("class") or []), str(img.get("alt", "")),
-                             " ".join(p.get("class", [""])[0] if p.get("class") else "" for p in img.parents if p.name)])
-            if _LOGO_HINT.search(hint[:600]):
-                logo = ok(img.get("src") or img.get("data-src"))
-                if logo:
-                    break
+                             " ".join(p.get("class", [""])[0] if p.get("class") else "" for p in parents)])
+            if not _LOGO_HINT.search(hint[:600]):
+                continue
+            url = ok(img.get("src") or img.get("data-src") or img.get("data-lazy-src"))
+            if not url or is_foreign_logo(url, page_url) or _banner_file(url):
+                continue
+            in_header = any(p.name in ("header", "nav") for p in parents) or bool(_HEADER_HINT.search(parent_hint))
+            home_link = any(p.name == "a" and _is_home_link(p.get("href"), page_url) for p in parents)
+            if _FOREIGN_SECTION.search(parent_hint) and not (in_header or home_link):
+                continue
+            flat = re.sub(r"[^a-z0-9]", "", urlsplit(url).path.lower() + str(img.get("alt", "")).lower())
+            score = 2 * home_link + 2 * in_header + any(t in flat for t in host_tokens)
+            if best is None or score > best[0]:
+                best = (score, position, url)
+        if best:
+            logo = best[2]
     if not cover:
         for node in soup.select("[style*='background']"):
             if _HERO_HINT.search(" ".join(node.get("class") or []) + " " + str(node.get("id", ""))):
@@ -1149,7 +1237,7 @@ def pick_images(html: str, page_url: str) -> dict:
     if not logo:
         for rel in ("apple-touch-icon", "apple-touch-icon-precomposed", "icon"):
             tag = soup.find("link", rel=lambda v: v and rel in (v if isinstance(v, list) else [v]))
-            if tag and (url := ok(tag.get("href"))) and not url.endswith(".ico"):
+            if tag and (url := ok(tag.get("href"))) and not url.endswith(".ico") and not is_foreign_logo(url, page_url):
                 logo = url
                 break
     return {"logo": logo, "cover": cover}

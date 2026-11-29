@@ -34,3 +34,14 @@ select v.slug as portal, count(*) as niepelne_na_portalu
    and (b.image_checked_at is null or not exists (select 1 from google_places g where g.brand_id = l.brand_id))
  group by v.slug
  order by 2 desc;
+
+-- Podejrzane logo na portalu: cudze (słowa z _FOREIGN_LOGO_WORDS w nazwie pliku) albo baner/zdjęcie bez słowa "logo".
+-- Lista do sprawdzenia funkcją is_foreign_logo (własne logo ma w nazwie pliku nazwę domeny firmy), nie do ślepego czyszczenia.
+select v.slug as portal, b.name, b.logo_url as podejrzane_logo
+  from listings l
+  join verticals v on v.id = l.vertical_id
+  join brands b on b.id = l.brand_id
+ where l.status = 'published' and b.logo_url is not null
+   and (lower(regexp_replace(b.logo_url, '^.*/', '')) ~ '(^|[^a-z])(otodom|morizon|gratka|olx|allegro|facebook|instagram|youtube|google|oferteo|castorama|leroy|solaredge|fronius|ue|eu|unia|pfr|pfrn|parp|certyfikat|nagroda|award|partner|client|klient)([^a-z0-9]|$)'
+        or lower(regexp_replace(b.logo_url, '^.*/', '')) ~ '^(?!.*(logo|brand|znak)).*(hero|slider|banner|baner|carousel)')
+ order by 1, 2;

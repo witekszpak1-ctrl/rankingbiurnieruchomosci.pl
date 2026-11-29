@@ -55,6 +55,11 @@ portalu): logo 2677, telefon 2780, e-mail 2332, media społecznościowe 2051, Go
 - Drugie zapytanie (`niepelne_na_portalu`) ma dawać 0 dla każdego portalu poza nieruchomościami.
 - Jeśli portal ma wyraźnie mniej logo, kontaktów albo ocen niż nieruchomości przy podobnej liczbie wpisów, szukaj
   kroku, który nie działa dla tej branży (workflow bez `--vertical`, krok tylko dla nieruchomości, limit czasu).
+- Trzecie zapytanie (`podejrzane_logo`) pokazuje logo, które wyglądają na cudze (portale ogłoszeń, media społecznościowe,
+  producenci, fundusze UE, certyfikaty) albo na baner. Robot je odrzuca od 29.11 (`is_foreign_logo`, `_photo_not_logo` w
+  `pipeline.py`), ale starsze wpisy mogą je mieć. Przed czyszczeniem sprawdź listę funkcją `is_foreign_logo(url, strona)`
+  (nazwa domeny firmy w pliku oznacza jej własne logo), potem `logo_url = null` z wpisem `brand.logo_cleanup` w `audit_log`;
+  w nowych branżach także `image_checked_at = null`, żeby `contacts --only-new` wybrał logo jeszcze raz.
 - Wynik zapisz w `docs/ops/PROGRESS.md` nazwami: Wpisy, Z opisem, Logo sprawdzone, Z logo, Z telefonem, Z e-mailem,
   Z mediami społecznościowymi, Google sprawdzony, Z oceną Google.
 
