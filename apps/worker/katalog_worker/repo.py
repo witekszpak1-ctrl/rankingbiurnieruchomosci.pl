@@ -74,6 +74,14 @@ class Repo:
     # ------------------------------------------------------------------ słowniki
 
     def ensure_vertical(self, cfg: VerticalConfig) -> str:
+        """Id branży; wiersz powstaje przy pierwszym użyciu i jest uzupełniany tylko, gdy nazwa lub domena się zmieniły.
+
+        Bez zmiany nie piszemy do wiersza: samo `on conflict do update` blokuje wiersz branży do końca transakcji.
+        Szukanie firm (collect-sample) trzyma taką transakcję otwartą przez wiele minut zapytań LiteScrape, więc
+        import i publish-ready tej samej branży czekały na nią po kilkanaście minut (przebieg import z 28.11)."""
+        current = self.conn.execute("select id, name, domain from verticals where slug = %s", (cfg.slug,)).fetchone()
+        if current and current["name"] == cfg.name and current["domain"] == cfg.domain:
+            return str(current["id"])
         row = self.conn.execute(
             """insert into verticals (slug, name, domain) values (%s, %s, %s)
                on conflict (slug) do update set name = excluded.name, domain = excluded.domain
@@ -182,6 +190,13 @@ class Repo:
                where id = %s""",
             (status, Jsonb(counts), cost_usd, Jsonb(errors or []), run_id),
         )
+
+    def known_session_files(self) -> set[str]:
+        """Nazwy plików raportów sesji Claude, które już są w pipeline_runs (jedno zapytanie zamiast jednego na plik)."""
+        rows = self.conn.execute(
+            "select counts->>'file' as f from pipeline_runs where stage = 'claude_session' and counts ? 'file'"
+        ).fetchall()
+        return {r["f"] for r in rows}
 
     def save_session_run(self, counts: dict, started_at: str, finished_at: str | None, status: str, errors) -> bool:
         """Zapisuje raport sesji Claude jako przebieg 'claude_session'. False, gdy ten plik już był zapisany."""
@@ -727,6 +742,17 @@ class Repo:
             self.conn.execute(
                 "update settings set value = %s, updated_at = now() where key = %s", (Jsonb(new_value), SETTINGS_KEY)
             )
+
+    def has_validated_description(self, vertical_id: str) -> bool:
+        """Czy jakikolwiek wpis branży w statusie verified/needs_review ma zwalidowany opis. Warunek konieczny bramki
+        publikacji (zob. listings_ready_to_publish): bez niego nie ma co liczyć reszty (fakty, miasta, decyzje)."""
+        return self.conn.execute(
+            """select 1 from listings l
+               where l.vertical_id = %s and l.status in ('verified', 'needs_review')
+                 and exists (select 1 from descriptions x where x.brand_id = l.brand_id and x.status = 'validated')
+               limit 1""",
+            (str(vertical_id),),
+        ).fetchone() is not None
 
     def listings_ready_to_publish(self, min_facts: int, limit: int, vertical_id: str | None = None) -> list[dict]:
         """Wpisy spełniające bramkę publikacji: domena zweryfikowana, zwalidowany opis, minimum faktów."""

@@ -5,6 +5,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 ## Platforma GEO
 
+- [~] Import i publish-ready bez zawieszeń (gałąź `claude/import-szybciej`): `ensure_vertical` nie blokuje już wiersza branży, wcześniejsze wyjście publish-ready, limit 10 minut na polecenie w `import.yml`, bez migracji i bez płatnych zapytań; do scalenia i sprawdzenia na przebiegu godzinowym
 - [~] Ruch per portal (gałąź `claude/ruch-portale`): `page_views.portal` (migracja `db/migrations/0023_page_views_portal.sql`, właściciel tabeli, przed wdrożeniem kodu), widoki `db/geo/0008_traffic_per_portal.sql` (właściciel bazy, `npm run migrate` w `apps/geo`), filtr portalu w `/admin/ruch`, kafle w przeglądzie, ruch w każdym portalu, strona "Brak uprawnień administratora"
 - [~] Szczegóły portalu w GeoTrace (`/admin/portale/<slug>/...`, gałąź `claude/portal-szczegoly`): zakładki firmy, domeny, miasta, przebiegi, zgłoszenia, oferty, ruch; migracja `db/geo/0007_portal_detail.sql` do nałożenia przez właściciela (`npm run migrate` w `apps/geo`); poprawiony zakres branży w panelu portali (`apps/web`)
 - [x] Schemat `geo`: użytkownicy, konta, pakiety z uprawnieniami w JSON, abonamenty, płatności, program partnerski

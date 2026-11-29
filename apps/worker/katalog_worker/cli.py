@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .config import Settings
-from .db import connect, migrate
+from .db import connect, migrate, set_lock_timeout
 from .fetch import PoliteFetcher
 from .queries import build_queries
 from .repo import DEFAULT_VERTICAL
@@ -464,6 +464,7 @@ def cmd_publish_ready(args) -> int:
     from .pipeline import stage_publish_ready
 
     with connect() as conn:
+        set_lock_timeout(conn)
         ctx, _ = _context(args, conn)
         _print(stage_publish_ready(ctx, args.limit))
     return 0
@@ -500,6 +501,7 @@ def cmd_import(args) -> int:
     with connect() as conn:
         from .pipeline import import_sessions
 
+        set_lock_timeout(conn)
         ctx, _ = _context(args, conn)
         result = stage_import(ctx)
         result["claude_sessions"] = import_sessions(ctx)

@@ -877,7 +877,11 @@ def import_sessions(ctx: Context) -> int:
     """Raporty sesji Claude (queue/results/sessions/*.json) zapisuje w pipeline_runs, każdy plik raz."""
     folder = ctx.queue_dir / "results" / "sessions"
     added = 0
-    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+    paths = sorted(folder.glob("*.json")) if folder.is_dir() else []
+    known = ctx.repo.known_session_files() if paths else set()
+    for path in paths:
+        if path.name in known:
+            continue  # już zapisany: bez czytania pliku i zapytania o ten plik
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
@@ -1253,10 +1257,16 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
 
     if publishing_blocked(repo, ctx.queue_vertical):
         return {"auto_publish": "wstrzymane przez kontrolę (katalog guard)"}
+    vertical_id = ctx.vertical_id
+    if not repo.has_validated_description(vertical_id):
+        return {}  # żaden wpis tej branży nie ma zwalidowanego opisu: bramka nie przepuści nic, nie liczymy reszty
     min_facts = int(repo.setting("publish_min_facts", 6))
     counts: Counter = Counter()
+    rows = repo.listings_ready_to_publish(min_facts, limit, vertical_id)
+    if not rows:
+        return {}
     known = known_cities(repo.city_names())
-    for row in repo.listings_ready_to_publish(min_facts, limit, ctx.vertical_id):
+    for row in rows:
         city_id, city_name = str(row["city_id"]), row["city_name"]
         decision = brand_city_decision(repo, str(row["brand_id"]), row["city_hint"], row["brand_name"], known)
         target = decision.city if decision.source in STRONG_CITY_SOURCES else None

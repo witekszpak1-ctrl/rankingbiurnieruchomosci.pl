@@ -67,6 +67,16 @@ def connect(url: str | None = None) -> psycopg.Connection:
     return conn
 
 
+def set_lock_timeout(conn: psycopg.Connection, seconds: int = 120) -> None:
+    """Czekanie na blokadę wiersza dłużej niż `seconds` kończy zapytanie błędem zamiast wieszać cały przebieg
+    (import i publikacja mają tylko czytać i drobno zapisywać, więc długie czekanie znaczy kolizję z innym robotem)."""
+    try:
+        conn.execute(f"set lock_timeout = '{int(seconds)}s'")
+        conn.commit()
+    except psycopg.Error:
+        conn.rollback()
+
+
 def default_migrations_dir() -> Path:
     return repo_root() / "db" / "migrations"
 
