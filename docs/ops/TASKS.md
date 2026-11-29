@@ -5,6 +5,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 ## Platforma GEO
 
+- [ ] Złe nazwy firm na nowych portalach (29.11): "przeprowadzki3" (transportstrzelin.pl), "przeprowadzki4" (transportzp.pl), "small business" (remontyzabrze.pl), "Twoja Firma Remontowo Budowlana" (panodremontu.pl) zdjęte z portali (status verified, opis zostaje published, więc same nie wrócą). Do zrobienia bez płatnych zapytań: poprawne nazwy z treści paczek w repozytorium kolejki, potem publikacja; `is_bad_name` (`apps/worker/katalog_worker/names.py`) ma odrzucać nazwy z szablonów stron i słowo branży z numerem, z testami.
 - [!] Pobieranie wstrzymane od 29.11 07:15 UTC (właściciel przenosi je na własny serwer, `DECISIONS.md`): nie uruchamiać zbierania, kontaktów, ocen Google ani pomiarów AI do odwołania. Po wznowieniu: kontakty i oceny Google dla ok. 80 gotowych wpisów nowych branż (import ze `SCRAPING_PAUSED: "0"`).
 - [ ] Szybsze `katalog contacts` dla nowych branż: dziś strony pobierane po kolei, ok. 40 s na firmę, w imporcie limit 10 minut daje ok. 15 firm na branżę na przebieg (29.11). Równoległe pobieranie różnych domen (np. 4 naraz, ta sama liczba płatnych zapytań), z zachowaniem odstępu w obrębie jednej domeny i osobnym połączeniem do bazy na wątek. Testy w `apps/worker/tests`.
 - [x] Import i publish-ready bez zawieszeń (scalone 29.11): `ensure_vertical` nie blokuje już wiersza branży, wcześniejsze wyjście publish-ready, limit 10 minut na polecenie, własna kolejka `katalog-import`; import wszystkich branż 29.11 04:06 UTC w 5 minut
