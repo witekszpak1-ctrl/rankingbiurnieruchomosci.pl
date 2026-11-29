@@ -141,19 +141,10 @@ export function buildScheduleRows(i: AutomatInput, items?: ScheduleItem[]): Sche
     let lastStatus = lastRun?.status ?? null;
     if (it.key === "measure") { last = i.lastMeasuredAt; lastStatus = last ? "ok" : null; }
     if (it.key === "import" && i.queue?.lastImportedAt && (last === null || i.queue.lastImportedAt > last)) { last = i.queue.lastImportedAt; lastStatus = "ok"; }
-    let next = nextRun(it.spec, now);
-    let portalNote = "";
-    if (it.portalSpecs) {
-      // Termin różni się między portalami: bierzemy najbliższy i mówimy, którego portalu dotyczy.
-      next = null;
-      for (const [slug, spec] of Object.entries(it.portalSpecs)) {
-        const n = nextRun(spec, now);
-        if (n && (next === null || n < next)) { next = n; portalNote = i.verticalNames?.[slug] ?? slug; }
-      }
-    }
+    const next = nextRun(it.spec, now);
     return {
       key: it.key, label: it.label, what: it.what, when: it.when, limit: it.limit ?? "", last, lastStatus, next,
-      nextText: next ? `${formatWhen(next, now)}${portalNote ? ` (${portalNote})` : ""}` : "tylko ręcznie",
+      nextText: next ? formatWhen(next, now) : "tylko ręcznie",
       lastText: last ? `${formatWhen(last, now)} (${formatAge(ageHours(last, now))})` : "brak",
     };
   });

@@ -33,6 +33,7 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
     {
       title: "Dane",
       items: [
+        { href: "/admin/harmonogram", label: "Harmonogram", icon: "list" },
         { href: "/admin/robot", label: "Robot i kolejki", icon: "bolt" },
         { href: "/admin/koszty", label: "Koszty API", icon: "wallet" },
       ],

@@ -1,13 +1,14 @@
 /**
- * Harmonogram automatu: kiedy co się uruchamia i kiedy następny raz. Od 29.11.2026 zadania robota działają na własnym
- * serwerze (Coolify, zadania cykliczne w czasie polskim), a nie w GitHub Actions. Przy zmianie harmonogramu zmień też tu:
- *  - pipeline   co godzinę o :17 (nieruchomości: szukanie, weryfikacja, paczki do opisu, publikacja)
- *  - import     co godzinę o :47 (opisy z kolejki, kontakty i oceny nowych branż, publikacja)
- *  - offers     codziennie 5:07 czasu polskiego
- *  - collect    co 6 godzin: 0:13, 6:13, 12:13, 18:13 czasu polskiego (zbieranie firm nowych branż)
- *  - geo        monitoring AI wyłączony decyzją właściciela (29.11)
- *  - opisy (Claude Sonnet): zaplanowane zadanie na portal, co 4 godziny (godziny UTC niżej); nieruchomości 6:41,
- *    13:41 i 20:41 czasu polskiego.
+ * Harmonogram automatu: kiedy co się uruchamia, który mechanizm za to odpowiada, na których portalach i kiedy następny
+ * raz. Przy zmianie harmonogramu zmień też tu:
+ *  - serwer właściciela (Coolify, zadania cykliczne w czasie polskim):
+ *      pipeline  co godzinę o :17 (nieruchomości: szukanie, weryfikacja, paczki do opisu, publikacja)
+ *      import    co godzinę o :47 (opisy z kolejki, kontakty i oceny nowych branż, publikacja)
+ *      offers    codziennie 5:07 czasu polskiego
+ *      collect   co 6 godzin: 0:13, 6:13, 12:13, 18:13 czasu polskiego (zbieranie firm nowych branż)
+ *      saldo     co godzinę o :05 (zapas zapytań LiteScrape i e-mail, gdy się kończy)
+ *      geo       monitoring AI wyłączony decyzją właściciela (29.11)
+ *  - chmura Claude (zaplanowane zadania): opisy firm dwoma zadaniami na przemian, o :05 i :35, wszystkie portale.
  * Godziny pokazujemy w czasie tajskim (właściciel mieszka w Tajlandii).
  */
 
@@ -19,6 +20,8 @@ const MIN = 60_000;
 
 export type ScheduleSpec =
   | { kind: "hourly"; minute: number }
+  /** Co godzinę w kilku minutach (np. :05 i :35). */
+  | { kind: "hourly_at"; minutes: number[] }
   | { kind: "utc_daily"; hour: number; minute: number }
   | { kind: "utc_weekly"; weekday: number; hour: number; minute: number }
   /** Codziennie o podanej minucie w wybranych godzinach UTC (np. co 4 godziny). */
@@ -36,35 +39,29 @@ export type ScheduleItem = {
   spec: ScheduleSpec;
   /** Etapy w przebiegach, z których bierzemy "ostatnio". */
   stages: string[];
-  /** Gdy ustawione, termin różni się między portalami: pokazujemy najbliższy z nich (spec jest wtedy pomijany). */
-  portalSpecs?: Record<string, ScheduleSpec>;
+  /** Który mechanizm to wykonuje. */
+  runsOn: "serwer" | "claude" | "wylaczone";
+  /** Na których portalach działa. */
+  portals: "wszystkie" | "nieruchomosci" | "nowe";
 };
+
+export const RUNS_ON_LABEL: Record<ScheduleItem["runsOn"], string> = { serwer: "Nasz serwer", claude: "Claude (chmura)", wylaczone: "Wyłączone" };
+export const PORTALS_LABEL: Record<ScheduleItem["portals"], string> = { wszystkie: "wszystkie portale", nieruchomosci: "tylko nieruchomości", nowe: "7 nowych branż" };
 
 const REAL_ESTATE = "nieruchomosci";
 const PIPELINE_STAGES = ["search", "discover", "probe", "verify", "crawl_deep", "bundle"];
-
-/** Pisanie opisów przez Claude (Sonnet): jedno zaplanowane zadanie na portal. Godziny w UTC. */
-export const DESCRIBE_SCHEDULE: Record<string, ScheduleSpec> = {
-  rachunkowe: { kind: "utc_hours", minute: 17, hours: [1, 5, 9, 13, 17, 21] },
-  oze: { kind: "utc_hours", minute: 47, hours: [1, 5, 9, 13, 17, 21] },
-  remonty: { kind: "utc_hours", minute: 17, hours: [2, 6, 10, 14, 18, 22] },
-  budowlane: { kind: "utc_hours", minute: 47, hours: [2, 6, 10, 14, 18, 22] },
-  warsztaty: { kind: "utc_hours", minute: 17, hours: [3, 7, 11, 15, 19, 23] },
-  przeprowadzki: { kind: "utc_hours", minute: 47, hours: [3, 7, 11, 15, 19, 23] },
-  weterynarze: { kind: "utc_hours", minute: 17, hours: [0, 4, 8, 12, 16, 20] },
-  [REAL_ESTATE]: { kind: "warsaw_daily", times: [[6, 41], [13, 41], [20, 41]] },
-};
 
 /** Zbieranie firm nowych branż na serwerze: co 6 godzin o :13 czasu polskiego. */
 export const COLLECT_SPEC: ScheduleSpec = { kind: "warsaw_daily", times: [[0, 13], [6, 13], [12, 13], [18, 13]] };
 
 export const SCHEDULE: ScheduleItem[] = [
-  { key: "pipeline", label: "Szukanie i weryfikacja firm", what: "Szukanie firm w Google, sprawdzanie stron, weryfikacja w rejestrach, przygotowanie danych do opisu i publikacja.", when: "co godzinę o :17", limit: "15 miast, do 450 stron firm na przebieg", spec: { kind: "hourly", minute: 17 }, stages: ["search", "discover", "probe", "verify", "crawl_deep", "bundle", "publish", "contacts"] },
-  { key: "import", label: "Zapis opisów w bazie", what: "Opisy napisane przez Claude są sprawdzane i zapisywane w bazie.", when: "co godzinę o :47", limit: "do 1500 zapytań LiteScrape na przebieg", spec: { kind: "hourly", minute: 47 }, stages: ["import"] },
-  { key: "sessions", label: "Pisanie opisów (Claude)", what: "Claude pisze opisy firm z kolejki, osobno dla każdego portalu. Po każdym pisaniu opisów od razu zapisujemy je w bazie.", when: "osobno dla każdego portalu, co 4 godziny", limit: "do 45 paczek opisów na turę", spec: { kind: "manual" }, portalSpecs: DESCRIBE_SCHEDULE, stages: ["claude_session"] },
-  { key: "offers", label: "Oferty i dane firm", what: "Nieruchomości: oferty ze stron firm, kontakty i oceny z Map Google.", when: "codziennie o 11:07 czasu tajskiego (latem 10:07)", limit: "400 ocen, 300 ofert, 300 kontaktów", spec: { kind: "warsaw_daily", times: [[5, 7]] }, stages: ["offers", "google_reviews"] },
-  { key: "measure", label: "Pomiar widoczności w AI", what: "Pytania do sztucznej inteligencji o firmy i portale.", when: "wyłączony (decyzja właściciela, 29.11)", spec: { kind: "manual" }, stages: ["geo-measure"] },
-  { key: "collect", label: "Zbieranie nowych firm", what: "Nowe branże: szukanie firm w Google, sprawdzanie stron, weryfikacja w rejestrach i dane do opisu.", when: "co 6 godzin o :13 (zimą 0:13, 6:13, 12:13, 18:13 czasu tajskiego)", limit: "4 miasta i do 400 zapytań na branżę", spec: COLLECT_SPEC, stages: PIPELINE_STAGES },
+  { key: "pipeline", label: "Szukanie i weryfikacja firm", what: "Szukanie firm w Google, sprawdzanie stron, weryfikacja w rejestrach, przygotowanie danych do opisu i publikacja.", when: "co godzinę o :17", limit: "15 miast, do 450 stron firm na przebieg", spec: { kind: "hourly", minute: 17 }, stages: ["search", "discover", "probe", "verify", "crawl_deep", "bundle", "publish", "contacts"], runsOn: "serwer", portals: "nieruchomosci" },
+  { key: "collect", label: "Zbieranie nowych firm", what: "Nowe branże: szukanie firm w Google, sprawdzanie stron, weryfikacja w rejestrach i dane do opisu.", when: "co 6 godzin o :13 (zimą 0:13, 6:13, 12:13, 18:13 czasu tajskiego)", limit: "4 miasta i do 400 zapytań na branżę", spec: COLLECT_SPEC, stages: PIPELINE_STAGES, runsOn: "serwer", portals: "nowe" },
+  { key: "sessions", label: "Pisanie opisów (Claude)", what: "Claude (Sonnet) pisze opisy firm z kolejki, najpierw tam, gdzie zaległość jest największa.", when: "co pół godziny, o :05 i :35", limit: "do 45 firm na turę", spec: { kind: "hourly_at", minutes: [5, 35] }, stages: ["claude_session"], runsOn: "claude", portals: "wszystkie" },
+  { key: "import", label: "Zapis opisów i publikacja", what: "Opisy z kolejki są sprawdzane i zapisywane w bazie, potem kontakty i oceny nowych branż oraz publikacja firm.", when: "co godzinę o :47", limit: "do 1500 zapytań LiteScrape na przebieg", spec: { kind: "hourly", minute: 47 }, stages: ["import"], runsOn: "serwer", portals: "wszystkie" },
+  { key: "offers", label: "Oferty i dane firm", what: "Oferty ze stron firm, kontakty i oceny z Map Google.", when: "codziennie o 11:07 czasu tajskiego (latem 10:07)", limit: "400 ocen, 300 ofert, 300 kontaktów", spec: { kind: "warsaw_daily", times: [[5, 7]] }, stages: ["offers"], runsOn: "serwer", portals: "nieruchomosci" },
+  { key: "saldo", label: "Saldo LiteScrape i ostrzeżenie", what: "Sprawdza zapas zapytań (bez opłat) i wysyła e-mail, gdy się kończy.", when: "co godzinę o :05", spec: { kind: "hourly", minute: 5 }, stages: ["saldo"], runsOn: "serwer", portals: "wszystkie" },
+  { key: "measure", label: "Pomiar widoczności w AI", what: "Pytania do sztucznej inteligencji o firmy i portale.", when: "wyłączony (decyzja właściciela, 29.11)", spec: { kind: "manual" }, stages: ["geo-measure"], runsOn: "wylaczone", portals: "wszystkie" },
 ];
 
 function offsetMinutes(at: Date, timeZone: string = SERVER_TZ): number {
@@ -95,6 +92,18 @@ export function nextRun(spec: ScheduleSpec, now: Date = new Date()): Date | null
       const base = new Date(t);
       base.setUTCMinutes(spec.minute, 0, 0);
       return base.getTime() > t ? base : new Date(base.getTime() + 60 * MIN);
+    }
+    case "hourly_at": {
+      const hour = new Date(t);
+      hour.setUTCMinutes(0, 0, 0);
+      const minutes = [...spec.minutes].sort((a, b) => a - b);
+      for (let i = 0; i < 2; i++) {
+        for (const m of minutes) {
+          const c = hour.getTime() + (i * 60 + m) * MIN;
+          if (c > t) return new Date(c);
+        }
+      }
+      return null;
     }
     case "utc_daily": {
       for (let i = 0; i < 3; i++) {
@@ -155,16 +164,8 @@ const clock = (minutes: number): string => {
   return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 };
 
-/** Godziny uruchomień w czasie tajskim dla specyfikacji o stałych godzinach UTC. */
-function displayTimes(spec: { minute: number; hours: number[] }, now: Date): string {
-  const off = offsetMinutes(now, SCHEDULE_TZ);
-  const mins = spec.hours.map((h) => (((h * 60 + spec.minute + off) % 1440) + 1440) % 1440).sort((a, b) => a - b);
-  return mins.map(clock).join(", ");
-}
-
-/** Opis terminu po polsku w czasie tajskim, np. "co 4 godziny: 3:17, 7:17, ... (czas tajski)". */
+/** Opis terminu po polsku w czasie tajskim, np. "codziennie 0:13, 6:13, ... (czas tajski)". */
 function whenText(spec: ScheduleSpec, now: Date): string {
-  if (spec.kind === "utc_hours") return `co 4 godziny: ${displayTimes(spec, now)} (czas tajski)`;
   if (spec.kind === "warsaw_daily") {
     const shift = offsetMinutes(now, SCHEDULE_TZ) - offsetMinutes(now, SERVER_TZ);
     const mins = spec.times.map(([h, m]) => (((h * 60 + m + shift) % 1440) + 1440) % 1440).sort((a, b) => a - b);
@@ -178,8 +179,7 @@ export function scheduleForPortal(slug: string, now: Date = new Date()): Schedul
   const out: ScheduleItem[] = [];
   const base = (key: string) => SCHEDULE.find((i) => i.key === key)!;
   if (slug === REAL_ESTATE) out.push(base("pipeline"));
-  const describe = DESCRIBE_SCHEDULE[slug];
-  if (describe) out.push({ ...base("sessions"), when: whenText(describe, now), spec: describe, portalSpecs: undefined });
+  out.push(base("sessions"));
   if (slug !== REAL_ESTATE) out.push({ ...base("collect"), when: whenText(COLLECT_SPEC, now) });
   out.push(base("import"), base("offers"), base("measure"));
   return out;

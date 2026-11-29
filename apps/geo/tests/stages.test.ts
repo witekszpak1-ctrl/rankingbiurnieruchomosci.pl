@@ -87,15 +87,21 @@ describe("harmonogram", () => {
     expect(nextRun(spec, new Date("2026-12-31T23:00:00Z"))?.toISOString()).toBe("2027-01-01T02:17:00.000Z");
     expect(nextRun({ kind: "utc_hours", minute: 47, hours: [23, 1] }, new Date("2026-11-28T23:50:00Z"))?.toISOString()).toBe("2026-11-29T01:47:00.000Z");
   });
-  it("harmonogram portalu: własne godziny opisów i zbieranie", () => {
+  it("co godzinę w dwóch minutach: najbliższy termin i przejście przez godzinę", () => {
+    const spec = { kind: "hourly_at" as const, minutes: [35, 5] };
+    expect(nextRun(spec, NOW)?.toISOString()).toBe("2026-11-28T12:05:00.000Z");
+    expect(nextRun(spec, new Date("2026-11-28T12:05:00Z"))?.toISOString()).toBe("2026-11-28T12:35:00.000Z");
+    expect(nextRun(spec, new Date("2026-11-28T23:40:00Z"))?.toISOString()).toBe("2026-11-29T00:05:00.000Z");
+  });
+  it("harmonogram portalu: opisy co pół godziny i zbieranie", () => {
     const rem = scheduleForPortal("remonty", NOW);
     expect(rem.map((i) => i.key)).toEqual(["sessions", "collect", "import", "offers", "measure"]);
-    expect(rem[0].when).toBe("co 4 godziny: 1:17, 5:17, 9:17, 13:17, 17:17, 21:17 (czas tajski)");
+    expect(rem[0].when).toBe("co pół godziny, o :05 i :35");
     expect(rem[1].when).toBe("codziennie 0:13, 6:13, 12:13, 18:13 (czas tajski)");
     expect(scheduleForPortal("remonty", new Date("2026-07-10T12:00:00Z"))[1].when).toBe("codziennie 5:13, 11:13, 17:13, 23:13 (czas tajski)");
     expect(scheduleForPortal("nieruchomosci", NOW).map((i) => i.key)).toEqual(["pipeline", "sessions", "import", "offers", "measure"]);
     const rows = buildScheduleRows(input({ scope: "remonty" }));
-    expect(rows.find((r) => r.key === "sessions")!.next?.toISOString()).toBe("2026-11-28T14:17:00.000Z");
+    expect(rows.find((r) => r.key === "sessions")!.next?.toISOString()).toBe("2026-11-28T12:05:00.000Z");
   });
   it("tygodniowy pomiar w poniedziałek 3:41 UTC i dzienne oferty 5:07 UTC", () => {
     expect(nextRun({ kind: "utc_weekly", weekday: 1, hour: 3, minute: 41 }, NOW)?.toISOString()).toBe("2026-11-30T03:41:00.000Z");
@@ -111,8 +117,8 @@ describe("harmonogram", () => {
   it("wiersze harmonogramu z ostatnim i następnym", () => {
     const rows = buildScheduleRows(input());
     const sessions = rows.find((r) => r.key === "sessions")!;
-    expect(sessions.next?.toISOString()).toBe("2026-11-28T12:17:00.000Z"); // weterynarze, najbliższy portal
-    expect(sessions.nextText).toBe("dziś 19:17 (weterynarze)");
+    expect(sessions.next?.toISOString()).toBe("2026-11-28T12:05:00.000Z");
+    expect(sessions.nextText).toBe("dziś 19:05");
     expect(sessions.last).toEqual(ago(5));
     expect(rows.find((r) => r.key === "collect")!.nextText).toBe("jutro 00:13");
     expect(rows.find((r) => r.key === "measure")!.last).toEqual(ago(48));
