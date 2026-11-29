@@ -1,7 +1,8 @@
 """Saldo LiteScrape: próbka do geo.provider_balance (darmowe /api/keys/status) i e-mail, gdy saldo się kończy.
 
 E-mail idzie przez zwykłą skrzynkę SMTP (tę samą co w CRM), gdy w środowisku są SMTP_HOST, SMTP_USER, SMTP_PASSWORD
-i ALERT_EMAIL (SMTP_PORT domyślnie 465, połączenie szyfrowane), najwyżej raz na dobę.
+i ALERT_EMAIL (SMTP_PORT domyślnie 465, połączenie szyfrowane), najwyżej raz na dobę. Nadawca to ALERT_FROM
+(przy Amazon SES login to klucz, nie adres), a bez niego SMTP_USER.
 Progi są te same co w panelu (apps/geo/lib/litescrape-status.ts).
 """
 
@@ -33,7 +34,8 @@ def send_email(subject: str, text: str, smtp_factory=smtplib.SMTP_SSL) -> bool:
     if not (host and user and password and to):
         return False
     message = EmailMessage()
-    message["From"], message["To"], message["Subject"] = f"Rankingi <{user}>", to, subject
+    sender = os.environ.get("ALERT_FROM", "").strip() or user
+    message["From"], message["To"], message["Subject"] = f"Rankingi <{sender}>", to, subject
     message.set_content(text)
     try:
         with smtp_factory(host, int(os.environ.get("SMTP_PORT") or 465), timeout=30) as smtp:

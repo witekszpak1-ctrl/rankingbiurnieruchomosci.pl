@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from katalog_worker.balance import evaluate, send_email
 
 NOW = datetime(2026, 11, 29, 16, 0, tzinfo=timezone.utc)
-VARS = ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "ALERT_EMAIL")
+VARS = ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "ALERT_EMAIL", "ALERT_FROM")
 
 
 def test_low_balance_and_days_left():
@@ -19,6 +19,7 @@ def test_low_balance_and_days_left():
 
 class FakeSmtp:
     sent = []
+    senders = []
 
     def __init__(self, host, port, timeout):
         self.where = (host, port)
@@ -35,6 +36,7 @@ class FakeSmtp:
 
     def send_message(self, message):
         FakeSmtp.sent.append((self.where, message["To"], message["Subject"]))
+        FakeSmtp.senders.append(message["From"])
 
 
 def test_email_needs_configuration_and_goes_through_smtp(monkeypatch):
@@ -47,5 +49,9 @@ def test_email_needs_configuration_and_goes_through_smtp(monkeypatch):
     monkeypatch.setenv("ALERT_EMAIL", "odbiorca@example.com")
     assert send_email("temat", "treść", smtp_factory=FakeSmtp) is True
     assert FakeSmtp.sent == [(("smtp.example.com", 465), "odbiorca@example.com", "temat")]
+    assert FakeSmtp.senders[-1] == "Rankingi <nadawca@example.com>"
+    monkeypatch.setenv("ALERT_FROM", "info@example.com")
+    assert send_email("temat", "treść", smtp_factory=FakeSmtp) is True
+    assert FakeSmtp.senders[-1] == "Rankingi <info@example.com>"
     monkeypatch.setenv("SMTP_PASSWORD", "zle")
     assert send_email("temat", "treść", smtp_factory=FakeSmtp) is False
