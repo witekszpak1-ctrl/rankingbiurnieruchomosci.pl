@@ -1312,7 +1312,8 @@ def stage_details(
     max_pages: int = 4,
 ) -> dict:
     """Cennik i cechy ze stron firm branży ctx (lista cech: vertical.yaml, traits). Pobiera stronę główną, najwyżej
-    2 podstrony cennika i `max_pages` innych (oferta, usługi, o nas, kontakt). Własne, darmowe pobieranie."""
+    2 podstrony cennika i `max_pages` innych (oferta, usługi, o nas, kontakt). Pobiera za darmo, a przez LiteScrape
+    tylko, gdy strona blokuje adres serwera (zob. litescrape.worth_paying)."""
     repo = ctx.repo
     counts: Counter = Counter()
     rows = repo.domains_for_details(limit, ctx.vertical_id, max_age_days=max_age_days, only_new=only_new)

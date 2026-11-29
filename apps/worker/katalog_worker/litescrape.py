@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 from collections import Counter
@@ -338,9 +339,22 @@ def robots_token(user_agent: str) -> str:
     return token or "KatalogBot"
 
 
+# Objawy martwej albo źle ustawionej strony (brak w DNS, zły certyfikat), a nie blokady: za to nie płacimy.
+_DEAD_SITE = re.compile(r"name or service|no address associated|name resolution|nodename|getaddrinfo|certificate|\bssl\b", re.I)
+
+
+def blocked_before_robots(result: FetchResult) -> bool:
+    """Nie dało się pobrać nawet robots.txt, choć strona istnieje: hosting blokuje adres serwera albo chwilowo nie
+    odpowiada. LiteScrape ma inny adres i sam sprawdza robots.txt dla naszego robota, więc zasady strony obowiązują."""
+    return result.error == "robots_unreachable" and not _DEAD_SITE.search(result.detail or "")
+
+
 def worth_paying(result: FetchResult) -> bool:
-    """Czy płatna próba ma sens po nieudanym darmowym pobraniu: blokada albo awaria, nie brak strony i nie robots.txt."""
+    """Czy płatna próba ma sens po nieudanym darmowym pobraniu: blokada albo awaria, nie brak strony i nie zakaz w
+    robots.txt."""
     error = result.error or ""
+    if blocked_before_robots(result):
+        return True
     return result.robots_allowed and (error.startswith("network:") or error in ("http_403", "http_429") or error.startswith("http_5"))
 
 

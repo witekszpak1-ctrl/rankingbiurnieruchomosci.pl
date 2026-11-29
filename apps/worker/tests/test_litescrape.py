@@ -7,7 +7,7 @@ import pytest
 from katalog_worker.fetch import FetchResult
 from katalog_worker.google_maps import fetch_place
 from katalog_worker.litescrape import (
-    LiteScrapeClient, LiteScrapeError, LiteScrapeFetcher, LiteScrapeUnavailable, config_from_value, robots_token,
+    LiteScrapeClient, LiteScrapeError, LiteScrapeFetcher, LiteScrapeUnavailable, config_from_value, robots_token, worth_paying,
 )
 from katalog_worker.search import FallbackSearch, LiteScrapeSearch, SearchError, make_provider
 from katalog_worker.search.base import SearchResult
@@ -198,6 +198,18 @@ def test_fetcher_pays_only_when_own_fetch_is_blocked():
     assert paid.ok and paid.via == "litescrape" and paid.final_url == "https://www.blokada.pl/"
     assert fetcher.fetch("https://broken.pl/").error == "network:ConnectError"
     assert robots_token("") == "KatalogBot"
+
+
+def test_blocked_robots_is_worth_paying_but_dead_site_and_disallow_are_not():
+    def unreachable(detail):
+        return FetchResult("u", "u", None, "", "", 0, False, "robots_unreachable", detail)
+
+    assert worth_paying(unreachable("ConnectTimeout: timed out"))
+    assert worth_paying(unreachable("ConnectError: [Errno 111] Connection refused"))
+    assert worth_paying(unreachable("http_503"))
+    assert not worth_paying(unreachable("ConnectError: [Errno -2] Name or service not known"))
+    assert not worth_paying(unreachable("ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed"))
+    assert not worth_paying(FetchResult("u", "u", None, "", "", 0, False, "robots"))
 
 
 def test_exact_place_from_place_results_is_used():

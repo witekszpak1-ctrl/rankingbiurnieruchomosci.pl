@@ -299,8 +299,9 @@ def cmd_details(args) -> int:
 
     with connect() as conn:
         ctx, settings = _context(args, conn)
-        # Zawsze własne, darmowe pobieranie: ten krok nie może zużywać zapytań LiteScrape.
-        _print(stage_details(ctx, _fetcher(settings), args.limit, max_age_days=args.max_age_days, only_new=args.only_new))
+        with _litescrape(ctx) as ls:
+            _print(stage_details(ctx, _fetcher(settings, ls), args.limit, max_age_days=args.max_age_days,
+                                 only_new=args.only_new))
     return 0
 
 
@@ -704,7 +705,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only-new", action="store_true", help="tylko firmy jeszcze niesprawdzone (po każdym przebiegu)")
     p.add_argument("--published-only", action="store_true", help="tylko firmy z opublikowanym wpisem (uzupełnienie wstecz)")
     p.add_argument("--ready-only", action="store_true", help="tylko firmy z wpisem opublikowanym albo gotowym do publikacji (zwalidowany opis)")
-    p = add("details", cmd_details, "cennik i cechy firm z ich stron (darmowe pobieranie)")
+    p = add("details", cmd_details, "cennik i cechy firm z ich stron (LiteScrape tylko, gdy strona blokuje serwer)")
     p.add_argument("--limit", type=int, default=100)
     p.add_argument("--max-age-days", type=int, default=30, help="odczytaj ponownie firmy sprawdzone dawniej niż tyle dni")
     p.add_argument("--only-new", action="store_true", help="tylko firmy jeszcze niesprawdzone")
