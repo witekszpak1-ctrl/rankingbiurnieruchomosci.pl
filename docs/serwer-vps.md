@@ -115,6 +115,14 @@ Baza ma ok. 100 MB. Leży w projekcie Neon `dark-sound-34207299` razem z `neondb
 
 Siedem portali (oze, budowlane, remonty, warsztaty, przeprowadzki, rachunkowe, weterynarze) i geotrace działa dziś tylko pod adresami `*.vercel.app`, bez własnych domen. Adresu `vercel.app` nie da się skierować na własny serwer. Każdy portal przenosimy więc dopiero wtedy, gdy właściciel kupi mu domenę. Do tego czasu portale zostają na Vercelu.
 
-**Konsekwencja dla kroku 3:** Vercel łączy się z bazą z ciągle zmieniających się adresów IP. Gdyby `katalog` był już na serwerze, port 5432 trzeba by otworzyć dla całego internetu. Dlatego są dwie drogi do wyboru przez właściciela:
-- **A (zalecana):** krok 3 dopiero wtedy, gdy portale dostaną domeny i przejdą na serwer. Do tego czasu strona główna i robot na serwerach łączą się z bazą w Neonie.
-- **B:** portale przenosimy wcześniej na tymczasowe subdomeny jednej domeny właściciela, a potem krok 3.
+**Konsekwencja dla kroku 3:** Vercel łączy się z bazą z ciągle zmieniających się adresów IP. Gdyby `katalog` był już na serwerze, port 5432 trzeba by otworzyć dla całego internetu.
+
+**Decyzja właściciela (29.11.2026): droga A.** Krok 3 dopiero wtedy, gdy portale dostaną domeny i przejdą na serwer. Do tego czasu strona główna i robot na serwerach łączą się z bazą w Neonie. Druga droga (portale na tymczasowych subdomenach, potem krok 3) została odrzucona.
+
+## Kolejność wykonania (etap 1)
+
+1. Zabezpieczenie obu serwerów (sekcja „Serwery”).
+2. Krok 1: robot na serwerze robota. Próbne przebiegi z `workflow_dispatch` na gałęzi testowej, potem przełączenie na słowo właściciela.
+3. Krok 2: Coolify na serwerze głównym. PostgreSQL i kopie zapasowe można postawić od razu, ale baza `katalog` zostaje w Neonie.
+4. Krok 4: strona rankingu w Coolify z bazą w Neonie (`DATABASE_URL` jak na Vercelu). Najpierw pod adresem testowym Coolify, potem zmiana DNS na słowo właściciela.
+5. Krok 3 i portale: później, po zakupie domen dla portali.
