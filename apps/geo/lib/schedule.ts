@@ -3,7 +3,7 @@
  * raz. Przy zmianie harmonogramu zmień też tu:
  *  - serwer właściciela (Coolify, zadania cykliczne w czasie polskim):
  *      pipeline  co 2 godziny o :13 (nieruchomości: szukanie 3 miast, weryfikacja, paczki do opisu, publikacja)
- *      import    co godzinę o :47 (opisy z kolejki, kontakty i oceny nowych branż, publikacja)
+ *      import    co pół godziny, o :17 i :47 (opisy z kolejki, kontakty i oceny nowych branż, publikacja)
  *      offers    codziennie 5:07 czasu polskiego
  *      collect   co 2 godziny o :13, wszystkie pozostałe branże z packages/verticals, po 3 miasta (nowa branża włącza
  *                się sama). Dla właściciela pipeline i collect to jeden krok: szukanie nowych firm na wszystkich portalach.
@@ -57,8 +57,8 @@ export const SEARCH_SPEC: ScheduleSpec = { kind: "warsaw_daily", times: Array.fr
 export const SCHEDULE: ScheduleItem[] = [
   { key: "search", label: "1. Szukanie nowych firm", what: "Szuka firm w Google, sprawdza ich strony i rejestry (KRS, VAT) i przygotowuje dane do opisu.", when: "co 2 godziny o :13", limit: "po 3 miasta na każdy portal", spec: SEARCH_SPEC, stages: [...PIPELINE_STAGES, "publish", "contacts"], runsOn: "serwer", portals: "wszystkie" },
   { key: "sessions", label: "2. Claude pisze opisy", what: "Claude (Sonnet) pisze opisy przygotowanych firm, najpierw tam, gdzie czeka ich najwięcej.", when: "co pół godziny, o :05 i :35", limit: "do 45 firm na turę", spec: { kind: "hourly_at", minutes: [5, 35] }, stages: ["claude_session"], runsOn: "claude", portals: "wszystkie" },
-  { key: "import", label: "3. Publikacja na stronie", what: "Sprawdza i zapisuje napisane opisy, dobiera kontakty i oceny, po czym wystawia firmy na portalach.", when: "co godzinę o :47", limit: "do 1500 zapytań LiteScrape na przebieg", spec: { kind: "hourly", minute: 47 }, stages: ["import"], runsOn: "serwer", portals: "wszystkie" },
-  { key: "offers", label: "Dodatkowo: oferty i oceny firm", what: "Oferty ze stron firm, kontakty i oceny z Map Google.", when: "codziennie o 11:07 czasu tajskiego (latem 10:07)", limit: "400 ocen, 300 ofert, 300 kontaktów", spec: { kind: "warsaw_daily", times: [[5, 7]] }, stages: ["offers"], runsOn: "serwer", portals: "nieruchomosci" },
+  { key: "import", label: "3. Publikacja na stronie", what: "Sprawdza i zapisuje napisane opisy, dobiera kontakty i oceny, po czym wystawia firmy na portalach.", when: "co pół godziny, o :17 i :47", limit: "do 1500 zapytań LiteScrape na przebieg", spec: { kind: "hourly_at", minutes: [17, 47] }, stages: ["import"], runsOn: "serwer", portals: "wszystkie" },
+  { key: "offers", label: "Dodatkowo: oferty i oceny firm", what: "Oferty ze stron firm, kontakty i oceny z Map Google.", when: "codziennie rano", limit: "400 ocen, 300 ofert, 300 kontaktów", spec: { kind: "warsaw_daily", times: [[5, 7]] }, stages: ["offers"], runsOn: "serwer", portals: "nieruchomosci" },
   { key: "saldo", label: "Dodatkowo: zapas zapytań LiteScrape", what: "Sprawdza zapas zapytań (bez opłat) i wysyła e-mail, gdy się kończy.", when: "co godzinę o :05", spec: { kind: "hourly", minute: 5 }, stages: ["saldo"], runsOn: "serwer", portals: "wszystkie" },
   { key: "measure", label: "Monitoring AI", what: "Pytania do sztucznej inteligencji o firmy i portale.", when: "wyłączony (decyzja właściciela, 29.11)", spec: { kind: "manual" }, stages: ["geo-measure"], runsOn: "wylaczone", portals: "wszystkie" },
 ];
@@ -141,6 +141,16 @@ export function nextRun(spec: ScheduleSpec, now: Date = new Date()): Date | null
 }
 
 const WEEKDAY = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+
+/**
+ * Opis terminu raz na dobę z aktualną godziną tajską (zadanie ma godzinę polską, więc latem i zimą wypada inaczej).
+ * Dla pozostałych terminów zwraca opis z harmonogramu.
+ */
+export function whenLabel(item: Pick<ScheduleItem, "spec" | "when">, now: Date = new Date()): string {
+  if (item.spec.kind !== "warsaw_daily" || item.spec.times.length !== 1) return item.when;
+  const next = nextRun(item.spec, now);
+  return next ? `codziennie o ${next.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit", timeZone: SCHEDULE_TZ })}` : item.when;
+}
 
 /** "dziś 14:17", "jutro 6:41", "poniedziałek 28.11 o 05:41", "wczoraj 21:40", liczone w czasie tajskim. */
 export function formatWhen(at: Date | string | null | undefined, now: Date = new Date()): string {

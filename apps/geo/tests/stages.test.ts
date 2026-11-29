@@ -126,6 +126,8 @@ describe("harmonogram", () => {
     expect(sessions.nextText).toBe("dziś 19:05");
     expect(sessions.last).toEqual(ago(5));
     expect(rows.find((r) => r.key === "search")!.nextText).toBe("dziś 20:13");
+    expect(rows.find((r) => r.key === "offers")!.when).toBe("codziennie o 11:07");
+    expect(buildScheduleRows(input({ now: new Date("2026-07-10T12:00:00Z") })).find((r) => r.key === "offers")!.when).toBe("codziennie o 10:07");
     expect(rows.find((r) => r.key === "measure")!.last).toEqual(ago(48));
   });
 });

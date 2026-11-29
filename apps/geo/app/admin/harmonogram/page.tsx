@@ -172,7 +172,7 @@ export default async function AdminHarmonogram({ searchParams }: { searchParams:
           <p><a href={`/admin/harmonogram/export?dane=pominiete${f.portal ? `&portal=${f.portal}` : ""}`} className="btn ghost">Pobierz pominięte (CSV, 30 dni)</a></p>
 
           <p className="note">
-            "Opisy zapisane w bazie" to chwila, w której serwer wczytał gotowy opis (co godzinę o :47), więc jest później niż samo pisanie.
+            "Opisy zapisane w bazie" to chwila, w której serwer wczytał gotowy opis (co pół godziny), więc jest później niż samo pisanie.
             "Tury Claude" i "Napisane przez Claude" pochodzą z raportów, które Claude zapisuje po każdej turze, i dotyczą wszystkich portali razem.
           </p>
         </>

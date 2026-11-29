@@ -3,7 +3,7 @@
  * Bez dostępu do bazy (zapytania są w automat-repo.ts), dzięki czemu da się je testować.
  */
 import { ageHours, formatAge } from "./master";
-import { SCHEDULE, formatWhen, nextRun, scheduleForPortal, type ScheduleItem } from "./schedule";
+import { SCHEDULE, formatWhen, nextRun, scheduleForPortal, whenLabel, type ScheduleItem } from "./schedule";
 import { plural, resultSentence, stageLabel } from "./stages";
 
 /** Opisy nie powstają dłużej niż tyle godzin przy niepustej kolejce: sesje są 3 razy dziennie (przerwa do 11 godz.). */
@@ -143,7 +143,7 @@ export function buildScheduleRows(i: AutomatInput, items?: ScheduleItem[]): Sche
     if (it.key === "import" && i.queue?.lastImportedAt && (last === null || i.queue.lastImportedAt > last)) { last = i.queue.lastImportedAt; lastStatus = "ok"; }
     const next = nextRun(it.spec, now);
     return {
-      key: it.key, label: it.label, what: it.what, when: it.when, limit: it.limit ?? "", last, lastStatus, next,
+      key: it.key, label: it.label, what: it.what, when: whenLabel(it, now), limit: it.limit ?? "", last, lastStatus, next,
       nextText: next ? formatWhen(next, now) : "tylko ręcznie",
       lastText: last ? `${formatWhen(last, now)} (${formatAge(ageHours(last, now))})` : "brak",
     };
