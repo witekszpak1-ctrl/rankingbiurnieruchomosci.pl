@@ -1,0 +1,36 @@
+# Regularne zbieranie firm nowych portali (prośba właściciela 29.11: "żeby scraper chodził często").
+# Co 6 godzin uruchamia collect-sample.yml dla każdej branży innej niż nieruchomości (każda branża ma własną kolejkę
+# przebiegów w collect-sample, więc branże idą równolegle, a ta sama branża nie dubluje się).
+# Koszt: twardy limit 400 zapytań LiteScrape na przebieg, czyli najwyżej 7 x 4 x 400 = 11 200 zapytań na dobę
+# (ok. 1,7 USD); w praktyce jedno miasto to ok. 50 zapytań, więc spodziewane ok. 0,3-0,5 USD na dobę.
+# Harmonogram GitHub w tym repozytorium uruchamia się nieregularnie (kilka razy na dobę zamiast co godzinę), więc
+# głównym zegarem jest zaplanowane zadanie sesji Claude, które co 3 godziny uruchamia ten workflow ręcznie
+# (workflow_dispatch); schedule zostaje jako zapas.
+# Wyłączenie: zakomentuj schedule albo wyłącz workflow w zakładce Actions.
+name: collect-scheduled
+
+on:
+  schedule:
+    - cron: "13 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Uruchomienie zbierania dla każdej branży
+        run: |
+          for v in rachunkowe oze remonty budowlane warsztaty przeprowadzki weterynarze; do
+            # collect-sample ma kolejkę przebiegów per branża: gdy branża już pracuje, nowy przebieg czeka (najwyżej jeden).
+            gh workflow run collect-sample.yml --ref main -f vertical="$v" -f cities=4 -f budget=400 -f limit=300
+            echo "uruchomiono: $v"
+            sleep 2
+          done
