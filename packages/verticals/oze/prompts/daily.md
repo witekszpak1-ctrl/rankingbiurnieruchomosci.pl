@@ -36,7 +36,7 @@ bash scripts/queue_sync.sh pull
    ani w `queue/results/oze/describe/`, ani w `queue/results/oze/skipped/describe/`. Maksymalnie 300 na jedną sesję
    (przy sesji zbiorczej obowiązuje limit z `DAILY_ALL.md`). Przy dużej liczbie paczek wysyłaj wyniki partiami
    (`bash scripts/queue_sync.sh push-results` po każdej partii około 30), żeby import nie czekał na koniec sesji.
-2. Rozdziel je na subagentów (narzędzie Agent z parametrem `model: "sonnet"`), po 4-5 paczek na agenta, do 8 równolegle.
+2. Rozdziel je na subagentów (narzędzie Agent z parametrem `model: "sonnet"`), po 3 paczki na agenta (mniejsze porcje są pewniejsze), do 8 równolegle.
    Każdy agent dostaje ścieżki swoich paczek i instrukcję: przeczytać `packages/verticals/oze/prompts/describe.md`,
    zapisać wynik w `queue/results/oze/describe/<firm_id>.json`, sprawdzić go poleceniem
    `cd apps/worker && . .venv/bin/activate && katalog validate --bundle <paczka> --result <wynik>` (kod 0 = poprawny),
