@@ -3,7 +3,7 @@
  * Bez dostępu do bazy (zapytania są w automat-repo.ts), dzięki czemu da się je testować.
  */
 import { ageHours, formatAge } from "./master";
-import { SCHEDULE, formatWhen, nextRun, type ScheduleItem } from "./schedule";
+import { SCHEDULE, formatWhen, nextRun, scheduleForPortal, type ScheduleItem } from "./schedule";
 import { plural, resultSentence, stageLabel } from "./stages";
 
 /** Opisy nie powstają dłużej niż tyle godzin przy niepustej kolejce: sesje są 3 razy dziennie (przerwa do 11 godz.). */
@@ -124,8 +124,9 @@ export function buildTimeline(i: AutomatInput, max = 20): TimelineItem[] {
 export type ScheduleRow = { key: string; label: string; what: string; when: string; last: Date | null; lastStatus: string | null; next: Date | null; nextText: string; lastText: string };
 
 /** Harmonogram z ostatnim i następnym uruchomieniem (następne liczone w strefie Europe/Warsaw). */
-export function buildScheduleRows(i: AutomatInput, items: ScheduleItem[] = SCHEDULE): ScheduleRow[] {
+export function buildScheduleRows(i: AutomatInput, items?: ScheduleItem[]): ScheduleRow[] {
   const now = i.now ?? new Date();
+  items ??= i.scope ? scheduleForPortal(i.scope, now) : SCHEDULE;
   return items.map((it) => {
     const runs = i.lastPerStage.filter((r) => it.stages.includes(r.stage));
     const lastRun = runs.reduce<StatusRun | null>((m, r) => (m === null || r.startedAt > m.startedAt ? r : m), null);
@@ -133,10 +134,19 @@ export function buildScheduleRows(i: AutomatInput, items: ScheduleItem[] = SCHED
     let lastStatus = lastRun?.status ?? null;
     if (it.key === "measure") { last = i.lastMeasuredAt; lastStatus = last ? "ok" : null; }
     if (it.key === "import" && i.queue?.lastImportedAt && (last === null || i.queue.lastImportedAt > last)) { last = i.queue.lastImportedAt; lastStatus = "ok"; }
-    const next = nextRun(it.spec, now);
+    let next = nextRun(it.spec, now);
+    let portalNote = "";
+    if (it.portalSpecs) {
+      // Termin różni się między portalami: bierzemy najbliższy i mówimy, którego portalu dotyczy.
+      next = null;
+      for (const [slug, spec] of Object.entries(it.portalSpecs)) {
+        const n = nextRun(spec, now);
+        if (n && (next === null || n < next)) { next = n; portalNote = i.verticalNames?.[slug] ?? slug; }
+      }
+    }
     return {
       key: it.key, label: it.label, what: it.what, when: it.when, last, lastStatus, next,
-      nextText: next ? formatWhen(next, now) : "tylko ręcznie",
+      nextText: next ? `${formatWhen(next, now)}${portalNote ? ` (${portalNote})` : ""}` : "tylko ręcznie",
       lastText: last ? `${formatWhen(last, now)} (${formatAge(ageHours(last, now))})` : "brak",
     };
   });

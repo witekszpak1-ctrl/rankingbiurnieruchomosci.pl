@@ -77,7 +77,7 @@ export async function AutomatCard({ scope }: { scope: string | null }) {
         rows={schedule}
         rowKey={(s) => s.key}
       />
-      <p className="note">Godziny w czasie polskim. Zbieranie nowej branży startuje ręcznie, więc w kolumnie Ostatnio widać tylko to, co robot już zapisał dla tej branży.</p>
+      <p className="note">Godziny w czasie polskim. Zbieranie nowych firm uruchamia się tylko wtedy, gdy portalowi brakuje firm do opisu, więc czasem termin mija bez przebiegu.</p>
 
       <h3 className="sec">Ostatni przebieg każdego kroku</h3>
       <DataTable
