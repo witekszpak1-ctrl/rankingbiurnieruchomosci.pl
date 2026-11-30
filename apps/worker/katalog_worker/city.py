@@ -85,6 +85,11 @@ _ABBREVIATIONS = {"wlkp": "wielkopolski", "wielkop": "wielkopolski", "maz": "maz
                   "opol": "opolski", "tryb": "trybunalski", "swietokrz": "swietokrzyski"}
 
 
+def _expand_in_text(words: list[str]) -> list[str]:
+    """Skróty nazw w treści strony ("Gorzów Wlkp."). Bez "lub": w zwykłym tekście to spójnik, nie "Lubelski"."""
+    return [w if w == "lub" else _ABBREVIATIONS.get(w, w) for w in words]
+
+
 # Drugi człon nazwy innej miejscowości: "Brzeg Dolny" to nie Brzeg, "Góra Kalwaria" to nie Góra,
 # "Rawa Mazowiecka" to nie Rawa. Dzielnica po nazwie miasta ("Warszawa Mokotów") takim członem nie jest.
 _NAME_PARTS = frozenset({"dolny", "dolna", "dolne", "gorny", "gorna", "gorne", "wielki", "wielka", "wielkie", "maly",
@@ -223,7 +228,7 @@ def decide_city(
         if tuple(best) not in known and len(words) >= len(best):
             name = " ".join(w[:1].upper() + w[1:] for w in words[: len(best)])  # pisownia z adresu, z polskimi znakami
         decision = CityDecision(name, SOURCE_ADDRESS, postcode=code)
-    elif hint and offer_mentions_city(tokens(page_text), tokens(hint)):
+    elif hint and offer_mentions_city(_expand_in_text(tokens(page_text)), tokens(hint)):
         decision = CityDecision(hint, SOURCE_MENTION, ["miasto tylko z wzmianki na stronie"])
     else:
         return CityDecision(None, SOURCE_NONE, ["brak adresu na stronie i wpisu w rejestrze"])

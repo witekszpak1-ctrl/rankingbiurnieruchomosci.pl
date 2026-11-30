@@ -1344,6 +1344,17 @@ def test_report_rules_abbreviations_franchise_and_catalog_only_moves():
     assert not _names_alike("Agent Nieruchomości Żywiec", "Józef Kufel Nieruchomości", cities)
 
 
+def test_abbreviated_city_name_counts_as_mention():
+    # Strona bez adresu z kodem pisze tylko skrót ("Gorzów Wlkp."): to ta sama nazwa co miasto z wyszukiwania.
+    from katalog_worker.city import SOURCE_MENTION, decide_city
+
+    r = decide_city(None, "Gorzów Wielkopolski", "Biuro Nieruchomości Gorzów Wlkp. - sprzedaż i wynajem mieszkań", [])
+    assert (r.city, r.source) == ("Gorzów Wielkopolski", SOURCE_MENTION)
+    assert decide_city(None, "Grodzisk Mazowiecki", "Sprzedaż domów, Grodzisk Maz. i okolice", []).city == "Grodzisk Mazowiecki"
+    assert decide_city(None, "Gorzów Wielkopolski", "Oferty z Warszawy i okolic", []).city is None
+    assert decide_city(None, "Opole Lubelskie", "Biuro obsługuje Opole lub okolice", []).city is None
+
+
 def test_cities_report_moves_only_to_catalog_cities(flow, tmp_path):
     from katalog_worker.pipeline import stage_cities_report
 

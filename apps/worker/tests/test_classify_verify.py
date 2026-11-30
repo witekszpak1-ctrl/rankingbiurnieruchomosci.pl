@@ -80,6 +80,13 @@ def test_sparse_page_is_uncertain_not_official():
 # ------------------------------------------------------------------ nazwy
 
 
+def test_bot_check_page_title_is_not_a_firm_name():
+    from katalog_worker.names import is_bad_name
+
+    assert is_bad_name("Verification") and is_bad_name("Just a moment...") and is_bad_name("403 Forbidden")
+    assert not is_bad_name("Verification Biuro Rachunkowe Kowalski")
+
+
 def test_normalize_name_drops_legal_forms_and_diacritics():
     assert normalize_name("PRZYKŁAD NIERUCHOMOŚCI SP. Z O.O.") == "przyklad nieruchomosci"
     assert normalize_name("Biuro Łódź S.A.") == "biuro lodz"

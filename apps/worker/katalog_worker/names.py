@@ -22,6 +22,12 @@ GENERIC_NAMES = frozenset({
     "posrednictwo", "posrednictwo w obrocie nieruchomosciami", "na sprzedaz", "na wynajem", "sprzedaz", "wynajem",
     "polityka prywatnosci", "regulamin", "mieszkania", "domy", "dzialki", "lokale",
 })
+# Tytuły stron antybotowych i błędów serwera: robot widzi je zamiast strony firmy.
+BOT_PAGE_NAMES = frozenset({
+    "verification", "weryfikacja", "just a moment", "one moment please", "please wait", "attention required",
+    "access denied", "forbidden", "403 forbidden", "checking your browser", "security check", "robot challenge",
+    "are you human",
+})
 # Katalogi firm i portale: wpis z takiej domeny to strona katalogu, nie biura.
 CATALOG_DOMAINS = frozenset({
     "indexfirm.pl", "panoramafirm.pl", "pkt.pl", "cylex.pl", "aleo.com", "firmy.net", "zumi.pl", "oferteo.pl",
@@ -84,6 +90,8 @@ def is_bad_name(name: str | None, host: str | None = None) -> bool:
     stripped = name.strip()
     folded = " ".join(fold(stripped).replace("-", " ").split())
     if folded in GENERIC_NAMES or folded in GENERIC_SERVICE_NAMES or folded.startswith("strona glowna"):
+        return True
+    if folded.rstrip(" .!?") in BOT_PAGE_NAMES:
         return True
     if folded.startswith(_TEMPLATE_PREFIXES) or _LOWER_WORD_NUMBER.match(stripped):
         return True
