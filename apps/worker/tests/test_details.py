@@ -98,3 +98,50 @@ def test_read_details_takes_the_price_page_only_when_it_has_prices():
     got = read_details([home, empty, full], [empty.url, full.url], {})
     assert got.price_url == full.url
     assert got.price_rows == [{"label": "Mycie okna", "price": "10 zł"}]
+
+
+def test_fetch_parallel_does_not_start_new_items_after_interruption():
+    """Limit czasu przerywa etap: czekające pozycje nie mogą się już zaczynać (ich wyników nikt by nie zapisał)."""
+    import threading
+    import time
+
+    from katalog_worker.pipeline import _fetch_parallel
+
+    class Fake:
+        def clone(self):
+            return Fake()
+
+    started, lock = [], threading.Lock()
+
+    def work(_, item):
+        with lock:
+            started.append(item)
+        time.sleep(0.05)
+        return item
+
+    results = _fetch_parallel(Fake(), range(40), work, max_workers=2)
+    next(results)
+    results.close()
+    assert len(started) < 10
+
+
+def test_details_stage_retries_only_a_few_unopened_sites_per_run():
+    from types import SimpleNamespace
+
+    from katalog_worker.pipeline import DETAILS_RETRIES, stage_details
+
+    rows = [{"brand_id": i, "host": f"f{i}.pl", "canonical_url": None, "retry": i >= 3} for i in range(33)]
+    marked = []
+    repo = SimpleNamespace(
+        domains_for_details=lambda *a, **k: list(rows),
+        mark_details_unreachable=lambda brand, vertical: marked.append(brand),
+        conn=SimpleNamespace(commit=lambda: None),
+    )
+
+    class Down:  # bez clone: praca po kolei
+        def fetch(self, url):
+            return SimpleNamespace(ok=False)
+
+    counts = stage_details(SimpleNamespace(repo=repo, vertical_id="v"), Down())
+    assert counts["home_failed"] == 3 + DETAILS_RETRIES == len(marked)
+    assert marked[:3] == ["0", "1", "2"]  # nowe firmy zawsze, przed ponawianymi

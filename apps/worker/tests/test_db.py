@@ -208,7 +208,7 @@ def test_rename_brand_keeps_old_name_when_sibling_brand_has_it(db):
     assert db.execute("select name from brands where id = %s", (first,)).fetchone()["name"] == "Kufel Nieruchomości"
 
 
-def test_details_queue_retries_unreachable_sites_after_a_week(db):
+def test_details_queue_retries_unreachable_sites_after_a_day(db):
     from katalog_worker.repo import Repo
 
     vertical = db.execute("insert into verticals (slug, name) values ('warsztaty', 'Warsztaty') returning id").fetchone()["id"]
@@ -228,10 +228,11 @@ def test_details_queue_retries_unreachable_sites_after_a_week(db):
     assert queued() == [str(brand)]
     repo.mark_details_unreachable(brand, vertical)
     assert queued() == []
-    db.execute("update brand_details set checked_at = now() - interval '2 days'")
+    db.execute("update brand_details set checked_at = now() - interval '12 hours'")
     assert queued() == []
-    db.execute("update brand_details set checked_at = now() - interval '8 days'")
+    db.execute("update brand_details set checked_at = now() - interval '2 days'")
     assert queued() == [str(brand)]
+    assert repo.domains_for_details(10, vertical, only_new=True)[0]["retry"] is True
     repo.save_brand_details(brand, vertical, [], None, [])
     db.execute("update brand_details set checked_at = now() - interval '8 days'")
     assert queued() == []

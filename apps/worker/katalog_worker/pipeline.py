@@ -138,10 +138,15 @@ def _fetch_parallel(fetcher, items: Iterable, work: Callable, max_workers: int =
             local.fetcher = fetcher.clone()
         return work(local.fetcher, item)
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
         futures = {pool.submit(run, item): item for item in items}
         for future in as_completed(futures):
             yield futures[future], future.result()
+    finally:
+        # Po przerwaniu (limit czasu, błąd) nie zaczynamy kolejnych pozycji: ich wyników nikt już nie zapisze,
+        # a płatne pobrania przepadłyby razem z nimi. Kończą się tylko te, które już trwają.
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 # ----------------------------------------------------------------------------- S1
@@ -1305,6 +1310,9 @@ def stage_contacts(
 
 
 DETAILS_WORKERS = 4
+# Tyle nieotwartych wcześniej stron próbujemy ponownie w jednym przebiegu. Zablokowana strona to ok. minuta czekania,
+# więc bez limitu krok nie mieści się w swoim czasie; reszta idzie w następnym przebiegu.
+DETAILS_RETRIES = 12
 
 
 def stage_details(
@@ -1317,6 +1325,8 @@ def stage_details(
     repo = ctx.repo
     counts: Counter = Counter()
     rows = repo.domains_for_details(limit, ctx.vertical_id, max_age_days=max_age_days, only_new=only_new)
+    retries = [row for row in rows if row.get("retry")]
+    rows = [row for row in rows if not row.get("retry")] + retries[:DETAILS_RETRIES]
 
     def work(f: PoliteFetcher, row: dict) -> Details | None:
         home = f.fetch(row["canonical_url"] or f"https://{row['host']}/")

@@ -21,6 +21,8 @@ Udane zapytanie to jedno wywołanie z przedpłaconego salda (0,15 USD za 1000). 
 przebiegu: wyszukiwarka przechodzi wtedy na zapas (Serper), a pobieranie stron na własny crawler.
 Bezpiecznik (28.11.2026, awaria: HTTP 503 na wszystkich endpointach): po BREAKER_THRESHOLD kolejnych nieudanych
 zapytaniach (5xx po ponowieniach albo błąd sieci) klient wyłącza się tak samo jak przy 402; udane zapytanie zeruje licznik.
+Wyjątek (30.11.2026): 503 przy pobieraniu strony po długim czekaniu (ok. 46 s) znaczy, że LiteScrape nie zdołał otworzyć
+tej jednej strony (np. jej hosting go blokuje), a nie że usługa nie działa; nie liczy się do bezpiecznika.
 """
 
 from __future__ import annotations
@@ -49,6 +51,7 @@ FATAL_STATUSES = {401, 402, 403}
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 BREAKER_THRESHOLD = 5  # tyle kolejnych zapytań z błędem 5xx albo sieci wyłącza klienta do końca przebiegu
 BREAKER_REASON = "LiteScrape niedostępny (seria błędów 5xx)"
+SLOW_PAGE_SECONDS = 20.0  # od tylu sekund czekania 503 przy pobieraniu strony dotyczy strony, nie usługi
 
 
 @dataclass(frozen=True)
@@ -118,6 +121,7 @@ class LiteScrapeClient:
         max_retries: int = 2,
         sleep: Callable[[float], None] = time.sleep,
         breaker_threshold: int = BREAKER_THRESHOLD,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         if not api_key:
             raise LiteScrapeError("Brak klucza LiteScrape.")
@@ -127,6 +131,7 @@ class LiteScrapeClient:
         self._budget = budget
         self._max_retries = max_retries
         self._sleep = sleep
+        self._clock = clock
         self._lock = threading.Lock()
         self._breaker_threshold = max(1, breaker_threshold)
         self._consecutive_failures = 0
@@ -178,6 +183,7 @@ class LiteScrapeClient:
         headers = {"Authorization": f"Bearer {self._key}", "Accept": "application/json"}
         retries = self._max_retries if retries is None else retries
         for attempt in range(retries + 1):
+            started = self._clock()
             try:
                 if body is not None:
                     response = self._http.post(self._base + path, params=clean, json=body, headers=headers, timeout=timeout)
@@ -211,7 +217,8 @@ class LiteScrapeClient:
             if status in RETRY_STATUSES and attempt < retries:
                 self._sleep(2.0**attempt)
                 continue
-            if status >= 500:
+            page_failed = kind == "fetch" and status == 503 and self._clock() - started >= SLOW_PAGE_SECONDS
+            if status >= 500 and not page_failed:
                 self._server_failure(kind)
             else:
                 self.failures[kind] += 1

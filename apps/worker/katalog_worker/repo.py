@@ -1017,18 +1017,19 @@ class Repo:
     ) -> list[dict]:
         """Firmy branży (wpis opublikowany albo gotowy do publikacji) do odczytu cennika i cech: najpierw nigdy
         niesprawdzone, potem sprawdzone dawniej niż max_age_days; only_new = tylko nigdy niesprawdzone.
-        Firma, której strony nie udało się ani razu pobrać (także przez LiteScrape), wraca po tygodniu."""
+        Firma, której strony nie udało się ani razu pobrać (także przez LiteScrape), wraca po dobie (retry = true)."""
         scope, params = self.domain_scope(vertical_id)
         return self.conn.execute(
             f"""select * from (
-                 select distinct on (d.brand_id) d.id, d.host, d.canonical_url, d.brand_id, bd.checked_at
+                 select distinct on (d.brand_id) d.id, d.host, d.canonical_url, d.brand_id, bd.checked_at,
+                        coalesce(not bd.reachable, false) as retry
                  from domains d
                  left join brand_details bd on bd.brand_id = d.brand_id and bd.vertical_id = %s
                  where d.verification_status in ('verified', 'needs_review')
                    and exists (select 1 from listings l where l.brand_id = d.brand_id and l.vertical_id = %s
                                and {self._READY_LISTING})
                    and (bd.brand_id is null
-                        or (not bd.reachable and bd.checked_at < now() - interval '7 days')
+                        or (not bd.reachable and bd.checked_at < now() - interval '1 day')
                         or (not %s and bd.checked_at < now() - make_interval(days => %s)))
                    and {scope}
                  order by d.brand_id, d.verification_score desc nulls last

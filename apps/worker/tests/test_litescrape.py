@@ -348,3 +348,23 @@ def test_auto_provider_falls_back_to_serper_after_503_series():
     for query in queries:
         assert [r.url for r in provider.search(query)] == ["https://z.pl/"]
         assert query not in provider.failed_queries
+
+
+def test_page_that_litescrape_cannot_open_does_not_switch_it_off():
+    """503 po kilkudziesięciu sekundach: LiteScrape nie otworzył tej jednej strony (30.11.2026, ok. 46 s)."""
+    now, wait = [0.0], {"s": 46.0}
+
+    def handler(request):
+        now[0] += wait["s"]
+        return httpx.Response(503, json={"error_code": "service_unavailable"})
+
+    client = client_for(handler, breaker_threshold=2, clock=lambda: now[0])
+    for _ in range(5):
+        with pytest.raises(LiteScrapeError):
+            client.fetch("https://zablokowana.pl/")
+    assert client.available and client.failures["fetch"] == 5
+    wait["s"] = 0.5  # szybkie 503 to awaria usługi
+    with pytest.raises(LiteScrapeError):
+        client.fetch("https://zablokowana.pl/")
+    with pytest.raises(LiteScrapeUnavailable):
+        client.fetch("https://zablokowana.pl/")
