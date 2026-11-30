@@ -26,6 +26,7 @@ SOURCE_REGISTRY_ADDRESS = "rejestr_adres"
 SOURCE_REGISTRY = "rejestr"
 SOURCE_ADDRESS = "adres"
 SOURCE_MENTION = "wzmianka"
+SOURCE_MAPS = "mapy"
 SOURCE_NONE = "brak"
 
 SOURCE_LABEL = {
@@ -34,6 +35,7 @@ SOURCE_LABEL = {
     SOURCE_REGISTRY: "siedziba z rejestru",
     SOURCE_ADDRESS: "adres biura na stronie",
     SOURCE_MENTION: "miasto wymienione na stronie",
+    SOURCE_MAPS: "adres z Map Google",
     SOURCE_NONE: "brak pewnego źródła",
 }
 

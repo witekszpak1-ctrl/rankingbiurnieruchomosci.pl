@@ -507,6 +507,25 @@ class Repo:
     def city_names(self) -> list[str]:
         return [r["name"] for r in self.conn.execute("select name from cities").fetchall()]
 
+    def domains_without_city(self, limit: int, vertical_id: str, mark: str) -> list[dict]:
+        """Firmy z marką, ale bez wpisu w branży (miasta nie udało się potwierdzić), których jeszcze nie pytaliśmy."""
+        scope, params = self.domain_scope(vertical_id)
+        return self.conn.execute(
+            f"""select d.id, d.host, d.city_hint, d.brand_id, b.name from domains d join brands b on b.id = d.brand_id
+               where d.verification_status = 'needs_review' and d.classification in ('official', 'uncertain')
+                 and not coalesce(d.verification_reasons, '[]'::jsonb) @> %s
+                 and not exists (select 1 from listings l where l.brand_id = d.brand_id and l.vertical_id = %s)
+                 and {scope}
+               order by d.first_seen_at desc limit %s""",
+            (Jsonb([mark]), vertical_id, *params, limit),
+        ).fetchall()
+
+    def add_verification_reason(self, domain_id: str, reason: str) -> None:
+        self.conn.execute(
+            "update domains set verification_reasons = coalesce(verification_reasons, '[]'::jsonb) || %s where id = %s",
+            (Jsonb([reason]), domain_id),
+        )
+
     def set_listing_city_source(self, listing_id: str, source: str) -> None:
         self.conn.execute(
             "update listings set city_source = %s, city_source_at = now() where id = %s", (source, listing_id)

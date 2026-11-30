@@ -26,13 +26,14 @@ GENERIC_NAMES = frozenset({
 BOT_PAGE_NAMES = frozenset({
     "verification", "weryfikacja", "just a moment", "one moment please", "please wait", "attention required",
     "access denied", "forbidden", "403 forbidden", "checking your browser", "security check", "robot challenge",
-    "are you human",
+    "are you human", "verifizierung",
 })
 # Katalogi firm i portale: wpis z takiej domeny to strona katalogu, nie biura.
 CATALOG_DOMAINS = frozenset({
     "indexfirm.pl", "panoramafirm.pl", "pkt.pl", "cylex.pl", "aleo.com", "firmy.net", "zumi.pl", "oferteo.pl",
     "gowork.pl", "otodom.pl", "olx.pl", "morizon.pl", "gratka.pl", "domiporta.pl", "nieruchomosci-online.pl",
     "adresowo.pl", "sprzedajemy.pl", "lento.pl", "tablica.pl",
+    "alefirmy.pl", "allget.pl", "fachora.pl", "firmowo.com.pl", "indeed.com", "miasto-firm.pl", "portalnieruchomosci.com",
 })
 # Nazwy ogólne pozostałych branż (samo słowo branży to opis usługi, nie nazwa firmy) i nazwy z szablonów stron.
 GENERIC_SERVICE_NAMES = frozenset({
@@ -91,7 +92,7 @@ def is_bad_name(name: str | None, host: str | None = None) -> bool:
     folded = " ".join(fold(stripped).replace("-", " ").split())
     if folded in GENERIC_NAMES or folded in GENERIC_SERVICE_NAMES or folded.startswith("strona glowna"):
         return True
-    if folded.rstrip(" .!?") in BOT_PAGE_NAMES:
+    if folded.rstrip(" .!?") in BOT_PAGE_NAMES or folded.startswith("zabezpieczona strona"):
         return True
     if folded.startswith(_TEMPLATE_PREFIXES) or _LOWER_WORD_NUMBER.match(stripped):
         return True

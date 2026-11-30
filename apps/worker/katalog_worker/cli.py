@@ -263,12 +263,15 @@ def cmd_guard(args) -> int:
 
 
 def cmd_crawl_deep(args) -> int:
-    from .pipeline import stage_crawl_deep
+    from .pipeline import stage_crawl_deep, stage_maps_city
 
     with connect() as conn:
         ctx, settings = _context(args, conn)
         with _litescrape(ctx) as ls:
-            _print(stage_crawl_deep(ctx, _fetcher(settings, ls), args.limit))
+            result = stage_crawl_deep(ctx, _fetcher(settings, ls), args.limit)
+            # Tu, bo ten krok mają oba przebiegi z serwera (pipeline i collect), więc skrypt na serwerze bez zmian.
+            result["miasta_z_map"] = stage_maps_city(ctx, *ls)
+            _print(result)
     return 0
 
 

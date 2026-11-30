@@ -31,7 +31,8 @@ from .details import Details, Page, price_page_urls, read_details, visible_text
 from .discovery import discover
 from .names import better_name, is_bad_name, is_catalog_host, name_from_registry, name_from_titles, registrable_domain, title_segments
 from .city import (
-    SOURCE_LABEL, AddressHit, CityDecision, decide_city, is_placeholder_city, known_cities, parse_address_fact,
+    SOURCE_LABEL, SOURCE_MAPS, AddressHit, CityDecision, decide_city, is_placeholder_city, known_cities,
+    parse_address_fact,
 )
 from .extract import PageExtraction, _e164, extract_page, merge_extractions
 from .fetch import FetchResult, PoliteFetcher
@@ -498,6 +499,76 @@ def _pick_entity(entities: list[RegistryEntity], pages: list[PageExtraction]) ->
         return entities[0]
     names = _page_names(pages)
     return max(entities, key=lambda e: max((name_similarity(e.name, n) for n in names), default=0.0))
+
+
+MAPS_CITY_MARK = "mapy: sprawdzone"  # w powodach weryfikacji: za jedną firmę płacimy raz
+_POSTCODE_CITY_RE = re.compile(r"\b(\d{2}-\d{3})\s+([^,]+)")
+
+
+def maps_city(data: dict, host: str, name: str, city_hint: str | None, known: dict[tuple[str, ...], str]) -> str | None:
+    """Miasto firmy z odpowiedzi Map Google albo None.
+
+    Liczy się wizytówka z tą samą stroną WWW co firma. Gdy żadna jej nie ma, wystarcza wizytówka bez strony o nazwie
+    zgodnej z co najmniej dwuwyrazową nazwą firmy i w mieście z wyszukiwania (sama zgodność nazwy to za mało).
+    """
+    places = list(data.get("local_results") or [])
+    if isinstance(data.get("place_results"), dict):
+        places.insert(0, data["place_results"])
+    located = []
+    for place in places:
+        if not isinstance(place, dict) or place.get("permanently_closed"):
+            continue
+        match = _POSTCODE_CITY_RE.search(place.get("address") or "")
+        if match:
+            located.append((place, AddressHit(match.group(1), match.group(2).strip(), place["address"])))
+
+    domain = registrable_domain(f"https://{host}")
+    hit = next((h for p, h in located if p.get("website") and registrable_domain(p["website"]) == domain), None)
+    if hit is None and city_hint and len(_tokens(name)) >= 2:
+        city_words = {word for key in known for word in key}
+        wanted = _tokens(city_hint)[:1]
+        hit = next((h for p, h in located if not p.get("website") and _tokens(h.city)[:1] == wanted
+                    and _names_alike(name, p.get("title") or "", city_words)), None)
+    if hit is None:
+        return None
+    return decide_city(None, city_hint, "", [hit], known, name, host).city
+
+
+def stage_maps_city(ctx: Context, client, config, limit: int = 40) -> dict:
+    """Firmy z nazwą, ale bez potwierdzonego miasta: adres z Map Google (LiteScrape, jedno zapytanie na firmę, raz)."""
+    from .litescrape import LiteScrapeError, LiteScrapeUnavailable
+
+    if client is None or not config.use_maps:
+        return {"skipped": "mapy wyłączone"}
+    repo = ctx.repo
+    vertical_id = repo.ensure_vertical(ctx.vertical)
+    known = known_cities(repo.city_names())
+    counts: Counter = Counter()
+    for row in repo.domains_without_city(limit, vertical_id, MAPS_CITY_MARK):
+        if not client.available:
+            break
+        if is_catalog_host(row["host"]) or is_bad_name(row["name"], row["host"]):
+            counts["pominiete"] += 1
+            repo.add_verification_reason(str(row["id"]), MAPS_CITY_MARK)
+            repo.conn.commit()
+            continue
+        try:
+            data = client.maps_search(f"{row['name']} {row['city_hint'] or ''}".strip())
+        except LiteScrapeUnavailable:
+            break
+        except LiteScrapeError:
+            counts["bledy"] += 1  # bez znacznika: spróbujemy przy kolejnym przebiegu
+            continue
+        city = maps_city(data, row["host"], row["name"], row["city_hint"], known)
+        if city:
+            listing_id = repo.upsert_listing(str(row["brand_id"]), vertical_id, repo.ensure_city(city), "needs_review")
+            repo.set_listing_city_source(listing_id, SOURCE_MAPS)
+            counts["miasto_z_map"] += 1
+        else:
+            counts["bez_miasta"] += 1
+        repo.add_verification_reason(str(row["id"]), MAPS_CITY_MARK)
+        repo.conn.commit()
+    return dict(counts)
 
 
 def stage_verify(ctx: Context, mf: MfVatClient, krs: KrsClient, limit: int = 50) -> dict:
