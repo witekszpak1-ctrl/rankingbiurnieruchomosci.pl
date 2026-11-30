@@ -87,16 +87,16 @@ def test_gate_blocks_unchecked_brand_in_new_vertical(ra_ctx):
     assert _status(ra_ctx, listing) == "verified"
 
 
-@pytest.mark.parametrize("image,google", [(True, None), (False, "ok"), (False, "not_found"), (True, "error")])
-def test_gate_needs_both_checks_and_a_finished_google_attempt(ra_ctx, image, google):
+@pytest.mark.parametrize("image,google", [(True, None), (False, "ok"), (False, "not_found")])
+def test_gate_needs_both_attempts(ra_ctx, image, google):
     enable_publish(ra_ctx.repo.conn, "auto_publish_rachunkowe")
     listing = make_ready_listing(ra_ctx, "ra-polowa.pl", "526025111")
     mark_checked(ra_ctx, listing, google=google, image=image)
-    assert stage_publish_ready(ra_ctx) == {}  # brak jednego sprawdzenia albo błąd zapytania do Map: ponowna próba
+    assert stage_publish_ready(ra_ctx) == {}  # jednej z prób jeszcze nie było
     assert _status(ra_ctx, listing) == "verified"
 
 
-@pytest.mark.parametrize("google", ["ok", "not_found"])
+@pytest.mark.parametrize("google", ["ok", "not_found", "error"])
 def test_gate_allows_checked_brand_without_logo_or_google_profile(ra_ctx, google):
     enable_publish(ra_ctx.repo.conn, "auto_publish_rachunkowe")
     listing = make_ready_listing(ra_ctx, "ra-bez-logo.pl", "526025112")
