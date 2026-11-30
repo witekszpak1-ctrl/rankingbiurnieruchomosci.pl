@@ -1311,7 +1311,7 @@ def test_guard_compare_flags_jumps_bad_names_duplicates_and_unconfirmed_share():
     assert any("bez rejestru" in p for p in problems)
 
 
-def test_guard_blocks_publishing_until_accepted(flow):
+def test_guard_warns_but_never_blocks_publishing(flow):
     from katalog_worker.guard import run_guard
     from katalog_worker.pipeline import stage_extra_cities, stage_publish_ready
 
@@ -1323,12 +1323,11 @@ def test_guard_blocks_publishing_until_accepted(flow):
     repo.set_setting("guard_snapshot", {**snapshot, "duplicate_groups": -1})  # udajemy nową grupę duplikatów
     repo.conn.commit()
     result = run_guard(repo)
-    assert not result["ok"] and result["problems"]
-    assert stage_publish_ready(ctx) == {"auto_publish": "wstrzymane przez kontrolę (katalog guard)"}
-    assert stage_extra_cities(ctx) == {"extra_cities": "wstrzymane przez kontrolę (katalog guard)"}
-    assert run_guard(repo, accept=True)["accepted"]
+    assert result["ok"] and result["warnings"]
+    assert repo.setting("guard_warning", None)["problems"] == result["warnings"]
     assert repo.setting("guard_block", None) is None
     assert "auto_publish" not in stage_publish_ready(ctx)
+    assert "extra_cities" not in stage_extra_cities(ctx)
 
 
 def test_report_rules_abbreviations_franchise_and_catalog_only_moves():
@@ -1549,3 +1548,16 @@ def test_discover_falls_back_to_serper_and_marks_city_searched(ctx):
     assert counts["queries"] == 6 and "incomplete" not in counts
     assert _searched(ctx)
     assert ctx.repo.conn.execute("select count(*)::int as n from search_queries where results_count = 0").fetchone()["n"] == 0
+
+
+def test_template_placeholder_address_is_not_a_city():
+    """Szablon strony z adresem "00-000 Miasto" nie może zakładać miasta "Miasto" (30.11.2026: 23 wpisy dodatkowe)."""
+    from katalog_worker.city import AddressHit, decide_city, is_placeholder_city, known_cities
+
+    assert is_placeholder_city("Miasto") and is_placeholder_city("miejscowość")
+    assert not is_placeholder_city("Nowe Miasto") and not is_placeholder_city("Miasteczko Śląskie")
+    known = known_cities(["Miasto", "Poznań"])
+    assert list(known.values()) == ["Poznań"]
+    hits = [AddressHit("00-000", "Miasto", "ul. Przykładowa 1")]
+    assert decide_city(None, "Miasto", "Biuro w centrum miasta", hits, known).city is None
+    assert decide_city(None, None, "", [*hits, AddressHit("61-001", "Poznań", "")], known).city == "Poznań"

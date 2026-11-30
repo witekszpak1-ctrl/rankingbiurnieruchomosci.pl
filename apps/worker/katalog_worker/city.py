@@ -46,6 +46,15 @@ _ADDRESS_STOP_WORDS = frozenset({"polska", "poland", "tel", "telefon", "e", "ema
                                  "kontakt", "godziny", "ul", "biuro", "pon", "czynne"})
 
 
+# Słowa z niewypełnionych szablonów stron ("00-000 Miasto"): to nie jest miejscowość.
+PLACEHOLDER_CITY_WORDS = frozenset({"miasto", "miejscowosc"})
+
+
+def is_placeholder_city(name: str | None) -> bool:
+    words = tokens(name or "")
+    return bool(words) and words[0] in PLACEHOLDER_CITY_WORDS
+
+
 def fold(text: str) -> str:
     text = text.replace("ł", "l").replace("Ł", "L")
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
@@ -104,7 +113,7 @@ def _offices(hits: Iterable[AddressHit]) -> list[tuple[str, list[str], str]]:
             if tok in _ADDRESS_STOP_WORDS:
                 break
             city_tokens.append(_ABBREVIATIONS.get(tok, tok) if i > 0 else tok)
-        if city_tokens:
+        if city_tokens and city_tokens[0] not in PLACEHOLDER_CITY_WORDS:
             out.append((hit.postcode, city_tokens[:3], hit.city))
     return out
 
@@ -193,6 +202,8 @@ def decide_city(
     offices = [o for _, o, _ in with_codes]
     registry = registry_city.strip().title() if registry_city and registry_city.strip() else None
     hint = city_hint.strip() if city_hint and city_hint.strip() else None
+    registry = None if is_placeholder_city(registry) else registry
+    hint = None if is_placeholder_city(hint) else hint
 
     def code_for(name: str) -> str | None:
         return next((code for code, o, _ in with_codes if _same_city(name, o)), None)
@@ -221,7 +232,7 @@ def decide_city(
 
 
 def known_cities(names: Iterable[str]) -> dict[tuple[str, ...], str]:
-    return {tuple(tokens(n)): n for n in names if tokens(n)}
+    return {tuple(tokens(n)): n for n in names if tokens(n) and not is_placeholder_city(n)}
 
 
 def parse_address_fact(value: str, quote: str = "") -> AddressHit | None:

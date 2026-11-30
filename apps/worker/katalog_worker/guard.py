@@ -1,9 +1,8 @@
 """Kontrole po przebiegu robota (mechanizmy zabezpieczające z planu poprawy).
 
-Po każdym przebiegu porównujemy katalog z poprzednim zaakceptowanym stanem (settings.guard_snapshot). Gdy któraś
-kontrola nie przejdzie, ustawiamy settings.guard_block: publikacja (publish-ready, extra-cities) wstrzymuje się,
-a krok kontroli kończy się błędem, więc przebieg na GitHubie jest oznaczony jako nieudany (powiadomienie e-mail).
-Po sprawdzeniu przyczyny właściciel zatwierdza nowy stan: `katalog guard --accept` (workflow report, kontrola).
+Po każdym przebiegu porównujemy katalog z poprzednim stanem (settings.guard_snapshot). Kontrole tylko ostrzegają
+(decyzja właściciela z 30.11.2026): uwagi trafiają do settings.guard_warning i do dziennika zmian (guard.warn),
+a publikacja idzie dalej. Braki firmy obniżają jej punktację w rankingu, nie blokują dodania.
 
 Kontrole:
 - liczba biur w mieście zmieniła się o ponad 20%: wpisy dodane przez krok miast dodatkowych (zmiana o co najmniej
@@ -88,39 +87,26 @@ def compare(previous: dict | None, current: dict) -> list[str]:
     return problems
 
 
-def _keys(vertical: str | None) -> tuple[str, str]:
-    """Klucze ustawień stanu kontroli: nieruchomości jak dotąd, inne branże z przyrostkiem (osobny stan na branżę)."""
+def _keys(vertical: str | None) -> tuple[str, str, str]:
+    """Klucze ustawień stanu kontroli: nieruchomości jak dotąd, inne branże z przyrostkiem (osobny stan na branżę).
+    guard_block to dawna blokada publikacji: przy każdym przebiegu ją czyścimy."""
     suffix = f":{vertical}" if vertical else ""
-    return f"guard_snapshot{suffix}", f"guard_block{suffix}"
+    return f"guard_snapshot{suffix}", f"guard_warning{suffix}", f"guard_block{suffix}"
 
 
-def run_guard(repo, accept: bool = False, vertical: str | None = None, vertical_id: str | None = None) -> dict:
+def run_guard(repo, vertical: str | None = None, vertical_id: str | None = None) -> dict:
     """vertical: slug branży innej niż nieruchomości (None = nieruchomości, stan w kluczach bez przyrostka);
     vertical_id: id branży, której wpisy kontrolujemy (None = wszystkie)."""
-    snapshot_key, block_key = _keys(vertical)
+    snapshot_key, warning_key, block_key = _keys(vertical)
     current = catalog_stats(repo, vertical_id)
     previous = repo.setting(snapshot_key, None)
     now = datetime.now(UTC).isoformat(timespec="seconds")
-    if accept:
-        repo.set_setting(snapshot_key, {**current, "accepted_at": now})
-        repo.set_setting(block_key, None)
-        repo.write_audit("pipeline", "guard.accept", "settings", snapshot_key, None, {"at": now})
-        repo.conn.commit()
-        return {"accepted": True, "brands": current["brands"]}
     problems = compare(previous, current)
+    repo.set_setting(snapshot_key, {**current, "accepted_at": now})
+    repo.set_setting(block_key, None)
     if problems:
-        repo.set_setting(block_key, {"at": now, "problems": problems})
-        repo.write_audit("pipeline", "guard.block", "settings", block_key, None, {"problems": problems})
-    else:
-        repo.set_setting(snapshot_key, {**current, "accepted_at": now})
-        repo.set_setting(block_key, None)
+        # Uwaga zostaje zapisana do następnej uwagi; historia jest w dzienniku zmian.
+        repo.set_setting(warning_key, {"at": now, "problems": problems})
+        repo.write_audit("pipeline", "guard.warn", "settings", warning_key, None, {"problems": problems})
     repo.conn.commit()
-    return {"ok": not problems, "problems": problems, "brands": current["brands"]}
-
-
-def publishing_blocked(repo, vertical: str | None = None) -> list[str] | None:
-    block = repo.setting(_keys(vertical)[1], None)
-    return block.get("problems") if isinstance(block, dict) else None
-
-
-
+    return {"ok": True, "warnings": problems, "brands": current["brands"]}

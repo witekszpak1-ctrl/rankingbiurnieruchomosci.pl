@@ -17,8 +17,8 @@ def test_republish_keeps_slug_when_city_unchanged(ra_ctx):
     assert row == {"status": "published", "slug": "stary-slug"}
 
 
-def test_guard_state_and_block_are_per_vertical(re_ctx, ra_ctx):
-    from katalog_worker.guard import publishing_blocked, run_guard
+def test_guard_state_is_per_vertical_and_never_holds_publication(re_ctx, ra_ctx):
+    from katalog_worker.guard import run_guard
 
     enable_publish(ra_ctx.repo.conn, "auto_publish_rachunkowe")
     listing = make_ready_listing(ra_ctx, "ra-guard.pl", "526025131")
@@ -28,13 +28,14 @@ def test_guard_state_and_block_are_per_vertical(re_ctx, ra_ctx):
     assert out["ok"] and out["brands"] == 0  # pierwszy przebieg zapisuje stan wyjściowy
     assert repo.setting("guard_snapshot:rachunkowe", None) is not None and repo.setting("guard_snapshot", None) is None
     assert stage_publish_ready(ra_ctx) == {"published": 1}
-    # Blokada nowej branży nie wstrzymuje nieruchomości.
+    # Dawna zapisana blokada niczego już nie wstrzymuje, a przebieg kontroli ją czyści.
     repo.set_setting("guard_block:rachunkowe", {"at": "x", "problems": ["test"]})
     repo.conn.commit()
-    assert publishing_blocked(repo, ra_ctx.queue_vertical) == ["test"]
-    assert publishing_blocked(repo, re_ctx.queue_vertical) is None
-    make_ready_listing(ra_ctx, "ra-guard2.pl", "526025132")
-    assert stage_publish_ready(ra_ctx) == {"auto_publish": "wstrzymane przez kontrolę (katalog guard)"}
+    second = make_ready_listing(ra_ctx, "ra-guard2.pl", "526025132")
+    mark_checked(ra_ctx, second)
+    assert stage_publish_ready(ra_ctx) == {"published": 1}
+    run_guard(repo, vertical=ra_ctx.queue_vertical, vertical_id=ra_ctx.vertical_id)
+    assert repo.setting("guard_block:rachunkowe", None) is None
 
 
 def test_requeue_lost_touches_only_own_vertical(re_ctx, ra_ctx, tmp_path):

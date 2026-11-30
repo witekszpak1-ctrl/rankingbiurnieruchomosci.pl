@@ -333,7 +333,7 @@ def test_status_counts_are_per_vertical(discovered):
 
 
 def test_guard_state_is_per_vertical(discovered):
-    from katalog_worker.guard import publishing_blocked, run_guard
+    from katalog_worker.guard import run_guard
 
     re_ctx, ra_ctx = discovered
     repo = re_ctx.repo
@@ -341,9 +341,6 @@ def test_guard_state_is_per_vertical(discovered):
     run_guard(repo, vertical="rachunkowe", vertical_id=ra_ctx.vertical_id)
     assert repo.setting("guard_snapshot", None) is not None
     assert repo.setting("guard_snapshot:rachunkowe", None) is not None
-    repo.set_setting("guard_block:rachunkowe", {"problems": ["x"]})
-    assert publishing_blocked(repo, "rachunkowe") == ["x"]
-    assert publishing_blocked(repo) is None
 
 
 def test_litescrape_run_budget_from_environment(monkeypatch):

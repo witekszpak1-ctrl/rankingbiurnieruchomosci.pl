@@ -30,7 +30,9 @@ from .classify import DEFAULT_BLOCKLIST, Classification, classify_page
 from .details import Details, Page, price_page_urls, read_details, visible_text
 from .discovery import discover
 from .names import better_name, is_bad_name, is_catalog_host, name_from_registry, name_from_titles, registrable_domain, title_segments
-from .city import SOURCE_LABEL, AddressHit, CityDecision, decide_city, known_cities, parse_address_fact
+from .city import (
+    SOURCE_LABEL, AddressHit, CityDecision, decide_city, is_placeholder_city, known_cities, parse_address_fact,
+)
 from .extract import PageExtraction, _e164, extract_page, merge_extractions
 from .fetch import FetchResult, PoliteFetcher
 from .offers import scan_offers
@@ -1446,10 +1448,6 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
     switch = "auto_publish" if ctx.is_default else f"auto_publish_{ctx.vertical.slug}"
     if repo.setting(switch, False) is not True:
         return {switch: "wyłączone"}
-    from .guard import publishing_blocked
-
-    if publishing_blocked(repo, ctx.queue_vertical):
-        return {"auto_publish": "wstrzymane przez kontrolę (katalog guard)"}
     vertical_id = ctx.vertical_id
     if not repo.has_validated_description(vertical_id):
         return {}  # żaden wpis tej branży nie ma zwalidowanego opisu: bramka nie przepuści nic, nie liczymy reszty
@@ -1476,6 +1474,9 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
             else:
                 city_id, city_name = target_id, target
                 counts["city_corrected"] += 1
+        if is_placeholder_city(city_name):
+            counts["bad_city"] += 1  # "Miasto" z szablonu strony: wpis czeka, aż będzie znane prawdziwe miasto
+            continue
         if decision.city and _fold(decision.city) == _fold(city_name):
             repo.set_listing_city_source(str(row["id"]), decision.source)
         slug = row["slug"] if row["slug"] and city_id == str(row["city_id"]) else None
@@ -1603,13 +1604,9 @@ def stage_extra_cities(ctx: Context, min_offers: int = 3, max_extra: int = 10) -
     repo = ctx.repo
     if not ctx.is_default:
         return {"skipped": f"dodatkowe miasta z ofert dotyczą tylko nieruchomości, nie branży {ctx.vertical.slug}"}
-    from .guard import publishing_blocked
-
-    if publishing_blocked(repo):
-        return {"extra_cities": "wstrzymane przez kontrolę (katalog guard)"}
     counts: Counter = Counter()
     cities = [(str(r["id"]), r["name"], _tokens(r["name"])) for r in repo.conn.execute("select id, name from cities").fetchall()]
-    cities = [c for c in cities if c[2] and " ".join(c[2]) not in _AMBIGUOUS_CITY_WORDS]
+    cities = [c for c in cities if c[2] and " ".join(c[2]) not in _AMBIGUOUS_CITY_WORDS and not is_placeholder_city(c[1])]
     single_words = frozenset(c[2][0] for c in cities if len(c[2]) == 1)
     listings_of: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
     for r in repo.listings_by_brand():

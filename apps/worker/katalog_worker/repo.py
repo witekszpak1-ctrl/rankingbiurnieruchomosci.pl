@@ -183,7 +183,7 @@ class Repo:
         return self.conn.execute(
             """select name, slug, last_searched_at, deep_requested_at,
                       (deep_search or coalesce(search_priority, 999) <= 12) as deep
-               from cities where search_enabled
+               from cities where search_enabled and slug not in ('miasto', 'miejscowosc')
                order by (deep_requested_at is null), deep_requested_at,
                         (last_searched_at is not null), search_priority nulls last, name"""
         ).fetchall()
@@ -802,13 +802,13 @@ class Repo:
     ) -> list[dict]:
         """Wpisy spełniające bramkę publikacji: domena zweryfikowana, zwalidowany opis, minimum faktów.
 
-        require_checks (nowe branże): dodatkowo firma ma sprawdzone logo i zdjęcie (brands.image_checked_at, ustawia
-        je krok contacts także gdy nic nie znalazł) oraz sprawdzone oceny Google (wiersz google_places ze statusem ok
-        albo not_found; status error znaczy, że zapytanie się nie udało, więc firma czeka na ponowną próbę).
-        Bramka pyta o sprawdzenie, nie o wynik: firma bez logo albo bez profilu Google po sprawdzeniu jest publikowana."""
+        require_checks (nowe branże): dodatkowo firma ma za sobą próbę odczytu logo i zdjęcia (brands.image_checked_at,
+        ustawia je krok contacts także gdy nic nie znalazł) i próbę sprawdzenia ocen Google (wiersz google_places).
+        Bramka pyta o próbę, nie o wynik (decyzja właściciela z 30.11.2026): nieudane sprawdzenie nie blokuje dodania,
+        oceny dojdą przy ponownej próbie."""
         checks = (
             """and b.image_checked_at is not null
-                 and exists (select 1 from google_places g where g.brand_id = b.id and g.status in ('ok', 'not_found'))"""
+                 and exists (select 1 from google_places g where g.brand_id = b.id)"""
             if require_checks else ""
         )
         listing_scope, listing_params = ("true", ()) if vertical_id is None else ("l.vertical_id = %s", (str(vertical_id),))

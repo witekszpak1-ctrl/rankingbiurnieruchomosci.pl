@@ -257,10 +257,9 @@ def cmd_guard(args) -> int:
 
     with connect() as conn:
         ctx, settings = _context(args, conn)
-        result = run_guard(ctx.repo, accept=args.accept, vertical=ctx.queue_vertical, vertical_id=ctx.vertical_id)
+        result = run_guard(ctx.repo, vertical=ctx.queue_vertical, vertical_id=ctx.vertical_id)
         _print(result)
-    # Kod błędu oznacza przebieg na GitHubie jako nieudany (powiadomienie), publikacja jest już wstrzymana.
-    return 0 if result.get("ok", True) else 3
+    return 0  # kontrola tylko ostrzega
 
 
 def cmd_crawl_deep(args) -> int:
@@ -654,7 +653,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("reverify", cmd_reverify, "ponowna weryfikacja biur bez potwierdzenia na wszystkich podstronach")
     p.add_argument("--limit", type=int, default=100)
     p = add("guard", cmd_guard, "kontrole po przebiegu: skoki liczby biur, złe nazwy, duplikaty; wstrzymanie publikacji")
-    p.add_argument("--accept", action="store_true", help="zatwierdź obecny stan katalogu i odblokuj publikację")
+    p.add_argument("--accept", action="store_true", help="zachowane dla zgodności: kontrola tylko ostrzega i niczego nie wstrzymuje")
     p = add("names-report", cmd_names_report, "firmy z nazwą strony zamiast nazwy biura: raport albo zapis (--apply)")
     p.add_argument("--out", default="queue/results/reports")
     p.add_argument("--apply", action="store_true", help="zmień nazwy i ukryj wpisy bez dobrej nazwy")

@@ -10,6 +10,8 @@ Przetwarzasz paczki z `queue/pending/remonty/describe/*.json` i zapisujesz wynik
    Bez superlatywów ("najlepszy", "numer 1", "lider", "gwarantujemy"), chyba że dokładnie tak brzmi cytowany fakt.
    Dobry opis odpowiada na pytania klienta, o ile paczka ma na to fakty: czym firma się zajmuje (remonty mieszkań, domów, łazienek, kuchni, wykończenia pod klucz), dla kogo (osoby prywatne, deweloperzy, firmy), jakie usługi wprost wymienia (gładzie, malowanie, płytki, podłogi, instalacje, projekt wnętrza), na jakim obszarze działa, czy wycenia na piśmie i jak (za metr, za zakres, kosztorys), jaką daje gwarancję, od kiedy jest w rejestrze i czy publikuje cennik.
    Każde zdanie wnosi nową informację. Gdy faktów jest mało, opis może być krótszy, ale nie dopowiadaj niczego spoza paczki.
+   **Mała liczba faktów to nie powód, żeby zostawić paczkę bez wyniku**: napisz choćby 1-2 zdania z tego, co jest
+   (limit dolny 80 znaków). Do skipped trafia tylko to, co nie jest firmą z tej branży.
 3. **Nie przepisujesz zdań ze strony firmy.** Parafrazuj własnymi słowami. Walidator liczy nakładanie się 5-wyrazowych
    fragmentów ze źródłem i odrzuca opisy zbyt podobne (próg domyślnie 20%).
 4. Opis składa się z twierdzeń (`claims`). Każde twierdzenie to jedno zdanie i wskazuje `fact_ids` z paczki, na których

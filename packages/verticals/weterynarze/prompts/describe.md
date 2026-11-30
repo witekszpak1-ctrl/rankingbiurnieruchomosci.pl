@@ -10,6 +10,8 @@ Przetwarzasz paczki z `queue/pending/weterynarze/describe/*.json` i zapisujesz w
    Bez superlatywów ("najlepszy", "numer 1", "lider", "gwarantujemy"), chyba że dokładnie tak brzmi cytowany fakt.
    Dobry opis odpowiada na pytania klienta, o ile paczka ma na to fakty: czym klinika lub gabinet się zajmuje (konsultacje, szczepienia, chirurgia, stomatologia, diagnostyka), jakie gatunki przyjmuje, jakie usługi wprost wymienia, gdzie jest i kiedy otwarta (tylko z faktu, "całodobowo" tylko z faktu), czy przyjmuje nagłe przypadki lub jeździ do pacjentów, jak informuje o cenach, od kiedy jest w rejestrze i czy publikuje cennik.
    Każde zdanie wnosi nową informację. Gdy faktów jest mało, opis może być krótszy, ale nie dopowiadaj niczego spoza paczki.
+   **Mała liczba faktów to nie powód, żeby zostawić paczkę bez wyniku**: napisz choćby 1-2 zdania z tego, co jest
+   (limit dolny 80 znaków). Do skipped trafia tylko to, co nie jest firmą z tej branży.
 3. **Nie przepisujesz zdań ze strony kliniki.** Parafrazuj własnymi słowami. Walidator liczy nakładanie się 5-wyrazowych
    fragmentów ze źródłem i odrzuca opisy zbyt podobne (próg domyślnie 20%).
 4. Opis składa się z twierdzeń (`claims`). Każde twierdzenie to jedno zdanie i wskazuje `fact_ids` z paczki, na których

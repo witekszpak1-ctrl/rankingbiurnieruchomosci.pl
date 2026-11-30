@@ -14,6 +14,8 @@ Przetwarzasz paczki z `queue/pending/rachunkowe/describe/*.json` i zapisujesz wy
    działa (miasto, obsługa zdalna w całej Polsce), jak rozlicza się z klientem (abonament, stawka za dokument), od kiedy
    jest w rejestrze i czy publikuje cennik. Każde zdanie wnosi nową informację. Gdy faktów jest mało, opis może być
    krótszy, ale nie dopowiadaj niczego spoza paczki.
+   **Mała liczba faktów to nie powód, żeby zostawić paczkę bez wyniku**: napisz choćby 1-2 zdania z tego, co jest
+   (limit dolny 80 znaków). Do skipped trafia tylko to, co nie jest firmą z tej branży.
 3. **Nie przepisujesz zdań ze strony firmy.** Parafrazuj własnymi słowami. Walidator liczy nakładanie się 5-wyrazowych
    fragmentów ze źródłem i odrzuca opisy zbyt podobne (próg domyślnie 20%).
 4. Opis składa się z twierdzeń (`claims`). Każde twierdzenie to jedno zdanie i wskazuje `fact_ids` z paczki, na których

@@ -138,3 +138,9 @@ dziennie. Uruchamia go sesja główna (zadanie co 4 godziny, tylko gdy na opis c
   (żeby automat katalogu nie próbował DDL bez uprawnień).
 - Kwoty w groszach (bigint), waluta PLN. Płatności przez Stripe, webhook bez SDK (własna weryfikacja podpisu).
 - Hasła: scrypt (ten sam format co panel katalogu), sesja: podpisane ciasteczko HMAC, 30 dni.
+
+## 30.11.2026 (dodawanie firm, właściciel)
+
+- Firmę z branży dodajemy także wtedy, gdy coś u niej nie gra; braki obniżają punktację, nie blokują dodania.
+- Kontrola po przebiegu (`katalog guard`) tylko ostrzega. Powód: 30.11 wstrzymała publikację na 7 z 8 portali.
+- Nadal poza katalogiem: portale, sklepy, inne branże, zakaz w robots.txt, błędna nazwa, nieprawdziwe miasto.

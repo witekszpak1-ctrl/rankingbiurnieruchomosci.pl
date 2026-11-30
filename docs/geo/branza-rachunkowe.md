@@ -57,7 +57,7 @@ Dodatkowe zabezpieczenia wprowadzone przy tej zmianie:
   `publish-ready` dla innej branży nadal wymaga własnego wyłącznika `settings.auto_publish_<branża>` (domyślnie wyłączony,
   decyzja właściciela; w kodzie niezmienione).
 - `offers`, `extra-cities` i `indexnow` dla branży innej niż nieruchomości nic nie robią (zwracają `skipped`).
-- Kontrola `guard` ma osobny stan na branżę (`guard_snapshot:<branża>`, `guard_block:<branża>`); stan nieruchomości zostaje pod dotychczasowymi kluczami.
+- Kontrola `guard` ma osobny stan na branżę (`guard_snapshot:<branża>`, `guard_warning:<branża>`); stan nieruchomości zostaje pod dotychczasowymi kluczami. Od 30.11.2026 tylko ostrzega.
 - Ścieżki kolejki: nieruchomości bez zmian (`queue/pending/<typ>/<id>.json`, `queue/results/<typ>/<id>.json`, `queue/results/skipped/<typ>/...`), więc istniejące dane w repozytorium kolejki są ważne. Inne branże: `queue/pending/<branża>/<typ>/<id>.json` i `queue/results/<branża>/<typ>/<id>.json` (oraz `queue/results/<branża>/skipped/<typ>/<id>.json`). Sesja opisów nieruchomości nie zobaczy paczek rachunkowych, a sesja rachunkowych ma je w osobnym katalogu. Identyfikatory są UUID, więc nazwy plików i tak się nie powtarzają.
 - Twardy budżet zapytań LiteScrape na przebieg: zmienna `LITESCRAPE_RUN_BUDGET` (łącznie dla wszystkich poleceń przebiegu, zużycie zapisuje plik z `LITESCRAPE_BUDGET_FILE`), działa razem z miesięcznym limitem z panelu (obowiązuje mniejszy). Po wyczerpaniu budżetu wyszukiwanie się kończy, a strony pobiera już tylko własny robot.
 
