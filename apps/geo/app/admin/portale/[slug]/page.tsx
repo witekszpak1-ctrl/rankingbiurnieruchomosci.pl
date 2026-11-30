@@ -32,7 +32,7 @@ export default async function AdminPortalDetail({ params }: { params: Promise<{ 
   );
 }
 
-async function Overview({ slug, portal }: { slug: string; portal: { published: number; brands: number; publishedCities: number; lastPublishedAt: Date | null; domainsTotal: number; lastDomainAt: Date | null; hasStats: boolean } }) {
+async function Overview({ slug, portal }: { slug: string; portal: { published: number; publishedFirms: number; brands: number; publishedCities: number; lastPublishedAt: Date | null; domainsTotal: number; lastDomainAt: Date | null; hasStats: boolean } }) {
   const dres = await safely(() => loadPortalDetail(slug));
   const d = dres.ok ? dres.value : null;
   const dtl = await safely(async () => ({
@@ -64,7 +64,7 @@ async function Overview({ slug, portal }: { slug: string; portal: { published: n
             <p className="muted small">Ten portal nie ma jeszcze branży w katalogu (brak wiersza w tabeli branż), więc nie ma statystyk danych.</p>
           ) : null}
           <div className="g4">
-            <StatTile icon="check" tone="good" label="Opublikowane profile" value={formatInt(portal.published)} note={`firmy w rejestrze: ${formatInt(portal.brands)}`} />
+            <StatTile icon="check" tone="good" label="Firmy na stronie" value={formatInt(portal.publishedFirms)} note={`wpisów w miastach: ${formatInt(portal.published)} (firma w kilku miastach ma kilka)`} />
             <StatTile icon="globe" label="Miasta z profilami" value={formatInt(portal.publishedCities)} note={`ostatnia publikacja: ${formatDate(portal.lastPublishedAt)}`} />
             <StatTile icon="database" tone="accent" label="Domeny znalezione" value={formatInt(portal.domainsTotal)} note={`ostatnia nowa: ${formatDate(portal.lastDomainAt)}`} />
             <StatTile icon="pulse" tone="warn" label="Odpowiedzi AI (branża)" value={formatInt(d.ai.answers)} note={`ostatni pomiar: ${formatDateTime(d.ai.lastMeasuredAt)}`} />

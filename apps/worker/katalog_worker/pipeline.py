@@ -1495,7 +1495,12 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
 
 # Nazwy miast, które są też zwykłymi słowami w ogłoszeniach ("koło lasu", "brzeg jeziora", "góra"): pomijamy je
 # przy szukaniu miast w ofertach, żeby nie dodawać firmy do miasta tylko przez przypadkowe słowo.
-_AMBIGUOUS_CITY_WORDS = {"kolo", "brzeg", "gora", "ruda", "pila", "police", "hel", "most", "bor", "las", "osiek"}
+_AMBIGUOUS_CITY_WORDS = {"kolo", "brzeg", "gora", "ruda", "pila", "police", "hel", "most", "bor", "las", "osiek",
+                         # przymiotniki z nazw dwuczłonowych i zwykłe słowa z ofert ("nowy dom", "stare miasto", "kamień"):
+                         # 30.11.2026 miasto "Nowy" miało 90 wpisów, "Stare" 30
+                         "nowy", "nowa", "nowe", "stary", "stara", "stare", "mala", "male", "maly", "wielka", "wielkie",
+                         "wielki", "dolny", "dolna", "gorny", "gorna", "biala", "bialy", "zielona", "dobra",
+                         "dabrowa", "ostrow", "kamien", "piekary"}
 
 
 def _tokens(text: str) -> list[str]:

@@ -23,6 +23,8 @@ export type PortalRow = {
   hasStats: boolean;
   brands: number;
   published: number;
+  /** Różne firmy na portalu (tyle pokazuje strona); published to wpisy, firma w kilku miastach ma ich kilka. */
+  publishedFirms: number;
   publishedCities: number;
   domainsTotal: number;
   lastPublishedAt: Date | null;
@@ -32,7 +34,7 @@ export type PortalRow = {
 
 type PortalSql = {
   slug: string; name: string; url: string | null; domain: string | null; vercel_project: string | null; status: PortalStatus; notes: string | null; sort_order: number;
-  stats_slug: string | null; brands: number | null; published: number | null; published_cities: number | null; domains_total: number | null;
+  stats_slug: string | null; brands: number | null; published: number | null; published_firms: number | null; published_cities: number | null; domains_total: number | null;
   last_published_at: Date | null; domains_last_seen_at: Date | null; domains_last_checked_at: Date | null;
 };
 
@@ -45,7 +47,7 @@ function mapPortal(r: PortalSql): PortalRow {
   return {
     slug: r.slug, name: r.name, url: r.url, domain: r.domain, vercelProject: r.vercel_project, status: r.status, notes: r.notes, sortOrder: r.sort_order,
     hasStats: r.stats_slug !== null,
-    brands: r.brands ?? 0, published: r.published ?? 0, publishedCities: r.published_cities ?? 0, domainsTotal: r.domains_total ?? 0,
+    brands: r.brands ?? 0, published: r.published ?? 0, publishedFirms: r.published_firms ?? 0, publishedCities: r.published_cities ?? 0, domainsTotal: r.domains_total ?? 0,
     lastPublishedAt: r.last_published_at, lastDomainAt: r.domains_last_seen_at,
     lastDataAt: maxDate(r.last_published_at, r.domains_last_seen_at, r.domains_last_checked_at),
   };
@@ -54,7 +56,9 @@ function mapPortal(r: PortalSql): PortalRow {
 const PORTAL_SELECT = `
   select p.slug, p.name, p.url, p.domain, p.vercel_project, p.status, p.notes, p.sort_order,
          s.slug as stats_slug, s.brands, s.listings_published as published, s.published_cities, s.domains_total,
-         s.last_published_at, s.domains_last_seen_at, s.domains_last_checked_at
+         s.last_published_at, s.domains_last_seen_at, s.domains_last_checked_at,
+         (select count(distinct l.brand_id)::int from public.listings l join public.verticals v on v.id = l.vertical_id
+           where v.slug = p.slug and l.status = 'published') as published_firms
     from geo.portals p left join geo.v_portal_stats s on s.slug = p.slug`;
 
 export async function listPortals(): Promise<PortalRow[]> {
@@ -84,6 +88,7 @@ export async function updatePortal(slug: string, v: { domain: string | null; sta
 export type CatalogTotals = {
   brands: number;
   published: number;
+  publishedFirms: number;
   domainsTotal: number;
   domainsByStatus: { status: string; count: number }[];
   queueProbe: number;
@@ -95,11 +100,12 @@ export async function loadCatalogTotals(): Promise<CatalogTotals> {
     `select coalesce(sum(brands),0)::int as brands, coalesce(sum(listings_published),0)::int as published, coalesce(sum(domains_total),0)::int as domains,
             coalesce(sum(domains_candidate),0)::int as candidate, coalesce(sum(domains_verified),0)::int as verified, coalesce(sum(domains_probable),0)::int as probable,
             coalesce(sum(domains_needs_review),0)::int as needs_review, coalesce(sum(domains_rejected),0)::int as rejected,
-            coalesce(sum(domains_queue_probe),0)::int as queue_probe, coalesce(sum(domains_queue_verify),0)::int as queue_verify
+            coalesce(sum(domains_queue_probe),0)::int as queue_probe, coalesce(sum(domains_queue_verify),0)::int as queue_verify,
+            (select coalesce(sum(f.n),0)::int from (select count(distinct brand_id) as n from public.listings where status = 'published' group by vertical_id) f) as published_firms
        from geo.v_portal_stats`,
   );
   return {
-    brands: r.brands, published: r.published, domainsTotal: r.domains,
+    brands: r.brands, published: r.published, publishedFirms: r.published_firms, domainsTotal: r.domains,
     domainsByStatus: [
       { status: "candidate", count: r.candidate }, { status: "verified", count: r.verified }, { status: "probable", count: r.probable },
       { status: "needs_review", count: r.needs_review }, { status: "rejected", count: r.rejected },

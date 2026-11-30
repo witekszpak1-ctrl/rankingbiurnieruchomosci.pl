@@ -183,7 +183,7 @@ class Repo:
         return self.conn.execute(
             """select name, slug, last_searched_at, deep_requested_at,
                       (deep_search or coalesce(search_priority, 999) <= 12) as deep
-               from cities where search_enabled and slug not in ('miasto', 'miejscowosc')
+               from cities where search_enabled and slug not in ('miasto', 'miejscowosc', 'nowy', 'stare')
                order by (deep_requested_at is null), deep_requested_at,
                         (last_searched_at is not null), search_priority nulls last, name"""
         ).fetchall()

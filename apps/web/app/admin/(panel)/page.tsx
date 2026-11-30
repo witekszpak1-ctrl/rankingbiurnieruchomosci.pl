@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ActivityFeed, Flash } from "@/components/admin";
-import { getDashboard, listFirms, type FirmRow } from "@/lib/admin-data";
+import { getDashboard, getFirmCounts, listFirms, type FirmRow } from "@/lib/admin-data";
 import { countNewLeads } from "@/lib/leads";
 import { getApiUsage } from "@/lib/api-usage";
 import { countNewRequests } from "@/lib/requests";
@@ -12,7 +12,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 const n = (counts: Record<string, number>, key: string) => counts[key] ?? 0;
 const sum = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
 
-type Column = { key: string; title: string; hint: string; firms: FirmRow[]; href: string };
+type Column = { key: string; title: string; hint: string; firms: FirmRow[]; count: number; href: string };
 
 function Board({ columns }: { columns: Column[] }) {
   return (
@@ -21,7 +21,7 @@ function Board({ columns }: { columns: Column[] }) {
         <section key={col.key} className={`board-col ${col.key}`}>
           <header>
             <b>{col.title}</b>
-            <span className="board-count">{col.firms.length}</span>
+            <span className="board-count">{col.count}</span>
             <span className="board-auto">automatycznie</span>
           </header>
           <p className="board-hint">{col.hint}</p>
@@ -41,9 +41,9 @@ function Board({ columns }: { columns: Column[] }) {
                   </span>
                 </Link>
               ))}
-              {col.firms.length > 6 && (
+              {col.count > 6 && (
                 <Link className="board-more" href={col.href}>
-                  i {col.firms.length - 6} więcej
+                  i {col.count - 6} więcej
                 </Link>
               )}
             </>
@@ -56,8 +56,9 @@ function Board({ columns }: { columns: Column[] }) {
 
 export default async function DashboardPage({ searchParams }: Props) {
   const params = await searchParams;
-  const [d, newRequests, firms, newLeads, usage, alerts] = await Promise.all([
+  const [d, counts, newRequests, firms, newLeads, usage, alerts] = await Promise.all([
     getDashboard(),
+    getFirmCounts(),
     countNewRequests(),
     listFirms({}),
     countNewLeads(),
@@ -69,7 +70,6 @@ export default async function DashboardPage({ searchParams }: Props) {
   const preparing = firms.filter((f) => ["candidate", "needs_review", "verified"].includes(f.status));
   const removed = firms.filter((f) => ["rejected", "removed"].includes(f.status));
   const offers = sum(d.offers);
-  const withDescription = firms.filter((f) => f.hasDescription).length;
 
   return (
     <>
@@ -96,15 +96,15 @@ export default async function DashboardPage({ searchParams }: Props) {
 
       <div className="stats">
         <div className="stat">
-          <b>{published.length}</b>
-          <span>firm w katalogu</span>
+          <b>{counts.published}</b>
+          <span>firm w katalogu (wpisów w miastach: {counts.entries})</span>
         </div>
         <div className="stat">
-          <b>{preparing.length}</b>
+          <b>{counts.preparing}</b>
           <span>w przygotowaniu</span>
         </div>
         <div className="stat">
-          <b>{withDescription}</b>
+          <b>{counts.described}</b>
           <span>firm z opisem</span>
         </div>
         <div className="stat">
@@ -137,6 +137,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             title: "W przygotowaniu",
             hint: "Znalezione biura. System sprawdza dane w rejestrach i pisze opis.",
             firms: preparing,
+            count: counts.preparing,
             href: "/admin/firms?status=verified",
           },
           {
@@ -144,6 +145,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             title: "W katalogu",
             hint: "Widoczne na stronie, z opisem i ofertami.",
             firms: published,
+            count: counts.published,
             href: "/admin/firms?status=published",
           },
           {
@@ -151,6 +153,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             title: "Odrzucone",
             hint: "Nie są biurami nieruchomości albo zostały usunięte.",
             firms: removed,
+            count: counts.removed,
             href: "/admin/firms?status=rejected",
           },
         ]}

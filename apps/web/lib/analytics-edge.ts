@@ -1,6 +1,7 @@
 import type { NextFetchEvent, NextRequest } from "next/server";
 
 import { hitToken } from "./hit-token";
+import { internalOrigin } from "./internal-origin";
 
 /**
  * Zgłasza wczytanie strony publicznej do /api/analityka/hit (zapis w lib/analytics.ts), w tle (waitUntil).
@@ -54,7 +55,7 @@ export function reportHit(req: NextRequest, event: NextFetchEvent): void {
   event.waitUntil(
     hitToken(secret)
       .then((token) =>
-        fetch(new URL("/api/analityka/hit", url.origin), {
+        fetch(new URL("/api/analityka/hit", internalOrigin(url.origin)), {
           method: "POST",
           headers: { "content-type": "application/json", "x-hit-token": token },
           body: JSON.stringify(payload),

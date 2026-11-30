@@ -61,6 +61,20 @@ export async function getDashboard() {
   return { domains, classification, listings, queue, descriptions, runs, yields, offers };
 }
 
+/** Liczby na przeglądzie: różne firmy (jak na stronie), a wpisy w miastach osobno. Nie z listy firm, bo ta ma 100 pozycji. */
+export async function getFirmCounts(): Promise<{ published: number; entries: number; preparing: number; removed: number; described: number }> {
+  const rows = await query<{ published: number; entries: number; preparing: number; removed: number; described: number }>(
+    `select count(distinct l.brand_id) filter (where l.status = 'published')::int as published,
+            count(*) filter (where l.status = 'published')::int as entries,
+            count(distinct l.brand_id) filter (where l.status in ('candidate', 'needs_review', 'verified'))::int as preparing,
+            count(distinct l.brand_id) filter (where l.status in ('rejected', 'removed'))::int as removed,
+            count(distinct l.brand_id) filter (where exists (select 1 from descriptions x where x.brand_id = l.brand_id
+                                                              and x.status in ('validated', 'published')))::int as described
+     from listings l where ${listingScope("l")}`,
+  );
+  return rows[0] ?? { published: 0, entries: 0, preparing: 0, removed: 0, described: 0 };
+}
+
 export type FirmRow = {
   id: string;
   status: string;

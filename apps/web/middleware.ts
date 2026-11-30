@@ -1,6 +1,7 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 
 import { reportHit } from "./lib/analytics-edge";
+import { internalOrigin } from "./lib/internal-origin";
 import { GONE_HTML, isCandidatePath, pathStatus } from "./lib/path-status";
 import { isPathDisabled } from "./lib/portal";
 import { reportBot } from "./lib/pulse-bots";
@@ -24,7 +25,7 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     }
     // Przeniesione i scalone profile: przekierowanie stałe; wycofane wpisy i puste miasta: 410 (plan poprawy, etap 2-3).
     if (isCandidatePath(pathname)) {
-      const status = await pathStatus(pathname, request.nextUrl.origin, (p) => event.waitUntil(p));
+      const status = await pathStatus(pathname, internalOrigin(request.nextUrl.origin), (p) => event.waitUntil(p));
       if (status?.kind === "redirect") {
         const url = request.nextUrl.clone();
         url.pathname = status.to;

@@ -1561,3 +1561,11 @@ def test_template_placeholder_address_is_not_a_city():
     hits = [AddressHit("00-000", "Miasto", "ul. Przykładowa 1")]
     assert decide_city(None, "Miasto", "Biuro w centrum miasta", hits, known).city is None
     assert decide_city(None, None, "", [*hits, AddressHit("61-001", "Poznań", "")], known).city == "Poznań"
+
+
+def test_ordinary_words_never_get_extra_city_entries():
+    """Oferta "nowy dom przy starym rynku" nie może dawać firmie wpisów w miastach "Nowy" i "Stare"."""
+    from katalog_worker.pipeline import _AMBIGUOUS_CITY_WORDS
+
+    assert {"nowy", "nowe", "stare", "mala", "kamien", "dabrowa", "ostrow", "piekary"} <= _AMBIGUOUS_CITY_WORDS
+    assert not {"warszawa", "glogow", "wieliczka"} & _AMBIGUOUS_CITY_WORDS

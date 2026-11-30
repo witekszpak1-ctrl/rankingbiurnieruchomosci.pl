@@ -74,7 +74,7 @@ export default async function AdminMaster() {
       <div className="g4">
         <StatTile icon="globe" tone="good" label="Portale" value={m ? `${byStatus("live")} / ${byStatus("private")} / ${byStatus("planned")}` : "-"} note="działa / prywatne / planowane" href="/admin/portale" />
         <StatTile icon="building" label="Firmy w rejestrze" hint="Liczba różnych firm (marek) w katalogu, które mają co najmniej jedną ofertę nieodrzuconą i niewycofaną." value={m ? formatInt(m.totals.brands) : "-"} note="marki z ofertami w katalogu (bez odrzuconych)" href="/admin/portale" />
-        <StatTile icon="check" tone="good" label="Opublikowane profile" hint="Oferty firm widoczne na portalach. Jedna firma może mieć kilka ofert (miasta, branże)." value={m ? formatInt(m.totals.published) : "-"} note="oferty ze statusem opublikowana" href="/admin/portale" />
+        <StatTile icon="check" tone="good" label="Firmy na stronach" hint="Tyle firm widzą odwiedzający na portalach (w każdej branży liczone osobno). Firma obecna w kilku miastach ma kilka wpisów, ale liczy się raz." value={m ? formatInt(m.totals.publishedFirms) : "-"} note={m ? `wpisów w miastach: ${formatInt(m.totals.published)}` : undefined} href="/admin/portale" />
         <StatTile
           icon="database"
           tone="accent"
