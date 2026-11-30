@@ -14,15 +14,24 @@ const PER_PAGE = 48;
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
-// Lista to zbiór ogłoszeń z cudzych stron (tytuł, cena, link do biura), więc nie jest samodzielną treścią do indeksu:
-// noindex, ale follow, żeby roboty doszły do profili biur.
-export const metadata: Metadata = pageMetadata({
-  title: "Aktualne oferty biur nieruchomości | Ranking biur nieruchomości",
-  description:
-    "Najnowsze oferty nieruchomości ze stron biur z naszego katalogu: tytuł, cena i link do ogłoszenia na stronie biura. Sprawdzane codziennie.",
-  path: "/oferty",
-  noindex: true,
-});
+// Pierwsza strona listy (wszystkie miasta albo jedno miasto) jest w indeksie i w mapie strony (lib/sitemap.ts);
+// kolejne strony i nieznane miasto mają noindex z follow, canonical na pierwszą stronę wybranego widoku.
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const params = await searchParams;
+  const citySlug = one(params.miasto);
+  const page = Math.max(0, Number.parseInt(one(params.strona), 10) || 0);
+  const city = citySlug ? (await offerCities().catch(() => [])).find((c) => c.slug === citySlug) : undefined;
+  return pageMetadata({
+    title: city
+      ? `Oferty biur nieruchomości ${inCity(city.name)} | Ranking biur nieruchomości`
+      : "Aktualne oferty biur nieruchomości | Ranking biur nieruchomości",
+    description: city
+      ? `Najnowsze oferty ze stron biur nieruchomości ${inCity(city.name)}: tytuł, cena i link do ogłoszenia na stronie biura. Sprawdzane codziennie.`
+      : "Najnowsze oferty nieruchomości ze stron biur z naszego katalogu: tytuł, cena i link do ogłoszenia na stronie biura. Sprawdzane codziennie.",
+    path: city ? `/oferty?miasto=${encodeURIComponent(city.slug)}` : "/oferty",
+    noindex: page > 0 || (Boolean(citySlug) && !city),
+  });
+}
 
 export default async function OffersPage({ searchParams }: Props) {
   const params = await searchParams;

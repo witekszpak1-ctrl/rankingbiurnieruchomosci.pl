@@ -1,18 +1,19 @@
 /**
- * Mapa strony podzielona na trzy pliki: strony stałe i blog, strony miast, profile firm. Indeks /sitemap.xml
- * wskazuje wszystkie trzy, więc w Google Search Console i Bing Webmaster Tools widać indeksowanie każdej grupy
+ * Mapa strony podzielona na pliki: strony stałe i blog, strony miast (z kolejnymi stronami listy), profile firm
+ * i listy ofert (wszystkie miasta i każde miasto z ofertami). Indeks /sitemap.xml wskazuje wszystkie, więc w Google Search Console i Bing Webmaster Tools widać indeksowanie każdej grupy
  * osobno. Ten sam indeks czyta robot (katalog indexnow), żeby zgłaszać Bingowi nowe i zmienione adresy.
  */
 
 import { BLOG_PATH, BLOG_POSTS, blogModified, blogPath } from "./blog";
 import { getBlogOverrides, isHidden, withOverride } from "./blog-overrides";
 import { cityPairs, loadBlogData } from "./blog-stats";
-import { listPublishedPaths, type SitemapEntry } from "./catalog";
+import { listPublishedPaths, offerCities, type SitemapEntry } from "./catalog";
+import { PER_PAGE } from "./city-view";
 import { absoluteUrl } from "./format";
 import { currentPortal, isPathDisabled } from "./portal";
 import { CITY_RANKING_MIN, METHODOLOGY } from "./ranking";
 
-export const SITEMAP_FILES = ["strony", "miasta", "firmy"] as const;
+export const SITEMAP_FILES = ["strony", "miasta", "firmy", "oferty"] as const;
 export type SitemapFile = (typeof SITEMAP_FILES)[number];
 
 export type SitemapUrl = { url: string; lastModified?: Date };
@@ -38,25 +39,41 @@ export function sitemapPath(name: SitemapFile): string {
   return `/sitemaps/${name}.xml`;
 }
 
-/** Miasta i firmy z wpisów katalogu. Miasta poniżej progu rankingu mają noindex, więc nie trafiają do mapy. */
+/**
+ * Miasta i firmy z wpisów katalogu. Miasta poniżej progu rankingu mają noindex, więc nie trafiają do mapy.
+ * Miasto z rankingiem ma też kolejne strony listy (?strona=2...), indeksowane z własnym canonical (cityMetadata).
+ */
 export function splitCatalogEntries(entries: SitemapEntry[]): Pick<SitemapGroups, "miasta" | "firmy"> {
   const miasta: SitemapUrl[] = [];
   const firmy: SitemapUrl[] = [];
   for (const e of entries) {
     const lastModified = e.lastModified ?? undefined;
     if (e.firmSlug) firmy.push({ url: absoluteUrl(`/${e.citySlug}/${e.firmSlug}`), lastModified });
-    else if (e.cityListings >= CITY_RANKING_MIN) miasta.push({ url: absoluteUrl(`/${e.citySlug}`), lastModified });
+    else if (e.cityListings >= CITY_RANKING_MIN) {
+      miasta.push({ url: absoluteUrl(`/${e.citySlug}`), lastModified });
+      const pages = Math.ceil(e.cityListings / PER_PAGE);
+      for (let p = 2; p <= pages; p++) miasta.push({ url: absoluteUrl(`/${e.citySlug}?strona=${p}`), lastModified });
+    }
   }
   return { miasta, firmy };
+}
+
+/** Listy ofert: wszystkie miasta i każde miasto z aktualnymi ofertami (pierwsza strona, app/oferty/page.tsx). */
+export function offerUrls(cities: { slug: string }[], lastModified?: Date): SitemapUrl[] {
+  return [
+    { url: absoluteUrl("/oferty"), lastModified },
+    ...cities.map((c) => ({ url: absoluteUrl(`/oferty?miasto=${encodeURIComponent(c.slug)}`), lastModified })),
+  ];
 }
 
 export async function sitemapGroups(): Promise<SitemapGroups> {
   const portal = currentPortal();
   // Blog potrzebuje danych tylko w portalu z blogiem (loadBlogData czyta statystyki ofert i prowizji).
-  const [entries, blog, blogOverrides] = await Promise.all([
+  const [entries, blog, blogOverrides, offerCityList] = await Promise.all([
     listPublishedPaths(),
     portal.features.blog ? loadBlogData().catch(() => null) : Promise.resolve(null),
     portal.features.blog ? getBlogOverrides() : Promise.resolve({}),
+    portal.features.offers ? offerCities().catch(() => []) : Promise.resolve([]),
   ]);
   const newest = newestDate(entries.map((e) => e.lastModified ?? undefined));
   // Strona główna i lista miast zmieniają się razem z katalogiem; strony informacyjne mają datę zmiany treści.
@@ -84,7 +101,10 @@ export async function sitemapGroups(): Promise<SitemapGroups> {
         ]
       : []),
   ];
-  return { strony, ...splitCatalogEntries(entries) };
+  // Oferty odświeżają się codziennie, więc lastmod to dzień wygenerowania mapy (początek doby, stabilny przez dzień).
+  const today = new Date(new Date().toISOString().slice(0, 10));
+  const oferty = portal.features.offers && offerCityList.length > 0 ? offerUrls(offerCityList, today) : [];
+  return { strony, ...splitCatalogEntries(entries), oferty };
 }
 
 export function newestDate(dates: (Date | undefined)[]): Date | undefined {
