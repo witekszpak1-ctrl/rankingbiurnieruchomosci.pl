@@ -3,6 +3,8 @@
 Witek: "lecieć po kolei z koksem od tych najbardziej popularnych". Tematy strony (geo.blog_topics) idą od największej
 liczby wyszukiwań do Content Studio -> Blog w CRM (witekcrm.com) i od razu do "Do napisania", na koniec kolejki, w tej
 samej kolejności (queue: true). Tematy, na które jest już wpis na blogu (existing_path /blog...), pomijamy.
+Zmiana z 1.12.2026: Witek sam wybiera tematy, więc domyślnie idą tylko do Propozycji (queue: false, CRM nie przerzuca
+wtedy najlepszych do kolejki); w CRM zatwierdza te, które mają być napisane. --queue zostawia dawne zachowanie.
 
 API: POST /api/webhooks/blog-studio/ideas z nagłówkiem Authorization: Bearer <klucz>, najwyżej 40 pomysłów na żądanie.
 Klucz ("Klucz dla Claude Code" w CRM: Content Studio -> Ustawienia -> Blog) czytamy tylko ze zmiennej środowiskowej
@@ -98,8 +100,10 @@ def plan(conn, site: str) -> dict:
 Post = Callable[..., httpx.Response]
 
 
-def send(conn, site: str, *, key: str | None = None, post: Post | None = None, batch: str | None = None) -> dict:
-    """Wysyła tematy strony do CRM po kolei. Przerywa, gdy CRM nie potwierdzi kolejki."""
+def send(conn, site: str, *, key: str | None = None, post: Post | None = None, batch: str | None = None,
+         queue: bool = False) -> dict:
+    """Wysyła tematy strony do CRM po kolei. Domyślnie tylko do Propozycji (queue: false): Witek sam wybiera, które
+    pisać (decyzja z 1.12.2026). queue=True wstawia od razu do "Do napisania". Przerywa, gdy CRM zrobi co innego."""
     target = crm_site(site)
     key = key if key is not None else os.environ.get(KEY_ENV, "")
     key = key.strip()
@@ -118,7 +122,7 @@ def send(conn, site: str, *, key: str | None = None, post: Post | None = None, b
         size = MAX_PER_REQUEST if confirmed else 1
         part, start = ideas[start:start + size], start + size
         try:
-            resp = post(CRM_IDEAS_URL, json={"batch": batch, "queue": True, "ideas": part},
+            resp = post(CRM_IDEAS_URL, json={"batch": batch, "queue": queue, "ideas": part},
                         headers={"Authorization": f"Bearer {key}"}, timeout=60)
         except httpx.HTTPError as exc:
             raise CrmError(f"CRM nie odpowiada ({type(exc).__name__}); dodane do tej pory: {report['dodane']}") from None
@@ -138,10 +142,15 @@ def send(conn, site: str, *, key: str | None = None, post: Post | None = None, b
         report["kody"] += created
         report["pominiete_przez_crm"] += data.get("skipped") or []
         missing = [c for c in created if c not in queued]
-        if missing:
+        if queue and missing:
             raise CrmQueueMissing(
                 f"CRM dodał {len(created)} pomysł(y) ({', '.join(created)}), ale nie wstawił ich do kolejki: opcja queue "
                 "działa dopiero po wdrożeniu CRM (commit b96a7ea w witek-crm). Wdróż CRM i uruchom ponownie; ten "
                 f"pomysł przesuń ręcznie do \"Do napisania\" ({', '.join(missing)}).")
+        extra = [c for c in created if c in queued]
+        if not queue and extra:
+            raise CrmQueueMissing(
+                f"CRM sam wstawił do kolejki: {', '.join(extra)}. Opcja queue: false (tylko Propozycje) działa dopiero po "
+                "wdrożeniu CRM. Wdróż CRM i uruchom ponownie; ten pomysł cofnij ręcznie do Propozycji.")
         confirmed = confirmed or bool(created)
     return report

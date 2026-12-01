@@ -30,16 +30,20 @@ ROWS = [topic(1, 50), topic(2, 900), topic(3, 400, "/blog/jest"), topic(4, 400, 
     topic(10 + i, 10) for i in range(45)]
 
 
-def crm(queue_works=True, calls=None):
+def crm(queue_works=True, calls=None, expect_queue=True):
     counter = iter(range(1, 10_000))
 
     def post(url, json, headers, timeout):
         assert url == cb.CRM_IDEAS_URL and headers == {"Authorization": f"Bearer {KEY}"}
-        assert json["queue"] is True and json["batch"] == "badanie-fraz-witek" and len(json["ideas"]) <= 40
+        assert json["queue"] is expect_queue and json["batch"] == "badanie-fraz-witek" and len(json["ideas"]) <= 40
         if calls is not None:
             calls.append([i["ref"] for i in json["ideas"]])
         ideas = [{"code": f"BLOG-{next(counter):04d}", "title": i["title"]} for i in json["ideas"]]
-        queued = [i["code"] for i in ideas] if queue_works else ideas[:0]
+        # queue_works: CRM zna opcję queue. Stary CRM ignoruje ją i sam przerzuca najlepszy pomysł do kolejki.
+        if queue_works:
+            queued = [i["code"] for i in ideas] if json["queue"] else []
+        else:
+            queued = [ideas[0]["code"]] if not json["queue"] else []
         return httpx.Response(201, json={"ok": True, "ideas": ideas, "queued": queued, "skipped": []})
 
     return post
@@ -60,7 +64,7 @@ def test_idea_fields_and_limits():
 
 def test_send_probe_then_batches_of_40_in_order():
     calls = []
-    report = cb.send(FakeConn(ROWS), "witek", key=KEY, post=crm(calls=calls))
+    report = cb.send(FakeConn(ROWS), "witek", key=KEY, post=crm(calls=calls), queue=True)
     assert [len(c) for c in calls] == [1, 40, 7]
     assert calls[0] == ["geo-topic-2"] and calls[1][:2] == ["geo-topic-4", "geo-topic-1"]
     assert report["dodane"] == 48 and report["w_kolejce"] == 48
@@ -69,7 +73,20 @@ def test_send_probe_then_batches_of_40_in_order():
 def test_old_crm_stops_after_probe():
     calls = []
     with pytest.raises(cb.CrmQueueMissing, match="wdrożeniu CRM"):
-        cb.send(FakeConn(ROWS), "witek", key=KEY, post=crm(queue_works=False, calls=calls))
+        cb.send(FakeConn(ROWS), "witek", key=KEY, post=crm(queue_works=False, calls=calls), queue=True)
+    assert len(calls) == 1
+
+
+def test_default_sends_only_proposals():
+    calls = []
+    report = cb.send(FakeConn(ROWS), "witek", key=KEY, post=crm(calls=calls, expect_queue=False))
+    assert report["dodane"] == 48 and report["w_kolejce"] == 0 and [len(c) for c in calls] == [1, 40, 7]
+
+
+def test_old_crm_that_auto_queues_stops_after_probe():
+    calls = []
+    with pytest.raises(cb.CrmQueueMissing, match="sam wstawił"):
+        cb.send(FakeConn(ROWS), "witek", key=KEY, post=crm(queue_works=False, calls=calls, expect_queue=False))
     assert len(calls) == 1
 
 

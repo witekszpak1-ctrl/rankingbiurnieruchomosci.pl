@@ -566,7 +566,7 @@ def cmd_seo_topics(args) -> int:
                 if args.dry_run:
                     _print(crm_blog.plan(conn, args.to_crm))
                 else:
-                    _print(crm_blog.send(conn, args.to_crm))
+                    _print(crm_blog.send(conn, args.to_crm, queue=args.queue))
             except crm_blog.CrmError as exc:
                 _print({"ok": False, "error": str(exc)})
                 return 2
@@ -982,6 +982,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--to-crm", help="wyślij tematy strony (witek albo prime) do bloga w CRM od najpopularniejszych; "
                                     "klucz w zmiennej CRM_BLOG_STUDIO_KEY")
     p.add_argument("--dry-run", action="store_true", help="przy --to-crm: tylko pokaż, ile tematów i w jakiej kolejności")
+    p.add_argument("--queue", action="store_true",
+                   help="przy --to-crm: od razu do \"Do napisania\" (domyślnie tylko Propozycje, Witek wybiera)")
     add("geo-mark-weak", cmd_geo_mark_weak, "oznacz niepewne trafienia firm o ogólnych nazwach (za darmo)")
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")

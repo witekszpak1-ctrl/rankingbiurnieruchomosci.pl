@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tematy z panelu SEO -> blog w CRM Witka (od najpopularniejszych) i badanie fraz Magnolii po angielsku.
+# Tematy z panelu SEO -> Propozycje bloga w CRM Witka (od najpopularniejszych; Witek sam zatwierdza, które pisać) i badanie fraz Magnolii po angielsku.
 # Uruchamia Witek na swoim Macu (tam jest DATABASE_URL i dane DataForSEO): bash scripts/blog_do_crm.sh
 # Klucz CRM (Content Studio -> Ustawienia -> Blog -> "Klucz dla Claude Code") wpisuje się niewidocznie, nie trafia do
 # plików ani logów. Ponowne uruchomienie nie dubluje tematów (ref geo-topic-<id>).
@@ -14,11 +14,11 @@ if [ -z "${CRM_BLOG_STUDIO_KEY:-}" ]; then
   export CRM_BLOG_STUDIO_KEY
 fi
 
-echo "== 1/3 Witek w Tajlandii: tematy do CRM, od najpopularniejszych"
+echo "== 1/3 Witek w Tajlandii: tematy do Propozycji w CRM, od najpopularniejszych"
 katalog seo-topics --to-crm witek --dry-run > /tmp/tematy-witek.json
 katalog seo-topics --to-crm witek
 
-echo "== 2/3 Samui Prime: tematy do CRM (po angielsku)"
+echo "== 2/3 Samui Prime: tematy do Propozycji w CRM (po angielsku)"
 katalog seo-topics --to-crm prime --dry-run > /tmp/tematy-prime.json
 katalog seo-topics --to-crm prime
 
@@ -27,7 +27,8 @@ katalog seo-keywords --own magnolia --out /tmp/frazy-magnolia.json --budget 1.8
 katalog seo-keywords --import /tmp/frazy-magnolia.json
 
 echo
-echo "Gotowe. Pierwsze tematy w kolejce:"
+echo "Gotowe. Tematy czekają w CRM: Content Studio -> Blog -> Propozycje. Zatwierdź te, które mają być napisane."
+echo "Najpopularniejsze:"
 python3 - <<'EOF'
 import json
 for site in ("witek", "prime"):
