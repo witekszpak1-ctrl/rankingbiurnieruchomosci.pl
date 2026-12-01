@@ -1,0 +1,50 @@
+# Tematy na bloga z badania fraz (aistats, geo.blog_topics) -> Propozycje bloga w CRM Witka, co 3 dni (życzenie
+# właściciela z 1.12.2026). Witek sam zatwierdza w CRM, które pisać, resztę odrzuca. Tylko nowe tematy: ref geo-topic-<id>
+# chroni przed ponownym dodaniem, tematy z wpisem na blogu są pomijane. Cotygodniowe szukanie pomysłów w CRM widzi je
+# w kontekście (batch badanie-fraz-*). Bez płatnych zapytań.
+#
+# Wymaga sekretu repozytorium CRM_BLOG_STUDIO_KEY (CRM: Content Studio -> Ustawienia -> Blog -> "Klucz dla Claude Code").
+# Bez niego krok kończy się z informacją, nic nie wysyła. Log repozytorium jest publiczny, więc wypisujemy tylko liczby.
+# Ręcznie: workflow_dispatch albo wypchnięcie gałęzi run/blog-topics-crm.
+name: blog-topics-crm
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["run/blog-topics-crm"]
+  schedule:
+    - cron: "23 4 */3 * *"
+
+concurrency:
+  group: blog-topics-crm
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CRM_BLOG_STUDIO_KEY: ${{ secrets.CRM_BLOG_STUDIO_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e apps/worker
+      - name: Tematy do Propozycji w CRM (Witek w Tajlandii i Samui Prime)
+        run: |
+          if [ -z "$CRM_BLOG_STUDIO_KEY" ]; then
+            echo "::notice::Brak sekretu CRM_BLOG_STUDIO_KEY - nic nie wysłano."
+            exit 0
+          fi
+          status=0
+          for site in witek prime; do
+            if katalog seo-topics --to-crm "$site" > "/tmp/crm-$site.json"; then
+              python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[2], 'tematow:', d['tematow'], 'dodane:', d['dodane'], 'pominiete przez CRM:', len(d['pominiete_przez_crm']), 'z wpisem:', d['pominiete_wpis_jest'])" "/tmp/crm-$site.json" "$site"
+            else
+              status=1
+              python3 -c "import json,sys; print(sys.argv[2], 'blad:', json.load(open(sys.argv[1])).get('error'))" "/tmp/crm-$site.json" "$site" || echo "$site: blad"
+            fi
+          done
+          exit $status
