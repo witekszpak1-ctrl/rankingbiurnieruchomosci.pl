@@ -41,6 +41,7 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
     {
       title: "Widoczność AI",
       items: [
+        { href: "/admin/widocznosc", label: "Gdzie nas widać", icon: "eye" },
         { href: "/admin/ai", label: "Przegląd AI", icon: "sparkle" },
         { href: "/admin/pomiary", label: "Pomiary", icon: "pulse" },
         { href: "/admin/zrodla", label: "Źródła", icon: "link" },

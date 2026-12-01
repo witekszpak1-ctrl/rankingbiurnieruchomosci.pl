@@ -16,7 +16,7 @@ export type PlanView = {
   highlight: boolean;
 };
 
-const PLATFORM_NAMES: Record<string, string> = { chatgpt: "ChatGPT", gemini: "Gemini", perplexity: "Perplexity", claude: "Claude", copilot: "Copilot", google_ai_overview: "Google AI Overview", google_ai_mode: "Google AI Mode" };
+const PLATFORM_NAMES: Record<string, string> = { chatgpt: "ChatGPT", gemini: "Gemini", perplexity: "Perplexity", claude: "Claude", copilot: "Copilot", google_ai_overview: "Google AI Overview", google_ai_mode: "Google AI Mode", bing_ai_mode: "Bing AI" };
 
 const REPORT_NAMES: Record<string, string> = {
   history: "historia zmian",

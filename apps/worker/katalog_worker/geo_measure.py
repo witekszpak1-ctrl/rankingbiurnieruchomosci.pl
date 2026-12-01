@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .claude_measure import MODEL as CLAUDE_MODEL
+
 OWN_PORTAL_DOMAIN = "rankingbiurnieruchomosci.pl"
 PROVIDER = "litescrape"
 LOCATION = "Poland"
@@ -50,11 +52,12 @@ PLATFORMS: dict[str, Platform] = {
     "google_ai_mode": Platform("google_ai_mode", "ai_mode", "/api/google/ai-mode", "q", {"gl": "pl", "hl": "pl"}),
     "google_ai_overview": Platform("google_ai_overview", "ai_overview", "/api/google/ai-overview", "q",
                                    {"gl": "pl", "hl": "pl"}),
+    "bing_ai_mode": Platform("bing_ai_mode", "bing_ai_mode", "/api/bing/ai-mode", "q", {"country": "pl", "language": "pl"}),
     # ChatGPT z prawdziwego interfejsu przez DataForSEO LLM Scraper (kolejka standardowa), dataforseo.py.
     "chatgpt": Platform("chatgpt", "chatgpt", "", "keyword", {"location_code": 2616, "language_code": "pl"},
                         provider="dataforseo"),
     # Claude przez API Anthropic z wyszukiwaniem w sieci (konto właściciela), claude_measure.py.
-    "claude": Platform("claude", "claude", "", "prompt", {}, mode="api", provider="anthropic", model="claude-opus-5-5"),
+    "claude": Platform("claude", "claude", "", "prompt", {}, mode="api", provider="anthropic", model=CLAUDE_MODEL),
 }
 
 
@@ -92,6 +95,7 @@ class Parsed:
     model: str | None = None  # np. gpt-4o (DataForSEO podaje model, LiteScrape nie)
     cost_usd: float | None = None
     task_id: str | None = None  # identyfikator zadania u dostawcy (geo.measurements.provider_task_id)
+    cards: list[dict] = field(default_factory=list)  # wizytówki firm: name, domain, url (ChatGPT)
 
 
 _TEXT_KEYS = ("text", "snippet", "answer", "content", "markdown")
@@ -281,7 +285,22 @@ def parse_chatgpt(data: dict) -> Parsed:
     model = result.get("model") if isinstance(result.get("model"), str) else None
     task_id = data.get("id") if isinstance(data.get("id"), str) else None
     return Parsed(answer_text=text.strip(), citations=citations, highlighted=highlighted, model=model,
-                  cost_usd=float(cost) if isinstance(cost, (int, float)) else None, task_id=task_id)
+                  cost_usd=float(cost) if isinstance(cost, (int, float)) else None, task_id=task_id,
+                  cards=_chatgpt_cards(items))
+
+
+def _chatgpt_cards(items) -> list[dict]:
+    """Wizytówki firm z bloków "chat_gpt_local_businesses", w kolejności pokazywania."""
+    blocks = [i for i in items or [] if isinstance(i, dict) and i.get("type") == "chat_gpt_local_businesses"]
+    cards = []
+    for block in sorted(blocks, key=lambda b: b.get("rank_absolute") or 0):
+        for card in block.get("items") or []:
+            name = str(card.get("title") or "").strip() if isinstance(card, dict) else ""
+            if name:
+                url = card.get("url") if isinstance(card.get("url"), str) else None
+                domain = domain_of(url) if url else str(card.get("domain") or "").lower().removeprefix("www.")
+                cards.append({"name": name, "domain": domain or None, "url": url})
+    return cards
 
 
 def parse_claude(data: dict) -> Parsed:
@@ -297,7 +316,8 @@ def parse_claude(data: dict) -> Parsed:
 
 
 PARSERS = {"gemini": parse_gemini, "google_ai_mode": parse_ai_mode, "google_ai_overview": parse_ai_overview,
-           "chatgpt": parse_chatgpt, "claude": parse_claude}
+           "chatgpt": parse_chatgpt, "claude": parse_claude,
+           "bing_ai_mode": parse_ai_mode}  # Bing: te same pola text_blocks i references co Google AI Mode
 
 
 # ----------------------------------------------------------------------------- wzmianki o firmach
@@ -311,6 +331,7 @@ class Mention:
     recommended: bool = False
     domain: str | None = None
     snippet: str | None = None
+    card_position: int | None = None  # numer wizytówki w odpowiedzi; None = firma tylko w tekście albo źródłach
 
 
 GENERIC = frozenset({
@@ -576,6 +597,33 @@ def extract_mentions(answer_text: str, highlighted: list[str], known_brands, cit
     return mentions
 
 
+def add_card_mentions(mentions: list[Mention], cards: list[dict], known_brands,
+                      places: Iterable[str] = ()) -> list[Mention]:
+    """Dopisuje firmy z wizytówek: firmę już wymienioną tylko oznacza numerem wizytówki, nową dokłada na końcu.
+    Z katalogiem łączy po domenie strony, a bez niej po nazwie."""
+    if not cards:
+        return mentions
+    brands = _prepare_brands(known_brands, geo_stems(places))
+    out = list(mentions)
+    for number, card in enumerate(cards, 1):
+        domain, name = card.get("domain"), card["name"]
+        brand = next((b for b in brands if domain and any(domain == d or domain.endswith("." + d) for d in b.domains)), None)
+        method = "domain" if brand else None
+        if brand is None:
+            brand = next((b for b in brands if b.pattern is not None
+                          and b.pattern.search(name if b.case_sensitive else fold(name))), None)
+            method = "name_city" if brand else None
+        same = next((m for m in out if (brand and m.brand_id == brand.brand_id) or fold(m.name) == fold(name)), None)
+        if same is not None:
+            same.card_position = same.card_position or number
+            same.recommended = True
+            same.domain = same.domain or domain
+            continue
+        out.append(Mention(len(out) + 1, name[:200], brand.brand_id if brand else None, method, True,
+                           domain[:253] if domain else None, None, number))
+    return out
+
+
 # ----------------------------------------------------------------------------- biblioteka pytań
 
 # Miejscownik z przyimkiem dla największych miast (pełny słownik jest w apps/web/lib/cities.ts). Pozostałe miasta
@@ -641,6 +689,8 @@ class PlanItem:
     platform: str
     cache_key: str
     cached_id: str | None = None
+    region: str | None = None  # województwo (wtedy city jest puste)
+    service: str | None = None  # "ranking" dla cyklicznych fraz
 
 
 def build_plan(store, cities: list[dict], industry: str, platforms: list[str], per_city: int,
@@ -675,6 +725,7 @@ def measure_item(client, item: PlanItem) -> tuple[Parsed, dict, dict]:
     return PARSERS[item.platform](data), params, data
 
 
+DEFAULT_PLATFORMS = ("gemini", "google_ai_mode", "google_ai_overview")
 MAX_FAILED_IN_ROW = 3  # tyle nieudanych pomiarów z rzędu kończy przebieg (awaria dostawcy), bez zapisu kolejnych wierszy
 
 
@@ -687,7 +738,7 @@ def run(store, client, *, industry: str = "nieruchomosci", cities: int = 3, plat
     dostawców razem."""
     from .litescrape import LiteScrapeError, LiteScrapeUnavailable
 
-    platforms = platforms or [p for p, spec in PLATFORMS.items() if spec.provider == PROVIDER]
+    platforms = platforms or list(DEFAULT_PLATFORMS)
     unknown = [p for p in platforms if p not in PLATFORMS]
     if unknown:
         raise ValueError(f"Nieznana platforma: {', '.join(unknown)} (dozwolone: {', '.join(PLATFORMS)})")
@@ -888,6 +939,30 @@ class GeoStore:
         self.conn.commit()
         return [(str(r["id"]), r["name"], list(r["hosts"])) for r in rows]
 
+    def all_brands(self) -> list[tuple[str, str, list[str]]]:
+        """Wszystkie opublikowane firmy portalu (do pytań o województwo)."""
+        rows = self.conn.execute(
+            """select b.id, b.name, coalesce(array_agg(distinct d.host) filter (where d.host is not null), '{}') as hosts
+               from listings l join brands b on b.id = l.brand_id join verticals v on v.id = l.vertical_id
+               left join domains d on d.brand_id = b.id
+               where l.status = 'published' and v.slug = %s
+               group by b.id, b.name""",
+            (self.vertical,),
+        ).fetchall()
+        self.conn.commit()
+        return [(str(r["id"]), r["name"], list(r["hosts"])) for r in rows]
+
+    def measured_recently(self, days: int) -> set[str]:
+        """Klucze pytań z udanym pomiarem w ostatnich `days` dniach kalendarzowych czasu polskiego (dziś też się liczy).
+        Dzięki temu zadanie o stałej godzinie z days=7 pyta dokładnie co tydzień."""
+        rows = self.conn.execute(
+            """select distinct cache_key from geo.measurements
+               where status = 'done'
+                 and measured_at >= (date_trunc('day', now() at time zone 'Europe/Warsaw') - make_interval(days => %s))
+                                    at time zone 'Europe/Warsaw'""", (max(0, days - 1),)).fetchall()
+        self.conn.commit()
+        return {r["cache_key"] for r in rows}
+
     def fresh_measurement(self, key: str, max_age_days: int) -> str | None:
         row = self.conn.execute(
             """select id from geo.measurements
@@ -898,49 +973,55 @@ class GeoStore:
         self.conn.commit()
         return str(row["id"]) if row else None
 
-    def upsert_prompt(self, text: str, industry: str, city: str, intent: str) -> str:
+    def upsert_prompt(self, text: str, industry: str, city: str | None, intent: str, region: str | None = None,
+                      service: str | None = None) -> str:
         norm = normalize_prompt_text(text)
         row = self.conn.execute(
-            """insert into geo.prompts (text, text_hash, language, industry, city, intent, source)
-               values (%s, %s, %s, %s, %s, %s, 'template')
+            """insert into geo.prompts (text, text_hash, language, industry, city, intent, source, region, service)
+               values (%s, %s, %s, %s, %s, %s, 'template', %s, %s)
                on conflict (text_hash, language) do update set industry = coalesce(geo.prompts.industry, excluded.industry),
-                 city = coalesce(geo.prompts.city, excluded.city), intent = coalesce(geo.prompts.intent, excluded.intent)
+                 city = coalesce(geo.prompts.city, excluded.city), intent = coalesce(geo.prompts.intent, excluded.intent),
+                 region = coalesce(excluded.region, geo.prompts.region), service = coalesce(excluded.service, geo.prompts.service)
                returning id""",
-            (norm, prompt_hash(norm), LANGUAGE, industry, city, intent),
+            (norm, prompt_hash(norm), LANGUAGE, industry, city or None, intent, region, service),
         ).fetchone()
         return str(row["id"])
 
     def save_measurement(self, item: PlanItem, parsed: Parsed | None, mentions: list[Mention], *, status: str,
-                         error: str | None) -> str:
+                         error: str | None, own_domains: frozenset[str] = frozenset({OWN_PORTAL_DOMAIN}),
+                         own_in_text: tuple[str, ...] | list[str] = ()) -> str:
         """Pytanie, pomiar, wzmianki i cytowania w jednej transakcji."""
         platform = PLATFORMS[item.platform]
         answer = parsed.answer_text if parsed else ""
         with self.conn.transaction():
-            prompt_id = self.upsert_prompt(item.text, item.industry, item.city, item.intent)
+            prompt_id = self.upsert_prompt(item.text, item.industry, item.city, item.intent, item.region, item.service)
             row = self.conn.execute(
                 """insert into geo.measurements (prompt_id, platform, model, mode, web_search, location, language, provider,
-                       provider_task_id, cache_key, status, error, answer_excerpt, answer_hash, measured_at, cost_usd)
+                       provider_task_id, cache_key, status, error, answer_excerpt, answer_hash, measured_at, cost_usd,
+                       own_in_text)
                    values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                           case when %s = 'done' then now() end, %s) returning id""",
+                           case when %s = 'done' then now() end, %s, %s) returning id""",
                 (prompt_id, platform.name, (parsed.model or None)[:80] if parsed and parsed.model else None,
                  platform.mode, platform.web_search, LOCATION, LANGUAGE, platform.provider,
                  (parsed.task_id[:120] if parsed and parsed.task_id else None), item.cache_key,
                  status, error, answer[:EXCERPT_CHARS] if parsed else None,
                  hashlib.sha256(answer.encode("utf-8")).hexdigest() if parsed else None, status,
-                 parsed.cost_usd if parsed else None),
+                 parsed.cost_usd if parsed else None, list(own_in_text)),
             ).fetchone()
             mid = row["id"]
             for m in mentions:
                 self.conn.execute(
-                    """insert into geo.mentions (measurement_id, position, name, domain, brand_id, match_method, recommended, snippet)
-                       values (%s, %s, %s, %s, %s, %s, %s, %s)""",
-                    (mid, m.position, m.name, m.domain, m.brand_id, m.match_method, m.recommended, m.snippet),
+                    """insert into geo.mentions (measurement_id, position, name, domain, brand_id, match_method, recommended,
+                           snippet, card_position)
+                       values (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                    (mid, m.position, m.name, m.domain, m.brand_id, m.match_method, m.recommended, m.snippet,
+                     m.card_position),
                 )
             for pos, (url, domain, title) in enumerate(parsed.citations if parsed else [], 1):
                 self.conn.execute(
                     """insert into geo.citations (measurement_id, position, url, domain, title, is_own_portal)
                        values (%s, %s, %s, %s, %s, %s)""",
-                    (mid, pos, url[:2000], domain[:253], title, domain == OWN_PORTAL_DOMAIN),
+                    (mid, pos, url[:2000], domain[:253], title, domain in own_domains),
                 )
         self.conn.commit()
         return str(mid)

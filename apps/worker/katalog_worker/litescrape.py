@@ -284,7 +284,8 @@ def _error_code(response: httpx.Response) -> str | None:
     return None
 
 
-def open_client(repo, *, budget_for: str = "litescrape") -> tuple[LiteScrapeClient | None, LiteScrapeConfig]:
+def open_client(repo, *, budget_for: str = "litescrape",
+                breaker_threshold: int = BREAKER_THRESHOLD) -> tuple[LiteScrapeClient | None, LiteScrapeConfig]:
     """Klient z kluczem z panelu i budżetem z miesięcznego limitu (/admin/koszty). Bez klucza: (None, ustawienia)."""
     config = load_config(repo)
     if not config.api_key:
@@ -294,7 +295,7 @@ def open_client(repo, *, budget_for: str = "litescrape") -> tuple[LiteScrapeClie
     run_budget = run_budget_remaining()
     if run_budget is not None:
         budget = run_budget if budget is None else min(budget, run_budget)
-    return LiteScrapeClient(config.api_key, budget=budget), config
+    return LiteScrapeClient(config.api_key, budget=budget, breaker_threshold=breaker_threshold), config
 
 
 def run_budget_remaining() -> int | None:

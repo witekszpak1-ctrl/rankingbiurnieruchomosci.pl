@@ -65,11 +65,11 @@ def _fetcher(settings: Settings, litescrape=None):
 
 
 @contextmanager
-def _litescrape(ctx):
+def _litescrape(ctx, **options):
     """Klient LiteScrape na czas polecenia (klucz z panelu). Na końcu zapytania trafiają do licznika miesiąca."""
     from .litescrape import open_client, record_run_usage
 
-    client, config = open_client(ctx.repo)
+    client, config = open_client(ctx.repo, **options)
     try:
         yield client, config
     except BaseException:
@@ -404,6 +404,45 @@ def cmd_geo_measure(args) -> int:
                     for paid in (dfs, claude):
                         if paid is not None and paid.usage():
                             ctx.repo.api_usage_add(paid.usage())
+        except ValueError as exc:
+            _print({"ok": False, "error": str(exc)})
+            return 2
+    _print(report)
+    return 0
+
+
+def cmd_geo_ranking(args) -> int:
+    """Pomiar widoczności portali i firm w AI: wszystkie miasta i województwa. Płatne zapytania."""
+    from . import geo_ranking
+
+    options = dict(platforms=[p.strip() for p in args.platforms.split(",") if p.strip()], only=args.only,
+                   workers=args.workers, max_calls=args.max_calls, max_chatgpt=args.max_chatgpt,
+                   max_claude=args.max_claude, max_minutes=args.max_minutes, min_balance=args.min_balance,
+                   every_days=args.every_days)
+    with connect() as conn:
+        try:
+            if args.dry_run:
+                _print(geo_ranking.run(conn, None, None, None, dry_run=True, **options))
+                return 0
+            from .claude_measure import open_client as open_claude
+            from .dataforseo import open_client as open_dataforseo
+
+            ctx, _settings = _context(args, conn)
+            used, limit = ctx.repo.api_usage_status("dataforseo")
+            dfs = open_dataforseo(budget=None if limit is None else max(0, limit - used))
+            used, limit = ctx.repo.api_usage_status("anthropic")
+            try:
+                claude = open_claude(budget=None if limit is None else max(0, limit - used))
+            except ImportError:
+                print("Claude: brak biblioteki anthropic w robocie", file=sys.stderr)
+                claude = None
+            try:
+                with _litescrape(ctx, breaker_threshold=geo_ranking.BREAKER_THRESHOLD) as (client, _config):
+                    report = geo_ranking.run(conn, client, dfs, claude, **options)
+            finally:
+                for paid in (dfs, claude):
+                    if paid is not None and paid.usage():
+                        ctx.repo.api_usage_add(paid.usage())
         except ValueError as exc:
             _print({"ok": False, "error": str(exc)})
             return 2
@@ -812,6 +851,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-age-days", type=int, default=7, help="świeży pomiar młodszy niż tyle dni jest używany ponownie")
     p.add_argument("--save-raw", help="katalog na surowe odpowiedzi (jeden plik JSON na pomiar)")
     p.add_argument("--dry-run", action="store_true", help="tylko pokaż plan i trafienia pamięci podręcznej, bez zapytań")
+    p = add("geo-ranking", cmd_geo_ranking,
+            "pomiar w AI co tydzień: fraza rankingowa + miasta i województwa, wszystkie portale (płatne)")
+    p.add_argument("--only", help="tylko jeden portal (domyślnie wszystkie z geo_ranking)")
+    p.add_argument("--platforms", default="gemini,google_ai_mode,google_ai_overview,bing_ai_mode,chatgpt,claude")
+    p.add_argument("--workers", type=int, default=8, help="ile zapytań LiteScrape naraz")
+    p.add_argument("--max-calls", type=int, default=6000, help="limit płatnych zapytań LiteScrape na przebieg")
+    p.add_argument("--max-chatgpt", type=int, default=1500, help="limit pytań do ChatGPT na przebieg")
+    p.add_argument("--max-claude", type=int, default=1500, help="limit pytań do Claude na przebieg")
+    p.add_argument("--max-minutes", type=int, default=330)
+    p.add_argument("--min-balance", type=int, default=10000,
+                   help="poniżej tego salda LiteScrape nie mierzymy (zostaje dla robota)")
+    p.add_argument("--every-days", type=int, default=7, help="co ile dni pytamy o to samo (udany pomiar nie jest wcześniej powtarzany)")
+    p.add_argument("--dry-run", action="store_true", help="tylko policz pytania i koszt, bez zapytań")
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")
     p.add_argument("--firms", type=int, default=5)

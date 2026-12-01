@@ -380,7 +380,7 @@ GEO_DIR = Path(__file__).resolve().parents[3] / "db" / "geo"
 
 @pytest.fixture
 def geo_db(db):
-    for name in ("0001_core.sql", "0002_measurements.sql", "0003_worker_grants.sql"):
+    for name in ("0001_core.sql", "0002_measurements.sql", "0003_worker_grants.sql", "0013_pomiar_ranking.sql"):
         db.execute((GEO_DIR / name).read_text(encoding="utf-8"))
     db.commit()
     return db

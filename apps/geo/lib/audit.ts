@@ -70,6 +70,7 @@ const PLATFORM_LABELS: Record<string, string> = {
   perplexity: "Perplexity",
   claude: "Claude",
   copilot: "Copilot",
+  bing_ai_mode: "Bing AI",
 };
 
 export function platformLabel(platform: string): string {

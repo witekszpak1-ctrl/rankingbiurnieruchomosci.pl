@@ -8,7 +8,7 @@ from katalog_worker import claude_measure as cm
 from katalog_worker.geo_measure import parse_claude, platform_cache_key, run
 
 MESSAGE = {
-    "id": "msg_01ABC", "model": "claude-opus-5-5", "stop_reason": "end_turn",
+    "id": "msg_01ABC", "model": "claude-haiku-5-5", "stop_reason": "end_turn",
     "usage": {"input_tokens": 10_000, "output_tokens": 1_000, "server_tool_use": {"web_search_requests": 2}},
     "content": [
         {"type": "text", "text": "Sprawdzę aktualne informacje."},
@@ -33,15 +33,15 @@ def test_answer_skips_pre_search_text_and_dedupes_citations():
 
 def test_parse_claude_model_cost_and_id():
     p = parse_claude(MESSAGE)
-    assert p.model == "claude-opus-5-5" and p.task_id == "msg_01ABC"
-    # 10k * 4 USD/M + 1k * 20 USD/M + 2 wyszukiwania * 0,01 USD = 0,04 + 0,02 + 0,02
-    assert p.cost_usd == pytest.approx(0.08)
+    assert p.model == "claude-haiku-5-5" and p.task_id == "msg_01ABC"
+    # 10k * 0,10 USD/M + 1k * 0,50 USD/M + 2 wyszukiwania * 0,01 USD = 0,001 + 0,0005 + 0,02
+    assert p.cost_usd == pytest.approx(0.0215)
     assert parse_claude({}).answer_text == ""
 
 
 def test_web_search_tool_poland_and_city():
     tool = cm.web_search_tool("Kraków")
-    assert tool["type"] == "web_search_20260209" and tool["max_uses"] == 5
+    assert tool["type"] == "web_search_20250305" and tool["max_uses"] == 1
     assert tool["user_location"] == {"type": "approximate", "country": "PL", "timezone": "Europe/Warsaw", "city": "Kraków"}
     assert "city" not in cm.web_search_tool(None)["user_location"]
 
@@ -73,7 +73,7 @@ class FakeAnthropic:
     def __init__(self, responses):
         self.requests = []
         self._responses = list(responses)
-        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
+        self.messages = SimpleNamespace(create=self._create)
 
     def _create(self, **params):
         self.requests.append(params)
@@ -87,11 +87,11 @@ def test_ask_resumes_after_pause_turn_and_sends_expected_params():
     data = client.ask("Jakie biuro nieruchomości w Katowicach?", "Katowice")
     assert data["id"] == "msg_01ABC" and len(fake.requests) == 2
     first = fake.requests[0]
-    assert first["model"] == "claude-opus-5-5" and first["fallbacks"] == "default"
-    assert first["betas"] == ["server-side-fallback-2026-07-01"] and first["output_config"] == {"effort": "medium"}
+    assert first["model"] == "claude-haiku-5-5" and "fallbacks" not in first and "betas" not in first
+    assert first["output_config"] == {"effort": "low"}
     assert first["tools"][0]["user_location"]["city"] == "Katowice"
     assert fake.requests[1]["messages"][1]["role"] == "assistant"  # wznowienie: ta sama tura, bez nowego pytania
-    assert client.usage() == {"anthropic:claude": 1, "anthropic": 1} and client.cost_usd == pytest.approx(0.08)
+    assert client.usage() == {"anthropic:claude": 1, "anthropic": 1} and client.cost_usd == pytest.approx(0.0215)
 
 
 def test_ask_refusal_and_budget():
@@ -136,7 +136,7 @@ def test_run_claude_saves_measurement_with_city():
     report = run(store, None, cities=2, per_city=1, platforms=["claude"], claude_client=claude)
     assert report["done"] == 2 and [c for _, c in claude.asked] == ["Katowice", "Kraków"]
     item, parsed, mentions, status, error = store.saved[0]
-    assert status == "done" and item.platform == "claude" and parsed.model == "claude-opus-5-5"
+    assert status == "done" and item.platform == "claude" and parsed.model == "claude-haiku-5-5"
     assert mentions[0].brand_id == "b-alfa" and report["claude_cost_usd_estimate"] == 0.08
 
 

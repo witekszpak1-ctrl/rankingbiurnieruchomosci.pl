@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
  * - każdy wskaźnik ma liczbę pomiarów i przedział niepewności; przy małej próbie mówimy, że danych jest za mało.
  */
 
-export type Platform = "chatgpt" | "gemini" | "perplexity" | "claude" | "copilot" | "google_ai_overview" | "google_ai_mode";
+export type Platform = "chatgpt" | "gemini" | "perplexity" | "claude" | "copilot" | "google_ai_overview" | "google_ai_mode" | "bing_ai_mode";
 
 export function normalizePromptText(text: string): string {
   return text.replace(/\s+/g, " ").trim();

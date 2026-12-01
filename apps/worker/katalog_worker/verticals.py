@@ -72,6 +72,14 @@ class GeoPrompt(BaseModel):
         return self
 
 
+class GeoRanking(BaseModel):
+    """Cykliczny pomiar widoczności w AI: fraza rankingowa (do niej dokładamy miasto albo województwo) i domena
+    naszego portalu, której szukamy w odpowiedziach."""
+
+    phrase: str
+    domain: str
+
+
 class PublicationConfig(BaseModel):
     min_facts: int = 6
     # Bramka "sprawdzone": wpis jest publikowany dopiero, gdy firma ma sprawdzone logo/zdjęcie i oceny Google (sprawdzone,
@@ -98,6 +106,7 @@ class VerticalConfig(BaseModel):
     blocklist: dict[str, str] = Field(default_factory=dict)
     # Pytania pomiaru widoczności w AI (GeoTrace). Puste = pomiar tej branży niemożliwy (geo_measure zgłosi błąd).
     geo_prompts: list[GeoPrompt] = Field(default_factory=list)
+    geo_ranking: GeoRanking | None = None
     # Cechy rozpoznawane na stronie firmy (krok "details"): klucz -> wzorce (re, bez rozróżniania wielkości liter).
     traits: dict[str, list[str]] = Field(default_factory=dict)
 

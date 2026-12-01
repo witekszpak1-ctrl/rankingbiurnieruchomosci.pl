@@ -6,7 +6,7 @@
 /** Poniżej tylu odpowiedzi nie podajemy udziału procentowego (jak w audycie, lib/audit.ts; za mała próba = piszemy, że danych za mało). */
 export const MIN_SAMPLE = 10;
 
-export const PLATFORMS = ["chatgpt", "gemini", "perplexity", "claude", "copilot", "google_ai_overview", "google_ai_mode"] as const;
+export const PLATFORMS = ["chatgpt", "gemini", "perplexity", "claude", "copilot", "google_ai_overview", "google_ai_mode", "bing_ai_mode"] as const;
 export const STATUSES = ["queued", "running", "done", "failed"] as const;
 
 export const PLATFORM_LABEL: Record<string, string> = {
@@ -17,6 +17,7 @@ export const PLATFORM_LABEL: Record<string, string> = {
   copilot: "Copilot",
   google_ai_overview: "Google AI Overview",
   google_ai_mode: "Google AI Mode",
+  bing_ai_mode: "Bing AI",
 };
 
 export const STATUS_LABEL: Record<string, string> = {

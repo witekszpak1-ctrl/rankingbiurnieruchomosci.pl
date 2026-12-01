@@ -157,3 +157,10 @@ dziennie. Uruchamia go sesja główna (zadanie co 4 godziny, tylko gdy na opis c
 - Firmę z branży dodajemy także wtedy, gdy coś u niej nie gra; braki obniżają punktację, nie blokują dodania.
 - Kontrola po przebiegu (`katalog guard`) tylko ostrzega. Powód: 30.11 wstrzymała publikację na 7 z 8 portali.
 - Nadal poza katalogiem: portale, sklepy, inne branże, zakaz w robots.txt, błędna nazwa, nieprawdziwe miasto.
+
+## 1.12.2026 - pełny pomiar widoczności w AI (geo-ranking)
+
+- Raz w tygodniu, wszystkie miasta z firmami i 16 województw na 8 portalach, fraza "najlepsze ... w <mieście>".
+- Silniki: Gemini, AI Mode, AI Overview, Bing (LiteScrape), ChatGPT (DataForSEO), Claude (API, claude-haiku-5-5).
+- Zapis: nasze strony z numerem linku, firmy z katalogu (także z wizytówek ChatGPT). Panel: "Gdzie nas widać".
+- Zastępuje próbkę `geo-measure` (3 miasta, 2 pytania) w zadaniu `geo`; `geo-measure` zostaje do pojedynczych testów.

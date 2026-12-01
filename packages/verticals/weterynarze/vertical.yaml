@@ -123,6 +123,11 @@ ranking:
 # Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry weterynarze`): tak, jak pytałby klient.
 # {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
 # Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+# Cykliczny pomiar w AI (katalog geo-ranking): fraza + miasto albo województwo, domena naszego portalu.
+geo_ranking:
+  phrase: "najlepszy weterynarz"
+  domain: "rankinglecznic.pl"
+
 geo_prompts:
   - {intent: recommendation, with_loc: "jaką klinikę weterynaryjną polecacie {loc}", without: "polecana klinika weterynaryjna {city}"}
   - {intent: recommendation, with_loc: "weterynarz całodobowy {city}", without: "weterynarz całodobowy {city}"}

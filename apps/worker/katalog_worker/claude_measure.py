@@ -2,35 +2,37 @@
 
 Claude nie ma publicznego "interfejsu do zeskrobania" jak ChatGPT w DataForSEO, więc mierzymy odpowiedź modelu przez API
 z narzędziem wyszukiwania w sieci (web_search, lokalizacja: Polska i miasto z pytania). W bazie to platforma "claude",
-tryb "api". Model: claude-opus-5-5 (domyślny), przy odmowie API samo przechodzi na zapasowy model Claude
-(fallbacks="default"); faktycznie użyty model trafia do geo.measurements.model.
+tryb "api". Model: claude-haiku-5-5 (wybór właściciela z 1.12.2026: najtańszy, mieści się w kredytach API), najwyżej
+jedno wyszukiwanie na pytanie. Ten model nie ma zapasowego modelu przy odmowie; faktycznie użyty model trafia do
+geo.measurements.model.
 
 Klucz: zmienna ANTHROPIC_API_KEY, a gdy jej nie ma, plik KEY=VALUE (ANTHROPIC_ENV_FILE, domyślnie /data/anthropic.env
 na serwerze i ~/.anthropic.env lokalnie). Klucz nigdy nie trafia do logów ani komunikatów.
 
-Koszt jednej odpowiedzi to tokeny (Opus 5.5: 4 USD za milion wejściowych, 20 USD za milion wyjściowych, odczyt z pamięci
-podręcznej 0,20 USD) plus 10 USD za 1000 wyszukiwań; szacunek liczy estimate_cost_usd z pola usage odpowiedzi.
+Koszt jednej odpowiedzi to tokeny (Haiku 5.5: 0,10 USD za milion wejściowych, 0,50 USD za milion wyjściowych) plus
+10 USD za 1000 wyszukiwań; szacunek liczy estimate_cost_usd z pola usage odpowiedzi.
 """
 
 from __future__ import annotations
 
 import os
 import re
+import threading
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 from .envfile import parse_env_file
 
-MODEL = "claude-opus-5-5"
-EFFORT = "medium"
-MAX_TOKENS = 16000
-MAX_SEARCHES = 5
+MODEL = "claude-haiku-5-5"
+EFFORT = "low"
+MAX_TOKENS = 4000
+MAX_SEARCHES = 1
 MAX_CONTINUATIONS = 3  # wznowienia po pause_turn
-FALLBACK_BETA = "server-side-fallback-2026-07-01"
 DEFAULT_ENV_FILES = ("/data/anthropic.env", "~/.anthropic.env")
 # USD za milion tokenów i za jedno wyszukiwanie (cennik z 1.12.2026)
-PRICE_INPUT, PRICE_OUTPUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0, 20.0, 0.20, 5.0
+# Pamięci podręcznej nie włączamy; stawki odczytu i zapisu (0,1x i 1,25x wejścia) są tu tylko dla szacunku.
+PRICE_INPUT, PRICE_OUTPUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 0.10, 0.50, 0.01, 0.125
 PRICE_SEARCH = 0.01
 
 
@@ -63,7 +65,7 @@ def web_search_tool(city: str | None) -> dict:
     location = {"type": "approximate", "country": "PL", "timezone": "Europe/Warsaw"}
     if city:
         location["city"] = city
-    return {"type": "web_search_20260209", "name": "web_search", "max_uses": MAX_SEARCHES, "user_location": location}
+    return {"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES, "user_location": location}
 
 
 def estimate_cost_usd(usage: Mapping | None) -> float | None:
@@ -130,6 +132,7 @@ class ClaudeClient:
         self.calls: Counter = Counter()
         self.cost_usd = 0.0
         self.disabled: str | None = None
+        self._lock = threading.Lock()  # pomiar pyta w kilku wątkach naraz
 
     @property
     def total(self) -> int:
@@ -152,15 +155,15 @@ class ClaudeClient:
             self.disabled = "osiągnięty limit zapytań Claude z panelu"
             raise ClaudeUnavailable(self.disabled)
         messages: list[dict] = [{"role": "user", "content": prompt}]
-        params = dict(model=MODEL, max_tokens=MAX_TOKENS, betas=[FALLBACK_BETA], fallbacks="default",
-                      output_config={"effort": EFFORT}, tools=[web_search_tool(city)])
+        params = dict(model=MODEL, max_tokens=MAX_TOKENS, output_config={"effort": EFFORT},
+                      tools=[web_search_tool(city)])
         try:
-            response = self._client.beta.messages.create(messages=messages, **params)
+            response = self._client.messages.create(messages=messages, **params)
             for _ in range(MAX_CONTINUATIONS):
                 if response.stop_reason != "pause_turn":
                     break
                 messages = [messages[0], {"role": "assistant", "content": response.content}]
-                response = self._client.beta.messages.create(messages=messages, **params)
+                response = self._client.messages.create(messages=messages, **params)
         except anthropic.AuthenticationError:
             self.disabled = "Anthropic odrzucił klucz API (sprawdź ANTHROPIC_API_KEY)"
             raise ClaudeUnavailable(self.disabled) from None
@@ -180,10 +183,11 @@ class ClaudeClient:
         except anthropic.APIConnectionError:
             raise ClaudeError("Claude: błąd połączenia") from None
         data = response.model_dump(mode="json")
-        self.calls["claude"] += 1
         cost = estimate_cost_usd(data.get("usage"))
-        if cost:
-            self.cost_usd += cost
+        with self._lock:
+            self.calls["claude"] += 1
+            if cost:
+                self.cost_usd += cost
         if data.get("stop_reason") == "refusal":
             raise ClaudeError("Claude odmówił odpowiedzi (refusal)")
         return data

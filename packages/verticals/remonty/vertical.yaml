@@ -119,6 +119,11 @@ ranking:
 # Pytania pomiaru widoczności w AI (GeoTrace, `katalog geo-measure --industry remonty`): tak, jak pytałby klient.
 # {loc} = miejscownik z przyimkiem ("we Wrocławiu"), {city} = mianownik. Kolejność = priorytet przy --per-city-prompts.
 # Treść pytania wchodzi do klucza pamięci podręcznej (sha256), więc zmiana tekstu unieważnia zapisane pomiary.
+# Cykliczny pomiar w AI (katalog geo-ranking): fraza + miasto albo województwo, domena naszego portalu.
+geo_ranking:
+  phrase: "najlepsza firma remontowa"
+  domain: "rankingfirmremontowych.pl"
+
 geo_prompts:
   - {intent: recommendation, with_loc: "jaką firmę remontową polecacie {loc}", without: "polecana firma remontowa {city}"}
   - {intent: recommendation, with_loc: "najlepsza firma remontowa {city}", without: "najlepsza firma remontowa {city}"}
