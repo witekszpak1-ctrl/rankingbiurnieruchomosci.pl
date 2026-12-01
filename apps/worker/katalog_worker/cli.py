@@ -855,7 +855,7 @@ def build_parser() -> argparse.ArgumentParser:
             "pomiar w AI co tydzień: fraza rankingowa + miasta i województwa, wszystkie portale (płatne)")
     p.add_argument("--only", help="tylko jeden portal (domyślnie wszystkie z geo_ranking)")
     p.add_argument("--platforms", default="gemini,google_ai_mode,google_ai_overview,bing_ai_mode,chatgpt,claude")
-    p.add_argument("--workers", type=int, default=8, help="ile zapytań LiteScrape naraz")
+    p.add_argument("--workers", type=int, default=10, help="ile zapytań LiteScrape naraz")
     p.add_argument("--max-calls", type=int, default=6000, help="limit płatnych zapytań LiteScrape na przebieg")
     p.add_argument("--max-chatgpt", type=int, default=1500, help="limit pytań do ChatGPT na przebieg")
     p.add_argument("--max-claude", type=int, default=1500, help="limit pytań do Claude na przebieg")

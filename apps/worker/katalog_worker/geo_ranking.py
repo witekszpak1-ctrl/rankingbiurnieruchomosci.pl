@@ -15,8 +15,10 @@ from __future__ import annotations
 
 import re
 import time
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from dataclasses import dataclass
+from collections.abc import Callable
 
 from .claude_measure import ClaudeError, ClaudeUnavailable
 from .dataforseo import COST_STANDARD_USD, PENDING_CODES, DataForSeoError, DataForSeoUnavailable, MAX_TASKS_PER_POST, chatgpt_task
@@ -37,6 +39,7 @@ LITESCRAPE_COST_USD = 0.00015
 CLAUDE_COST_ESTIMATE_USD = 0.0115  # Haiku 5.5: jedno wyszukiwanie i tokeny
 BREAKER_THRESHOLD = 40  # przy wielu wątkach pięć błędów z rzędu to za mało, żeby uznać awarię
 CLAUDE_WORKERS = 3  # limit zapytań konta Anthropic jest niższy niż LiteScrape
+BREAK_AFTER = 15  # tyle kolejnych awarii jednego silnika kończy pytania do niego w tym przebiegu
 
 # województwo -> miejscownik ("w województwie mazowieckim")
 VOIVODESHIPS = {
@@ -132,63 +135,98 @@ class Saver:
         self._count(item)["nieudane"] += 1
 
 
-def parallel_pass(call, items: list[PlanItem], saver: Saver, *, workers: int, deadline: float, stop_errors: tuple,
-                  clock=time.monotonic) -> tuple[list[tuple[PlanItem, Exception]], str | None, int]:
-    """Zapytania w wątkach: call(item) zwraca sparsowaną odpowiedź. Zwraca (nieudane, powód przerwania, wysłane)."""
-    failed: list[tuple[PlanItem, Exception]] = []
-    queue = iter(items)
-    stopped = None
-    sent = 0
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        running: dict = {}
+@dataclass
+class Lane:
+    """Jeden dostawca z własnym limitem wątków; pasy pytają równolegle, więc wolny nie blokuje reszty."""
+
+    name: str
+    items: list[PlanItem]
+    call: Callable  # call(item) -> sparsowana odpowiedź (działa w wątku, bez bazy)
+    workers: int
+    stop_errors: tuple
+    sent: int = 0
+    stopped: str | None = None
+
+
+def lite_lane(client, items: list[PlanItem], workers: int) -> Lane:
+    return Lane("LiteScrape", items, lambda item: measure_item(client, item)[0], workers, (LiteScrapeUnavailable,))
+
+
+def claude_lane(claude, items: list[PlanItem]) -> Lane:
+    return Lane("Claude", items, lambda item: parse_claude(claude.ask(item.text, item.city or None)), CLAUDE_WORKERS,
+                (ClaudeUnavailable,))
+
+
+def _no_answer(exc: Exception) -> bool:
+    """Google nie pokazał odpowiedzi AI na to pytanie: zwykły wynik, nie awaria."""
+    return isinstance(exc, LiteScrapeError) and exc.status == 422
+
+
+def _retryable(exc: Exception) -> bool:
+    """Błąd przejściowy, który warto powtórzyć jeden raz."""
+    if isinstance(exc, LiteScrapeError):
+        return exc.status is None or exc.status == 429 or exc.status >= 500
+    if isinstance(exc, ClaudeError):
+        return any(part in str(exc) for part in ("limit zapytań", "błąd połączenia", "HTTP 5"))
+    return False
+
+
+def run_lanes(lanes: list[Lane], saver: Saver, *, deadline: float, clock=time.monotonic) -> dict[str, str]:
+    """Pyta wszystkich dostawców naraz, zapisuje w wątku głównym od razu po każdej odpowiedzi. Silnik z BREAK_AFTER
+    awariami z rzędu odpada do końca przebiegu (pozostałych jego pytań nie zapisuje, wrócą następnym razem).
+    Zwraca takie silniki: platforma -> ostatni błąd."""
+    broken: dict[str, str] = {}
+    streak: Counter = Counter()
+    queues = {lane.name: deque(lane.items) for lane in lanes}
+    retried: set[str] = set()
+    if not lanes:
+        return broken
+    with ThreadPoolExecutor(max_workers=sum(max(1, lane.workers) for lane in lanes)) as pool:
+        running: dict = {}  # future -> (pas, pytanie)
 
         def submit() -> None:
-            nonlocal sent, stopped
-            while stopped is None and len(running) < workers:
-                if clock() >= deadline:
-                    stopped = "limit czasu"
-                    return
-                item = next(queue, None)
-                if item is None:
-                    return
-                running[pool.submit(call, item)] = item
-                sent += 1
+            for lane in lanes:
+                queue = queues[lane.name]
+                busy = sum(1 for other, _ in running.values() if other is lane)
+                while lane.stopped is None and busy < max(1, lane.workers) and queue:
+                    if clock() >= deadline:
+                        lane.stopped = "limit czasu"
+                        return
+                    item = queue.popleft()
+                    if item.platform in broken:
+                        continue
+                    running[pool.submit(lane.call, item)] = (lane, item)
+                    lane.sent += 1
+                    busy += 1
 
         submit()
         while running:
             ready, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in ready:
-                item = running.pop(future)
+                lane, item = running.pop(future)
                 try:
                     parsed = future.result()
-                except stop_errors as exc:
-                    stopped = str(exc)[:200]
+                except lane.stop_errors as exc:
+                    lane.stopped = str(exc)[:200]
                 except Exception as exc:  # noqa: BLE001 - jedna zła odpowiedź nie kończy przebiegu
-                    failed.append((item, exc))
+                    message = str(exc) if isinstance(exc, (LiteScrapeError, ClaudeError)) else type(exc).__name__
+                    if not _no_answer(exc):
+                        streak[item.platform] += 1
+                        if streak[item.platform] >= BREAK_AFTER:
+                            broken.setdefault(item.platform, message[:200])
+                    if _retryable(exc) and item.cache_key not in retried and item.platform not in broken:
+                        retried.add(item.cache_key)
+                        queues[lane.name].append(item)
+                    else:
+                        saver.failed(item, message)
                 else:
+                    streak[item.platform] = 0
                     if parsed.answer_text or parsed.cards:
                         saver.done(item, parsed)
                     else:
-                        failed.append((item, ValueError("pusta odpowiedź")))
+                        saver.failed(item, "pusta odpowiedź")
             submit()
-    return failed, stopped, sent
-
-
-def litescrape_pass(client, items: list[PlanItem], saver: Saver, *, workers: int, deadline: float,
-                    clock=time.monotonic) -> tuple[list[tuple[PlanItem, Exception]], str | None, int]:
-    return parallel_pass(lambda item: measure_item(client, item)[0], items, saver, workers=workers, deadline=deadline,
-                         stop_errors=(LiteScrapeUnavailable,), clock=clock)
-
-
-def claude_pass(claude, items: list[PlanItem], saver: Saver, *, deadline: float,
-                clock=time.monotonic) -> tuple[list[tuple[PlanItem, Exception]], str | None, int]:
-    return parallel_pass(lambda item: parse_claude(claude.ask(item.text, item.city or None)), items, saver,
-                         workers=CLAUDE_WORKERS, deadline=deadline, stop_errors=(ClaudeUnavailable,), clock=clock)
-
-
-def _retryable(exc: Exception) -> bool:
-    status = getattr(exc, "status", None)
-    return status is None or status == 429 or status >= 500
+    return broken
 
 
 def chatgpt_post(chat, items: list[PlanItem], saver: Saver) -> tuple[dict[str, PlanItem], str | None]:
@@ -259,7 +297,7 @@ def build(conn, platforms: list[str], *, only: str | None = None, every_days: in
 
 
 def run(conn, client, chat, claude=None, *, platforms: list[str] | None = None, only: str | None = None,
-        workers: int = 8, max_calls: int = 6000, max_chatgpt: int = 1500, max_claude: int = 1500,
+        workers: int = 10, max_calls: int = 6000, max_chatgpt: int = 1500, max_claude: int = 1500,
         max_minutes: int = 330, min_balance: int = 10_000, every_days: int = EVERY_DAYS, dry_run: bool = False,
         clock=time.monotonic, sleep=time.sleep) -> dict:
     platforms = list(platforms or ALL_ENGINES)
@@ -302,33 +340,20 @@ def run(conn, client, chat, claude=None, *, platforms: list[str] | None = None, 
             if remaining < min_balance:
                 notes.append(f"LiteScrape pominięty: saldo {remaining} poniżej progu {min_balance}, zostaje dla robota")
                 lite = []
-    if lite:
-        failed, stopped, sent = litescrape_pass(client, lite, saver, workers=workers, deadline=deadline, clock=clock)
-        again = [item for item, exc in failed if _retryable(exc)]
-        final = [(item, exc) for item, exc in failed if not _retryable(exc)]
-        if again and stopped is None:
-            more, stopped, more_sent = litescrape_pass(client, again, saver, workers=workers, deadline=deadline,
-                                                       clock=clock)
-            sent += more_sent
-            final += more
-        else:
-            final += [(item, exc) for item, exc in failed if _retryable(exc)]
-        for item, exc in final:
-            saver.failed(item, str(exc))
-        report["wyslane_litescrape"] = sent
-        if stopped:
-            notes.append(f"LiteScrape przerwany: {stopped}")
-
+    lanes = [lite_lane(client, lite, workers)] if lite else []
     if cla and claude is None:
         notes.append("Claude pominięty: brak klucza Anthropic (/data/anthropic.env)")
     elif cla:
-        failed, stopped, sent = claude_pass(claude, cla, saver, deadline=deadline, clock=clock)
-        for item, exc in failed:
-            saver.failed(item, str(exc) if isinstance(exc, ClaudeError) else f"Claude: {type(exc).__name__}")
-        report["wyslane_claude"] = sent
+        lanes.append(claude_lane(claude, cla))
+    broken = run_lanes(lanes, saver, deadline=deadline, clock=clock)
+    for lane in lanes:
+        report[f"wyslane_{lane.name.lower()}"] = lane.sent
+        if lane.stopped:
+            notes.append(f"{lane.name} przerwany: {lane.stopped}")
+    for platform, error in broken.items():
+        notes.append(f"{platform}: przerwany po {BREAK_AFTER} błędach z rzędu ({error}); reszta w następnym przebiegu")
+    if claude is not None and cla:
         report["koszt_claude_usd"] = round(getattr(claude, "cost_usd", 0.0), 4)
-        if stopped:
-            notes.append(f"Claude przerwany: {stopped}")
 
     if pending:
         left = chatgpt_collect(chat, pending, saver, deadline=deadline, sleep=sleep, clock=clock)

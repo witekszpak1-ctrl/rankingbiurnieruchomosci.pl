@@ -103,13 +103,68 @@ class FakeLite:
         return {"remaining_calls": 50_000}
 
 
-def test_parallel_pass_reports_failures_and_saves_the_rest():
+def test_transient_failure_is_retried_once_then_recorded():
     config = gr.ranking_configs("nieruchomosci")[0]
     items = gr.portal_items(config, [{"id": "c1", "name": "Gdynia"}], ["gemini"])
     saver, client = FakeSaver(), FakeLite({"najlepsze biuro nieruchomości w Gdyni"})
-    failed, stopped, sent = gr.litescrape_pass(client, items, saver, workers=4, deadline=float("inf"))
-    assert sent == 17 and stopped is None and len(saver.ok) == 16
-    assert [item.city for item, _ in failed] == ["Gdynia"]
+    lane = gr.lite_lane(client, items, 4)
+    broken = gr.run_lanes([lane], saver, deadline=float("inf"))
+    assert broken == {} and lane.sent == 18 and len(saver.ok) == 16
+    assert [item.city for item, _ in saver.bad] == ["Gdynia"]
+
+
+def test_broken_engine_is_dropped_and_does_not_block_the_others():
+    class BingDown(FakeLite):
+        def _get(self, kind, path, params, **kw):
+            if "bing" in path:
+                self.calls.append((kind, "bing"))
+                raise LiteScrapeError("HTTP 503 service_unavailable", 503)
+            return super()._get(kind, path, params, **kw)
+
+    class Claude:
+        def ask(self, prompt, city=None):
+            return {"id": "m", "content": [{"type": "text", "text": "Odpowiedź"}], "usage": {}}
+
+    config = gr.ranking_configs("nieruchomosci")[0]
+    cities = [{"id": f"c{i}", "name": f"Miasto{i}"} for i in range(44)]
+    items = gr.portal_items(config, cities, ["gemini", "bing_ai_mode"])
+    claude_items = gr.portal_items(config, cities, ["claude"])
+    saver, client = FakeSaver(), BingDown()
+    lite, claude = gr.lite_lane(client, items, 4), gr.claude_lane(Claude(), claude_items)
+    broken = gr.run_lanes([lite, claude], saver, deadline=float("inf"))
+    assert list(broken) == ["bing_ai_mode"] and "503" in broken["bing_ai_mode"]
+    done = [item.platform for item, _ in saver.ok]
+    assert done.count("gemini") == 60 and done.count("claude") == 60
+    assert sum(1 for kind, text in client.calls if text == "bing") < 40  # zamiast 120 (60 pytań z powtórką)
+
+
+def test_no_ai_answer_does_not_count_as_outage():
+    class NoAnswer(FakeLite):
+        def _get(self, kind, path, params, **kw):
+            raise LiteScrapeError("HTTP 422 no_ai_answer", 422)
+
+    config = gr.ranking_configs("nieruchomosci")[0]
+    items = gr.portal_items(config, [], ["google_ai_mode"])
+    saver = FakeSaver()
+    lane = gr.lite_lane(NoAnswer(), items, 4)
+    assert gr.run_lanes([lane], saver, deadline=float("inf")) == {}
+    assert lane.sent == 16 and len(saver.bad) == 16
+
+
+def test_claude_lane_asks_with_city():
+    config = gr.ranking_configs("nieruchomosci")[0]
+    items = gr.portal_items(config, [{"id": "c1", "name": "Gdynia"}], ["claude"])[-2:]
+
+    class Claude:
+        asked = []
+
+        def ask(self, prompt, city=None):
+            self.asked.append(city)
+            return {"id": "m", "model": "claude-haiku-5-5", "content": [{"type": "text", "text": "Odpowiedź"}], "usage": {}}
+
+    saver, claude = FakeSaver(), Claude()
+    assert gr.run_lanes([gr.claude_lane(claude, items)], saver, deadline=float("inf")) == {}
+    assert len(saver.ok) == 2 and sorted(claude.asked, key=str) == ["Gdynia", None]
 
 
 def test_chatgpt_collect_saves_as_results_arrive_and_gives_up_after_deadline():
@@ -130,23 +185,6 @@ def test_chatgpt_collect_saves_as_results_arrive_and_gives_up_after_deadline():
     left = gr.chatgpt_collect(Chat(), {"t1": items[0], "t2": items[1]}, saver, deadline=300.0,
                               sleep=lambda s: now.__setitem__(0, now[0] + s), clock=lambda: now[0])
     assert left == 1 and len(saver.ok) == 1 and saver.ok[0][1].task_id == "t1" and saver.ok[0][1].cost_usd == 0.0012
-
-
-def test_claude_pass_asks_with_city_and_saves():
-    config = gr.ranking_configs("nieruchomosci")[0]
-    items = gr.portal_items(config, [{"id": "c1", "name": "Gdynia"}], ["claude"])[-2:]
-
-    class Claude:
-        asked = []
-
-        def ask(self, prompt, city=None):
-            self.asked.append(city)
-            return {"id": "m", "model": "claude-haiku-5-5", "content": [{"type": "text", "text": "Odpowiedź"}], "usage": {}}
-
-    saver, claude = FakeSaver(), Claude()
-    failed, stopped, sent = gr.claude_pass(claude, items, saver, deadline=float("inf"))
-    assert failed == [] and stopped is None and sent == 2 and len(saver.ok) == 2
-    assert sorted(claude.asked, key=str) == ["Gdynia", None]
 
 
 @pytest.fixture
