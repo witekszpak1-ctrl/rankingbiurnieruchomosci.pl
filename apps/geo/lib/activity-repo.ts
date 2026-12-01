@@ -82,7 +82,7 @@ export async function loadPortalMatrix(): Promise<PortalMatrixRow[]> {
               coalesce(sum((counts->>'litescrape_calls')::int) filter (where started_at > now() - interval '24 hours'), 0)::int as c24
          from geo.v_pipeline_runs where started_at > now() - interval '7 days' and stage <> 'claude_session' group by 1
      )
-     select s.slug, coalesce(p.name, s.vertical_name) as name, s.listings_published::int as published,
+     select s.slug, coalesce(nullif(p.domain, ''), p.name, s.vertical_name) as name, s.listings_published::int as published,
             coalesce(q.describe_pending, 0)::int as pending, r.last_search as "lastSearch", q.last_described_at as "lastDescribed",
             coalesce(a.nd, 0) as "newDomains24h", coalesce(a.ds, 0) as "descriptions24h", coalesce(a.pb, 0) as "published24h",
             coalesce(r.c24, 0) as "calls24h"

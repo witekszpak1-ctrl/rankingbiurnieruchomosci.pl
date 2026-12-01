@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { allowedTools } from "@/lib/portal-tracking-gate";
+import { allowedTools, isTrackingExcludedPath } from "@/lib/portal-tracking-gate";
 import { idsFromRow, mergeIds } from "@/lib/portal-tracking";
 
 const ALL = { metaPixel: "123456789012345", ga4: "G-ABCDEF1234", googleAds: "AW-123456789", tiktok: "CABCDEFGHIJKLMNOPQRS" };
@@ -43,5 +43,20 @@ describe("allowedTools (bramka zgody)", () => {
   it("GTM wymaga zgody na którąkolwiek kategorię", () => {
     expect(allowedTools({ gtm: "GTM-ABCD123" }, { statistics: false, marketing: false }).size).toBe(0);
     expect(allowedTools({ gtm: "GTM-ABCD123" }, { statistics: false, marketing: true }).has("gtm")).toBe(true);
+  });
+});
+
+describe("isTrackingExcludedPath (panel administratora bez narzędzi)", () => {
+  it("panel i logowanie do panelu są wyłączone", () => {
+    expect(isTrackingExcludedPath("/admin")).toBe(true);
+    expect(isTrackingExcludedPath("/admin/login")).toBe(true);
+    expect(isTrackingExcludedPath("/admin/analityka")).toBe(true);
+  });
+
+  it("strony publiczne działają normalnie", () => {
+    expect(isTrackingExcludedPath("/")).toBe(false);
+    expect(isTrackingExcludedPath("/administracja-nieruchomosci")).toBe(false);
+    expect(isTrackingExcludedPath("/biuro/admin")).toBe(false);
+    expect(isTrackingExcludedPath(null)).toBe(false);
   });
 });

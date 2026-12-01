@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { CONSENT_COOKIE, CONSENT_MAX_AGE_DAYS, CONSENT_VERSION } from "@/lib/consent";
 import { track, type TrackName, type TrackOptions, type TrackParams } from "@/lib/track";
-import { allowedTools } from "@/lib/portal-tracking-gate";
+import { allowedTools, isTrackingExcludedPath } from "@/lib/portal-tracking-gate";
 import { type PublicTracking, toolsIn, WITEKCRM } from "@/lib/tracking-tools";
 
 /**
@@ -248,6 +248,8 @@ export function CookieConsent() {
   const firstButton = useRef<HTMLButtonElement>(null);
   const firstPath = useRef<string | null>(null);
   const [testMode, setTestMode] = useState(false);
+  // Panel administratora: żadnych narzędzi analitycznych ani reklamowych (ruch właściciela).
+  const excluded = isTrackingExcludedPath(pathname);
 
   useEffect(() => {
     let active = true;
@@ -307,8 +309,17 @@ export function CookieConsent() {
     if (process.env.NODE_ENV === "production") addScript("witekcrm", { src: WITEKCRM.src, data: { site: WITEKCRM.site } });
   }, []);
 
+  // Gdy narzędzia Google już działają (wejście ze strony publicznej), przejście do panelu wyłącza wysyłanie danych:
+  // gtag sprawdza flagę ga-disable-<identyfikator> przy każdym zdarzeniu.
   useEffect(() => {
-    if (!config || !consent) return;
+    if (!config) return;
+    for (const id of [config.ids.ga4, config.ids.googleAds]) {
+      if (id) (window as unknown as Record<string, boolean>)[`ga-disable-${id}`] = excluded;
+    }
+  }, [config, excluded]);
+
+  useEffect(() => {
+    if (!config || !consent || excluded) return;
     loadTools(config, consent);
     if (!consent.statistics && !consent.marketing) {
       window.__rbnQueue = [];
@@ -321,18 +332,18 @@ export function CookieConsent() {
     if (firstSetup) track("PageView");
     for (const [name, params, options] of queued) track(name, params, options);
     return listenForTrackedElements();
-  }, [config, consent, testMode]);
+  }, [config, consent, testMode, excluded]);
 
   useEffect(() => {
     if (firstPath.current === null) {
       firstPath.current = pathname;
       return;
     }
-    if (consent?.marketing) {
+    if (consent?.marketing && !excluded) {
       track("PageView");
       (window as TrackWindow).ttq?.page();
     }
-  }, [pathname, consent]);
+  }, [pathname, consent, excluded]);
 
   const choose = useCallback(
     (next: Consent) => {

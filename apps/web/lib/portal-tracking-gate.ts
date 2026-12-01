@@ -4,6 +4,14 @@
 import { type Category, TOOLS, type ToolKey } from "./tracking-tools";
 
 /**
+ * Strony, na których narzędzia analityczne i reklamowe nie działają wcale: panel administratora i jego logowanie
+ * (to ruch właściciela, zawyżał statystyki w Analytics; decyzja właściciela 1.12.2026).
+ */
+export function isTrackingExcludedPath(pathname: string | null | undefined): boolean {
+  return pathname === "/admin" || Boolean(pathname?.startsWith("/admin/"));
+}
+
+/**
  * Które narzędzia wolno wczytać przy danej zgodzie: GA4 (statystyki), Meta, TikTok i Google Ads (marketing).
  * Bez zgody na daną kategorię narzędzie nie jest wczytywane. Narzędzie kategorii "any" (GTM) wymaga zgody na którąkolwiek.
  */

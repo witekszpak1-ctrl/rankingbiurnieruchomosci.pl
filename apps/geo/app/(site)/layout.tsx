@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { CookieConsent, CookieSettingsLink } from "@/components/CookieConsent";
 import { Icon, LogoMark } from "@/components/ui/Icon";
 
 /** Nagłówek i stopka stron publicznych (strona główna, audyt, logowanie, program partnerski). */
@@ -62,9 +63,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           <div className="f-bot">
             <span>GeoTrace (nazwa robocza, geotrace.pl). Wersja robocza platformy.</span>
             <span>Pomiary: Gemini, Google AI Mode, Google AI Overview.</span>
+            <CookieSettingsLink />
           </div>
         </div>
       </footer>
+      <CookieConsent />
     </>
   );
 }

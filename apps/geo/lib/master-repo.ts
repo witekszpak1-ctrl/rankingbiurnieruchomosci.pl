@@ -1,4 +1,5 @@
 import { query } from "./db";
+import { portalLabelSql } from "./portal-label";
 import { botPagesSql, humanPagesSql, isUndefinedColumn, LEGACY_TRAFFIC_PORTAL, referrersSql, trafficByPortalSql, trafficDailySql, type Built } from "./traffic-sql";
 import type { BotPageRow, PagesRow, StageLast, UsageRow } from "./master";
 
@@ -54,7 +55,7 @@ function mapPortal(r: PortalSql): PortalRow {
 }
 
 const PORTAL_SELECT = `
-  select p.slug, p.name, p.url, p.domain, p.vercel_project, p.status, p.notes, p.sort_order,
+  select p.slug, ${portalLabelSql()} as name, p.url, p.domain, p.vercel_project, p.status, p.notes, p.sort_order,
          s.slug as stats_slug, s.brands, s.listings_published as published, s.published_cities, s.domains_total,
          s.last_published_at, s.domains_last_seen_at, s.domains_last_checked_at,
          (select count(distinct l.brand_id)::int from public.listings l join public.verticals v on v.id = l.vertical_id
@@ -72,7 +73,7 @@ export async function getPortal(slug: string): Promise<PortalRow | null> {
 
 /** Krótka lista portali do paska bocznego (tylko działające i prywatne). */
 export async function listPortalNav(): Promise<{ slug: string; name: string }[]> {
-  return query<{ slug: string; name: string }>(`select slug, name from geo.portals where status <> 'planned' order by sort_order, slug`);
+  return query<{ slug: string; name: string }>(`select p.slug, ${portalLabelSql()} as name from geo.portals p where p.status <> 'planned' order by p.sort_order, p.slug`);
 }
 
 export async function updatePortal(slug: string, v: { domain: string | null; status: PortalStatus; notes: string | null }): Promise<boolean> {
@@ -189,7 +190,7 @@ export type QueueRow = { slug: string; name: string; probe: number; verify: numb
 
 export async function loadQueues(): Promise<QueueRow[]> {
   const rows = await query<{ slug: string; name: string; probe: number; verify: number; review: number; candidate: number }>(
-    `select s.slug, coalesce(p.name, s.vertical_name) as name, s.domains_queue_probe as probe, s.domains_queue_verify as verify,
+    `select s.slug, coalesce(nullif(p.domain, ''), p.name, s.vertical_name) as name, s.domains_queue_probe as probe, s.domains_queue_verify as verify,
             s.domains_needs_review as review, s.domains_candidate as candidate
        from geo.v_portal_stats s left join geo.portals p on p.slug = s.slug
       order by coalesce(p.sort_order, 999), s.slug`,
@@ -222,7 +223,7 @@ export async function loadCatalogSummary(): Promise<CatalogRow[]> {
      ), fresh as (
        select slug, sum(new_domains)::int as n from geo.v_domains_daily where day > (now() at time zone 'UTC')::date - 7 group by slug
      )
-     select s.slug, coalesce(p.name, s.vertical_name) as name, s.domains_total::int as domains, coalesce(f.n, 0) as "newDomains7d",
+     select s.slug, coalesce(nullif(p.domain, ''), p.name, s.vertical_name) as name, s.domains_total::int as domains, coalesce(f.n, 0) as "newDomains7d",
             coalesce(q.described_24h, 0)::int as "described24h", coalesce(q.describe_pending, 0)::int as "describePending",
             s.listings_published::int as published, coalesce(c.c24, 0) as "calls24h", coalesce(c.c7, 0) as "calls7d"
        from geo.v_portal_stats s
