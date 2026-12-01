@@ -1,14 +1,14 @@
 /**
- * Portal nr 4: firmy remontowe i wykończeniowe. "Odnowa Domu" to nazwa robocza, domena: TBD (decyzja właściciela).
+ * Portal nr 4: firmy remontowe i wykończeniowe. Nazwa z domeny rankingfirmremontowych.pl (decyzja właściciela 1.12.2026).
  * Dane: branża "remonty" w bazie (listings.vertical_id). Typ schema.org: GeneralContractor.
  */
 import { servicePortal } from "./service-portal";
 
 export const remonty = servicePortal({
   slug: "remonty",
-  brand: "Odnowa Domu",
-  descriptor: "firmy remontowe i wykończeniowe",
-  shortName: "OD",
+  brand: "Ranking Firm Remontowych",
+  siteName: "Ranking firm remontowych",
+  shortName: "RFR",
   // Wagi z parametrów silnika rankingu dostępnych dziś (rejestr, staż, cennik, spójność, zakres usług, opinie Google);
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację

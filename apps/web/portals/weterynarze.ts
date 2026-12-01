@@ -1,5 +1,5 @@
 /**
- * Portal nr 8: kliniki weterynaryjne. "Cztery Łapy" to nazwa robocza, domena: TBD (decyzja właściciela).
+ * Portal nr 8: kliniki weterynaryjne. Nazwa z domeny rankinglecznic.pl (decyzja właściciela 1.12.2026).
  * Dane: branża "weterynarze" w bazie (listings.vertical_id). Typ schema.org: VeterinaryCare.
  * Zawód regulowany (lekarz weterynarii): zasady reklamy i informowania o praktyce do potwierdzenia z prawnikiem
  * przed publikacją (docs/geo/branze-3-8.md). Portal nie ocenia jakości leczenia.
@@ -8,9 +8,9 @@ import { servicePortal } from "./service-portal";
 
 export const weterynarze = servicePortal({
   slug: "weterynarze",
-  brand: "Cztery Łapy",
-  descriptor: "kliniki weterynaryjne",
-  shortName: "CŁ",
+  brand: "Ranking Lecznic",
+  siteName: "Ranking lecznic",
+  shortName: "RL",
   // Wagi z parametrów silnika rankingu dostępnych dziś (rejestr, staż, cennik, spójność, zakres usług, opinie Google);
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację

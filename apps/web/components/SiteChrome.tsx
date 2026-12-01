@@ -43,7 +43,7 @@ export async function SiteFooter() {
       <div className="wrap footer-grid">
         <div className="footer-about">
           <Link className="brand" href="/" title={`${SITE_NAME}: strona główna`}>
-            <Logo />
+            <Logo place="footer" />
           </Link>
           <p>{texts.footerAbout}</p>
         </div>

@@ -1086,22 +1086,22 @@ html[data-theme="rachunkowe"] .mnav-cta { background: #fff; color: var(--fg); bo
    Motywy portali 3-8 (docs/geo/branze-3-8.md). Każdy portal ma własną paletę, krój i język kształtów (zaokrąglenia,
    nagłówek, sekcja otwierająca), żeby portale nie wyglądały na jedną stronę. Czcionki tylko z już zainstalowanych
    pakietów (Archivo, Instrument Sans, IBM Plex Mono ładowane dla każdego portalu) albo systemowe.
-   oze: oze (Prąd i Ciepło): słońce i niebo, ciemny nagłówek i sekcja otwierająca, bardzo zaokrąglone kształty.
+   oze: oze (Ranking Firm OZE): słońce i niebo, ciemny nagłówek i sekcja otwierająca, bardzo zaokrąglone kształty.
      Kontrast (WCAG): najniższy z 20 sprawdzonych par 5.5:1 (próg dla tekstu 4,5:1), tekst na tle 14.4:1,
      pomocniczy 6.5:1, przycisk 8.1:1.
-   remonty: remonty (Odnowa Domu): terakota i krem, jasny nagłówek z grubą górną krawędzią, ostre rogi.
+   remonty: remonty (Ranking Firm Remontowych): terakota i krem, jasny nagłówek z grubą górną krawędzią, ostre rogi.
      Kontrast (WCAG): najniższy z 20 sprawdzonych par 5.0:1 (próg dla tekstu 4,5:1), tekst na tle 14.3:1,
      pomocniczy 6.9:1, przycisk 6.3:1.
-   budowlane: budowlane (Pod Klucz): grafit i żółć ostrzegawcza, ciemny nagłówek, kwadratowe rogi, nagłówki wersalikami.
+   budowlane: budowlane (Ranking Budowlanych): grafit i żółć ostrzegawcza, ciemny nagłówek, kwadratowe rogi, nagłówki wersalikami.
      Kontrast (WCAG): najniższy z 20 sprawdzonych par 5.2:1 (próg dla tekstu 4,5:1), tekst na tle 14.7:1,
      pomocniczy 5.7:1, przycisk 9.6:1.
-   warsztaty: warsztaty (Pod Maską): stal i czerwień, ciemny nagłówek z czerwoną krawędzią, krój maszynowy w nagłówkach.
+   warsztaty: warsztaty (Ranking Warsztatów Samochodowych): stal i czerwień, ciemny nagłówek z czerwoną krawędzią, krój maszynowy w nagłówkach.
      Kontrast (WCAG): najniższy z 20 sprawdzonych par 5.0:1 (próg dla tekstu 4,5:1), tekst na tle 15.9:1,
      pomocniczy 6.3:1, przycisk 5.0:1.
-   przeprowadzki: przeprowadzki (Nowy Adres): indygo i tektura, jasny nagłówek, bardzo okrągłe kształty, zaokrąglony krój.
+   przeprowadzki: przeprowadzki (Ranking Firm Przeprowadzkowych): indygo i tektura, jasny nagłówek, bardzo okrągłe kształty, zaokrąglony krój.
      Kontrast (WCAG): najniższy z 20 sprawdzonych par 5.4:1 (próg dla tekstu 4,5:1), tekst na tle 15.1:1,
      pomocniczy 6.7:1, przycisk 7.9:1.
-   weterynarze: weterynarze (Cztery Łapy): mięta i koral, jasny nagłówek, miękkie zaokrąglenia, bezszeryfowy krój.
+   weterynarze: weterynarze (Ranking Lecznic): mięta i koral, jasny nagłówek, miękkie zaokrąglenia, bezszeryfowy krój.
      Kontrast (WCAG): najniższy z 20 sprawdzonych par 5.2:1 (próg dla tekstu 4,5:1), tekst na tle 13.2:1,
      pomocniczy 6.3:1, przycisk 6.2:1.
    --------------------------------------------------------------------------------------------------------------- */
@@ -1559,8 +1559,37 @@ html[data-theme="weterynarze"] {
 
 /* ===== Motywy portali 3-8 (koniec) ===== */
 
-/* Znak portali 3-8 w nagłówku i stopce: kolo z glifem (brand/marks.json) zamiast skrótu w ramce. Większa swoistość niż reguły motywów. */
+/* Logo portali 2-8 w nagłówku i stopce: prosty znak bez tła (brand/marks.json, kolory z pól header i footer) i nazwa
+   w dwóch liniach, małe "RANKING" nad resztą nazwy z domeny. Większa swoistość niż reguły motywów powyżej. */
+html[data-theme] .site-logo.wordmark { gap: 11px; }
 html[data-theme] .wm-mark.wm-mark-glyph,
-html[data-theme] .site-footer .wm-mark.wm-mark-glyph { display: inline-flex; min-width: 0; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: none; }
-html[data-theme] .logo-mark.logo-mark-glyph { display: inline-flex; min-width: 0; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; }
+html[data-theme] .site-footer .wm-mark.wm-mark-glyph { display: inline-flex; flex: none; min-width: 0; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 0; background: none; }
+html[data-theme] .site-footer .wm-mark.wm-mark-glyph { width: 48px; height: 48px; }
+html[data-theme] .logo-mark.logo-mark-glyph { display: inline-flex; min-width: 0; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 0; background: none; }
 .wm-mark-glyph svg, .logo-mark-glyph svg { display: block; width: 100%; height: 100%; }
+html[data-theme] .wm-name { display: grid; gap: 2px; font-family: var(--logo-font, var(--display)); line-height: 1.1; letter-spacing: 0; text-transform: none; }
+.wm-kicker { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; opacity: 0.72; }
+.wm-title { font-size: 1.04rem; font-weight: var(--logo-weight, 700); letter-spacing: -0.01em; text-transform: var(--logo-transform, none); white-space: nowrap; }
+.site-footer .wm-kicker { font-size: 0.74rem; }
+.site-footer .wm-title { font-size: 1.3rem; }
+/* krój nazwy: motyw przeprowadzek ma systemowy krój zaokrąglony, a rachunkowy systemowy szeryfowy, różne na różnych
+   urządzeniach; logo ma wyglądać wszędzie tak samo, więc bierze krój ładowany ze strony */
+html[data-theme="przeprowadzki"], html[data-theme="weterynarze"] { --logo-font: "Instrument Sans Variable", "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
+html[data-theme="rachunkowe"] { --logo-font: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif; }
+html[data-theme="oze"], html[data-theme="budowlane"] { --logo-weight: 800; }
+html[data-theme="budowlane"] { --logo-transform: uppercase; }
+html[data-theme="warsztaty"] { --logo-weight: 600; }
+/* nazwy z domen są długie ("Warsztatów Samochodowych"), więc na tablecie menu i przycisk nie mieszczą się obok logo:
+   do 1080 px portale 2-8 mają menu pod przyciskiem jak na telefonie (portal nieruchomości bez zmian) */
+@media (min-width: 641px) and (max-width: 1080px) {
+  html[data-theme]:not([data-theme="nieruchomosci"]) .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  html[data-theme]:not([data-theme="nieruchomosci"]) .site-header .nav,
+  html[data-theme]:not([data-theme="nieruchomosci"]) .site-header .header-cta { display: none; }
+  html[data-theme]:not([data-theme="nieruchomosci"]) .mnav { display: block; margin-left: 0; justify-self: end; }
+  html[data-theme]:not([data-theme="nieruchomosci"]) .mnav-panel { top: 68px; }
+}
+@media (max-width: 640px) {
+  html[data-theme] .site-header .wm-mark.wm-mark-glyph { width: 34px; height: 34px; }
+  html[data-theme] .site-header .wm-name { min-width: 0; }
+  .site-header .wm-title { font-size: 0.95rem; white-space: normal; }
+}

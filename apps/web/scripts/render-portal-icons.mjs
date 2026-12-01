@@ -12,15 +12,16 @@ const { chromium } = require("playwright");
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const marks = JSON.parse(fs.readFileSync(path.join(root, "brand/marks.json"), "utf8"));
 
-// Te dwie funkcje muszą dawać to samo co lib/brand-marks.ts (pilnuje tego tests/brand-marks.test.ts).
-const glyph = (m) => m.glyph.replaceAll("{fg}", m.fg).replaceAll("{ac}", m.ac).replaceAll("{bg}", m.bg);
+// Te funkcje muszą dawać to samo co lib/brand-marks.ts (pilnuje tego tests/brand-marks.test.ts).
+const glyph = (m, c) => m.glyph.replaceAll("{c2}", c.c2).replaceAll("{c}", c.c);
+const scaled = (m) =>
+  `<g transform="translate(32 32) scale(${m.icon.scale}) translate(-32 -32)">${glyph(m, m.icon)}</g>`;
 const iconSvg = (m) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">` +
-  `<circle cx="32" cy="32" r="30.1" fill="${m.bg}" stroke="${m.ring}" stroke-width="3.6"/>${glyph(m)}</svg>`;
+  `<rect width="64" height="64" rx="${m.icon.r}" fill="${m.icon.bg}"/>${scaled(m)}</svg>`;
 const appleSvg = (m) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">` +
-  `<rect width="64" height="64" fill="${m.bg}"/>` +
-  `<g transform="translate(32 32) scale(1.12) translate(-32 -32)">${glyph(m)}</g></svg>`;
+  `<rect width="64" height="64" fill="${m.icon.bg}"/>${scaled(m)}</svg>`;
 
 /** ICO z obrazów PNG (16, 32, 48 px), układ jak w poprzednim favicon.ico. */
 function ico(pngs) {

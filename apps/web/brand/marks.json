@@ -1,38 +1,45 @@
 {
-  "_opis": "Znaki portali 3-8 (docs/geo/silnik-branz.md, Ikony i obrazek do udostepniania). Glify w polu 64x64, w obrebie kola (circle-safe). Tokeny w glifie: {fg} kolor znaku, {ac} kolor dodatkowy, {bg} tlo kola. Portal nieruchomosci ma wlasne pliki (brand/nieruchomosci), nie jest generowany.",
+  "_opis": "Znaki portali 2-8 (docs/geo/silnik-branz.md, Logo i ikony portali): prosty znak geometryczny w polu 64x64. W naglowku i stopce stoi sam, w kolorach z pol header i footer; w ikonie serwisu i obrazku do udostepniania lezy na zaokraglonym kwadracie w kolorach z pola icon (scale: wielkosc znaku na kwadracie). Tokeny w glifie: {c} kolor glowny, {c2} kolor dodatkowy. Portal nieruchomosci ma wlasne pliki (brand/nieruchomosci), nie jest generowany. Po zmianie: node scripts/render-portal-icons.mjs.",
   "rachunkowe": {
-    "bg": "#0e5c55", "ring": "#e3a15b", "fg": "#ffffff", "ac": "#f0b36a",
-    "ogBg": "#0d2438", "ogAccent": "#e3a15b",
-    "glyph": "<rect x=\"19\" y=\"34\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"{fg}\"/><rect x=\"29\" y=\"27\" width=\"7\" height=\"17\" rx=\"1.5\" fill=\"{fg}\"/><rect x=\"39\" y=\"19\" width=\"7\" height=\"25\" rx=\"1.5\" fill=\"{fg}\"/><rect x=\"16\" y=\"46.5\" width=\"32\" height=\"3.5\" rx=\"1.75\" fill=\"{ac}\"/>"
+    "glyph": "<path d=\"M30 34V15A19 19 0 1 0 49 34Z\" fill=\"{c}\"/><path d=\"M33.5 30.5V11.5A19 19 0 0 1 52.5 30.5Z\" fill=\"{c2}\"/>",
+    "header": { "c": "#0e5c55", "c2": "#d99a4e" }, "footer": { "c": "#0e5c55", "c2": "#c98a3e" },
+    "icon": { "bg": "#0e5c55", "r": 14, "c": "#ffffff", "c2": "#f0b36a", "scale": 0.82 },
+    "ogBg": "#0d2438", "ogAccent": "#e3a15b"
   },
   "oze": {
-    "bg": "#0c2a47", "ring": "#f2b01e", "fg": "#f2b01e", "ac": "#ffffff",
-    "ogBg": "#0c2a47", "ogAccent": "#f2b01e",
-    "glyph": "<g stroke=\"{fg}\" stroke-width=\"3.6\" stroke-linecap=\"round\"><path d=\"M32 10.5V15\"/><path d=\"M32 10.5V15\" transform=\"rotate(45 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(90 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(135 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(180 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(225 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(270 32 32)\"/><path d=\"M32 10.5V15\" transform=\"rotate(315 32 32)\"/></g><circle cx=\"32\" cy=\"32\" r=\"12.5\" fill=\"{fg}\"/><path d=\"M34.5 21.5 26.5 33.5H31.5L29.5 42.5 37.5 30.5H32.5Z\" fill=\"{bg}\"/>"
+    "glyph": "<path d=\"M35 7 15 36H29L26 57 49 26H35L38 7Z\" fill=\"{c}\" stroke=\"{c}\" stroke-width=\"2\" stroke-linejoin=\"round\"/>",
+    "header": { "c": "#f2b01e", "c2": "#f2b01e" }, "footer": { "c": "#0c2a47", "c2": "#0c2a47" },
+    "icon": { "bg": "#0c2a47", "r": 14, "c": "#f2b01e", "c2": "#f2b01e", "scale": 0.8 },
+    "ogBg": "#0c2a47", "ogAccent": "#f2b01e"
   },
   "remonty": {
-    "bg": "#a63f1c", "ring": "#f3d9a4", "fg": "#fffdf9", "ac": "#f0b95a",
-    "ogBg": "#2b1f18", "ogAccent": "#e08a5c",
-    "glyph": "<rect x=\"14\" y=\"17\" width=\"30\" height=\"12\" rx=\"3\" fill=\"{fg}\"/><path d=\"M44 23H49V34H32V39\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><rect x=\"28.5\" y=\"38.5\" width=\"7\" height=\"10.5\" rx=\"2\" fill=\"{ac}\"/>"
+    "glyph": "<rect x=\"13.75\" y=\"13.75\" width=\"36.5\" height=\"36.5\" rx=\"6.25\" fill=\"none\" stroke=\"{c}\" stroke-width=\"3.5\"/><path d=\"M14.34 49.66A8 8 0 0 1 12 44V20A8 8 0 0 1 20 12H44A8 8 0 0 1 49.66 14.34Z\" fill=\"{c}\"/>",
+    "header": { "c": "#a63f1c", "c2": "#a63f1c" }, "footer": { "c": "#a63f1c", "c2": "#a63f1c" },
+    "icon": { "bg": "#a63f1c", "r": 14, "c": "#fffdf9", "c2": "#fffdf9", "scale": 0.78 },
+    "ogBg": "#2b1f18", "ogAccent": "#e08a5c"
   },
   "budowlane": {
-    "bg": "#1b2127", "ring": "#f5b800", "fg": "#f5b800", "ac": "#ffffff",
-    "ogBg": "#1b2127", "ogAccent": "#f5b800",
-    "glyph": "<path d=\"M32 14.5 49 28.5V47.5H15V28.5Z\" fill=\"{fg}\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"35\" r=\"4.4\" fill=\"{bg}\"/><path d=\"M29.8 37.5H34.2L35.6 45H28.4Z\" fill=\"{bg}\"/>"
+    "glyph": "<rect x=\"9\" y=\"12.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"33.5\" y=\"12.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"9\" y=\"26.5\" width=\"9.25\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"21.25\" y=\"26.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"45.75\" y=\"26.5\" width=\"9.25\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"9\" y=\"40.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"33.5\" y=\"40.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/>",
+    "header": { "c": "#f5b800", "c2": "#f5b800" }, "footer": { "c": "#1b2127", "c2": "#1b2127" },
+    "icon": { "bg": "#1b2127", "r": 14, "c": "#f5b800", "c2": "#f5b800", "scale": 0.82 },
+    "ogBg": "#1b2127", "ogAccent": "#f5b800"
   },
   "warsztaty": {
-    "bg": "#14181c", "ring": "#d1302a", "fg": "#ffffff", "ac": "#ff6b4a",
-    "ogBg": "#14181c", "ogAccent": "#ff6b4a",
-    "glyph": "<g fill=\"{fg}\"><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(45 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(90 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(135 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(180 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(225 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(270 32 32)\"/><rect x=\"28.2\" y=\"12\" width=\"7.6\" height=\"9\" rx=\"1.3\" transform=\"rotate(315 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"13\"/></g><circle cx=\"32\" cy=\"32\" r=\"5.4\" fill=\"{bg}\"/><circle cx=\"32\" cy=\"32\" r=\"2.4\" fill=\"{ac}\"/>"
+    "glyph": "<path fill-rule=\"evenodd\" d=\"M51.08 30.4A3.2 3.2 0 0 1 51.08 33.6L42.92 47.72A3.2 3.2 0 0 1 40.15 49.32L23.85 49.32A3.2 3.2 0 0 1 21.08 47.72L12.92 33.6A3.2 3.2 0 0 1 12.92 30.4L21.08 16.28A3.2 3.2 0 0 1 23.85 14.68L40.15 14.68A3.2 3.2 0 0 1 42.92 16.28ZM23.5 32a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0Z\" fill=\"{c}\"/>",
+    "header": { "c": "#f0453a", "c2": "#f0453a" }, "footer": { "c": "#b3261e", "c2": "#b3261e" },
+    "icon": { "bg": "#14181c", "r": 14, "c": "#f0453a", "c2": "#f0453a", "scale": 0.92 },
+    "ogBg": "#14181c", "ogAccent": "#ff6b4a"
   },
   "przeprowadzki": {
-    "bg": "#4338ca", "ring": "#ff9a3d", "fg": "#faf4e8", "ac": "#ff9a3d",
-    "ogBg": "#1d1b3a", "ogAccent": "#ff9a3d",
-    "glyph": "<rect x=\"12\" y=\"26\" width=\"23\" height=\"20\" rx=\"2.5\" fill=\"{fg}\"/><rect x=\"20.5\" y=\"26\" width=\"6\" height=\"9\" fill=\"{ac}\"/><path d=\"M38.5 36H50M45 30L51 36 45 42\" fill=\"none\" stroke=\"{ac}\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    "glyph": "<rect x=\"11.75\" y=\"23.75\" width=\"26.5\" height=\"26.5\" rx=\"6.25\" fill=\"none\" stroke=\"{c2}\" stroke-width=\"3.5\"/><rect x=\"24\" y=\"12\" width=\"30\" height=\"30\" rx=\"8\" fill=\"{c}\"/>",
+    "header": { "c": "#4338ca", "c2": "#ff9a3d" }, "footer": { "c": "#4338ca", "c2": "#e8730c" },
+    "icon": { "bg": "#4338ca", "r": 14, "c": "#ffffff", "c2": "#ff9a3d", "scale": 0.8 },
+    "ogBg": "#1d1b3a", "ogAccent": "#ff9a3d"
   },
   "weterynarze": {
-    "bg": "#1b6e55", "ring": "#f08a74", "fg": "#ffffff", "ac": "#f08a74",
-    "ogBg": "#12302a", "ogAccent": "#f08a74",
-    "glyph": "<path d=\"M32 33C25.5 33 20 38.4 20 43.2c0 3.3 2.6 4.8 5.6 4.8 2.2 0 3.4-.9 6.4-.9s4.2.9 6.4.9c3 0 5.6-1.5 5.6-4.8C44 38.4 38.5 33 32 33Z\" fill=\"{fg}\"/><ellipse cx=\"19.5\" cy=\"30.5\" rx=\"3.7\" ry=\"4.8\" transform=\"rotate(-22 19.5 30.5)\" fill=\"{fg}\"/><ellipse cx=\"27\" cy=\"22.5\" rx=\"4\" ry=\"5.2\" transform=\"rotate(-8 27 22.5)\" fill=\"{fg}\"/><ellipse cx=\"37\" cy=\"22.5\" rx=\"4\" ry=\"5.2\" transform=\"rotate(8 37 22.5)\" fill=\"{fg}\"/><ellipse cx=\"44.5\" cy=\"30.5\" rx=\"3.7\" ry=\"4.8\" transform=\"rotate(22 44.5 30.5)\" fill=\"{fg}\"/>"
+    "glyph": "<circle cx=\"32\" cy=\"39\" r=\"12\" fill=\"{c}\"/><circle cx=\"13.8\" cy=\"27.5\" r=\"5.5\" fill=\"{c}\"/><circle cx=\"24.8\" cy=\"18.3\" r=\"5.5\" fill=\"{c}\"/><circle cx=\"39.2\" cy=\"18.3\" r=\"5.5\" fill=\"{c}\"/><circle cx=\"50.2\" cy=\"27.5\" r=\"5.5\" fill=\"{c}\"/>",
+    "header": { "c": "#1b6e55", "c2": "#1b6e55" }, "footer": { "c": "#1b6e55", "c2": "#1b6e55" },
+    "icon": { "bg": "#1b6e55", "r": 14, "c": "#ffffff", "c2": "#ffffff", "scale": 0.82 },
+    "ogBg": "#12302a", "ogAccent": "#f08a74"
   }
 }

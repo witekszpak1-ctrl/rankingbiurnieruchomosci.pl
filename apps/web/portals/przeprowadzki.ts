@@ -1,14 +1,14 @@
 /**
- * Portal nr 7: firmy przeprowadzkowe. "Nowy Adres" to nazwa robocza, domena: TBD (decyzja właściciela).
+ * Portal nr 7: firmy przeprowadzkowe. Nazwa z domeny rankingfirmprzeprowadzkowych.pl (decyzja właściciela 1.12.2026).
  * Dane: branża "przeprowadzki" w bazie (listings.vertical_id). Typ schema.org: MovingCompany.
  */
 import { servicePortal } from "./service-portal";
 
 export const przeprowadzki = servicePortal({
   slug: "przeprowadzki",
-  brand: "Nowy Adres",
-  descriptor: "firmy przeprowadzkowe",
-  shortName: "NA",
+  brand: "Ranking Firm Przeprowadzkowych",
+  siteName: "Ranking firm przeprowadzkowych",
+  shortName: "RFP",
   // Wagi z parametrów silnika rankingu dostępnych dziś (rejestr, staż, cennik, spójność, zakres usług, opinie Google);
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację

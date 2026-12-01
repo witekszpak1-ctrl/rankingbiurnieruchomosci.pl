@@ -1,7 +1,6 @@
 /**
- * Portal "Ranking biur rachunkowych" (portal nr 2). Nazwa jest roboczym wariantem, a domena nie jest jeszcze
- * wybrana: kupuje ją właściciel (packages/verticals/rachunkowe/vertical.yaml, domain: TBD). Do tego czasu adres to
- * znacznik miejsca z końcówką .invalid (nie istnieje w sieci), a wdrożenie ustawia SITE_URL.
+ * Portal "Ranking Rachunkowych" (portal nr 2), nazwa z domeny rankingrachunkowych.pl (decyzja właściciela 1.12.2026).
+ * Adres w konfiguracji to znacznik miejsca z końcówką .invalid (nie istnieje w sieci), a wdrożenie ustawia SITE_URL.
  * Dane pochodzą z branży "rachunkowe" w bazie (listings.vertical_id): portal nie pokazuje wpisów innych branż.
  */
 import { nounForm } from "../lib/noun";
@@ -9,9 +8,9 @@ import type { PortalConfig } from "../lib/portal";
 
 export const rachunkowe: PortalConfig = {
   slug: "rachunkowe",
-  siteName: "Ranking biur rachunkowych",
-  brandName: "Ranking Biur Rachunkowych",
-  shortName: "RBR",
+  siteName: "Ranking rachunkowych",
+  brandName: "Ranking Rachunkowych",
+  shortName: "RR",
   // domena: TBD (decyzja właściciela); po zakupie wpisać adres tutaj albo ustawić SITE_URL we wdrożeniu
   siteUrl: "https://tbd.invalid",
   domains: [],

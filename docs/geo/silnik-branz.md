@@ -255,24 +255,31 @@ portalu sprawdzone, bez przewijania poziomego.
 
 ## Ikony i obrazek do udostępniania per portal
 
-Każdy portal ma własny znak (kółko z ramką i prostym glifem w kolorach motywu), żeby serwisy nie wyglądały dla
-wyszukiwarki jak jeden szablon. Pliki leżą w `apps/web/brand/<slug>/`: `icon.svg`, `apple-icon.png` (180), `favicon.ico`
+Każdy portal ma własne logo: prosty, geometryczny znak w kolorach motywu i nazwę z domeny w dwóch liniach (małe
+"RANKING" nad resztą nazwy), żeby serwisy nie wyglądały dla wyszukiwarki jak jeden szablon. Nazwy z domen to decyzja
+właściciela z 1.12.2026 (np. "Ranking Lecznic" dla rankinglecznic.pl); `brandName` w `portals/*.ts` idzie do logo,
+manifestu i obrazka do udostępniania, `siteName` do tytułów stron, stopki i danych strukturalnych. Pliki ikon leżą
+w `apps/web/brand/<slug>/`: `icon.svg`, `apple-icon.png` (180), `favicon.ico`
 (16/32/48), `icon-192.png`, `icon-512.png`. Jedna trasa `app/marka/[file]/route.ts` (statyczna, pięć plików)
 wybiera katalog według `currentPortal()` (`lib/brand-assets.ts`), a adresy `/favicon.ico`, `/icon.svg`, `/apple-icon.png`,
 `/icon-192.png`, `/icon-512.png` prowadzą do niej przez przepisanie w `next.config.mjs`. Nie używamy katalogów
 `app/favicon.ico` itd., bo Next bierze takie nazwy za pliki metadanych i build na Vercelu się wywracał (28.11),
-a `layout.tsx` wskazuje je w `metadata.icons`. Manifest bierze kolor tła z `brand/marks.json`.
+a `layout.tsx` wskazuje je w `metadata.icons`. Manifest bierze kolor tła z `brand/marks.json` (pole `icon.bg`).
 
 - Nieruchomości: pliki w `brand/nieruchomosci/` są te same bajt w bajt co przed zmianą (ręczny znak RBN, skrypty
   `scripts/render_icons.cjs` i `render_icons_ico.py`); obrazek OG i manifest bez zmian.
-- Portale 3-8 (rachunkowe: słupki księgi, oze: słońce z piorunem, remonty: wałek, budowlane: dom z dziurką od klucza,
-  warsztaty: koło zębate, przeprowadzki: karton ze strzałką, weterynarze: łapa): glify i kolory w `brand/marks.json`
-  (pole 64x64, w obrębie koła, czytelne w 16 px). Po zmianie uruchom z `apps/web`
-  `node scripts/render-portal-icons.mjs [slug]` (playwright) i zatwierdź wygenerowane pliki; `tests/brand-marks.test.ts`
-  pilnuje zgodności `icon.svg` z `lib/brand-marks.ts` i kompletu plików.
-- Obrazek OG (`app/opengraph-image.tsx`): dla portali 3-8 ciemne tło motywu, znak, nazwa, hasło i pasek w kolorze akcentu,
+- Portale 2-8 (rachunkowe: wykres kołowy z wysuniętą ćwiartką, oze: piorun, remonty: kwadrat w połowie zamalowany,
+  budowlane: mur z cegieł, warsztaty: nakrętka, przeprowadzki: dwa przesunięte kwadraty, weterynarze: łapa z kół):
+  znaki w `brand/marks.json` (pole 64x64, tokeny `{c}` i `{c2}`), kolory osobno dla nagłówka (`header`), jasnego tła
+  stopki (`footer`) i ikony (`icon`: kwadrat z zaokrągleniem, znak pomniejszony do `scale`). Po zmianie uruchom z
+  `apps/web` `node scripts/render-portal-icons.mjs [slug]` (playwright) i zatwierdź wygenerowane pliki;
+  `tests/brand-marks.test.ts` pilnuje zgodności `icon.svg` z `lib/brand-marks.ts` i kompletu plików.
+- Obrazek OG (`app/opengraph-image.tsx`): dla portali 2-8 ciemne tło motywu, ikona, nazwa, hasło i pasek w kolorze akcentu,
   teksty z konfiguracji portalu. Własnych obrazków OG per strona nie ma.
-- Nagłówek i stopka: ten sam znak zamiast skrótu w ramce (`components/Logo.tsx`, klasy `wm-mark-glyph`, `logo-mark-glyph`).
+- Nagłówek i stopka: znak bez tła i nazwa (`components/Logo.tsx`, `<Logo place="footer" />` w stopce, style
+  `wm-kicker`, `wm-title` w `app/globals.css`). Krój nazwy z motywu, poza przeprowadzkami i rachunkowymi (systemowe kroje
+  motywu wyglądają różnie na różnych urządzeniach, więc logo bierze Instrument Sans i Inter ładowane ze strony).
+  Do 1080 px szerokości portale 2-8 mają menu pod przyciskiem, bo długie nazwy nie mieszczą się obok menu.
 - Nowy portal: dopisz wpis w `brand/marks.json`, uruchom skrypt, zatwierdź pliki.
 
 ## Pytania pomiaru AI per branża (`geo_prompts`)

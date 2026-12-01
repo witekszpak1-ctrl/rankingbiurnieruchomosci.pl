@@ -1,5 +1,5 @@
 /**
- * Portal nr 5: firmy budowlane (budowa domów). "Pod Klucz" to nazwa robocza, domena: TBD (decyzja właściciela).
+ * Portal nr 5: firmy budowlane (budowa domów). Nazwa z domeny rankingbudowlanych.pl (decyzja właściciela 1.12.2026).
  * Dane: branża "budowlane" w bazie (listings.vertical_id). Deweloperzy nie należą do tego portalu (inna działalność).
  * Typ schema.org: GeneralContractor.
  */
@@ -7,9 +7,9 @@ import { servicePortal } from "./service-portal";
 
 export const budowlane = servicePortal({
   slug: "budowlane",
-  brand: "Pod Klucz",
-  descriptor: "firmy budowlane",
-  shortName: "PK",
+  brand: "Ranking Budowlanych",
+  siteName: "Ranking budowlanych",
+  shortName: "RB",
   // Wagi z parametrów silnika rankingu dostępnych dziś (rejestr, staż, cennik, spójność, zakres usług, opinie Google);
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację

@@ -33,10 +33,10 @@ export type GuideHelpers = {
 
 export type ServicePortalSpec = {
   slug: string;
-  /** Nazwa robocza marki (logo, tytuły). Domena: TBD, wybór nazwy i domeny należy do właściciela. */
+  /** Nazwa marki z domeny portalu (logo, manifest, obrazek do udostępniania): "Ranking Firm Remontowych". */
   brand: string;
-  /** Opis rodzaju serwisu dopisywany do marki w nazwie pełnej: "Marka - firmy remontowe". */
-  descriptor: string;
+  /** Nazwa serwisu w tytułach stron, stopce i danych strukturalnych: "Ranking firm remontowych". */
+  siteName: string;
   shortName: string;
   /** Wagi parametrów silnika rankingu (lib/ranking.ts): tylko klucze, które silnik zna. */
   rankingWeights: Record<string, number>;
@@ -136,7 +136,7 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
   const lead: PortalLeadTexts = { topics: spec.leadTopics, message: spec.leadMessage };
   return {
     slug: spec.slug,
-    siteName: `${spec.brand} - ${spec.descriptor}`,
+    siteName: spec.siteName,
     brandName: spec.brand,
     shortName: spec.shortName,
     // domena: TBD (decyzja właściciela); znacznik z końcówką .invalid nie istnieje w sieci, wdrożenie ustawia SITE_URL

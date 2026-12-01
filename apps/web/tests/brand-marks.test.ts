@@ -22,7 +22,7 @@ describe("znaki portali", () => {
       const m = brandMark(slug);
       if (!m) continue;
       expect(readFileSync(path.join(brandDir, slug, "icon.svg"), "utf8"), slug).toBe(iconSvg(m));
-      expect(appleIconSvg(m)).toContain(m.bg);
+      expect(appleIconSvg(m)).toContain(m.icon.bg);
     }
   });
 

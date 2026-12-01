@@ -328,14 +328,27 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
     );
   });
 
-  it("nazwy robocze są różne i żaden portal nie powtarza schematu 'Ranking ...'", () => {
+  it("nazwy portali są różne i pochodzą z domen (decyzja właściciela 1.12.2026)", () => {
     const names = Object.values(PORTALS).map((p) => p.brandName);
     expect(new Set(names).size).toBe(names.length);
     const themes = Object.values(PORTALS).map((p) => p.themeId);
     expect(new Set(themes).size).toBe(themes.length);
-    for (const slug of Object.keys(expected)) {
-      expect(PORTALS[slug].brandName).not.toMatch(/^Ranking/);
-      expect(PORTALS[slug].shortName.length).toBeGreaterThan(1);
+    const domains: Record<string, string> = {
+      oze: "rankingfirmoze.pl",
+      remonty: "rankingfirmremontowych.pl",
+      budowlane: "rankingbudowlanych.pl",
+      warsztaty: "rankingwarsztatowsamochodowych.pl",
+      przeprowadzki: "rankingfirmprzeprowadzkowych.pl",
+      weterynarze: "rankinglecznic.pl",
+      rachunkowe: "rankingrachunkowych.pl",
+    };
+    const ascii = (s: string) =>
+      s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/\s+/g, "");
+    for (const [slug, domain] of Object.entries(domains)) {
+      const p = PORTALS[slug];
+      expect(`${ascii(p.brandName)}.pl`, slug).toBe(domain);
+      expect(p.siteName.toLowerCase(), slug).toBe(p.brandName.toLowerCase());
+      expect(p.shortName.length).toBeGreaterThan(1);
     }
   });
 

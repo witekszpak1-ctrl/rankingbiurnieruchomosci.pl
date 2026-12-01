@@ -1,5 +1,5 @@
 /**
- * Portal nr 6: warsztaty samochodowe. "Pod Maską" to nazwa robocza, domena: TBD (decyzja właściciela).
+ * Portal nr 6: warsztaty samochodowe. Nazwa z domeny rankingwarsztatowsamochodowych.pl (decyzja właściciela 1.12.2026).
  * Dane: branża "warsztaty" w bazie (listings.vertical_id). Typ schema.org: AutoRepair.
  * Uwaga: wiele warsztatów nie ma własnej strony, a obecny robot zbiera firmy po stronach WWW (docs/geo/branze-3-8.md).
  */
@@ -7,9 +7,9 @@ import { servicePortal } from "./service-portal";
 
 export const warsztaty = servicePortal({
   slug: "warsztaty",
-  brand: "Pod Maską",
-  descriptor: "warsztaty samochodowe",
-  shortName: "PM",
+  brand: "Ranking Warsztatów Samochodowych",
+  siteName: "Ranking warsztatów samochodowych",
+  shortName: "RWS",
   // Wagi z parametrów silnika rankingu dostępnych dziś (rejestr, staż, cennik, spójność, zakres usług, opinie Google);
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację

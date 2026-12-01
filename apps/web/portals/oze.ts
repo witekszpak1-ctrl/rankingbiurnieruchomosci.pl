@@ -1,6 +1,6 @@
 /**
  * Portal nr 3: fotowoltaika, pompy ciepła, klimatyzacja i magazyny energii (jeden portal z kategoriami).
- * "Prąd i Ciepło" to nazwa robocza, domena: TBD (decyzja właściciela). Dane: branża "oze" w bazie (listings.vertical_id).
+ * Nazwa z domeny rankingfirmoze.pl (decyzja właściciela 1.12.2026). Dane: branża "oze" w bazie (listings.vertical_id).
  * Typ schema.org: HomeAndConstructionBusiness (ogólny, bo firmy łączą instalacje elektryczne, cieplne i klimatyzacyjne;
  * HVACBusiness opisuje tylko część firm).
  */
@@ -8,9 +8,9 @@ import { servicePortal } from "./service-portal";
 
 export const oze = servicePortal({
   slug: "oze",
-  brand: "Prąd i Ciepło",
-  descriptor: "firmy instalacyjne",
-  shortName: "PiC",
+  brand: "Ranking Firm OZE",
+  siteName: "Ranking firm OZE",
+  shortName: "RFO",
   // Wagi z parametrów silnika rankingu dostępnych dziś (rejestr, staż, cennik, spójność, zakres usług, opinie Google);
   // wartości wspólnych parametrów jak w vertical.yaml tej branży, rejestr 20 jak w pozostałych portalach. Parametry
   // specyficzne dla branży z vertical.yaml (uprawnienia, realizacje, ubezpieczenie itd.) czekają na dane i implementację
