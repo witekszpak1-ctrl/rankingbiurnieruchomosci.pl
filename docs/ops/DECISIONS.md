@@ -2,6 +2,19 @@
 
 Jedno źródło prawdy dla agentów. Nowa decyzja na górze, z datą i źródłem.
 
+## 1.12.2026 (właściciel: monitoring AI raz w tygodniu)
+
+Właściciel włącza monitoring AI, pomiar raz w tygodniu:
+- Gemini, Google AI Mode i Google AI Overview: jak dotąd przez LiteScrape;
+- ChatGPT: przez DataForSEO LLM Scraper (konto właściciela z 1.12.2026), kolejka standardowa, 0,0012 USD za odpowiedź;
+- Claude: przez API Anthropic na koncie właściciela (claude-opus-5-5 z wyszukiwaniem w sieci, lokalizacja Polska),
+  koszt szacunkowo kilka centów za odpowiedź.
+Kod: `apps/worker/katalog_worker/dataforseo.py`, `claude_measure.py`, platformy `chatgpt` i `claude` w `geo_measure.py`,
+testy połączenia `katalog dataforseo-check` i `katalog claude-check`. Domyślny zestaw platform `geo-measure` się nie
+zmienia: ChatGPT i Claude trzeba podać w `--platforms` (płatne). Dane dostępowe na serwerze: `/data/dataforseo.env`
+(DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD) i `/data/anthropic.env` (ANTHROPIC_API_KEY) albo zmienne środowiska robota.
+Harmonogram (zadanie `geo` w Coolify, `run.sh` w obrazie robota) ustawia sesja serwerowa.
+
 ## 29.11.2026 po południu (właściciel: własny serwer, wznowienie pobierania)
 
 Właściciel: aistats.pl to główna domena do zarządzania wszystkimi rankingami i monitoringu AI; uruchomić LiteScrape

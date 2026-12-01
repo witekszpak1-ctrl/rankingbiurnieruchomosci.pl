@@ -41,6 +41,8 @@ class Platform:
     params: dict  # stałe parametry (język, kraj)
     mode: str = "ui"
     web_search: bool = True
+    provider: str = PROVIDER  # geo.measurements.provider: litescrape, dataforseo albo anthropic
+    model: str | None = None  # model w kluczu pamięci podręcznej (tylko pomiary przez API modelu)
 
 
 PLATFORMS: dict[str, Platform] = {
@@ -48,6 +50,11 @@ PLATFORMS: dict[str, Platform] = {
     "google_ai_mode": Platform("google_ai_mode", "ai_mode", "/api/google/ai-mode", "q", {"gl": "pl", "hl": "pl"}),
     "google_ai_overview": Platform("google_ai_overview", "ai_overview", "/api/google/ai-overview", "q",
                                    {"gl": "pl", "hl": "pl"}),
+    # ChatGPT z prawdziwego interfejsu przez DataForSEO LLM Scraper (kolejka standardowa), dataforseo.py.
+    "chatgpt": Platform("chatgpt", "chatgpt", "", "keyword", {"location_code": 2616, "language_code": "pl"},
+                        provider="dataforseo"),
+    # Claude przez API Anthropic z wyszukiwaniem w sieci (konto właściciela), claude_measure.py.
+    "claude": Platform("claude", "claude", "", "prompt", {}, mode="api", provider="anthropic", model="claude-opus-5-5"),
 }
 
 
@@ -72,7 +79,7 @@ def cache_key(prompt_text: str, platform: str, model: str | None = None, mode: s
 
 def platform_cache_key(prompt_text: str, platform: str) -> str:
     p = PLATFORMS[platform]
-    return cache_key(prompt_text, p.name, None, p.mode, p.web_search, LOCATION, LANGUAGE)
+    return cache_key(prompt_text, p.name, p.model, p.mode, p.web_search, LOCATION, LANGUAGE)
 
 
 # ----------------------------------------------------------------------------- parsery odpowiedzi
@@ -82,6 +89,9 @@ class Parsed:
     answer_text: str = ""
     citations: list[tuple[str, str, str | None]] = field(default_factory=list)  # (url, domain, title)
     highlighted: list[str] = field(default_factory=list)
+    model: str | None = None  # np. gpt-4o (DataForSEO podaje model, LiteScrape nie)
+    cost_usd: float | None = None
+    task_id: str | None = None  # identyfikator zadania u dostawcy (geo.measurements.provider_task_id)
 
 
 _TEXT_KEYS = ("text", "snippet", "answer", "content", "markdown")
@@ -224,7 +234,70 @@ def _strip_highlights(text: str) -> tuple[str, list[str]]:
     return clean.strip(), highlighted
 
 
-PARSERS = {"gemini": parse_gemini, "google_ai_mode": parse_ai_mode, "google_ai_overview": parse_ai_overview}
+_CHATGPT_SOURCE_ITEMS = frozenset({"chat_gpt_text", "chat_gpt_navigation_list", "chat_gpt_table"})
+
+
+def parse_chatgpt(data: dict) -> Parsed:
+    """ChatGPT (DataForSEO LLM Scraper): zadanie z result[] albo sam result[0].
+
+    markdown to cała odpowiedź; cytowania z sources[] (także tych w blokach tekstu); wyróżnione nazwy to encje marek
+    (brand_entities) i firmy z bloku firm lokalnych (chat_gpt_local_businesses). Strony firm lokalnych nie są
+    źródłami odpowiedzi, więc nie trafiają do cytowań.
+    """
+    data = data if isinstance(data, dict) else {}
+    result = data
+    if isinstance(data.get("result"), list):
+        result = data["result"][0] if data["result"] and isinstance(data["result"][0], dict) else {}
+    items = [i for i in result.get("items") or [] if isinstance(i, dict)]
+    text = result.get("markdown") if isinstance(result.get("markdown"), str) else ""
+    if not text.strip():
+        text = "\n\n".join(_dedupe_consecutive(i["markdown"] for i in items if isinstance(i.get("markdown"), str)))
+    citations = collect_citations(result.get("sources"))
+    for item in items:
+        if item.get("type") in _CHATGPT_SOURCE_ITEMS:
+            for c in collect_citations(item.get("sources")):
+                if all(c[0] != r[0] for r in citations):
+                    citations.append(c)
+    highlighted: list[str] = []
+
+    def add(name) -> None:
+        if isinstance(name, str):
+            clean = re.sub(r"\s+", " ", name).strip()
+            if clean and clean not in highlighted:
+                highlighted.append(clean[:200])
+
+    for entity in result.get("brand_entities") or []:
+        if isinstance(entity, dict):
+            add(entity.get("title"))
+    for item in items:
+        for entity in item.get("brand_entities") or []:
+            if isinstance(entity, dict):
+                add(entity.get("title"))
+        if item.get("type") == "chat_gpt_local_businesses":
+            for firm in item.get("items") or []:
+                if isinstance(firm, dict):
+                    add(firm.get("title"))
+    cost = data.get("cost") if "result" in data else None
+    model = result.get("model") if isinstance(result.get("model"), str) else None
+    task_id = data.get("id") if isinstance(data.get("id"), str) else None
+    return Parsed(answer_text=text.strip(), citations=citations, highlighted=highlighted, model=model,
+                  cost_usd=float(cost) if isinstance(cost, (int, float)) else None, task_id=task_id)
+
+
+def parse_claude(data: dict) -> Parsed:
+    """Claude (API Anthropic, model_dump odpowiedzi): odpowiedź końcowa, cytowania z wyszukiwania, model i koszt."""
+    from .claude_measure import answer_and_citations, estimate_cost_usd
+
+    data = data if isinstance(data, dict) else {}
+    text, citations = answer_and_citations(data)
+    model = data.get("model") if isinstance(data.get("model"), str) else None
+    task_id = data.get("id") if isinstance(data.get("id"), str) else None
+    return Parsed(answer_text=text, citations=citations, highlighted=[], model=model,
+                  cost_usd=estimate_cost_usd(data.get("usage")), task_id=task_id)
+
+
+PARSERS = {"gemini": parse_gemini, "google_ai_mode": parse_ai_mode, "google_ai_overview": parse_ai_overview,
+           "chatgpt": parse_chatgpt, "claude": parse_claude}
 
 
 # ----------------------------------------------------------------------------- wzmianki o firmach
@@ -595,7 +668,7 @@ def _save_raw(directory: Path | None, item: PlanItem, params: dict, data) -> str
 
 
 def measure_item(client, item: PlanItem) -> tuple[Parsed, dict, dict]:
-    """Jedno płatne zapytanie. Zwraca (sparsowana odpowiedź, parametry, surowa odpowiedź)."""
+    """Jedno płatne zapytanie LiteScrape. Zwraca (sparsowana odpowiedź, parametry, surowa odpowiedź)."""
     platform = PLATFORMS[item.platform]
     params = {platform.query_param: item.text, **platform.params}
     data = client._get(platform.kind, platform.path, params, retries=1, timeout=120.0)
@@ -607,11 +680,14 @@ MAX_FAILED_IN_ROW = 3  # tyle nieudanych pomiarów z rzędu kończy przebieg (aw
 
 def run(store, client, *, industry: str = "nieruchomosci", cities: int = 3, platforms: list[str] | None = None,
         per_city: int = 2, max_calls: int = 20, max_age_days: int = 7, save_raw: Path | None = None,
-        dry_run: bool = False) -> dict:
-    """Pomiary dla największych miast. client może być None tylko przy dry_run."""
+        dry_run: bool = False, dfs_client=None, dfs_wait_s: float = 3000.0, dfs_poll_s: float = 30.0,
+        claude_client=None) -> dict:
+    """Pomiary dla największych miast. client (LiteScrape), dfs_client (DataForSEO) i claude_client (Anthropic) mogą
+    być None przy dry_run albo gdy plan nie ma platform danego dostawcy. Bezpiecznik max_calls obejmuje wszystkich
+    dostawców razem."""
     from .litescrape import LiteScrapeError, LiteScrapeUnavailable
 
-    platforms = platforms or list(PLATFORMS)
+    platforms = platforms or [p for p, spec in PLATFORMS.items() if spec.provider == PROVIDER]
     unknown = [p for p in platforms if p not in PLATFORMS]
     if unknown:
         raise ValueError(f"Nieznana platforma: {', '.join(unknown)} (dozwolone: {', '.join(PLATFORMS)})")
@@ -631,12 +707,38 @@ def run(store, client, *, industry: str = "nieruchomosci", cities: int = 3, plat
         report["calls_over_cap"] = max(0, len(to_call) - cap)
         return report
 
-    if client is None:
+    ls_items = [i for i in to_call if PLATFORMS[i.platform].provider == PROVIDER]
+    dfs_items = [i for i in to_call if PLATFORMS[i.platform].provider == "dataforseo"]
+    claude_items = [i for i in to_call if PLATFORMS[i.platform].provider == "anthropic"]
+    if ls_items and client is None:
         raise ValueError("Brak klienta LiteScrape (potrzebny klucz w panelu /admin/koszty).")
+    if dfs_items and dfs_client is None:
+        raise ValueError("Brak danych DataForSEO (DATAFORSEO_LOGIN i DATAFORSEO_PASSWORD albo plik /data/dataforseo.env).")
+    if claude_items and claude_client is None:
+        raise ValueError("Brak klucza API Anthropic (ANTHROPIC_API_KEY albo plik /data/anthropic.env).")
     calls = done = failed = streak = 0
     results = []
     brands_cache: dict[str, list] = {}
-    for item in to_call:
+
+    def finish(item: PlanItem, parsed: Parsed, params: dict, data) -> None:
+        nonlocal done
+        raw_path = _save_raw(save_raw, item, params, data)
+        if item.city_id not in brands_cache:
+            brands_cache[item.city_id] = store.known_brands(item.city_id) if item.city_id else []
+        mentions = extract_mentions(parsed.answer_text, parsed.highlighted, brands_cache[item.city_id], parsed.citations,
+                                    city_places(item.city, item.industry))
+        store.save_measurement(item, parsed, mentions, status="done", error=None)
+        done += 1
+        results.append({"city": item.city, "platform": item.platform, "status": "done", "chars": len(parsed.answer_text),
+                        "mentions": len(mentions), "citations": len(parsed.citations), "raw": raw_path})
+
+    def fail(item: PlanItem, error: str) -> None:
+        nonlocal failed
+        store.save_measurement(item, None, [], status="failed", error=error[:500])
+        failed += 1
+        results.append({"city": item.city, "platform": item.platform, "status": "failed", "error": error[:200]})
+
+    for item in ls_items:
         if calls >= cap or not client.available:
             report["stopped"] = "limit zapytań" if calls >= cap else "LiteScrape niedostępny"
             break
@@ -647,26 +749,111 @@ def run(store, client, *, industry: str = "nieruchomosci", cities: int = 3, plat
             report["stopped"] = str(exc)[:200]
             break
         except LiteScrapeError as exc:
-            store.save_measurement(item, None, [], status="failed", error=str(exc)[:500])
-            failed += 1
+            fail(item, str(exc))
             streak += 1
-            results.append({"city": item.city, "platform": item.platform, "status": "failed", "error": str(exc)[:200]})
             if streak >= MAX_FAILED_IN_ROW:
                 report["stopped"] = f"seria błędów ({streak} z rzędu), przerwano bez dalszych zapisów"
                 break
             continue
         streak = 0
-        raw_path = _save_raw(save_raw, item, params, data)
-        if item.city_id not in brands_cache:
-            brands_cache[item.city_id] = store.known_brands(item.city_id) if item.city_id else []
-        mentions = extract_mentions(parsed.answer_text, parsed.highlighted, brands_cache[item.city_id], parsed.citations,
-                                    city_places(item.city, item.industry))
-        store.save_measurement(item, parsed, mentions, status="done", error=None)
-        done += 1
-        results.append({"city": item.city, "platform": item.platform, "status": "done", "chars": len(parsed.answer_text),
-                        "mentions": len(mentions), "citations": len(parsed.citations), "raw": raw_path})
+        finish(item, parsed, params, data)
+
+    if claude_items and "stopped" not in report:
+        from .claude_measure import ClaudeError, ClaudeUnavailable
+
+        streak = 0
+        for item in claude_items:
+            if calls >= cap or not claude_client.available:
+                report["stopped"] = "limit zapytań" if calls >= cap else "Claude niedostępny"
+                break
+            calls += 1
+            try:
+                data = claude_client.ask(item.text, item.city)
+            except ClaudeUnavailable as exc:
+                report["stopped"] = str(exc)[:200]
+                break
+            except ClaudeError as exc:
+                fail(item, str(exc))
+                streak += 1
+                if streak >= MAX_FAILED_IN_ROW:
+                    report["stopped"] = f"seria błędów Claude ({streak} z rzędu), przerwano"
+                    break
+                continue
+            streak = 0
+            parsed = parse_claude(data)
+            if not parsed.answer_text:
+                fail(item, f"Claude: pusta odpowiedź ({parsed.task_id or 'bez id'})")
+                continue
+            finish(item, parsed, {"prompt": item.text, "city": item.city}, data)
+
+    if dfs_items and "stopped" not in report:
+        room = max(0, cap - calls)
+        if room:
+            calls += _run_dataforseo(dfs_client, dfs_items[:room], finish, fail, report, dfs_wait_s, dfs_poll_s)
+        if len(dfs_items) > room and "stopped" not in report:
+            report["stopped"] = "limit zapytań"
     report.update({"calls": calls, "done": done, "failed": failed, "results": results})
+    if dfs_client is not None and dfs_client.cost_usd:
+        report["dataforseo_cost_usd"] = round(dfs_client.cost_usd, 6)
+    if claude_client is not None and claude_client.cost_usd:
+        report["claude_cost_usd_estimate"] = round(claude_client.cost_usd, 4)
     return report
+
+
+def _run_dataforseo(dfs, items: list[PlanItem], finish, fail, report: dict, wait_s: float, poll_s: float) -> int:
+    """ChatGPT przez DataForSEO w kolejce standardowej: wysyła zadania (po 100), czeka na wyniki i zapisuje pomiary.
+    Zwraca liczbę przyjętych (płatnych) zadań. Zadanie, które nie zdążyło, zapisuje się jako nieudane z identyfikatorem
+    zadania (wynik można odebrać przez 30 dni bez opłaty)."""
+    from .dataforseo import DataForSeoError, DataForSeoUnavailable, MAX_TASKS_PER_POST, chatgpt_task
+
+    by_task: dict[str, PlanItem] = {}
+    params_of: dict[str, dict] = {}
+    accepted = 0
+    for start in range(0, len(items), MAX_TASKS_PER_POST):
+        chunk = items[start:start + MAX_TASKS_PER_POST]
+        payload = []
+        for item in chunk:
+            spec = PLATFORMS[item.platform]
+            payload.append(chatgpt_task(item.text, location_code=spec.params["location_code"],
+                                        language_code=spec.params["language_code"], tag=item.cache_key[:64]))
+        try:
+            posted = dfs.post_tasks(payload, "chatgpt")
+        except DataForSeoUnavailable as exc:
+            report["stopped"] = str(exc)[:200]
+            break
+        except DataForSeoError as exc:
+            for item in chunk:
+                fail(item, str(exc))
+            continue
+        for item, task, params in zip(chunk, posted, payload):
+            code = task.get("status_code")
+            if isinstance(task.get("id"), str) and (code == 20000 or code in (20100, 40601, 40602)):
+                by_task[task["id"]] = item
+                params_of[task["id"]] = params
+                accepted += 1
+            else:
+                fail(item, f"DataForSEO: {code} {str(task.get('status_message') or '')[:160]}".strip())
+    if not by_task:
+        return accepted
+    try:
+        outcome = dfs.wait_for(list(by_task), "chatgpt", timeout_s=wait_s, poll_s=poll_s)
+    except DataForSeoUnavailable as exc:
+        report["stopped"] = str(exc)[:200]
+        outcome = {}
+    for task_id, item in by_task.items():
+        got = outcome.get(task_id)
+        if got is None:
+            fail(item, f"DataForSEO: wynik nie zdążył w kolejce (zadanie {task_id})")
+        elif isinstance(got, Exception):
+            fail(item, f"{got} (zadanie {task_id})")
+        else:
+            parsed = parse_chatgpt(got)
+            if not parsed.answer_text:
+                fail(item, f"DataForSEO: pusta odpowiedź (zadanie {task_id})")
+                continue
+            parsed.task_id = parsed.task_id or task_id
+            finish(item, parsed, params_of[task_id], got)
+    return accepted
 
 
 # ----------------------------------------------------------------------------- baza
@@ -732,12 +919,15 @@ class GeoStore:
             prompt_id = self.upsert_prompt(item.text, item.industry, item.city, item.intent)
             row = self.conn.execute(
                 """insert into geo.measurements (prompt_id, platform, model, mode, web_search, location, language, provider,
-                       cache_key, status, error, answer_excerpt, answer_hash, measured_at, cost_usd)
-                   values (%s, %s, null, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                           case when %s = 'done' then now() end, null) returning id""",
-                (prompt_id, platform.name, platform.mode, platform.web_search, LOCATION, LANGUAGE, PROVIDER, item.cache_key,
+                       provider_task_id, cache_key, status, error, answer_excerpt, answer_hash, measured_at, cost_usd)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                           case when %s = 'done' then now() end, %s) returning id""",
+                (prompt_id, platform.name, (parsed.model or None)[:80] if parsed and parsed.model else None,
+                 platform.mode, platform.web_search, LOCATION, LANGUAGE, platform.provider,
+                 (parsed.task_id[:120] if parsed and parsed.task_id else None), item.cache_key,
                  status, error, answer[:EXCERPT_CHARS] if parsed else None,
-                 hashlib.sha256(answer.encode("utf-8")).hexdigest() if parsed else None, status),
+                 hashlib.sha256(answer.encode("utf-8")).hexdigest() if parsed else None, status,
+                 parsed.cost_usd if parsed else None),
             ).fetchone()
             mid = row["id"]
             for m in mentions:

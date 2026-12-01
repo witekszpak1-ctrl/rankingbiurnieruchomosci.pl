@@ -289,7 +289,88 @@ def test_run_saves_raw(tmp_path):
 
 def test_run_unknown_platform():
     with pytest.raises(ValueError):
-        run(FakeStore(), None, platforms=["chatgpt"], dry_run=True)
+        run(FakeStore(), None, platforms=["perplexity"], dry_run=True)
+
+
+# ----------------------------------------------------------------------------- ChatGPT przez DataForSEO
+
+CHATGPT_TASK = {
+    "id": "11111111-2222-3333-4444-555555555555", "status_code": 20000, "status_message": "Ok.", "cost": 0.0012,
+    "result": [{
+        "keyword": "x", "model": "gpt-4o",
+        "markdown": "W Katowicach warto sprawdzić:\n\n1. **Alfa Nieruchomości** - duży wybór ofert.\n2. **Beta Dom**",
+        "sources": [{"type": "chat_gpt_source", "url": "https://www.otodom.pl/a", "domain": "otodom.pl", "title": "Otodom"},
+                    {"type": "chat_gpt_source", "url": "https://rankingbiurnieruchomosci.pl/katowice", "title": "Ranking"}],
+        "brand_entities": [{"type": "chat_gpt_brand_entity", "title": "Alfa Nieruchomości"}],
+        "items": [
+            {"type": "chat_gpt_text", "markdown": "...", "sources": [{"url": "https://www.otodom.pl/a"},
+                                                                      {"url": "https://alfa.pl/o-nas", "title": "Alfa"}]},
+            {"type": "chat_gpt_local_businesses", "items": [{"title": "Beta Dom", "url": "https://betadom.pl"}]},
+        ],
+    }],
+}
+
+
+def test_parse_chatgpt_answer_sources_entities():
+    p = gm.parse_chatgpt(CHATGPT_TASK)
+    assert p.answer_text.startswith("W Katowicach") and p.model == "gpt-4o" and p.cost_usd == 0.0012
+    assert p.task_id == CHATGPT_TASK["id"]
+    assert [c[1] for c in p.citations] == ["otodom.pl", "rankingbiurnieruchomosci.pl", "alfa.pl"]
+    assert "betadom.pl" not in [c[1] for c in p.citations]  # strona firmy lokalnej to nie źródło odpowiedzi
+    assert p.highlighted == ["Alfa Nieruchomości", "Beta Dom"]
+    assert gm.parse_chatgpt(CHATGPT_TASK["result"][0]).answer_text == p.answer_text  # sam result[0] też działa
+    assert gm.parse_chatgpt({}).answer_text == ""
+
+
+def test_default_platforms_do_not_include_chatgpt():
+    report = run(FakeStore(), None, cities=1, per_city=1, dry_run=True)
+    assert {p["platform"] for p in report["plan"]} == {"gemini", "google_ai_mode", "google_ai_overview"}
+
+
+class FakeDfs:
+    def __init__(self, pending=()):
+        self.posted = []
+        self.pending = set(pending)
+        self.cost_usd = 0.0
+
+    def post_tasks(self, tasks, engine="chatgpt"):
+        self.posted.append((engine, tasks))
+        out = []
+        for n, t in enumerate(tasks):
+            out.append({"id": f"t{len(self.posted)}-{n}", "status_code": 20100, "cost": 0.0012, "tag": t.get("tag")})
+            self.cost_usd += 0.0012
+        return out
+
+    def wait_for(self, ids, engine="chatgpt", **kw):
+        return {i: {**CHATGPT_TASK, "id": i} for i in ids if i not in self.pending}
+
+
+def test_run_chatgpt_posts_waits_and_saves():
+    store, dfs = FakeStore(), FakeDfs()
+    report = run(store, None, cities=2, per_city=1, platforms=["chatgpt"], dfs_client=dfs)
+    engine, tasks = dfs.posted[0]
+    assert engine == "chatgpt" and len(tasks) == 2
+    assert tasks[0]["location_code"] == 2616 and tasks[0]["language_code"] == "pl" and tasks[0]["force_web_search"] is True
+    assert report["calls"] == 2 and report["done"] == 2 and report["dataforseo_cost_usd"] == 0.0024
+    item, parsed, mentions, status, error = store.saved[0]
+    assert status == "done" and item.platform == "chatgpt" and parsed.model == "gpt-4o" and parsed.task_id == "t1-0"
+    assert mentions[0].brand_id == "b-alfa"
+
+
+def test_run_chatgpt_timeout_records_task_id_and_shared_cap():
+    store, dfs = FakeStore(), FakeDfs(pending={"t1-0"})
+    report = run(store, None, cities=2, per_city=1, platforms=["chatgpt"], dfs_client=dfs)
+    failed = [s for s in store.saved if s[3] == "failed"]
+    assert len(failed) == 1 and "t1-0" in failed[0][4] and report["done"] == 1
+    store2, client2, dfs2 = FakeStore(), FakeClient(), FakeDfs()
+    report2 = run(store2, client2, cities=2, per_city=1, platforms=["gemini", "chatgpt"], max_calls=3, dfs_client=dfs2)
+    assert len(client2.calls) == 2 and len(dfs2.posted[0][1]) == 1 and report2["calls"] == 3
+    assert report2["stopped"] == "limit zapytań"
+
+
+def test_run_chatgpt_requires_credentials():
+    with pytest.raises(ValueError, match="DataForSEO"):
+        run(FakeStore(), None, cities=1, per_city=1, platforms=["chatgpt"])
 
 
 # ----------------------------------------------------------------------------- baza (jak testy db: bez Postgresa pomijane)

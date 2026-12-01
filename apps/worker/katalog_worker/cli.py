@@ -355,10 +355,12 @@ def cmd_ai_check(args) -> int:
 
 
 def cmd_geo_measure(args) -> int:
-    """Pomiary odpowiedzi AI (Gemini, AI Mode, AI Overview) przez LiteScrape do schematu geo. Płatne zapytania."""
+    """Pomiary odpowiedzi AI do schematu geo: Gemini, AI Mode i AI Overview przez LiteScrape, ChatGPT przez DataForSEO.
+    Płatne zapytania."""
     from . import geo_measure
 
     platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
+    providers = {geo_measure.PLATFORMS[p].provider for p in platforms if p in geo_measure.PLATFORMS}
     save_raw = Path(args.save_raw) if args.save_raw else None
     with connect() as conn:
         store = geo_measure.GeoStore(conn, args.vertical)
@@ -369,15 +371,120 @@ def cmd_geo_measure(args) -> int:
                 report = geo_measure.run(store, None, dry_run=True, **kwargs)
             else:
                 ctx, _settings = _context(args, conn)
-                with _litescrape(ctx) as (client, _config):
-                    if client is None:
-                        _print({"ok": False, "error": "brak klucza LiteScrape w panelu"})
+                dfs = None
+                if "dataforseo" in providers:
+                    from .dataforseo import open_client as open_dataforseo
+
+                    used, limit = ctx.repo.api_usage_status("dataforseo")
+                    dfs = open_dataforseo(budget=None if limit is None else max(0, limit - used))
+                    if dfs is None:
+                        _print({"ok": False, "error": "brak danych DataForSEO (DATAFORSEO_LOGIN i DATAFORSEO_PASSWORD "
+                                                      "albo plik /data/dataforseo.env)"})
                         return 2
-                    report = geo_measure.run(store, client, **kwargs)
+                claude = None
+                if "anthropic" in providers:
+                    from .claude_measure import open_client as open_claude
+
+                    used, limit = ctx.repo.api_usage_status("anthropic")
+                    claude = open_claude(budget=None if limit is None else max(0, limit - used))
+                    if claude is None:
+                        _print({"ok": False, "error": "brak klucza API Anthropic (ANTHROPIC_API_KEY albo plik "
+                                                      "/data/anthropic.env)"})
+                        return 2
+                try:
+                    if "litescrape" in providers or not providers:
+                        with _litescrape(ctx) as (client, _config):
+                            if client is None:
+                                _print({"ok": False, "error": "brak klucza LiteScrape w panelu"})
+                                return 2
+                            report = geo_measure.run(store, client, dfs_client=dfs, claude_client=claude, **kwargs)
+                    else:
+                        report = geo_measure.run(store, None, dfs_client=dfs, claude_client=claude, **kwargs)
+                finally:
+                    for paid in (dfs, claude):
+                        if paid is not None and paid.usage():
+                            ctx.repo.api_usage_add(paid.usage())
         except ValueError as exc:
             _print({"ok": False, "error": str(exc)})
             return 2
     _print(report)
+    return 0
+
+
+def cmd_dataforseo_check(args) -> int:
+    """Test DataForSEO bez bazy: dane konta i saldo, czy LLM Scraper ChatGPT ma język polski, a z --ask jedno pytanie
+    od ręki (płatne, ok. 0,004 USD) ze sparsowaną odpowiedzią. Hasła nie wypisuje."""
+    from .dataforseo import DataForSeoError, chatgpt_task, load_credentials, DataForSeoClient
+    from .geo_measure import extract_mentions, parse_chatgpt
+
+    creds = load_credentials()
+    if creds is None:
+        _print({"ok": False, "error": "brak danych DataForSEO (DATAFORSEO_LOGIN i DATAFORSEO_PASSWORD albo plik "
+                                      "/data/dataforseo.env, lokalnie ~/.dataforseo.env)"})
+        return 2
+    client = DataForSeoClient(creds)
+    out: dict = {"login": creds.login}
+    try:
+        user = client.user_data()
+        money = user.get("money") if isinstance(user.get("money"), dict) else {}
+        out["balance_usd"] = money.get("balance")
+        out["total_deposited_usd"] = money.get("total")
+        langs = client.languages("chatgpt")
+        polish = [lang for lang in langs if str(lang.get("language_code", "")).lower() == "pl"
+                  or "polish" in str(lang.get("language_name", "")).lower()]
+        out["chatgpt_languages"] = len(langs)
+        out["chatgpt_polish"] = polish[:1] or None
+        if args.ask:
+            language = "pl" if polish else args.fallback_language
+            task = client.live(chatgpt_task(args.ask, language_code=language), "chatgpt")
+            parsed = parse_chatgpt(task)
+            mentions = extract_mentions(parsed.answer_text, parsed.highlighted, [], parsed.citations, [])
+            out["ask"] = {
+                "language_code": language, "model": parsed.model, "cost_usd": parsed.cost_usd,
+                "answer_chars": len(parsed.answer_text), "answer_start": parsed.answer_text[:600],
+                "highlighted": parsed.highlighted[:15], "citations": [c[1] for c in parsed.citations[:15]],
+                "mentions": [m.name for m in mentions[:15]],
+            }
+            if args.save_raw:
+                Path(args.save_raw).write_text(json.dumps(task, ensure_ascii=False, indent=1), encoding="utf-8")
+                out["ask"]["raw"] = args.save_raw
+    except DataForSeoError as exc:
+        out.update({"ok": False, "error": str(exc)})
+        _print(out)
+        return 1
+    out["ok"] = True
+    _print(out)
+    return 0
+
+
+def cmd_claude_check(args) -> int:
+    """Jedno pytanie do Claude przez API Anthropic (płatne, kilka centów) ze sparsowaną odpowiedzią. Bez bazy."""
+    from .claude_measure import ClaudeError, MODEL, load_api_key, ClaudeClient
+    from .geo_measure import extract_mentions, parse_claude
+
+    key = load_api_key()
+    if not key:
+        _print({"ok": False, "error": "brak klucza API Anthropic (ANTHROPIC_API_KEY albo plik /data/anthropic.env, "
+                                      "lokalnie ~/.anthropic.env)"})
+        return 2
+    client = ClaudeClient(key)
+    try:
+        data = client.ask(args.ask, args.city)
+    except ClaudeError as exc:
+        _print({"ok": False, "error": str(exc)})
+        return 1
+    parsed = parse_claude(data)
+    mentions = extract_mentions(parsed.answer_text, parsed.highlighted, [], parsed.citations, [])
+    out = {
+        "ok": True, "requested_model": MODEL, "model": parsed.model, "cost_usd_estimate": parsed.cost_usd,
+        "stop_reason": data.get("stop_reason"), "searches": ((data.get("usage") or {}).get("server_tool_use") or {}).get("web_search_requests"),
+        "answer_chars": len(parsed.answer_text), "answer_start": parsed.answer_text[:600],
+        "citations": [c[1] for c in parsed.citations[:15]], "mentions": [m.name for m in mentions[:15]],
+    }
+    if args.save_raw:
+        Path(args.save_raw).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        out["raw"] = args.save_raw
+    _print(out)
     return 0
 
 
@@ -684,8 +791,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--endpoint", action="append", help="ścieżka endpointu AI (można podać kilka)")
     p.add_argument("--per-endpoint", type=int, default=4)
     p.add_argument("--no-search", action="store_true", help="bez testu bloku AI w zwykłym wyszukiwaniu")
+    p = add("dataforseo-check", cmd_dataforseo_check,
+            "test DataForSEO: saldo i język polski (bez opłat), z --ask jedno pytanie do ChatGPT (ok. 0,004 USD)", vertical=False)
+    p.add_argument("--ask", help="pytanie do ChatGPT (płatne, jedno zapytanie od ręki)")
+    p.add_argument("--fallback-language", default="en", help="kod języka, gdy polskiego nie ma na liście")
+    p.add_argument("--save-raw", help="plik na surową odpowiedź JSON")
+    p = add("claude-check", cmd_claude_check, "jedno pytanie do Claude przez API Anthropic (płatne, kilka centów)",
+            vertical=False)
+    p.add_argument("--ask", required=True, help="pytanie do Claude")
+    p.add_argument("--city", help="miasto do lokalizacji wyszukiwania")
+    p.add_argument("--save-raw", help="plik na surową odpowiedź JSON")
     p = add("geo-measure", cmd_geo_measure,
-            "pomiary odpowiedzi AI (Gemini, AI Mode, AI Overview) przez LiteScrape do schematu geo (płatne, bezpiecznik 1000 na przebieg)")
+            "pomiary odpowiedzi AI (Gemini, AI Mode, AI Overview przez LiteScrape; chatgpt przez DataForSEO; claude przez "
+            "API Anthropic) do schematu geo (płatne, bezpiecznik 1000 na przebieg)")
     p.add_argument("--industry", dest="vertical", help="branża (pakiet packages/verticals/<branża>, domyślnie nieruchomosci); to samo co --vertical")
     p.add_argument("--cities", type=int, default=3, help="ile największych miast (wg opublikowanych wpisów)")
     p.add_argument("--platforms", default="gemini,google_ai_mode,google_ai_overview")

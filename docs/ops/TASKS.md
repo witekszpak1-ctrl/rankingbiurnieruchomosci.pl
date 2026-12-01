@@ -20,7 +20,12 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 - [x] Pierwsze konto administratora GeoTrace (właściciel ma dostęp do `/admin`)
 - [x] Nazwa robocza GeoTrace (geotrace.pl wolna 28.11, niekupiona)
 - [x] Rejestr pytań i pomiarów AI (`db/geo/0002_measurements.sql`), klucz pamięci podręcznej i wskaźniki z przedziałem niepewności (`apps/geo/lib/measure.ts`)
-- [!] Adapter DataForSEO LLM Scraper (konto i 50 USD)
+- [x] Adapter DataForSEO LLM Scraper (1.12.2026): platforma `chatgpt` w `geo-measure` (kolejka standardowa, czekanie do
+      50 min), `katalog dataforseo-check` (saldo, język polski, z `--ask` jedno pytanie). Konto założone, 1 USD na próbę.
+- [x] Pomiar Claude przez API Anthropic (1.12.2026): platforma `claude` (tryb api, web search), `katalog claude-check`.
+- [ ] Na serwerze: dane dostępowe DataForSEO i klucz Anthropic w `/data/*.env`, pakiet `anthropic` w obrazie robota,
+      cotygodniowe zadanie `geo` z `--platforms gemini,google_ai_mode,google_ai_overview,chatgpt,claude`; pierwszy test
+      `dataforseo-check` (sprawdzić, czy polski jest na liście języków) i `claude-check`
 - [x] Test LiteScrape (28.11, 14 zapytań): Gemini, Google AI Mode i AI Overview działają po polsku (raport
       `queue/results/reports/ai-check-2026-11-28T0453.json` w repozytorium kolejki). ChatGPT w LiteScrape nie ma.
 - [x] Adapter pomiarów LiteScrape (Gemini, AI Mode, AI Overview) zapisujący do geo.measurements, mentions, citations:
