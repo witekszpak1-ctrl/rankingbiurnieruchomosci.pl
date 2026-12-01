@@ -7,7 +7,7 @@ import { SESSION_COOKIE, SESSION_TTL_SECONDS, assertSecret, signSession, verifyS
 
 export type User = { id: string; email: string; name: string | null; isAdmin: boolean };
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export { EMAIL_RE } from "./email";
 
 function secret(): string {
   return assertSecret(process.env.GEO_SESSION_SECRET);

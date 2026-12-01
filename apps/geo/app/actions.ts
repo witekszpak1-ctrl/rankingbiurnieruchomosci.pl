@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 
 import {
   REF_COOKIE,
@@ -31,6 +31,7 @@ import {
   validatePassword,
 } from "@/lib/auth";
 import { normalizeDomain } from "@/lib/audit";
+import { CONTACT_EMAIL, parseContact } from "@/lib/contact";
 import { query, withTransaction } from "@/lib/db";
 
 function field(form: FormData, name: string, max = 300): string {
@@ -183,6 +184,44 @@ export async function joinWaitlistAction(form: FormData): Promise<void> {
     [email, domain, ref?.code ?? null],
   );
   redirect(`${path}?zapisano=1`);
+}
+
+/**
+ * Formularz kontaktowy (/kontakt): zapis w geo.contact_messages, podgląd w /admin/kontakt. Pole-pułapka "website"
+ * (ukryte dla ludzi) odsiewa proste boty, a limit 3 wiadomości na adres w 10 minut chroni przed zalewem.
+ */
+export async function sendContactAction(form: FormData): Promise<void> {
+  if (field(form, "website", 200)) redirect("/kontakt?wyslano=1");
+  const parsed = parseContact({
+    name: field(form, "name", 200),
+    email: field(form, "email", 254),
+    company: field(form, "company", 300),
+    topic: field(form, "topic", 40),
+    message: field(form, "message", 5000),
+    consent: form.get("consent") === "on",
+  });
+  if ("error" in parsed) back("/kontakt", parsed.error);
+  const m = parsed.value;
+  let saved = false;
+  try {
+    const [recent] = await query<{ n: number }>(
+      `select count(*)::int as n from geo.contact_messages where lower(email) = lower($1) and created_at > now() - interval '10 minutes'`,
+      [m.email],
+    );
+    if ((recent?.n ?? 0) >= 3) back("/kontakt", "Wysłałeś już kilka wiadomości. Poczekaj kilka minut i spróbuj ponownie.");
+    await query(`insert into geo.contact_messages (name, email, company, topic, message) values ($1, $2, $3, $4, $5)`, [
+      m.name,
+      m.email,
+      m.company,
+      m.topic,
+      m.message,
+    ]);
+    saved = true;
+  } catch (e) {
+    unstable_rethrow(e); // przekierowanie z back() to wyjątek Next.js, nie błąd zapisu
+  }
+  if (!saved) back("/kontakt", `Nie udało się wysłać formularza. Napisz do nas bezpośrednio: ${CONTACT_EMAIL}.`);
+  redirect("/kontakt?wyslano=1");
 }
 
 /** Formularz audytu: sprawdza adres i przekierowuje na wynik. Nic nie pobiera z sieci. */

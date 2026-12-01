@@ -1,3 +1,4 @@
+import type { DayPoint } from "./admin-stats";
 import { buildAudit, topMentioned, type AuditMeasurement, type TopMentioned } from "./audit";
 
 /** Dane przykładu na stronie głównej: czysta obróbka pomiarów jednego miasta (bez bazy). Wszystkie liczby pochodzą z pomiarów. */
@@ -46,4 +47,28 @@ export function buildExample(
     top,
     firm,
   };
+}
+
+/** Okno danych "na żywo" na stronie głównej (dni). */
+export const LIVE_DAYS = 30;
+
+/** Gotowe odpowiedzi AI jednego dnia ("RRRR-MM-DD"). */
+export type DailyAnswers = DayPoint;
+export type EngineShare = { platform: string; answers: number; withFirm: number };
+export type SourceShare = { domain: string; answers: number };
+
+/** Liczby z ostatnich LIVE_DAYS dni: gotowe odpowiedzi AI dzień po dniu, według asystenta i najczęściej cytowane strony. */
+export type LandingLive = {
+  days: number;
+  /** Gotowe odpowiedzi AI w oknie. */
+  total: number;
+  daily: DailyAnswers[];
+  engines: EngineShare[];
+  sources: SourceShare[];
+};
+
+/** Udział odpowiedzi, w których asystent wymienił firmę z katalogu, albo null przy próbie mniejszej niż `minSample`. */
+export function firmShare(e: EngineShare, minSample: number): number | null {
+  if (e.answers < minSample || e.answers <= 0) return null;
+  return e.withFirm / e.answers;
 }

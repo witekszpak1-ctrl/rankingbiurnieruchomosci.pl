@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { setUserAdmin } from "@/lib/admin-repo";
+import { setContactHandled } from "@/lib/contact-repo";
 import { parsePortalForm } from "@/lib/master";
 import { updatePortal } from "@/lib/master-repo";
 import { UUID_RE } from "@/lib/admin-stats";
@@ -25,6 +26,16 @@ export async function toggleAdminAction(form: FormData): Promise<void> {
   const ok = await setUserAdmin(userId, makeAdmin);
   if (!ok) redirect("/admin/uzytkownicy?error=" + encodeURIComponent("Nie znaleziono użytkownika."));
   redirect(`/admin/uzytkownicy?ok=${makeAdmin ? "nadano" : "odebrano"}`);
+}
+
+/** Wiadomość z formularza kontaktowego: oznaczenie jako załatwiona albo przywrócenie do otwartych. */
+export async function toggleContactHandledAction(form: FormData): Promise<void> {
+  await requireAdmin("/admin/kontakt");
+  const id = field(form, "id");
+  if (!UUID_RE.test(id)) redirect("/admin/kontakt?error=" + encodeURIComponent("Niepoprawna wiadomość."));
+  const ok = await setContactHandled(id, field(form, "handled") === "1");
+  if (!ok) redirect("/admin/kontakt?error=" + encodeURIComponent("Nie znaleziono wiadomości."));
+  redirect("/admin/kontakt");
 }
 
 /** Edycja rejestru portali (domena, status, notatki). Tylko administrator; slug z ukrytego pola jest walidowany. */

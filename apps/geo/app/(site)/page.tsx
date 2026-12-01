@@ -2,82 +2,21 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { auditFormAction } from "@/app/actions";
+import { DailyBars, EngineDonut, EngineShareList } from "@/components/landing/charts";
+import { ENGINE_LIST, EngineLogo } from "@/components/landing/EngineLogo";
+import { ChatMock, EngineStack, Orbit, ProductPreview } from "@/components/landing/sections";
 import { Notice, one, type SP } from "@/components/Notice";
 import { WaitlistForm } from "@/components/WaitlistForm";
-import { Icon } from "@/components/ui/Icon";
-import { BarList, Card, Gauge, Pill } from "@/components/ui/ui";
+import { Icon, LogoMark } from "@/components/ui/Icon";
+import { Card } from "@/components/ui/ui";
 import { formatInt } from "@/lib/chart";
 import { currentTerms } from "@/lib/affiliate-repo";
 import { currentUser } from "@/lib/auth";
-import { MIN_SAMPLE } from "@/lib/measure";
-import { loadLanding, type LandingData } from "@/lib/landing-repo";
+import { demoLanding } from "@/lib/landing-demo";
+import { loadLanding } from "@/lib/landing-repo";
 import { formatPlanPrice, loadPublicPlans } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
-
-const dateFmt = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Warsaw" });
-
-function HeroPreview({ data }: { data: LandingData | null }) {
-  const ex = data?.example ?? null;
-  if (!ex) {
-    // Brak danych (baza niedostępna albo brak pomiarów): neutralna ilustracja, bez liczb.
-    return (
-      <div className="float-card" aria-label="Ilustracja raportu">
-        <div className="fc-top">
-          <Pill tone="neutral" outline>Ilustracja raportu</Pill>
-        </div>
-        <div className="fc-split">
-          <Gauge value={null} size="sm" legend={false} emptyLabel="Twój wynik" />
-          <div className="skel">
-            <i style={{ width: "70%" }} />
-            <i style={{ width: "50%" }} />
-            <i style={{ width: "62%" }} />
-          </div>
-        </div>
-        <div className="skel">
-          <i style={{ width: "88%" }} />
-          <i style={{ width: "64%" }} />
-          <i style={{ width: "40%" }} />
-        </div>
-        <p className="fc-note">Tak wygląda raport: wynik 0-100, firmy, które AI wymienia w Twoim mieście, i źródła, z których korzysta.</p>
-      </div>
-    );
-  }
-  const date = ex.measuredAt ? dateFmt.format(new Date(ex.measuredAt)) : "brak daty";
-  const max = Math.max(...ex.top.map((t) => t.answers), 1);
-  return (
-    <div className="float-card">
-      <div className="fc-top">
-        <Pill tone="brand">Przykład z pomiaru z {date}, {ex.city}</Pill>
-      </div>
-      <div className="fc-split">
-        <Gauge value={ex.firm?.score ?? null} size="sm" legend={false} />
-        <div>
-          <div className="muted small">Wynik widoczności firmy</div>
-          <div className="fc-firm">{ex.firm?.name ?? "brak firmy z katalogu w próbie"}</div>
-          <div className="muted small">
-            {ex.firm?.score === null || !ex.firm ? `Za mało danych: ${ex.sample} odpowiedzi, potrzeba ${MIN_SAMPLE}.` : `Z ${ex.sample} odpowiedzi AI.`}
-          </div>
-        </div>
-      </div>
-      <div>
-        <div className="sec-h" style={{ margin: "0 0 10px" }}>Najczęściej wymieniane w mieście</div>
-        <BarList
-          ranked
-          items={ex.top.map((t) => ({
-            key: `${t.brandId ?? t.domain ?? t.name}`,
-            label: t.name,
-            valueText: `${t.answers} z ${ex.sample}`,
-            ratio: t.answers / max,
-          }))}
-        />
-      </div>
-      <p className="fc-note">
-        To fragment naszego pomiaru, nie Twój wynik. Dla Twojej domeny policzymy go w audycie ({ex.sample} odpowiedzi AI w mieście {ex.city}).
-      </p>
-    </div>
-  );
-}
 
 const FAQ = [
   {
@@ -86,7 +25,7 @@ const FAQ = [
   },
   {
     q: "Jakie platformy mierzycie?",
-    a: "Obecnie Gemini, Google AI Mode i Google AI Overview. ChatGPT dodamy jako osobne źródło pomiarów, zanim ogłosimy je w pakietach.",
+    a: "W pomiarach pytamy ChatGPT, Claude, Gemini, Google AI Mode, Google AI Overview i Bing AI. Perplexity dodamy wkrótce. Darmowy audyt korzysta z pomiarów, które mamy już dla Twojego miasta, więc w raporcie widać te platformy, dla których mamy odpowiedzi.",
   },
   {
     q: "Jak pewny jest wynik?",
@@ -94,7 +33,7 @@ const FAQ = [
   },
   {
     q: "Czy audyt jest naprawdę bezpłatny?",
-    a: "Tak. Pierwsza wersja korzysta z pomiarów, które już mamy, dla firm z naszego katalogu biur nieruchomości. Pełny audyt z pomiarem na żywo dla każdej firmy jest w przygotowaniu.",
+    a: "Tak. Pierwsza wersja korzysta z pomiarów, które już mamy, dla firm z naszego katalogu. Pełny audyt z pomiarem na żywo dla każdej firmy jest w przygotowaniu.",
   },
   {
     q: "Kiedy ruszą płatne pakiety?",
@@ -106,167 +45,244 @@ const FAQ = [
   },
 ];
 
+const STEPS = [
+  {
+    n: "01",
+    t: "Wpisujesz adres strony",
+    p: "Dopasowujemy firmę do naszego katalogu i jej miasta. Nie pobieramy Twojej strony i nie musisz zakładać konta.",
+    tone: "blue",
+  },
+  {
+    n: "02",
+    t: "Pokazujemy odpowiedzi AI",
+    p: "Ile razy asystenci wymieniają Twoją firmę, kogo wymieniają częściej i jakie strony cytują. Wszystko z datą pomiaru.",
+    tone: "sun",
+  },
+  {
+    n: "03",
+    t: "Dostajesz plan działań",
+    p: "Krótka lista wniosków, które wynikają wyłącznie z liczb w raporcie, bez obietnic i zgadywania.",
+    tone: "lilac",
+  },
+];
+
 export default async function Home({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   // Właściciel, który wpisze sam adres domeny, ma trafić prosto do pulpitu (to domena do zarządzania rankingami).
   const me = await currentUser().catch(() => null);
   if (me?.isAdmin) redirect("/admin");
-  const [data, plans, terms] = await Promise.all([
-    loadLanding(),
-    loadPublicPlans(),
-    currentTerms().catch(() => null),
-  ]);
+  const [loaded, plans, terms] = await Promise.all([loadLanding(), loadPublicPlans(), currentTerms().catch(() => null)]);
+  // Podgląd wyglądu na komputerze bez bazy: liczby przykładowe z wyraźnym paskiem. Na produkcji nigdy.
+  const data = loaded ?? (process.env.NODE_ENV === "development" ? demoLanding() : null);
+  const live = data?.live ?? null;
   const ratePct = terms ? terms.rateBps / 100 : 20;
   const saved = Boolean(sp.zapisano);
   const err = one(sp.error);
   return (
-    <>
+    <main className="lp">
+      {data?.demo ? (
+        <div className="demo-bar">
+          <Icon name="info" size={15} /> Podgląd lokalny bez połączenia z bazą: liczby na tej stronie są przykładowe. Na aistats.pl
+          będą prawdziwe dane z pomiarów.
+        </div>
+      ) : null}
       {saved || err ? (
         <div className="wrap" style={{ paddingTop: 16 }}>
           <Notice error={err} ok={saved ? "Zapisane. Napiszemy, gdy pełny audyt będzie gotowy." : null} />
         </div>
       ) : null}
 
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <span className="trust">
-              <span className="tdot"><Icon name="check" size={12} strokeWidth={3} /></span>
-              Pomiary: Gemini, Google AI Mode, Google AI Overview
-            </span>
-            <div className="eyebrow" style={{ marginTop: 22 }}>Widoczność w asystentach AI</div>
-            <h1>
-              <span className="ln">Czy ChatGPT i Gemini</span>
-              <span className="ln brand-ln">polecają Twoją firmę,</span>
-              <span className="ln">czy konkurencję?</span>
+      <section className="lp-hero">
+        <div className="lp-hero-bg" aria-hidden="true" />
+        <div className="wrap lp-hero-in">
+          <Orbit />
+          <div className="lp-hero-copy">
+            <Link href="/audyt" className="lp-announce">
+              <span className="lp-new">Nowość</span>
+              ChatGPT, Claude i Gemini w jednym raporcie
+              <Icon name="arrow" size={16} />
+            </Link>
+            <h1 className="lp-h1">
+              <span className="grad">Czy AI poleca</span>
+              <span>Twoją firmę?</span>
             </h1>
-            <p className="lead">
-              Klienci pytają asystentów AI, kogo wybrać. Sprawdzamy prawdziwe odpowiedzi na ich pytania, pokazujemy, kogo AI
-              polecało zamiast Ciebie, i z jakich stron korzysta.
+            <p className="lp-lead">
+              Klienci coraz częściej pytają asystentów AI, kogo wybrać. Zadajemy im te same pytania i pokazujemy, czy polecają
+              Twoją firmę, kogo zamiast niej i z jakich stron biorą informacje.
             </p>
-            <form action={auditFormAction} className="hero-form" role="search">
-              <input name="domain" type="text" required maxLength={300} placeholder="Adres strony firmy, np. mojafirma.pl" autoComplete="url" aria-label="Adres strony firmy" />
+            <form action={auditFormAction} className="lp-form" role="search">
+              <Icon name="globe" size={20} />
+              <input name="domain" type="text" required maxLength={300} placeholder="Adres strony, np. mojafirma.pl" autoComplete="url" aria-label="Adres strony firmy" />
               <button type="submit" className="btn lg">
-                Sprawdź widoczność <Icon name="arrow" size={16} />
+                Sprawdź za darmo <Icon name="arrow" size={18} />
               </button>
             </form>
-            <ul className="checks">
-              <li><Icon name="check" size={16} strokeWidth={2.5} /> Bezpłatnie</li>
-              <li><Icon name="check" size={16} strokeWidth={2.5} /> Bez rejestracji</li>
-              <li><Icon name="check" size={16} strokeWidth={2.5} /> Prawdziwe odpowiedzi AI</li>
-            </ul>
+            <div className="lp-under">
+              <a href="#asystenci" className="lp-engines-link">
+                <EngineStack />
+                <span>
+                  <b>6 asystentów AI</b> w jednym raporcie
+                </span>
+                <Icon name="arrow" size={16} />
+              </a>
+              <ul className="lp-checks">
+                <li><Icon name="check" size={15} strokeWidth={2.6} /> Bezpłatnie</li>
+                <li><Icon name="check" size={15} strokeWidth={2.6} /> Bez rejestracji</li>
+              </ul>
+            </div>
           </div>
-          <HeroPreview data={data} />
+        </div>
+        <div className="wrap lp-product">
+          <ProductPreview data={data} />
+        </div>
+      </section>
+
+      <section className="lp-logos" id="asystenci">
+        <div className="wrap">
+          <p className="lp-logos-t">Sprawdzamy, co o Twojej branży mówią</p>
+          <ul className="lp-logos-row">
+            {ENGINE_LIST.map((e) => (
+              <li key={e.key} className={e.soon ? "soon" : ""}>
+                <span className="lp-logo-tile">
+                  <EngineLogo engine={e.key} size={30} />
+                </span>
+                <span className="lp-logo-n">
+                  <b>{e.name}</b>
+                  <small>{e.soon ? "wkrótce" : e.maker}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {data ? (
-        <div className="band">
-          <div className="wrap stats-band">
-            <div>
-              <b>{formatInt(data.stats.answers)}</b>
-              <span>odpowiedzi AI zmierzonych</span>
-              <small>każda z datą i pytaniem</small>
+        <section className="lp-stats">
+          <div className="wrap">
+            <div className="lp-stats-grid">
+              <div>
+                <b>{formatInt(data.stats.answers)}</b>
+                <span>odpowiedzi AI zmierzonych</span>
+              </div>
+              <div>
+                <b>{formatInt(data.stats.cities)}</b>
+                <span>miast z pomiarem</span>
+              </div>
+              <div>
+                <b>{formatInt(data.stats.companies)}</b>
+                <span>firm wymienionych w odpowiedziach</span>
+              </div>
+              <div>
+                <b>{formatInt(data.stats.platforms)}</b>
+                <span>platform AI w pomiarach</span>
+              </div>
             </div>
-            <div>
-              <b>{formatInt(data.stats.cities)}</b>
-              <span>miast z pomiarem</span>
-              <small>pytania o firmy w danym mieście</small>
+          </div>
+        </section>
+      ) : null}
+
+      {live && live.total > 0 ? (
+        <section className="section lp-live">
+          <div className="wrap">
+            <div className="lp-sec-head">
+              <p className="hand lp-hand-top">
+                liczymy tylko prawdziwe odpowiedzi
+                <svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
+                  <path d="M4 2c4 7 8 14 9 25M13 27l-6-5M13 27l5-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </p>
+              <h2>Prosto z naszej bazy pomiarów</h2>
+              <p>Ostatnie {live.days} dni: ile odpowiedzi AI zapisaliśmy, od których asystentów i jak różnie traktują firmy.</p>
             </div>
-            <div>
-              <b>{formatInt(data.stats.companies)}</b>
-              <span>firm z katalogu wymienionych w odpowiedziach</span>
-              <small>dopasowane do naszego katalogu</small>
+            <div className="lp-live-grid">
+              <div className="lp-card lp-card-wide">
+                <div className="lp-card-h">
+                  <div>
+                    <h3>Odpowiedzi AI dzień po dniu</h3>
+                    <p>{formatInt(live.total)} odpowiedzi w {live.days} dni, wszyscy asystenci razem</p>
+                  </div>
+                  <span className={`pv-chip${data?.demo ? " demo" : ""}`}>{data?.demo ? "dane przykładowe" : "na żywo"}</span>
+                </div>
+                <DailyBars id="live-bars" points={live.daily} label={`Odpowiedzi AI dzień po dniu, ostatnie ${live.days} dni`} />
+              </div>
+              <div className="lp-card">
+                <div className="lp-card-h">
+                  <div>
+                    <h3>Kto odpowiada</h3>
+                    <p>Udział asystentów w zebranych odpowiedziach</p>
+                  </div>
+                </div>
+                <EngineDonut engines={live.engines} />
+              </div>
+              <div className="lp-card">
+                <div className="lp-card-h">
+                  <div>
+                    <h3>Kto wymienia konkretne firmy</h3>
+                    <p>Odsetek odpowiedzi z co najmniej jedną firmą z katalogu</p>
+                  </div>
+                </div>
+                <EngineShareList engines={live.engines} />
+              </div>
             </div>
-            <div>
-              <b>{formatInt(data.stats.platforms)}</b>
-              <span>platformy AI w pomiarach</span>
-              <small>Gemini, Google AI Mode, Google AI Overview</small>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="section lp-glow-wrap">
+        <div className="wrap">
+          <div className="lp-glow">
+            <div className="lp-glow-head">
+              <LogoMark size={68} />
+              <h2>Zapytaj jak klient</h2>
+              <p>Sprawdzamy dokładnie to, o co pytają Twoi klienci. I zapisujemy każdą odpowiedź.</p>
+            </div>
+            <div className="lp-glow-main">
+              <div className="lp-glow-text">
+                <h3>AI poleca konkretne firmy. Czy Twoją?</h3>
+                <p>Klient pyta asystenta o firmę w swoim mieście i dostaje krótką listę nazw. Jeśli Cię na niej nie ma, nawet nie wie, że istniejesz.</p>
+              </div>
+              <ChatMock />
+            </div>
+            <div className="lp-glow-cards">
+              <div>
+                <h3>Kogo AI poleca zamiast Ciebie</h3>
+                <p>Lista firm, które asystenci wymieniają w Twoim mieście najczęściej, z liczbą odpowiedzi przy każdej.</p>
+              </div>
+              <div>
+                <h3>Z jakich stron korzysta AI</h3>
+                <p>Serwisy, katalogi i rankingi, które asystenci cytują. Tam warto być widocznym.</p>
+              </div>
             </div>
           </div>
         </div>
-      ) : null}
+      </section>
 
       <section className="section" id="jak">
         <div className="wrap">
-          <div className="sec-head">
-            <div className="eyebrow">Jak to działa</div>
+          <div className="lp-sec-head">
+            <span className="lp-eyebrow">Jak to działa</span>
             <h2>Od adresu strony do listy zadań w trzech krokach</h2>
           </div>
-          <div className="g3">
-            <div className="card step">
-              <span className="step-n">1</span>
-              <h3>Wpisujesz adres strony</h3>
-              <p>Dopasowujemy firmę do naszego katalogu i jej miasta. Nie pobieramy Twojej strony i nie musisz zakładać konta.</p>
-            </div>
-            <div className="card step">
-              <span className="step-n">2</span>
-              <h3>Pokazujemy odpowiedzi AI</h3>
-              <p>Ile razy asystenci wymieniają Twoją firmę, kogo wymieniają częściej i jakie strony cytują. Wszystko z datą pomiaru.</p>
-            </div>
-            <div className="card step">
-              <span className="step-n">3</span>
-              <h3>Dostajesz plan działań</h3>
-              <p>Krótka lista wniosków, które wynikają wyłącznie z liczb w raporcie, bez obietnic i zgadywania.</p>
-            </div>
+          <div className="lp-steps">
+            {STEPS.map((s) => (
+              <div key={s.n} className={`lp-step t-${s.tone}`}>
+                <span className="lp-pill">
+                  <Icon name="clock" size={14} /> KROK {s.n}
+                </span>
+                <div>
+                  <h3>{s.t}</h3>
+                  <p>{s.p}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section lp-pricing" id="cennik">
         <div className="wrap">
-          <div className="sec-head">
-            <div className="eyebrow">Co dostajesz</div>
-            <h2>Raport, który da się przeczytać w pięć minut</h2>
-            <p>Układ raportu poniżej to schemat. Prawdziwe liczby zobaczysz po wpisaniu swojej domeny.</p>
-          </div>
-          <div className="g3">
-            <div className="card feat">
-              <div className="feat-prev" aria-hidden="true">
-                <Gauge value={null} size="sm" legend={false} emptyLabel="Twój wynik" />
-              </div>
-              <div className="feat-t">
-                <h3>Wynik widoczności 0-100</h3>
-                <p>Jedna liczba z trzema pasmami oraz tabela: wzmianki, polecenia, cytowania, udział w odpowiedziach i pozycja, każda z celem.</p>
-              </div>
-            </div>
-            <div className="card feat">
-              <div className="feat-prev" aria-hidden="true">
-                {[78, 54, 36, 22].map((w, i) => (
-                  <div className="sk-row" key={i}>
-                    <span className="bl-rank">{i + 1}</span>
-                    <i style={{ width: `${w}%` }} />
-                    <u style={{ width: 28 }} />
-                  </div>
-                ))}
-              </div>
-              <div className="feat-t">
-                <h3>Konkurenci i źródła</h3>
-                <p>Kogo AI wymienia w Twoim mieście najczęściej i z których stron korzysta, z zaznaczeniem Twojego profilu w katalogu.</p>
-              </div>
-            </div>
-            <div className="card feat">
-              <div className="feat-prev" aria-hidden="true">
-                {[true, true, false, false].map((on, i) => (
-                  <div className="sk-row" key={i}>
-                    <span className={`sk-circle${on ? " on" : ""}`} />
-                    <i style={{ width: `${70 - i * 10}%` }} />
-                  </div>
-                ))}
-              </div>
-              <div className="feat-t">
-                <h3>Lista zadań i historia</h3>
-                <p>Konkretne kroki wynikające z liczb oraz tygodniowa historia wzmianek, gdy zbierzemy co najmniej dwa pomiary.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="cennik">
-        <div className="wrap">
-          <div className="sec-head center">
-            <div className="eyebrow">Cennik</div>
+          <div className="lp-sec-head center">
+            <span className="lp-eyebrow">Cennik</span>
             <h2>Zacznij za darmo, monitoruj, gdy będziesz gotowy</h2>
             <p>Ceny netto miesięcznie. Płatności jeszcze nie działają: pakiety płatne uruchomimy wkrótce.</p>
           </div>
@@ -287,7 +303,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
                   ))}
                 </ul>
                 {p.priceGrosze === 0 ? (
-                  <Link href="/audyt" className="btn ghost block">Sprawdź darmowy audyt</Link>
+                  <Link href="/audyt" className={`btn block${p.highlight ? "" : " ghost"}`}>Sprawdź darmowy audyt</Link>
                 ) : (
                   <span className="btn ghost block" aria-disabled="true" role="button" tabIndex={-1}>Wkrótce</span>
                 )}
@@ -302,16 +318,18 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="partner-band">
+          <div className="lp-partner">
             <div>
-              <div className="eyebrow" style={{ color: "rgba(255,255,255,.8)" }}>Program partnerski</div>
+              <span className="lp-eyebrow light">Program partnerski</span>
               <h2>Polecaj i zarabiaj {ratePct}% dożywotnio</h2>
               <p>
                 Wygeneruj własny link. Od każdej płatności poleconego klienta dostajesz {ratePct}% kwoty netto, tak długo, jak klient
                 płaci. Dla agencji, freelancerów i każdego, kto zna firmy szukające klientów.
               </p>
-              <p style={{ marginTop: 18 }}>
-                <Link href="/partner" className="btn lg">Zobacz program partnerski</Link>
+              <p style={{ marginTop: 22 }}>
+                <Link href="/partner" className="btn lg light">
+                  Zobacz program partnerski <Icon name="arrow" size={18} />
+                </Link>
               </p>
             </div>
             <div className="pb-nums">
@@ -324,10 +342,10 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         </div>
       </section>
 
-      <section className="section alt" id="faq">
+      <section className="section lp-faq" id="faq">
         <div className="wrap">
-          <div className="sec-head center">
-            <div className="eyebrow">Pytania</div>
+          <div className="lp-sec-head center">
+            <span className="lp-eyebrow">Pytania</span>
             <h2>Najczęstsze pytania</h2>
           </div>
           <div className="faq">
@@ -345,7 +363,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         <div className="wrap">
           <div className="cta-final">
             <div>
-              <div className="eyebrow">Pełny audyt</div>
+              <span className="lp-eyebrow">Pełny audyt</span>
               <h2>Chcesz pomiar na żywo dla swojej firmy?</h2>
               <p className="muted">
                 Pierwsza wersja audytu opiera się na pomiarach biblioteki dla miasta. Pełny audyt, z pytaniami Twoich klientów o
@@ -358,6 +376,6 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

@@ -1,4 +1,4 @@
-/* GeoTrace: system wyglądu. Tokeny (zawsze jasny motyw; ciemny tylko przez data-theme="dark"), komponenty, powłoka aplikacji, strona publiczna.
+/* AI Stats: system wyglądu. Tokeny (zawsze jasny motyw; ciemny tylko przez data-theme="dark"), komponenty, powłoka aplikacji, strona publiczna.
    Opis: docs/geo/wyglad.md */
 
 :root {
@@ -312,7 +312,10 @@ h3.sec { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transfo
 .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); padding: 16px 14px; display: flex; flex-direction: column; gap: 14px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
 .logo:hover { color: var(--ink); }
-.logo-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #6a5cff, #0d9488); box-shadow: 0 4px 12px rgba(91, 77, 245, 0.4); }
+.logo-mark { display: block; flex: none; border-radius: 27%; box-shadow: 0 4px 12px -4px rgba(10, 10, 10, 0.45); }
+:root[data-theme="dark"] .logo-mark { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.logo-word { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.045em; line-height: 1; display: inline-flex; gap: 0.2em; color: var(--ink); }
+.logo-word span { font-weight: 500; }
 .org { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); min-width: 0; }
 .avatar { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--accent)); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; flex: none; }
 .org-t { min-width: 0; line-height: 1.25; }
@@ -635,3 +638,12 @@ td .hit { white-space: nowrap; }
 .blog-body { padding: 10px 0 4px; }
 .blog-body ol { margin: 0; padding-left: 20px; }
 @media (max-width: 720px) { .blog-topic { padding: 12px 16px; } }
+
+/* ===== Wiadomości z formularza kontaktowego (/admin/kontakt) ===== */
+.msg-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.msg > .card-b { padding: 16px 20px; }
+.msg.done { opacity: 0.7; }
+.msg-h { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.msg-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.msg-body { white-space: pre-wrap; margin: 10px 0 12px; color: var(--ink-2); }
+.msg-act { display: flex; gap: 12px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }

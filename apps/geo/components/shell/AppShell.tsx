@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { auditFormAction, logoutAction } from "@/app/actions";
-import { Icon, LogoMark, type IconName } from "@/components/ui/Icon";
+import { Icon, Logo, type IconName } from "@/components/ui/Icon";
 import { Pill } from "@/components/ui/ui";
 import type { User } from "@/lib/auth";
 import { listPortalNav } from "@/lib/master-repo";
@@ -48,6 +48,7 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
         { href: "/admin/uzytkownicy", label: "Użytkownicy", icon: "users" },
         { href: "/admin/partnerzy", label: "Partnerzy", icon: "gift" },
         { href: "/admin/lista", label: "Lista oczekujących", icon: "list" },
+        { href: "/admin/kontakt", label: "Wiadomości", icon: "mail" },
       ],
     },
   ];
@@ -115,9 +116,8 @@ function SidebarBody({ user, ctx, current, portalNav }: { user: User; ctx: Panel
   const initial = (orgName.trim()[0] ?? "G").toUpperCase();
   return (
     <>
-      <Link href="/" className="logo">
-        <LogoMark />
-        GeoTrace
+      <Link href="/" className="logo" aria-label="AI Stats">
+        <Logo />
       </Link>
       <div className="org">
         <span className="avatar">{initial}</span>
