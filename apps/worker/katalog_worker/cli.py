@@ -502,6 +502,8 @@ def cmd_seo_keywords(args) -> int:
     from . import seo_keywords
     from .dataforseo import open_client as open_dataforseo
 
+    if args.own:
+        return _seo_keywords_own(args)
     with connect() as conn:
         if args.import_file:
             _print({"frazy": seo_keywords.load_file(conn, args.import_file)})
@@ -524,17 +526,56 @@ def cmd_seo_keywords(args) -> int:
     return 0
 
 
+def _seo_keywords_own(args) -> int:
+    """Badanie fraz po angielsku dla naszej strony (np. Magnolia) do pliku. --dry-run tylko liczy najwyższy koszt."""
+    from . import seo_keywords
+    from .dataforseo import open_client as open_dataforseo
+
+    if args.dry_run:
+        _print({**seo_keywords.own_plan(args.own), "limit_usd": args.budget, "dry_run": True})
+        return 0
+    if not args.out:
+        _print({"ok": False, "error": "podaj --out PLIK (potem: katalog seo-keywords --import PLIK)"})
+        return 2
+    with connect() as conn:
+        ctx, _settings = _context(args, conn)
+        used, limit = ctx.repo.api_usage_status("dataforseo")
+        client = open_dataforseo(budget=None if limit is None else max(0, limit - used))
+        if client is None:
+            _print({"ok": False, "error": "brak danych DataForSEO (/data/dataforseo.env)"})
+            return 2
+        try:
+            report = seo_keywords.own_research(client, args.own, args.out, budget_usd=args.budget)
+        finally:
+            if client.usage():
+                ctx.repo.api_usage_add(client.usage())
+    _print(report)
+    return 0
+
+
 def cmd_seo_topics(args) -> int:
-    """Pytania na bloga dla Claude Code (--export) i wczytanie ułożonych tematów (--import). Bez płatnych zapytań."""
+    """Pytania na bloga dla Claude Code (--export), wczytanie ułożonych tematów (--import) i wysyłka tematów do bloga w
+    CRM od najpopularniejszych (--to-crm STRONA, z --dry-run tylko lista). Bez płatnych zapytań."""
     from . import seo_topics
 
     with connect() as conn:
-        if args.export:
+        if args.to_crm:
+            from . import crm_blog
+
+            try:
+                if args.dry_run:
+                    _print(crm_blog.plan(conn, args.to_crm))
+                else:
+                    _print(crm_blog.send(conn, args.to_crm))
+            except crm_blog.CrmError as exc:
+                _print({"ok": False, "error": str(exc)})
+                return 2
+        elif args.export:
             _print({"pytania": seo_topics.export(conn, args.export, only=args.only)})
         elif args.import_file:
             _print({"tematy": seo_topics.load_file(conn, args.import_file)})
         else:
-            _print({"ok": False, "error": "podaj --export PLIK albo --import PLIK"})
+            _print({"ok": False, "error": "podaj --export PLIK, --import PLIK albo --to-crm STRONA"})
             return 2
     return 0
 
@@ -932,10 +973,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--budget", type=float, default=3.0, help="najwyższy koszt przebiegu w USD")
     p.add_argument("--dry-run", action="store_true", help="tylko pokaż słowa i najwyższy koszt, bez zapytań")
     p.add_argument("--import", dest="import_file", help="wczytaj frazy naszych stron o Tajlandii z pliku (bez opłat)")
+    p.add_argument("--own", help="badanie fraz po angielsku dla naszej strony (magnolia) do pliku --out (płatne)")
+    p.add_argument("--out", help="przy --own: plik na frazy (potem --import)")
     p = add("seo-topics", cmd_seo_topics, "pytania na bloga dla Claude Code i wczytanie tematów (bez opłat)")
     p.add_argument("--only", help="tylko jeden portal (przy --export)")
     p.add_argument("--export", help="zapisz ponumerowane pytania do pliku")
     p.add_argument("--import", dest="import_file", help="wczytaj tematy z pliku do bazy")
+    p.add_argument("--to-crm", help="wyślij tematy strony (witek albo prime) do bloga w CRM od najpopularniejszych; "
+                                    "klucz w zmiennej CRM_BLOG_STUDIO_KEY")
+    p.add_argument("--dry-run", action="store_true", help="przy --to-crm: tylko pokaż, ile tematów i w jakiej kolejności")
     add("geo-mark-weak", cmd_geo_mark_weak, "oznacz niepewne trafienia firm o ogólnych nazwach (za darmo)")
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")

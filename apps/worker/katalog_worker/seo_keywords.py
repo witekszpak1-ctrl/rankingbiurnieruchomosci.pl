@@ -27,7 +27,7 @@ OVERVIEW_PATH = "/dataforseo_labs/google/keyword_overview/live"
 # Szukający pracy albo kursu nie szuka firmy z rankingu.
 _NOT_FOR_RANKING = re.compile(r"\b(praca|pracy|prace|kurs|kursy|egzamin|staz|wynagrodzenie|zarobki|studia)\b")
 # Nasze strony o Tajlandii (db/geo/0017, panel: apps/geo/lib/own-sites.ts). Frazy zbiera i filtruje Claude Code
-# jednorazowo; tu są tylko wczytywane.
+# jednorazowo; tu są tylko wczytywane. Wyjątek: own_research (Magnolia po angielsku, na końcu pliku).
 OWN_SITES = ("witek", "magnolia", "prime-us", "prime-th")
 
 
@@ -269,4 +269,84 @@ def run(conn, client, *, only: str | None = None, budget_usd: float = DEFAULT_BU
         notes.append(str(exc)[:200])
 
     report.update(zapisane=saved, koszt_usd=round(spent(), 4), uwagi=notes)
+    return report
+
+
+# Badanie fraz po angielsku dla naszych stron (życzenie Witka z 1.12.2026: Magnolia po angielsku). Te same podpowiedzi
+# DataForSEO Labs co dla portali, ale w kilku krajach po angielsku; frazy z krajów sumujemy. Wynik idzie tylko do pliku
+# w formacie --import (bez zapisu w bazie), żeby Claude Code mógł go przejrzeć przed wczytaniem.
+LANGUAGE_EN = "en"
+MARKETS_EN = {"USA": 2840, "Wielka Brytania": 2826, "Australia": 2036, "Tajlandia": 2764}
+OWN_SEEDS_EN = {
+    # Magnolia Villas: wille z basenem do wynajęcia w Ban Tai, południe Koh Samui, także na długie pobyty.
+    "magnolia": ["koh samui", "koh samui villa", "koh samui villa rental", "koh samui long term rental",
+                 "living in koh samui", "ban tai koh samui"],
+}
+
+
+def own_plan(site: str, markets: dict[str, int] | None = None) -> dict:
+    seeds = OWN_SEEDS_EN.get(site)
+    if not seeds:
+        raise ValueError(f"brak słów po angielsku dla strony: {site} (są: {', '.join(OWN_SEEDS_EN)})")
+    markets = markets or MARKETS_EN
+    tasks = len(seeds) * len(markets)
+    return {"strona": site, "jezyk": LANGUAGE_EN, "kraje": list(markets), "slowa": seeds, "zapytan": tasks,
+            "najwyzszy_koszt_usd": round(tasks * worst_cost(SUGGEST_LIMIT), 2)}
+
+
+def merge_markets(found: list[dict]) -> list[dict]:
+    """Ta sama fraza z kilku krajów: wyszukiwania i trend sumujemy, trudność i CPC bierzemy najwyższe."""
+    out: dict[str, dict] = {}
+    for row in found:
+        have = out.get(row["keyword"])
+        if have is None:
+            out[row["keyword"]] = {**row, "trend": list(row["trend"]), "_top": row["search_volume"]}
+            continue
+        if row["search_volume"] > have["_top"]:
+            have.update(core_keyword=row["core_keyword"] or have["core_keyword"], intent=row["intent"] or have["intent"],
+                        _top=row["search_volume"])
+        have["search_volume"] += row["search_volume"]
+        for field_name in ("difficulty", "cpc_usd"):
+            values = [v for v in (have[field_name], row[field_name]) if v is not None]
+            have[field_name] = max(values) if values else None
+        a, b = have["trend"], row["trend"]
+        n = max(len(a), len(b))
+        a, b = [0] * (n - len(a)) + a, [0] * (n - len(b)) + b
+        have["trend"] = [x + y for x, y in zip(a, b)]
+    rows = [{k: v for k, v in r.items() if k != "_top"} for r in out.values()]
+    return sorted(rows, key=lambda r: (-r["search_volume"], r["keyword"]))
+
+
+def own_research(client, site: str, out_path: str, *, budget_usd: float = DEFAULT_BUDGET_USD,
+                 markets: dict[str, int] | None = None) -> dict:
+    """Płatne podpowiedzi po angielsku dla naszej strony. Zapisuje plik {strona: [frazy]} dla --import."""
+    report = {**own_plan(site, markets), "limit_usd": budget_usd}
+    markets = markets or MARKETS_EN
+    spent_before, estimated, notes, found = client.cost_usd, 0.0, [], []
+    per_market: dict[str, int] = {}
+    jobs = [(country, location, seed) for country, location in markets.items() for seed in report["slowa"]]
+    for country, location, seed in jobs:
+        if max(client.cost_usd - spent_before, estimated) + worst_cost(SUGGEST_LIMIT) > budget_usd:
+            notes.append(f"limit {budget_usd} USD: reszta zapytań pominięta")
+            break
+        before = client.cost_usd
+        try:
+            result = client.labs(SUGGEST_PATH, {"keyword": seed, "limit": SUGGEST_LIMIT, "include_seed_keyword": True,
+                                                "order_by": ["keyword_info.search_volume,desc"],
+                                                "location_code": location, "language_code": LANGUAGE_EN})
+        except DataForSeoUnavailable as exc:
+            notes.append(str(exc)[:200])
+            break
+        except DataForSeoError as exc:
+            notes.append(str(exc)[:200])
+            continue
+        items = result.get("items") or []
+        estimated += (client.cost_usd - before) or worst_cost(len(items))
+        rows = [r for r in map(parse_item, items) if r and r["search_volume"]]
+        per_market[country] = per_market.get(country, 0) + len(rows)
+        found.extend(rows)
+    rows = merge_markets(found)
+    Path(out_path).write_text(json.dumps({site: rows}, ensure_ascii=False), encoding="utf-8")
+    report.update(frazy=len(rows), z_krajow=per_market, plik=out_path,
+                  koszt_usd=round(max(client.cost_usd - spent_before, 0.0), 4), uwagi=notes)
     return report

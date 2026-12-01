@@ -10,7 +10,7 @@ const MAGNOLIA_DOMAIN = "magnoliakohsamui.com";
 
 export const KEYWORD_SITES: Record<string, KeywordSite> = {
   witek: { name: "Witek w Tajlandii", domain: WITEK_DOMAIN, market: "w Polsce" },
-  magnolia: { name: "Magnolia", domain: MAGNOLIA_DOMAIN, market: "w Polsce" },
+  magnolia: { name: "Magnolia", domain: MAGNOLIA_DOMAIN, market: "w USA, Wielkiej Brytanii, Australii i Tajlandii po angielsku" },
   "prime-us": { name: "Samui Prime: USA", domain: PRIME_DOMAIN, market: "w USA po angielsku" },
   "prime-th": { name: "Samui Prime: Tajlandia", domain: PRIME_DOMAIN, market: "w Tajlandii po angielsku" },
 };
@@ -20,7 +20,7 @@ export type TopicSite = { name: string; domain: string; sources: string[]; hasBl
 
 export const TOPIC_SITES: Record<string, TopicSite> = {
   witek: { name: "Witek w Tajlandii", domain: WITEK_DOMAIN, sources: ["witek"], hasBlog: true, english: false },
-  magnolia: { name: "Magnolia", domain: MAGNOLIA_DOMAIN, sources: ["magnolia"], hasBlog: false, english: false },
+  magnolia: { name: "Magnolia", domain: MAGNOLIA_DOMAIN, sources: ["magnolia"], hasBlog: false, english: true },
   prime: { name: "Samui Prime", domain: PRIME_DOMAIN, sources: ["prime-us", "prime-th"], hasBlog: true, english: true },
 };
 
