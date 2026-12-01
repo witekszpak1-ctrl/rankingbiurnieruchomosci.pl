@@ -2,7 +2,8 @@
  * Statystyki wszystkich wejść liczone po stronie serwera (tabela page_views).
  *
  * Bez plików cookie i bez skryptu w przeglądarce: middleware zgłasza każde wejście, a tu zapisujemy tylko ścieżkę,
- * źródło (sama domena), parametry UTM, kraj i miasto z nagłówków Vercela oraz typ urządzenia, przeglądarkę i system
+ * źródło (sama domena), parametry UTM, kraj i miasto (z nagłówków hostingu, a gdy ich nie ma, z lokalnej bazy po
+ * adresie IP: lib/geoip.ts) oraz typ urządzenia, przeglądarkę i system
  * odczytane z nagłówka User-Agent. Adresu IP ani pełnego User-Agent nie zapisujemy. Unikalnych odwiedzających liczymy
  * po skrócie (IP + User-Agent + losowa sól dnia); sól starszą niż doba usuwamy, więc skrótów nie da się powiązać
  * między dniami ani odwrócić.
@@ -11,6 +12,7 @@
 import { createHash, randomBytes } from "node:crypto";
 
 import { query } from "./db";
+import { lookupPlace, type Place } from "./geoip";
 import { currentPortal } from "./portal";
 import { BOT_RE } from "./pulse-bots";
 
@@ -97,8 +99,17 @@ async function saltForToday(): Promise<string> {
   return rows[0]?.salt ?? "";
 }
 
+/** Kraj i miasto wejścia: z nagłówków hostingu, a gdy ich nie ma (własny serwer), z lokalnej bazy po adresie IP. */
+export async function placeForHit(
+  hit: Pick<Hit, "country" | "city" | "ip">,
+  lookup: (ip: string | null) => Promise<Place> = lookupPlace,
+): Promise<Place> {
+  return hit.country ? { country: hit.country, city: hit.city } : lookup(hit.ip);
+}
+
 export async function recordHit(hit: Hit): Promise<void> {
   const bot = botName(hit.ua);
+  const place = await placeForHit(hit);
   const info = parseUserAgent(hit.ua);
   let visitor: string | null = null;
   if (!bot && hit.ip) {
@@ -115,8 +126,8 @@ export async function recordHit(hit: Hit): Promise<void> {
     clip(hit.utmSource, 100),
     clip(hit.utmMedium, 100),
     clip(hit.utmCampaign, 100),
-    clip(hit.country, 2),
-    clip(hit.city, 80),
+    clip(place.country, 2),
+    clip(place.city, 80),
     bot ? "other" : info.device,
     bot ? null : info.browser,
     bot ? null : info.os,

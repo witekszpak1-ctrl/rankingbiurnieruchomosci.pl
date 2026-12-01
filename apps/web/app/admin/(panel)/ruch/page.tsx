@@ -211,7 +211,12 @@ export default async function TrafficPage({ searchParams }: Props) {
         Serwer widzi każde wczytanie strony, ale nie przejścia między podstronami bez przeładowania (serwis wczytuje je w
         tle). Te przejścia, czas na stronie i ścieżki wizyt pokazuje WitekCRM (u wszystkich odwiedzających) oraz narzędzia z
         zakładki „Analityka i piksele” (np. Google Analytics) u osób, które zgodziły się na statystyki. Odwiedzających liczymy po skrócie z adresu IP
-        i przeglądarki z solą zmienianą codziennie, więc ta sama osoba w dwa różne dni liczy się dwa razy.
+        i przeglądarki z solą zmienianą codziennie, więc ta sama osoba w dwa różne dni liczy się dwa razy. Kraj i miasto
+        serwer odczytuje z adresu IP w chwili wejścia (
+        <a href="https://db-ip.com" target="_blank" rel="noreferrer">
+          IP Geolocation by DB-IP
+        </a>
+        ), samego adresu nie zapisuje.
       </p>
     </>
   );
