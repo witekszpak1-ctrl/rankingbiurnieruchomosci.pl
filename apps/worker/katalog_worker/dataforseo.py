@@ -210,6 +210,19 @@ class DataForSeoClient:
                 if isinstance(cost, (int, float)):
                     self.cost_usd += float(cost)
 
+    def labs(self, path: str, body: dict) -> dict:
+        """Jedno płatne zadanie DataForSEO Labs (live). Zwraca pierwszy wynik, koszt dolicza do licznika."""
+        self._check_budget(1)
+        data = self._request("POST", path, [body])
+        task = (data.get("tasks") or [None])[0]
+        if not isinstance(task, dict):
+            raise DataForSeoError("DataForSEO: brak zadania w odpowiedzi")
+        self._count("labs", [task])
+        code = task.get("status_code")
+        if code != 20000:
+            self._raise_for_code(int(code or 0), str(task.get("status_message") or ""))
+        return first_result(task)
+
     # ------------------------------------------------------------------ bez opłat
 
     def user_data(self) -> dict:

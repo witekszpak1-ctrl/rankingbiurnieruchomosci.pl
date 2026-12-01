@@ -39,6 +39,7 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
       ],
     },
     { title: "Widoczność AI", items: [{ href: "/admin/widocznosc", label: "Widoczność w AI", icon: "sparkle" }] },
+    { title: "SEO", items: [{ href: "/admin/seo", label: "Badanie fraz", icon: "search" }] },
     { title: "Ruch", items: [{ href: "/admin/ruch", label: "Ruch i boty", icon: "eye" }] },
     { title: "Ustawienia", items: [{ href: "/admin/ustawienia", label: "Klucze API i piksele", icon: "settings" }] },
     {

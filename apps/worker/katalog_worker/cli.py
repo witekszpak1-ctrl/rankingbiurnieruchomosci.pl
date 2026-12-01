@@ -496,6 +496,30 @@ def cmd_dataforseo_check(args) -> int:
     return 0
 
 
+def cmd_seo_keywords(args) -> int:
+    """Badanie fraz w Google (DataForSEO Labs). Płatne, z twardym limitem kosztu; --dry-run tylko liczy."""
+    from . import seo_keywords
+    from .dataforseo import open_client as open_dataforseo
+
+    with connect() as conn:
+        if args.dry_run:
+            _print(seo_keywords.run(conn, None, only=args.only, budget_usd=args.budget, dry_run=True))
+            return 0
+        ctx, _settings = _context(args, conn)
+        used, limit = ctx.repo.api_usage_status("dataforseo")
+        client = open_dataforseo(budget=None if limit is None else max(0, limit - used))
+        if client is None:
+            _print({"ok": False, "error": "brak danych DataForSEO (/data/dataforseo.env)"})
+            return 2
+        try:
+            report = seo_keywords.run(conn, client, only=args.only, budget_usd=args.budget)
+        finally:
+            if client.usage():
+                ctx.repo.api_usage_add(client.usage())
+    _print(report)
+    return 0
+
+
 def cmd_geo_mark_weak(args) -> int:
     """Oznacza dawne trafienia firm po samej ogólnej nazwie jako niepewne. Bez zapytań, tylko baza."""
     from .geo_measure import mark_weak_mentions
@@ -884,6 +908,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--every-days", type=int, default=None,
                    help="nadpisuje częstotliwości fraz z panelu (domyślnie każda fraza ma swoją)")
     p.add_argument("--dry-run", action="store_true", help="tylko policz pytania i koszt, bez zapytań")
+    p = add("seo-keywords", cmd_seo_keywords, "badanie fraz w Google: wyszukiwania i czy mamy stronę (płatne)")
+    p.add_argument("--only", help="tylko jeden portal")
+    p.add_argument("--budget", type=float, default=3.0, help="najwyższy koszt przebiegu w USD")
+    p.add_argument("--dry-run", action="store_true", help="tylko pokaż słowa i najwyższy koszt, bez zapytań")
     add("geo-mark-weak", cmd_geo_mark_weak, "oznacz niepewne trafienia firm o ogólnych nazwach (za darmo)")
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")
