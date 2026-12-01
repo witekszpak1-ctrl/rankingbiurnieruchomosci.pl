@@ -1,0 +1,136 @@
+import Link from "next/link";
+
+import { AppShell } from "@/components/shell/AppShell";
+import { SeoTabs } from "@/components/seo/SeoTabs";
+import { Card, DataTable, EmptyState, PageHeader, Pill, Segmented, StatTile } from "@/components/ui/ui";
+import type { SP } from "@/components/Notice";
+import { requireAdmin } from "@/lib/auth";
+import { PORTALS_WITH_BLOG, blogHref, fitLabel, parseBlogFilters } from "@/lib/blog-view";
+import { formatInt } from "@/lib/chart";
+import { listPortals, safely } from "@/lib/master-repo";
+import { RANKING_PORTALS } from "@/lib/ranking-view";
+import { loadBlogTopics, loadQuestions, type BlogTopic, type QuestionRow } from "@/lib/seo-repo";
+
+export const metadata = { title: "Pytania na bloga" };
+export const dynamic = "force-dynamic";
+
+const PER_PAGE = 100;
+const num = (n: number | null) => (n === null ? "-" : formatInt(n));
+
+function Topic({ topic, domain }: { topic: BlogTopic; domain: string | null }) {
+  const fit = fitLabel(topic.fit);
+  return (
+    <li className="blog-topic">
+      <details>
+        <summary>
+          <span className="blog-title">{topic.title}</span>
+          <span className="blog-meta">
+            <b>{formatInt(topic.volume)}</b> wyszukiwań / mies.
+            <Pill tone={fit.tone}>{fit.label}</Pill>
+            {topic.existingPath ? <Pill tone="brand">mamy już wpis</Pill> : null}
+          </span>
+        </summary>
+        <div className="blog-body">
+          {topic.reason ? <p>{topic.reason}</p> : null}
+          {topic.existingPath ? (
+            <p className="small">
+              Wpis: {domain ? <a href={`https://${domain}${topic.existingPath}`} target="_blank" rel="noreferrer">{domain}{topic.existingPath}</a> : topic.existingPath}
+            </p>
+          ) : null}
+          <div className="two">
+            <div>
+              <h3 className="sec">Zarys artykułu</h3>
+              <ol>{topic.outline.map((h) => <li key={h}>{h}</li>)}</ol>
+            </div>
+            <div>
+              <h3 className="sec">Co wpisują ludzie</h3>
+              <DataTable
+                columns={[
+                  { header: "Fraza", cell: (p: BlogTopic["phrases"][number]) => p.keyword },
+                  { header: "Na mies.", num: true, cell: (p) => num(p.volume) },
+                ]}
+                rows={topic.phrases}
+                rowKey={(p) => p.keyword}
+              />
+            </div>
+          </div>
+        </div>
+      </details>
+    </li>
+  );
+}
+
+export default async function AdminBlogQuestions({ searchParams }: { searchParams: SP }) {
+  const me = await requireAdmin("/admin/seo/blog");
+  const f = parseBlogFilters(await searchParams);
+  const [topicsRes, questionsRes, portals] = await Promise.all([
+    safely(() => loadBlogTopics(f.portal)),
+    f.view === "pytania" ? safely(() => loadQuestions(f.portal, f.page, PER_PAGE)) : Promise.resolve(null),
+    safely(listPortals),
+  ]);
+  const topics = topicsRes.ok ? topicsRes.value : [];
+  const questions = questionsRes && questionsRes.ok ? questionsRes.value : null;
+  const domain = portals.ok ? portals.value.find((p) => p.slug === f.portal)?.domain ?? null : null;
+  const close = topics.filter((t) => t.fit >= 4);
+  const pages = questions ? Math.max(1, Math.ceil(questions.total / PER_PAGE)) : 1;
+
+  return (
+    <AppShell user={me} current="/admin/seo/blog">
+      <PageHeader eyebrow="SEO" title="Pytania na bloga" sub="Co ludzie pytają w Google, pogrupowane w tematy artykułów. Tematy ułożył Claude Code, liczby wyszukiwań są z DataForSEO." />
+      <SeoTabs current="/admin/seo/blog" />
+
+      <nav className="ptabs multi" aria-label="Portal">
+        {Object.entries(RANKING_PORTALS).map(([slug, name]) => (
+          <Link key={slug} href={blogHref(f, { portal: slug, page: 1 })} aria-current={slug === f.portal ? "page" : undefined}>{name}</Link>
+        ))}
+      </nav>
+
+      {!PORTALS_WITH_BLOG.has(f.portal) ? <p className="error">Ten portal nie ma jeszcze bloga. Przed publikacją artykułów trzeba go włączyć.</p> : null}
+
+      <div className="g3 mt-16">
+        <StatTile icon="quote" label="Tematów na artykuły" value={formatInt(topics.length)} note={`bardzo przydatnych: ${formatInt(close.length)}`} />
+        <StatTile icon="search" tone="good" label="Wyszukiwań w bardzo przydatnych" value={formatInt(close.reduce((s, t) => s + t.volume, 0))} note="miesięcznie" />
+        <StatTile icon="file" tone="accent" label="Tematy z naszym wpisem" value={formatInt(topics.filter((t) => t.existingPath).length)} note="reszta czeka na artykuł" />
+      </div>
+
+      <div className="mt-16">
+        <Segmented
+          label="Widok"
+          items={[
+            { label: "tematy artykułów", href: blogHref(f, { view: "tematy", page: 1 }), active: f.view === "tematy" },
+            { label: "wszystkie pytania", href: blogHref(f, { view: "pytania", page: 1 }), active: f.view === "pytania" },
+          ]}
+        />
+      </div>
+
+      {f.view === "tematy" ? (
+        <Card flush className="mt-16" title={`Tematy: ${RANKING_PORTALS[f.portal]}`} sub="Kliknij temat, żeby zobaczyć zarys i frazy. Najbardziej przydatne na górze.">
+          {topics.length ? (
+            <ul className="blog-list">{topics.map((t) => <Topic key={t.id} topic={t} domain={domain} />)}</ul>
+          ) : (
+            <EmptyState icon="quote" title="Nie ma jeszcze tematów dla tego portalu">Claude Code układa je po badaniu fraz.</EmptyState>
+          )}
+        </Card>
+      ) : (
+        <Card flush className="mt-16" title={`Pytania: ${RANKING_PORTALS[f.portal]}`} sub={`Frazy z pytaniem albo kosztem, co najmniej 30 wyszukiwań miesięcznie: ${formatInt(questions?.total ?? 0)}.`}>
+          <DataTable
+            columns={[
+              { header: "Co ludzie wpisują", cell: (r: QuestionRow) => <b>{r.keyword}</b> },
+              { header: "Wyszukiwań / mies.", num: true, cell: (r) => formatInt(r.volume) },
+              { header: "Trudność", num: true, cell: (r) => num(r.difficulty) },
+              { header: "Temat", cell: (r) => r.topic ?? <span className="muted">-</span> },
+            ]}
+            rows={questions?.rows ?? []}
+            rowKey={(r) => r.keyword}
+            empty="Brak pytań dla tego portalu."
+          />
+          <div className="pager vis-pad">
+            {f.page > 1 ? <Link href={blogHref(f, { page: f.page - 1 })}>Poprzednia</Link> : null}
+            <span className="small muted">Strona {Math.min(f.page, pages)} z {pages}</span>
+            {f.page < pages ? <Link href={blogHref(f, { page: f.page + 1 })}>Następna</Link> : null}
+          </div>
+        </Card>
+      )}
+    </AppShell>
+  );
+}

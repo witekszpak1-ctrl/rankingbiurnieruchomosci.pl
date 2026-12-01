@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, PageHeader, Pill, Segmented, Sparkline, StatTile } from "@/components/ui/ui";
 import { Notice, one, type SP } from "@/components/Notice";
+import { SeoTabs } from "@/components/seo/SeoTabs";
 import { formatDate } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt } from "@/lib/chart";
@@ -32,6 +33,7 @@ export default async function AdminKeywords({ searchParams }: { searchParams: SP
   return (
     <AppShell user={me} current="/admin/seo">
       <PageHeader eyebrow="SEO" title="Badanie fraz" sub="Co ludzie wpisują w Google w Polsce, jak często i czy mamy na to stronę. Liczby to średnia miesięczna z DataForSEO." />
+      <SeoTabs current="/admin/seo" />
       <Notice ok={one(sp.ok)} error={one(sp.error)} />
 
       <nav className="ptabs multi" aria-label="Portal">

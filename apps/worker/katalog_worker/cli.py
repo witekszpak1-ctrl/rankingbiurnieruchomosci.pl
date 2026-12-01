@@ -520,6 +520,21 @@ def cmd_seo_keywords(args) -> int:
     return 0
 
 
+def cmd_seo_topics(args) -> int:
+    """Pytania na bloga dla Claude Code (--export) i wczytanie ułożonych tematów (--import). Bez płatnych zapytań."""
+    from . import seo_topics
+
+    with connect() as conn:
+        if args.export:
+            _print({"pytania": seo_topics.export(conn, args.export, only=args.only)})
+        elif args.import_file:
+            _print({"tematy": seo_topics.load_file(conn, args.import_file)})
+        else:
+            _print({"ok": False, "error": "podaj --export PLIK albo --import PLIK"})
+            return 2
+    return 0
+
+
 def cmd_geo_mark_weak(args) -> int:
     """Oznacza dawne trafienia firm po samej ogólnej nazwie jako niepewne. Bez zapytań, tylko baza."""
     from .geo_measure import mark_weak_mentions
@@ -912,6 +927,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only", help="tylko jeden portal")
     p.add_argument("--budget", type=float, default=3.0, help="najwyższy koszt przebiegu w USD")
     p.add_argument("--dry-run", action="store_true", help="tylko pokaż słowa i najwyższy koszt, bez zapytań")
+    p = add("seo-topics", cmd_seo_topics, "pytania na bloga dla Claude Code i wczytanie tematów (bez opłat)")
+    p.add_argument("--only", help="tylko jeden portal (przy --export)")
+    p.add_argument("--export", help="zapisz ponumerowane pytania do pliku")
+    p.add_argument("--import", dest="import_file", help="wczytaj tematy z pliku do bazy")
     add("geo-mark-weak", cmd_geo_mark_weak, "oznacz niepewne trafienia firm o ogólnych nazwach (za darmo)")
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")

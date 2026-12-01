@@ -60,3 +60,37 @@ export async function isResearched(portal: string, keyword: string): Promise<boo
   const rows = await query(`select 1 from geo.keywords where industry = $1 and keyword = $2`, [portal, keyword]);
   return rows.length > 0;
 }
+
+// ===== Pytania na bloga =====
+
+export type TopicPhrase = { keyword: string; volume: number | null; difficulty: number | null };
+export type BlogTopic = { id: string; title: string; volume: number; fit: number; reason: string | null; outline: string[]; existingPath: string | null; phrases: TopicPhrase[] };
+
+/** Tematy portalu (ułożone przez Claude Code): najbliżej wyboru firmy i najczęściej wpisywane na górze. */
+export async function loadBlogTopics(portal: string): Promise<BlogTopic[]> {
+  return query<BlogTopic>(
+    `select t.id::text as id, t.title, t.volume, t.fit, t.reason, t.outline, t.existing_path as "existingPath",
+            coalesce((select json_agg(json_build_object('keyword', k.keyword, 'volume', k.search_volume, 'difficulty', k.difficulty)
+                                      order by k.search_volume desc nulls last, k.keyword)
+                        from geo.keywords k where k.industry = t.industry and k.keyword = any(t.keywords)), '[]'::json) as phrases
+       from geo.blog_topics t where t.industry = $1
+      order by t.fit desc, t.volume desc, t.id`,
+    [portal],
+  );
+}
+
+export type QuestionRow = { keyword: string; volume: number; difficulty: number | null; topic: string | null };
+
+export async function loadQuestions(portal: string, page: number, perPage = 100): Promise<{ rows: QuestionRow[]; total: number }> {
+  const where = `k.industry = $1 and k.question and k.search_volume >= 30`;
+  const [count] = await query<{ n: number }>(`select count(*)::int as n from geo.keywords k where ${where}`, [portal]);
+  const rows = await query<QuestionRow>(
+    `select k.keyword, k.search_volume as volume, k.difficulty,
+            (select t.title from geo.blog_topics t where t.industry = k.industry and k.keyword = any(t.keywords) limit 1) as topic
+       from geo.keywords k where ${where}
+      order by k.search_volume desc, k.keyword limit $2 offset $3`,
+    [portal, perPage, (page - 1) * perPage],
+  );
+  return { rows, total: count?.n ?? 0 };
+}
+
