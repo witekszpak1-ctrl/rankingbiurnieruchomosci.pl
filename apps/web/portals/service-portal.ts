@@ -33,6 +33,8 @@ export type GuideHelpers = {
 
 export type ServicePortalSpec = {
   slug: string;
+  /** Klucz licznika WitekCRM tej strony (publiczny). */
+  pulseSite: string;
   /** Nazwa marki z domeny portalu (logo, manifest, obrazek do udostępniania): "Ranking Firm Remontowych". */
   brand: string;
   /** Nazwa serwisu w tytułach stron, stopce i danych strukturalnych: "Ranking firm remontowych". */
@@ -136,6 +138,7 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
   const lead: PortalLeadTexts = { topics: spec.leadTopics, message: spec.leadMessage };
   return {
     slug: spec.slug,
+    pulseSite: spec.pulseSite,
     siteName: spec.siteName,
     brandName: spec.brand,
     shortName: spec.shortName,

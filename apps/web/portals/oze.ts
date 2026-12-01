@@ -8,6 +8,7 @@ import { servicePortal } from "./service-portal";
 
 export const oze = servicePortal({
   slug: "oze",
+  pulseSite: "ws_a3f33afbf73672bf", // licznik WitekCRM tej strony
   brand: "Ranking Firm OZE",
   siteName: "Ranking firm OZE",
   shortName: "RFO",

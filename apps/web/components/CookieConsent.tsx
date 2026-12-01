@@ -238,7 +238,7 @@ function listenForTrackedElements(): () => void {
 
 // ----------------------------------------------------------------------------- baner
 
-export function CookieConsent() {
+export function CookieConsent({ pulseSite }: { pulseSite: string }) {
   const pathname = usePathname();
   const [config, setConfig] = useState<PublicTracking | null>(null);
   const [consent, setConsent] = useState<Consent | null>(null);
@@ -306,8 +306,8 @@ export function CookieConsent() {
   // Statystyki WitekCRM (bez plików cookie) liczą każde wejście, niezależnie od wyboru w banerze
   // (decyzja właściciela, 28.11.2026; opis w polityce prywatności, punkt 2.1).
   useEffect(() => {
-    if (process.env.NODE_ENV === "production") addScript("witekcrm", { src: WITEKCRM.src, data: { site: WITEKCRM.site } });
-  }, []);
+    if (process.env.NODE_ENV === "production") addScript("witekcrm", { src: WITEKCRM.src, data: { site: pulseSite } });
+  }, [pulseSite]);
 
   // Gdy narzędzia Google już działają (wejście ze strony publicznej), przejście do panelu wyłącza wysyłanie danych:
   // gtag sprawdza flagę ga-disable-<identyfikator> przy każdym zdarzeniu.

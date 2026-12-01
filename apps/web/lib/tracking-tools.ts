@@ -122,8 +122,8 @@ export const TOOLS: ToolDef[] = [
 ];
 
 /** Wbudowane statystyki WitekCRM: bez plików cookie, wczytywane na każdej stronie bez zgody (polityka, punkt 2.1). */
+/** Klucz licznika jest osobny dla każdego portalu (PortalConfig.pulseSite). */
 export const WITEKCRM = {
-  site: "ws_65be8380404a2bd8",
   src: "https://witekcrm.com/api/public/pulse/s.js",
   provider: "Statystyki stron WitekCRM (witekcrm.com)",
   purpose: "liczenie odsłon, źródeł wejść i czasu na stronie",

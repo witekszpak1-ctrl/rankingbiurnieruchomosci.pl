@@ -229,6 +229,8 @@ export type PortalConfig = {
   themeId: string;
   /** Slug branży w tabeli verticals: portal pokazuje tylko wpisy tej branży (lib/vertical-scope.ts). */
   verticalSlug: string;
+  /** Klucz licznika tej strony w „Statystykach stron” WitekCRM. CRM przyjmuje odsłony tylko z domeny tej strony. */
+  pulseSite: string;
   features: PortalFeatures;
   /**
    * Wagi rankingu tego portalu (klucz parametru -> waga). Parametry bez wpisu nie istnieją w tym portalu. Klucze to

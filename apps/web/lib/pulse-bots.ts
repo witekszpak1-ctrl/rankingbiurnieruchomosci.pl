@@ -3,7 +3,8 @@ import type { NextFetchEvent, NextRequest } from "next/server";
 /**
  * Zgłasza wejścia botów (wyszukiwarki, boty AI, podglądy linków) do „Statystyk stron” w CRM.
  * Boty nie uruchamiają JavaScriptu, więc licznik z PulseTracker ich nie widzi - zgłasza je serwer.
- * Wysyłka idzie w tle (waitUntil), więc nie spowalnia odpowiedzi. Sekret tylko w PULSE_SECRET na Vercelu.
+ * Wysyłka idzie w tle (waitUntil), więc nie spowalnia odpowiedzi. Sekret strony (serverSecret z CRM) tylko w zmiennej
+ * PULSE_SECRET w środowisku danego portalu na serwerze: każdy portal ma swój.
  */
 const PULSE_URL = "https://witekcrm.com/api/public/pulse/b";
 

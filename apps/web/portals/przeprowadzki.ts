@@ -6,6 +6,7 @@ import { servicePortal } from "./service-portal";
 
 export const przeprowadzki = servicePortal({
   slug: "przeprowadzki",
+  pulseSite: "ws_a92b5076557f0075", // licznik WitekCRM tej strony
   brand: "Ranking Firm Przeprowadzkowych",
   siteName: "Ranking firm przeprowadzkowych",
   shortName: "RFP",

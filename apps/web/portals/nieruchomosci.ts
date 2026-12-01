@@ -15,6 +15,8 @@ export const nieruchomosci: PortalConfig = {
   contactEmail: "info@rankingbiurnieruchomosci.pl",
   themeId: "nieruchomosci",
   verticalSlug: "nieruchomosci",
+  // Klucz licznika w „Statystykach stron” WitekCRM (publiczny, trafia do przeglądarki).
+  pulseSite: "ws_65be8380404a2bd8",
   features: {
     offers: true,
     commissionCalculator: true,

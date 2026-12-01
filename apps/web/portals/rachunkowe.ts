@@ -17,6 +17,8 @@ export const rachunkowe: PortalConfig = {
   contactEmail: "kontakt@tbd.invalid",
   themeId: "rachunkowe",
   verticalSlug: "rachunkowe",
+  // Klucz licznika w „Statystykach stron” WitekCRM (publiczny, trafia do przeglądarki).
+  pulseSite: "ws_c725ea8bbc870859",
   features: {
     offers: false,
     commissionCalculator: false,

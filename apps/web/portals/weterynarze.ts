@@ -8,6 +8,7 @@ import { servicePortal } from "./service-portal";
 
 export const weterynarze = servicePortal({
   slug: "weterynarze",
+  pulseSite: "ws_021dabd95274875c", // licznik WitekCRM tej strony
   brand: "Ranking Lecznic",
   siteName: "Ranking lecznic",
   shortName: "RL",
