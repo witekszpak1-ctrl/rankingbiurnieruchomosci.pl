@@ -27,7 +27,7 @@ export default async function AdminOverview() {
   const accounts = o.accountsByPlan.reduce((s, p) => s + p.count, 0);
 
   return (
-    <AppShell user={me} current="/admin/ai">
+    <AppShell user={me} current="/admin/widocznosc">
       <PageHeader eyebrow="Administracja" title="Widoczność AI - przegląd" sub="Podsumowanie tego, co sztuczna inteligencja odpowiada klientom i jakie firmy poleca: liczba zmierzonych odpowiedzi, wzmianki firm, cytowane źródła. Dane z naszej bazy (pomiary zapisane przez robota), bez zapytań do dostawców AI. Odświeżane przy każdym wejściu." />
 
       <div className="g4">

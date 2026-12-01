@@ -15,6 +15,7 @@ from email.message import EmailMessage
 
 LOW_CALLS = 20_000
 LOW_DAYS = 3
+DATAFORSEO_LOW_USD = 3.0  # ok. dwa tygodnie pomiaru ChatGPT
 
 
 def evaluate(remaining: int, status: str, older: tuple[int, datetime] | None, now: datetime) -> tuple[bool, float | None]:
@@ -72,3 +73,18 @@ def check(conn, client, send=send_email) -> dict:
                  (remaining, status, alerted))
     conn.commit()
     return {"remaining": remaining, "status": status, "low": low, "email_sent": alerted}
+
+
+def check_dataforseo(conn, client) -> dict:
+    """Saldo DataForSEO (darmowe zapytanie o konto): próbka do panelu. Nie wysyła e-maili."""
+    from .dataforseo import COST_STANDARD_USD
+
+    money = (client.user_data() or {}).get("money") or {}
+    usd = float(money.get("balance") or 0)
+    low = usd < DATAFORSEO_LOW_USD
+    conn.execute(
+        "insert into geo.provider_balance (service, remaining, status, alerted, amount_usd) "
+        "values ('dataforseo', %s, %s, false, %s)",
+        (max(0, int(usd / COST_STANDARD_USD)), "low" if low else "ok", round(usd, 4)))
+    conn.commit()
+    return {"balance_usd": round(usd, 4), "low": low}

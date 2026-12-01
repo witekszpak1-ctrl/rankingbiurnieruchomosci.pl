@@ -17,9 +17,9 @@ export default async function AdminMeasurement({ params }: { params: Promise<{ i
   const m = await loadMeasurement(id);
   if (!m) notFound();
   return (
-    <AppShell user={me} current="/admin/pomiary">
+    <AppShell user={me} current="/admin/widocznosc">
       <PageHeader eyebrow="Administracja" title="Pomiar" sub="Pełny zapis jednego pomiaru: pytanie, odpowiedź sztucznej inteligencji, wymienione firmy i cytowane źródła. Dane z bazy, zapisane przez robota pomiarów." />
-      <p><Link href="/admin/pomiary">Wróć do listy pomiarów</Link></p>
+      <p className="inline-links"><Link href="/admin/widocznosc">Wróć do widoczności w AI</Link><Link href="/admin/pomiary">Wszystkie odpowiedzi</Link></p>
       <div className="card">
         <p><b>Pytanie:</b> {m.prompt}</p>
         <p className="small muted">

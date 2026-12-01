@@ -496,6 +496,15 @@ def cmd_dataforseo_check(args) -> int:
     return 0
 
 
+def cmd_geo_mark_weak(args) -> int:
+    """Oznacza dawne trafienia firm po samej ogólnej nazwie jako niepewne. Bez zapytań, tylko baza."""
+    from .geo_measure import mark_weak_mentions
+
+    with connect() as conn:
+        _print(mark_weak_mentions(conn))
+    return 0
+
+
 def cmd_claude_check(args) -> int:
     """Jedno pytanie do Claude przez API Anthropic (płatne, kilka centów) ze sparsowaną odpowiedzią. Bez bazy."""
     from .claude_measure import ClaudeError, MODEL, load_api_key, ClaudeClient
@@ -755,17 +764,27 @@ def cmd_status(args) -> int:
 
 
 def cmd_balance(args) -> int:
-    from .balance import check
+    from .balance import check, check_dataforseo
     from .db import connect
     from .litescrape import open_client
     from .repo import Repo
 
     with connect() as conn:
+        out: dict = {}
         client, _ = open_client(Repo(conn))
         if client is None:
-            _print({"skipped": "brak klucza LiteScrape"})
-            return 0
-        _print(check(conn, client))
+            out["litescrape"] = "brak klucza LiteScrape"
+        else:
+            out = check(conn, client)
+        from .dataforseo import DataForSeoError, open_client as open_dataforseo
+
+        dfs = open_dataforseo()
+        if dfs is not None:
+            try:
+                out["dataforseo"] = check_dataforseo(conn, dfs)
+            except DataForSeoError as exc:
+                out["dataforseo"] = str(exc)[:200]
+        _print(out)
     return 0
 
 
@@ -862,8 +881,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-minutes", type=int, default=330)
     p.add_argument("--min-balance", type=int, default=10000,
                    help="poniżej tego salda LiteScrape nie mierzymy (zostaje dla robota)")
-    p.add_argument("--every-days", type=int, default=7, help="co ile dni pytamy o to samo (udany pomiar nie jest wcześniej powtarzany)")
+    p.add_argument("--every-days", type=int, default=None,
+                   help="nadpisuje częstotliwości fraz z panelu (domyślnie każda fraza ma swoją)")
     p.add_argument("--dry-run", action="store_true", help="tylko policz pytania i koszt, bez zapytań")
+    add("geo-mark-weak", cmd_geo_mark_weak, "oznacz niepewne trafienia firm o ogólnych nazwach (za darmo)")
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")
     p.add_argument("--firms", type=int, default=5)

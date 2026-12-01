@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -346,6 +347,11 @@ GENERIC = frozenset({
     "gabinet", "lecznica", "weterynaryjna", "weterynaryjny", "weterynarz", "weterynarze", "remonty", "remont",
     "remontowa", "remontowe", "budowlana", "budowlane", "budowa", "budowy", "instalacje", "instalacja",
     "fotowoltaika", "fotowoltaiczna",
+    # słowa, które w odpowiedziach padają zwykle jako zwykłe słowa ("biuro sprzedaży", "centrum nieruchomości"):
+    # sama taka nazwa nie rozpoznaje firmy, liczy się wtedy tylko jej strona WWW
+    "sprzedaz", "sprzedazy", "obsluga", "obslugi", "centrum", "mieszkanie", "mieszkania", "mieszkaniowe", "domy", "dom",
+    "domow", "ranking", "rankingi", "najlepsze", "najlepszy", "najlepsza", "doradztwo", "kredyty", "lokale", "grupa",
+    "polska", "polskie", "polski", "online", "nowe",
 })
 _BLOCK_CANDIDATES = frozenset({
     "uwaga", "wazne", "podsumowanie", "cena", "ceny", "prowizja", "koszt", "koszty", "opinie", "ocena", "adres",
@@ -354,6 +360,37 @@ _BLOCK_CANDIDATES = frozenset({
 })
 _RECOMMEND_RE = re.compile(r"polecam|polecan|godn\w* polecenia|wyrozni|rekomend")
 _MIN_SIGNIFICANT = 4
+
+# Zwykłe słowa, które trafiają do nazw firm ("Lokalizacja", "Forma Nieruchomości", "Nad Morzem"). Nazwa złożona tylko
+# z takich słów i z nazw miejsc rozpoznaje firmę wyłącznie, gdy pada w całości i wielką literą; jednowyrazowa tylko po
+# stronie WWW. Listę uzupełniają słowa, które w zapisanych odpowiedziach padają małą literą (lowercase_words).
+COMMON_SEED = frozenset({
+    "lokalizacja", "lokalizacje", "premium", "lokalne", "lokalny", "lokalna", "miasto", "mapa", "marka", "forma",
+    "dopasowane", "top", "regionalne", "dobre", "dobry", "dobra", "zarzadzanie", "inwestycje", "inwestycja", "inwestor",
+    "partner", "panorama", "broker", "lider", "estate", "agenci", "agent", "twoj", "twoje", "nad", "morzem", "oferta",
+    "oferty", "rynek",
+})
+_IMAGE_RE = re.compile(r"!\[(?:[^\[\]]|\[[^\]]*\])*\]\([^)]*\)?")
+_URLISH_RE = re.compile(r"https?://\S+|\b[\w.-]+\.(?:pl|com|eu|net|org|info)\b\S*", re.I)
+
+
+def visible_text(text: str) -> str:
+    """Odpowiedź bez obrazków (ich opisy to nie treść odpowiedzi) i z samymi napisami linków."""
+    return _LINK_RE.sub(r"\1", _IMAGE_RE.sub(" ", text or ""))
+
+
+def lowercase_words(texts: Iterable[str], min_texts: int = 5) -> frozenset[str]:
+    """Słowa pisane małą literą w co najmniej `min_texts` odpowiedziach (adresy stron pominięte)."""
+    counts: Counter = Counter()
+    for text in texts:
+        clean = _URLISH_RE.sub(" ", visible_text(text or ""))
+        counts.update({fold(w) for w in re.findall(r"[^\W\d_]{3,}", clean) if w[0].islower()})
+    return frozenset(w for w, n in counts.items() if n >= min_texts)
+
+
+def place_words(names: Iterable[str]) -> frozenset[str]:
+    """Słowa z nazw miejscowości ("Zielona Góra" -> zielona, gora)."""
+    return frozenset(t for n in names for t in re.split(r"[^a-z0-9]+", fold(n)) if len(t) >= 3)
 
 
 def fold_char(c: str) -> str:
@@ -399,6 +436,7 @@ class _Brand:
     domains: list[str]
     pattern: re.Pattern[str] | None
     case_sensitive: bool
+    capital_only: bool = False  # nazwa ze zwykłych słów: trafienie liczy się tylko zapisane wielką literą
 
 
 def geo_stems(names: Iterable[str]) -> set[str]:
@@ -424,13 +462,14 @@ def _full_pattern(name: str) -> re.Pattern[str] | None:
     return re.compile(rf"(?<![a-z0-9]){body}(?![a-z0-9])")
 
 
-def _prepare_brands(known_brands, stems: set[str] | None = None) -> list[_Brand]:
+def _prepare_brands(known_brands, stems: set[str] | None = None, common: frozenset[str] = frozenset()) -> list[_Brand]:
     out = []
     for brand_id, name, domains in known_brands:
         sig = significant_tokens(name)
-        if stems and sig and all(_is_geo(t, stems) for t in sig):
+        if sig and all(t in common or (stems and _is_geo(t, stems)) for t in sig):
             full = _full_pattern(name)
-            out.append(_Brand(str(brand_id), name, [d.lower().removeprefix("www.") for d in (domains or []) if d], full, False))
+            out.append(_Brand(str(brand_id), name, [d.lower().removeprefix("www.") for d in (domains or []) if d], full, False,
+                              capital_only=True))
             continue
         pat = _name_pattern(name)
         out.append(_Brand(str(brand_id), name, [d.lower().removeprefix("www.") for d in (domains or []) if d],
@@ -442,7 +481,10 @@ def _brand_spans(brand: _Brand, text: str, folded: str) -> list[tuple[int, int]]
     if brand.pattern is None:
         return []
     source = text if brand.case_sensitive else folded
-    return [m.span() for m in brand.pattern.finditer(source)]
+    spans = [m.span() for m in brand.pattern.finditer(source)]
+    if brand.capital_only:
+        spans = [(a, b) for a, b in spans if text[a].isupper() or text[a].isdigit()]
+    return spans
 
 
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*", re.S)
@@ -497,7 +539,8 @@ def _line_bounds(text: str, start: int, end: int) -> tuple[int, int]:
     return a, len(text) if b < 0 else b
 
 
-def extract_mentions(answer_text: str, highlighted: list[str], known_brands, citations=(), places: Iterable[str] = ()) -> list[Mention]:
+def extract_mentions(answer_text: str, highlighted: list[str], known_brands, citations=(), places: Iterable[str] = (),
+                     common: frozenset[str] = frozenset()) -> list[Mention]:
     """Firmy wymienione w odpowiedzi, w kolejności pierwszego wystąpienia.
 
     known_brands: lista (brand_id, nazwa, domeny) opublikowanych firm miasta pytania. Dopasowanie po nazwie: bez wielkości
@@ -506,9 +549,9 @@ def extract_mentions(answer_text: str, highlighted: list[str], known_brands, cit
     pogrubienia, wyróżnienia) dostają brand_id None. Cytowania z domeną znanej firmy tworzą albo uzupełniają wzmiankę
     (match_method "domain").
     """
-    text = answer_text or ""
+    text = _IMAGE_RE.sub(" ", answer_text or "")  # opisy obrazków to nie treść odpowiedzi
     folded = fold(text)
-    brands = _prepare_brands(known_brands, geo_stems(places))
+    brands = _prepare_brands(known_brands, geo_stems(places), common)
     hl = [h for h in (highlighted or []) if h and h.strip()]
     hl_folded = [fold(h) for h in hl]
     bold_spans = [m.span(1) for m in _BOLD_RE.finditer(text)]
@@ -597,13 +640,43 @@ def extract_mentions(answer_text: str, highlighted: list[str], known_brands, cit
     return mentions
 
 
+def mark_weak_mentions(conn) -> dict[str, int]:
+    """Przelicza pewność dawnych trafień firm po nazwie (geo.mentions.weak) według obecnych zasad: słaby jest opis
+    obrazka, nazwa ze zwykłych słów bez pełnego brzmienia i nazwa zbyt ogólna. Trafień po stronie WWW nie rusza.
+    Idempotentne i za darmo. Korzysta z linijki odpowiedzi zapisanej przy trafieniu (snippet)."""
+    common = GeoStore(conn).common_words()
+    rows = conn.execute(
+        """select n.id, n.weak, n.name, n.snippet, b.name as brand, p.city, p.region, p.industry
+             from geo.mentions n join public.brands b on b.id = n.brand_id
+             join geo.measurements m on m.id = n.measurement_id join geo.prompts p on p.id = m.prompt_id
+            where n.match_method = 'name_city' and p.service = 'ranking'""").fetchall()
+    cache: dict[tuple, _Brand] = {}
+    weak, strong = [], []
+    for r in rows:
+        key = (r["brand"], r["city"], r["region"], r["industry"])
+        if key not in cache:
+            places = city_places(r["city"], r["industry"]) if r["city"] else [r["region"] or ""]
+            cache[key] = _prepare_brands([("-", r["brand"], [])], geo_stems(places), common)[0]
+        snippet = r["snippet"] or ""
+        line = snippet if fold(r["name"]) in fold(snippet) else r["name"]
+        line = "" if snippet.lstrip().startswith("![") else visible_text(line)
+        ok = bool(_brand_spans(cache[key], line, fold(line)))
+        if ok == r["weak"]:
+            (strong if ok else weak).append(r["id"])
+    for value, ids in ((True, weak), (False, strong)):
+        if ids:
+            conn.execute("update geo.mentions set weak = %s where id = any(%s)", (value, ids))
+    conn.commit()
+    return {"sprawdzone": len(rows), "oznaczone_jako_niepewne": len(weak), "przywrocone": len(strong)}
+
+
 def add_card_mentions(mentions: list[Mention], cards: list[dict], known_brands,
-                      places: Iterable[str] = ()) -> list[Mention]:
+                      places: Iterable[str] = (), common: frozenset[str] = frozenset()) -> list[Mention]:
     """Dopisuje firmy z wizytówek: firmę już wymienioną tylko oznacza numerem wizytówki, nową dokłada na końcu.
     Z katalogiem łączy po domenie strony, a bez niej po nazwie."""
     if not cards:
         return mentions
-    brands = _prepare_brands(known_brands, geo_stems(places))
+    brands = _prepare_brands(known_brands, geo_stems(places), common)
     out = list(mentions)
     for number, card in enumerate(cards, 1):
         domain, name = card.get("domain"), card["name"]
@@ -689,6 +762,7 @@ class PlanItem:
     platform: str
     cache_key: str
     cached_id: str | None = None
+    every_days: int = 7  # co ile dni ta fraza wraca (z ustawień w panelu)
     region: str | None = None  # województwo (wtedy city jest puste)
     service: str | None = None  # "ranking" dla cyklicznych fraz
 
@@ -951,6 +1025,33 @@ class GeoStore:
         ).fetchall()
         self.conn.commit()
         return [(str(r["id"]), r["name"], list(r["hosts"])) for r in rows]
+
+    def common_words(self) -> frozenset[str]:
+        """Zwykłe słowa i słowa z nazw miejscowości: sama taka nazwa nie wskazuje firmy (patrz COMMON_SEED)."""
+        texts = [r["answer_excerpt"] for r in self.conn.execute(
+            """select answer_excerpt from geo.measurements where status = 'done' and answer_excerpt is not null
+               order by measured_at desc limit 4000""").fetchall()]
+        cities = [r["name"] for r in self.conn.execute("select name from cities").fetchall()]
+        self.conn.commit()
+        return COMMON_SEED | lowercase_words(texts) | place_words(cities)
+
+    def ranking_phrases(self) -> list[dict] | None:
+        """Frazy z panelu (geo.ranking_phrases); None, gdy tabeli nie ma albo jest pusta (wtedy z konfiguracji)."""
+        exists = self.conn.execute("select to_regclass('geo.ranking_phrases') is not null as ok").fetchone()["ok"]
+        rows = [dict(r) for r in self.conn.execute(
+            "select industry, kind, template, every_days, active from geo.ranking_phrases order by id").fetchall()] if exists else []
+        self.conn.commit()
+        return rows or None
+
+    def days_since_measured(self) -> dict[str, int]:
+        """Klucz pytania -> ile dni kalendarzowych (czas polski) temu był udany pomiar."""
+        rows = self.conn.execute(
+            """select cache_key, ((now() at time zone 'Europe/Warsaw')::date
+                                  - max(measured_at at time zone 'Europe/Warsaw')::date) as days
+               from geo.measurements where status = 'done' and measured_at > now() - interval '40 days'
+               group by cache_key""").fetchall()
+        self.conn.commit()
+        return {r["cache_key"]: int(r["days"]) for r in rows}
 
     def measured_recently(self, days: int) -> set[str]:
         """Klucze pytań z udanym pomiarem w ostatnich `days` dniach kalendarzowych czasu polskiego (dziś też się liczy).

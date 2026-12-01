@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 import { LiteScrapeCard } from "@/components/automat/LiteScrapeCard";
 import { AppShell } from "@/components/shell/AppShell";
 import { BarList, Card, DataTable, EmptyState, PageHeader, StatTile } from "@/components/ui/ui";
+import { ProviderCards } from "@/components/widocznosc/ProviderCards";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt } from "@/lib/chart";
 import { formatUsd, groupUsage, KIND_LABEL, LITESCRAPE_USD_PER_1000, litescrapeCostUsd, SERVICE_LABEL, splitUsage } from "@/lib/master";
@@ -27,6 +30,10 @@ export default async function AdminCosts() {
       {!usage ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
       <LiteScrapeCard />
+
+      <h2 className="sec">Pomiar widoczności w AI: DataForSEO, LiteScrape i Claude</h2>
+      <ProviderCards />
+      <p className="small"><Link href="/admin/widocznosc/zuzycie">Zużycie dzień po dniu</Link></p>
 
       {usage ? (
         <>

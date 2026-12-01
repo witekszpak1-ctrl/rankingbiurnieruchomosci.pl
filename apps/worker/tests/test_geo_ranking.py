@@ -32,6 +32,45 @@ def test_one_prompt_per_voivodeship_and_city_for_each_platform():
     assert items[0].region == "dolnośląskie" and items[0].city == "" and items[0].service == "ranking"
 
 
+def test_phrases_from_panel_general_first_and_inactive_skipped():
+    config = gr.ranking_configs("nieruchomosci")[0]
+    phrases = [
+        {"industry": "nieruchomosci", "kind": "miasto", "template": "biuro {miasto}", "every_days": 7},
+        {"industry": "nieruchomosci", "kind": "ogolna", "template": "ranking biur nieruchomości", "every_days": 1},
+        {"industry": "nieruchomosci", "kind": "ogolna", "template": "wyłączona", "every_days": 1, "active": False},
+        {"industry": "oze", "kind": "ogolna", "template": "ranking firm fotowoltaicznych", "every_days": 1},
+    ]
+    items = gr.portal_items(config, [{"id": "c1", "name": "Katowice"}], ["gemini"], phrases)
+    assert [(i.text, i.city, i.every_days) for i in items] == [
+        ("ranking biur nieruchomości", "", 1), ("biuro w Katowicach", "Katowice", 7)]
+
+
+def test_generic_brand_name_is_matched_only_by_website():
+    from katalog_worker.geo_measure import extract_mentions
+
+    brands = [("a", "Biuro Sprzedaży", []), ("b", "Centrum Nieruchomości", ["centrum-nieruchomosci.pl"]), ("c", "Realton", [])]
+    text = "Biuro sprzedaży i centrum nieruchomości to częste hasła. Polecany jest Realton."
+    found = extract_mentions(text, [], brands)
+    assert [m.brand_id for m in found if m.brand_id] == ["c"]
+    cited = extract_mentions(text, [], brands, [("https://centrum-nieruchomosci.pl/", "centrum-nieruchomosci.pl", None)])
+    assert sorted(m.brand_id for m in cited if m.brand_id) == ["b", "c"]
+
+
+def test_names_made_of_ordinary_words_need_the_full_name_and_image_captions_are_ignored():
+    from katalog_worker.geo_measure import COMMON_SEED, extract_mentions, lowercase_words, place_words
+
+    brands = [("f", "Forma Nieruchomości", []), ("l", "Lokalizacja", []), ("o", "Lokalne Nieruchomości", []),
+              ("g", "Góra Nieruchomości", []), ("r", "Realton", []), ("x", "Freedom", [])]
+    common = COMMON_SEED | place_words(["Zielona Góra"])
+    text = ("## Lokalizacja biur\n- Forma umowy ma znaczenie, także lokalne nieruchomości.\n"
+            "![Freedom Nieruchomości](https://images.openai.com/x.jpg)\n### Zielona Góra i okolice")
+    assert extract_mentions(text, [], brands, (), (), common) == []
+    found = extract_mentions("Warto: **Forma Nieruchomości** oraz **Góra Nieruchomości** i Realton.", [], brands, (), (), common)
+    assert {m.brand_id for m in found if m.brand_id} == {"f", "g", "r"}
+    words = lowercase_words(["Wybierz dopasowane biuro, np. evesta.pl"] * 5 + ["Dopasowane Realton"] * 9)
+    assert "dopasowane" in words and "evesta" not in words and "realton" not in words
+
+
 def test_interleave_gives_every_portal_a_turn():
     assert gr.interleave([["a1", "a2", "a3"], ["b1"]]) == ["a1", "b1", "a2", "a3"]
 
@@ -237,6 +276,21 @@ def test_db_run_saves_link_position_own_sites_and_repeats_only_after_a_week(geo_
     assert GeoStore(geo_db).measured_recently(7) == set()
 
 
+def test_db_general_phrases_are_daily_and_city_weekly(geo_db):
+    for name in ("0010_panel_robot.sql", "0014_frazy.sql"):
+        geo_db.execute((GEO_DIR / name).read_text(encoding="utf-8"))
+    geo_db.execute("delete from geo.ranking_phrases where industry <> 'nieruchomosci'")
+    geo_db.commit()
+    client = FakeAiMode()
+    options = dict(platforms=["google_ai_mode"], only="nieruchomosci")
+    report = gr.run(geo_db, client, None, **options)
+    assert report["wyslane_litescrape"] == 4 + 16 + 1
+    geo_db.execute("update geo.measurements set measured_at = measured_at - interval '1 day'")
+    geo_db.commit()
+    due = gr.run(geo_db, None, None, dry_run=True, **options)
+    assert due["do_zapytania"] == {"google_ai_mode": 4}
+
+
 def test_db_run_without_chatgpt_account_says_so_and_low_balance_skips(geo_db):
     class Poor(FakeAiMode):
         def key_status(self):
@@ -246,3 +300,27 @@ def test_db_run_without_chatgpt_account_says_so_and_low_balance_skips(geo_db):
     report = gr.run(geo_db, client, None, platforms=["google_ai_mode", "chatgpt"], only="nieruchomosci")
     assert client.calls == [] and any("ChatGPT pominięty" in n for n in report["uwagi"])
     assert any("poniżej progu" in n for n in report["uwagi"])
+
+
+def test_db_old_generic_name_mentions_are_marked_weak(geo_db):
+    from katalog_worker.geo_measure import mark_weak_mentions
+
+    for name in ("0010_panel_robot.sql", "0014_frazy.sql"):
+        geo_db.execute((GEO_DIR / name).read_text(encoding="utf-8"))
+    entity = geo_db.execute("insert into legal_entities (nip, name) values ('7740000002', 'Beta') returning id").fetchone()["id"]
+    generic = geo_db.execute("insert into brands (legal_entity_id, name, slug) values (%s, 'Biuro Sprzedaży', 'biuro-sprzedazy') returning id",
+                             (entity,)).fetchone()["id"]
+    alfa = geo_db.execute("select id from brands where slug = 'alfa'").fetchone()["id"]
+    geo_db.commit()
+    config = gr.ranking_configs("nieruchomosci")[0]
+    item = gr.portal_items(config, [], ["chatgpt"])[0]
+    mentions = [Mention(1, "Biuro sprzedaży", str(generic), "name_city", False, None, None),
+                Mention(2, "Alfa Nieruchomości", str(alfa), "name_city", False, None, None)]
+    parsed = parse_chatgpt({"markdown": "Biuro sprzedaży i Alfa Nieruchomości."})
+    GeoStore(geo_db).save_measurement(item, parsed, mentions, status="done", error=None)
+
+    assert mark_weak_mentions(geo_db)["oznaczone_jako_niepewne"] == 1
+    assert mark_weak_mentions(geo_db)["oznaczone_jako_niepewne"] == 0
+    rows = geo_db.execute("select name, weak from geo.mentions order by position").fetchall()
+    assert [(r["name"], r["weak"]) for r in rows] == [("Biuro sprzedaży", True), ("Alfa Nieruchomości", False)]
+

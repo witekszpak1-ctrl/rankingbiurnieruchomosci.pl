@@ -1,9 +1,11 @@
 import smtplib
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-from katalog_worker.balance import evaluate, send_email
+from katalog_worker.balance import check_dataforseo, evaluate, send_email
 
 NOW = datetime(2026, 11, 29, 16, 0, tzinfo=timezone.utc)
+GEO_DIR = Path(__file__).resolve().parents[3] / "db" / "geo"
 VARS = ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "ALERT_EMAIL", "ALERT_FROM")
 
 
@@ -55,3 +57,22 @@ def test_email_needs_configuration_and_goes_through_smtp(monkeypatch):
     assert FakeSmtp.senders[-1] == "Rankingi <info@example.com>"
     monkeypatch.setenv("SMTP_PASSWORD", "zle")
     assert send_email("temat", "treść", smtp_factory=FakeSmtp) is False
+
+
+def test_db_dataforseo_balance_is_recorded(db):
+    for name in ("0001_core.sql", "0002_measurements.sql", "0003_worker_grants.sql", "0010_panel_robot.sql",
+                 "0013_pomiar_ranking.sql", "0014_frazy.sql"):
+        db.execute((GEO_DIR / name).read_text(encoding="utf-8"))
+    db.commit()
+
+    class Dfs:
+        def __init__(self, usd):
+            self.usd = usd
+
+        def user_data(self):
+            return {"money": {"balance": self.usd}}
+
+    assert check_dataforseo(db, Dfs(40.0)) == {"balance_usd": 40.0, "low": False}
+    assert check_dataforseo(db, Dfs(-0.08))["low"] is True
+    rows = db.execute("select remaining, amount_usd, status from geo.provider_balance where service = 'dataforseo' order by id").fetchall()
+    assert [(r["remaining"], float(r["amount_usd"]), r["status"]) for r in rows] == [(33333, 40.0, "ok"), (0, -0.08, "low")]

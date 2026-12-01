@@ -30,7 +30,6 @@ from .litescrape import LiteScrapeError, LiteScrapeUnavailable
 from .verticals import load_vertical, repo_root, verticals_dir
 
 SERVICE = "ranking"
-EVERY_DAYS = 7
 CHATGPT = "chatgpt"
 LITESCRAPE_PLATFORMS = ("gemini", "google_ai_mode", "google_ai_overview", "bing_ai_mode")
 CLAUDE = "claude"
@@ -75,19 +74,38 @@ def own_domains_in_text(answer: str, domains) -> list[str]:
     return sorted(d for d in domains if d.split(".")[0] in folded)
 
 
-def _item(text: str, city: str, city_id: str | None, region: str | None, industry: str, platform: str) -> PlanItem:
+def _item(text: str, city: str, city_id: str | None, region: str | None, industry: str, platform: str,
+          every_days: int) -> PlanItem:
     return PlanItem(city, city_id, text, "recommendation", industry, platform, platform_cache_key(text, platform),
-                    region=region, service=SERVICE)
+                    every_days=every_days, region=region, service=SERVICE)
 
 
-def portal_items(config, cities: list[dict], platforms: list[str]) -> list[PlanItem]:
-    """Pytania jednego portalu: najpierw województwa, potem miasta od największej liczby firm."""
-    phrase = config.geo_ranking.phrase
+def default_phrases(config) -> list[dict]:
+    """Frazy bez ustawień w panelu: miasta i województwa co tydzień (fraza z vertical.yaml)."""
+    base = config.geo_ranking.phrase
+    return [{"industry": config.slug, "kind": "wojewodztwo", "template": base + " {województwo}", "every_days": 7},
+            {"industry": config.slug, "kind": "miasto", "template": base + " {miasto}", "every_days": 7}]
+
+
+def portal_items(config, cities: list[dict], platforms: list[str], phrases: list[dict] | None = None) -> list[PlanItem]:
+    """Pytania jednego portalu: najpierw frazy ogólne, potem województwa i miasta od największej liczby firm."""
     odmiana = locatives()
-    prompts = [(f"{phrase} w województwie {locative}", "", None, name) for name, locative in VOIVODESHIPS.items()]
-    prompts += [(f"{phrase} {odmiana.get(c['name'], c['name'])}", c["name"], c["id"], None) for c in cities]
-    return [_item(text, city, city_id, region, config.slug, platform)
-            for text, city, city_id, region in prompts for platform in platforms]
+    phrases = default_phrases(config) if phrases is None else phrases
+    mine = [p for p in phrases if p["industry"] == config.slug and p.get("active", True)]
+    prompts = []
+    for kind in ("ogolna", "wojewodztwo", "miasto"):
+        for p in (x for x in mine if x["kind"] == kind):
+            days = int(p["every_days"])
+            if kind == "ogolna":
+                prompts.append((p["template"], "", None, None, days))
+            elif kind == "wojewodztwo":
+                prompts += [(p["template"].replace("{województwo}", f"w województwie {loc}"), "", None, name, days)
+                            for name, loc in VOIVODESHIPS.items()]
+            else:
+                prompts += [(p["template"].replace("{miasto}", odmiana.get(c["name"], c["name"])), c["name"], c["id"],
+                             None, days) for c in cities]
+    return [_item(text, city, city_id, region, config.slug, platform, days)
+            for text, city, city_id, region, days in prompts for platform in platforms]
 
 
 def interleave(groups: list[list[PlanItem]]) -> list[PlanItem]:
@@ -103,6 +121,7 @@ class Saver:
         self.stores = {c.slug: GeoStore(conn, c.slug) for c in configs}
         self.own = frozenset(c.geo_ranking.domain for c in ranking_configs())  # wszystkie nasze, też przy --only
         self._brands: dict[tuple[str, str | None], list] = {}
+        self.common = GeoStore(conn).common_words()
         self.stats: dict[str, Counter] = {}
 
     def brands(self, item: PlanItem) -> list:
@@ -117,12 +136,16 @@ class Saver:
 
     def done(self, item: PlanItem, parsed) -> None:
         places = city_places(item.city, item.industry) if item.city else [item.region or ""]
-        mentions = extract_mentions(parsed.answer_text, parsed.highlighted, self.brands(item), parsed.citations, places)
-        mentions = add_card_mentions(mentions, parsed.cards, self.brands(item), places)
+        mentions = extract_mentions(parsed.answer_text, parsed.highlighted, self.brands(item), parsed.citations, places,
+                                    self.common)
+        mentions = add_card_mentions(mentions, parsed.cards, self.brands(item), places, self.common)
         card_sites = " ".join(c.get("domain") or "" for c in parsed.cards)
         in_text = own_domains_in_text(f"{parsed.answer_text} {card_sites}", self.own)
-        if parsed.cost_usd is None and PLATFORMS[item.platform].provider == "litescrape":
+        provider = PLATFORMS[item.platform].provider
+        if parsed.cost_usd is None and provider == "litescrape":
             parsed.cost_usd = LITESCRAPE_COST_USD
+        if not parsed.cost_usd and provider == "dataforseo":  # przy odbiorze zadania koszt bywa 0, płaci się przy wysłaniu
+            parsed.cost_usd = COST_STANDARD_USD
         self.stores[item.industry].save_measurement(
             item, parsed, mentions, status="done", error=None, own_domains=self.own, own_in_text=in_text)
         count = self._count(item)
@@ -278,27 +301,29 @@ def chatgpt_collect(chat, pending: dict[str, PlanItem], saver: Saver, *, deadlin
     return len(pending)
 
 
-def build(conn, platforms: list[str], *, only: str | None = None, every_days: int = EVERY_DAYS):
-    """Plan na dziś bez zapytań: (portale, pytania do zadania, ile pominięto jako świeżo zmierzone)."""
+def build(conn, platforms: list[str], *, only: str | None = None, every_days: int | None = None):
+    """Plan na dziś bez zapytań: (portale, pytania do zadania, ile pominięto jako świeżo zmierzone). every_days
+    nadpisuje częstotliwości z panelu (do testów i ręcznych przebiegów)."""
     unknown = [p for p in platforms if p not in PLATFORMS]
     if unknown:
         raise ValueError(f"Nieznana platforma: {', '.join(unknown)} (dozwolone: {', '.join(ALL_ENGINES)})")
     configs = ranking_configs(only)
     if not configs:
         raise ValueError("Żaden portal nie ma geo_ranking w vertical.yaml.")
+    phrases = GeoStore(conn).ranking_phrases()
     groups = []
     for config in configs:
         cities = GeoStore(conn, config.slug).top_cities(100_000)
-        groups.append(portal_items(config, cities, platforms))
+        groups.append(portal_items(config, cities, platforms, phrases))
     items = list({i.cache_key: i for i in interleave(groups)}.values())  # miejscowości o tej samej nazwie: jedno pytanie
-    done = GeoStore(conn).measured_recently(every_days)
-    todo = [i for i in items if i.cache_key not in done]
+    since = GeoStore(conn).days_since_measured()
+    todo = [i for i in items if i.cache_key not in since or since[i.cache_key] >= (every_days or i.every_days)]
     return configs, todo, len(items) - len(todo)
 
 
 def run(conn, client, chat, claude=None, *, platforms: list[str] | None = None, only: str | None = None,
         workers: int = 10, max_calls: int = 6000, max_chatgpt: int = 1500, max_claude: int = 1500,
-        max_minutes: int = 330, min_balance: int = 10_000, every_days: int = EVERY_DAYS, dry_run: bool = False,
+        max_minutes: int = 330, min_balance: int = 10_000, every_days: int | None = None, dry_run: bool = False,
         clock=time.monotonic, sleep=time.sleep) -> dict:
     platforms = list(platforms or ALL_ENGINES)
     configs, todo, skipped = build(conn, platforms, only=only, every_days=every_days)

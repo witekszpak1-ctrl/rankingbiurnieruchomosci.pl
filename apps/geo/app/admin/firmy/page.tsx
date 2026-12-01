@@ -18,7 +18,7 @@ export default async function AdminFirms({ searchParams }: { searchParams: SP })
   const kind: FirmFilter["kind"] = typ === "matched" || typ === "unmatched" ? typ : "all";
   const [{ firms, cityTotals }, cities] = await Promise.all([loadFirms({ city, kind }), listCities()]);
   return (
-    <AppShell user={me} current="/admin/firmy">
+    <AppShell user={me} current="/admin/widocznosc">
       <PageHeader eyebrow="Administracja" title="Firmy wymieniane przez AI" sub="Firmy, które sztuczna inteligencja wymienia w odpowiedziach na pytania klientów, policzone z zapisanych pomiarów. Firmy dopasowane do naszego katalogu i kandydaci spoza niego. Dane z bazy." />
       <p className="muted">
         Firmy bez dopasowania do katalogu to kandydaci: ktoś, kogo AI poleca, a kogo nie mamy w katalogu. Udział to część gotowych
