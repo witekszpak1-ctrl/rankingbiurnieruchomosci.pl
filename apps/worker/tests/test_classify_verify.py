@@ -85,6 +85,7 @@ def test_bot_check_page_title_is_not_a_firm_name():
 
     assert is_bad_name("Verification") and is_bad_name("Just a moment...") and is_bad_name("403 Forbidden")
     assert is_bad_name("Verifizierung") and is_bad_name("Zabezpieczona strona główna")
+    assert is_bad_name("Oferta domeny nieruchomosci-przyklad.pl")
     assert not is_bad_name("Verification Biuro Rachunkowe Kowalski")
 
 

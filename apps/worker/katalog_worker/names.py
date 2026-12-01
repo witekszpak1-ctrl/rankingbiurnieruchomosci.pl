@@ -92,7 +92,7 @@ def is_bad_name(name: str | None, host: str | None = None) -> bool:
     folded = " ".join(fold(stripped).replace("-", " ").split())
     if folded in GENERIC_NAMES or folded in GENERIC_SERVICE_NAMES or folded.startswith("strona glowna"):
         return True
-    if folded.rstrip(" .!?") in BOT_PAGE_NAMES or folded.startswith("zabezpieczona strona"):
+    if folded.rstrip(" .!?") in BOT_PAGE_NAMES or folded.startswith(("zabezpieczona strona", "oferta domeny")):
         return True
     if folded.startswith(_TEMPLATE_PREFIXES) or _LOWER_WORD_NUMBER.match(stripped):
         return True

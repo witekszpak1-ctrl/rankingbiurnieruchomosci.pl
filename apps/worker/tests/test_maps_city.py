@@ -20,11 +20,10 @@ def test_same_website_wins_even_when_city_differs_from_search():
     assert maps_city(data, "levito.com.pl", "Biuro Levito", "Gniezno", KNOWN) == "Zabrze"
 
 
-def test_name_only_needs_two_words_same_city_and_no_other_website():
-    data = {"place_results": place("Księgowi Wielkopolskie", "Rynek 2, 62-200 Gniezno")}
-    assert maps_city(data, "ksiegowi.pl", "Księgowi Wielkopolskie", "Gniezno", KNOWN) == "Gniezno"
-    assert maps_city(data, "ksiegowi.pl", "Księgowi Wielkopolskie", "Słupsk", KNOWN) is None
-    assert maps_city(data, "ksiegowi.pl", "Wielkopolskie", "Gniezno", KNOWN) is None
+def test_name_alone_never_decides_the_city():
+    # Firma z Poznania trafiła do Przemyśla, bo cudza wizytówka miała w nazwie to samo słowo branżowe.
+    data = {"local_results": [place("Przeprowadzki Przemyśl", "Rynek 2, 37-700 Przemyśl")]}
+    assert maps_city(data, "przeprowadzki-wielkopolskie.pl", "Przeprowadzki Wielkopolskie", "Przemyśl", KNOWN) is None
     other = {"local_results": [place("Księgowi Wielkopolskie", "Rynek 2, 62-200 Gniezno", "https://inna.pl")]}
     assert maps_city(other, "ksiegowi.pl", "Księgowi Wielkopolskie", "Gniezno", KNOWN) is None
 

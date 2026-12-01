@@ -508,30 +508,23 @@ _POSTCODE_CITY_RE = re.compile(r"\b(\d{2}-\d{3})\s+([^,]+)")
 def maps_city(data: dict, host: str, name: str, city_hint: str | None, known: dict[tuple[str, ...], str]) -> str | None:
     """Miasto firmy z odpowiedzi Map Google albo None.
 
-    Liczy się wizytówka z tą samą stroną WWW co firma. Gdy żadna jej nie ma, wystarcza wizytówka bez strony o nazwie
-    zgodnej z co najmniej dwuwyrazową nazwą firmy i w mieście z wyszukiwania (sama zgodność nazwy to za mało).
+    Liczy się wyłącznie wizytówka z tą samą stroną WWW co firma. Sama zgodność nazwy nie wystarcza: słowa branżowe
+    ("przeprowadzki") pasują do cudzych wizytówek i firma trafiała do złego miasta.
     """
     places = list(data.get("local_results") or [])
     if isinstance(data.get("place_results"), dict):
         places.insert(0, data["place_results"])
-    located = []
+    domain = registrable_domain(f"https://{host}")
     for place in places:
-        if not isinstance(place, dict) or place.get("permanently_closed"):
+        if not isinstance(place, dict) or place.get("permanently_closed") or not place.get("website"):
+            continue
+        if registrable_domain(place["website"]) != domain:
             continue
         match = _POSTCODE_CITY_RE.search(place.get("address") or "")
         if match:
-            located.append((place, AddressHit(match.group(1), match.group(2).strip(), place["address"])))
-
-    domain = registrable_domain(f"https://{host}")
-    hit = next((h for p, h in located if p.get("website") and registrable_domain(p["website"]) == domain), None)
-    if hit is None and city_hint and len(_tokens(name)) >= 2:
-        city_words = {word for key in known for word in key}
-        wanted = _tokens(city_hint)[:1]
-        hit = next((h for p, h in located if not p.get("website") and _tokens(h.city)[:1] == wanted
-                    and _names_alike(name, p.get("title") or "", city_words)), None)
-    if hit is None:
-        return None
-    return decide_city(None, city_hint, "", [hit], known, name, host).city
+            hit = AddressHit(match.group(1), match.group(2).strip(), place["address"])
+            return decide_city(None, city_hint, "", [hit], known, name, host).city
+    return None
 
 
 def stage_maps_city(ctx: Context, client, config, limit: int = 40) -> dict:
