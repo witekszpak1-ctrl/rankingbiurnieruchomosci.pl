@@ -2,12 +2,14 @@ import Link from "next/link";
 
 import { AppShell } from "@/components/shell/AppShell";
 import { SeoTabs } from "@/components/seo/SeoTabs";
+import { SiteNav } from "@/components/seo/SiteNav";
 import { Card, DataTable, EmptyState, PageHeader, Pill, Segmented, StatTile } from "@/components/ui/ui";
 import type { SP } from "@/components/Notice";
 import { requireAdmin } from "@/lib/auth";
 import { PORTALS_WITH_BLOG, blogHref, fitLabel, parseBlogFilters } from "@/lib/blog-view";
 import { formatInt } from "@/lib/chart";
 import { listPortals, safely } from "@/lib/master-repo";
+import { TOPIC_SITES, isBlogPath } from "@/lib/own-sites";
 import { RANKING_PORTALS } from "@/lib/ranking-view";
 import { loadBlogTopics, loadQuestions, type BlogTopic, type QuestionRow } from "@/lib/seo-repo";
 
@@ -27,14 +29,14 @@ function Topic({ topic, domain }: { topic: BlogTopic; domain: string | null }) {
           <span className="blog-meta">
             <b>{formatInt(topic.volume)}</b> wyszukiwań / mies.
             <Pill tone={fit.tone}>{fit.label}</Pill>
-            {topic.existingPath ? <Pill tone="brand">mamy już wpis</Pill> : null}
+            {topic.existingPath ? <Pill tone="brand">{isBlogPath(topic.existingPath) ? "mamy już wpis" : "mamy już stronę"}</Pill> : null}
           </span>
         </summary>
         <div className="blog-body">
           {topic.reason ? <p>{topic.reason}</p> : null}
           {topic.existingPath ? (
             <p className="small">
-              Wpis: {domain ? <a href={`https://${domain}${topic.existingPath}`} target="_blank" rel="noreferrer">{domain}{topic.existingPath}</a> : topic.existingPath}
+              {isBlogPath(topic.existingPath) ? "Wpis" : "Strona"}: {domain ? <a href={`https://${domain}${topic.existingPath}`} target="_blank" rel="noreferrer">{domain}{topic.existingPath}</a> : topic.existingPath}
             </p>
           ) : null}
           <div className="two">
@@ -63,34 +65,39 @@ function Topic({ topic, domain }: { topic: BlogTopic; domain: string | null }) {
 export default async function AdminBlogQuestions({ searchParams }: { searchParams: SP }) {
   const me = await requireAdmin("/admin/seo/blog");
   const f = parseBlogFilters(await searchParams);
+  const own = TOPIC_SITES[f.portal] ?? null; // strona o Tajlandii
+  const name = own?.name ?? RANKING_PORTALS[f.portal];
+  const hasBlog = own ? own.hasBlog : PORTALS_WITH_BLOG.has(f.portal);
   const [topicsRes, questionsRes, portals] = await Promise.all([
-    safely(() => loadBlogTopics(f.portal)),
-    f.view === "pytania" ? safely(() => loadQuestions(f.portal, f.page, PER_PAGE)) : Promise.resolve(null),
+    safely(() => loadBlogTopics(f.portal, own?.sources)),
+    f.view === "pytania"
+      ? safely(() => loadQuestions(f.portal, f.page, PER_PAGE, { sources: own?.sources, english: own?.english }))
+      : Promise.resolve(null),
     safely(listPortals),
   ]);
   const topics = topicsRes.ok ? topicsRes.value : [];
   const questions = questionsRes && questionsRes.ok ? questionsRes.value : null;
-  const domain = portals.ok ? portals.value.find((p) => p.slug === f.portal)?.domain ?? null : null;
+  const domain = own?.domain ?? (portals.ok ? portals.value.find((p) => p.slug === f.portal)?.domain ?? null : null);
   const close = topics.filter((t) => t.fit >= 4);
   const pages = questions ? Math.max(1, Math.ceil(questions.total / PER_PAGE)) : 1;
 
   return (
     <AppShell user={me} current="/admin/seo/blog">
-      <PageHeader eyebrow="SEO" title="Pytania na bloga" sub="Co ludzie pytają w Google, pogrupowane w tematy artykułów. Tematy ułożył Claude Code, liczby wyszukiwań są z DataForSEO." />
+      <PageHeader eyebrow="SEO" title="Pytania na bloga" sub={`Co ludzie pytają w Google, pogrupowane w tematy artykułów. Tematy ułożył Claude Code, liczby wyszukiwań są z DataForSEO.${own?.english ? " USA i Tajlandia razem." : ""}`} />
       <SeoTabs current="/admin/seo/blog" />
 
-      <nav className="ptabs multi" aria-label="Portal">
-        {Object.entries(RANKING_PORTALS).map(([slug, name]) => (
-          <Link key={slug} href={blogHref(f, { portal: slug, page: 1 })} aria-current={slug === f.portal ? "page" : undefined}>{name}</Link>
-        ))}
-      </nav>
+      <SiteNav current={f.portal} own={TOPIC_SITES} href={(slug) => blogHref(f, { portal: slug, page: 1 })} />
 
-      {!PORTALS_WITH_BLOG.has(f.portal) ? <p className="error">Ten portal nie ma jeszcze bloga. Przed publikacją artykułów trzeba go włączyć.</p> : null}
+      {!hasBlog ? (
+        <p className="error">
+          {own ? "Ta strona nie ma bloga. Tematy można wykorzystać na jej podstronach albo na blogu Witka." : "Ten portal nie ma jeszcze bloga. Przed publikacją artykułów trzeba go włączyć."}
+        </p>
+      ) : null}
 
       <div className="g3 mt-16">
         <StatTile icon="quote" label="Tematów na artykuły" value={formatInt(topics.length)} note={`bardzo przydatnych: ${formatInt(close.length)}`} />
         <StatTile icon="search" tone="good" label="Wyszukiwań w bardzo przydatnych" value={formatInt(close.reduce((s, t) => s + t.volume, 0))} note="miesięcznie" />
-        <StatTile icon="file" tone="accent" label="Tematy z naszym wpisem" value={formatInt(topics.filter((t) => t.existingPath).length)} note="reszta czeka na artykuł" />
+        <StatTile icon="file" tone="accent" label={own ? "Tematy z naszą stroną" : "Tematy z naszym wpisem"} value={formatInt(topics.filter((t) => t.existingPath).length)} note="reszta czeka na artykuł" />
       </div>
 
       <div className="mt-16">
@@ -104,7 +111,7 @@ export default async function AdminBlogQuestions({ searchParams }: { searchParam
       </div>
 
       {f.view === "tematy" ? (
-        <Card flush className="mt-16" title={`Tematy: ${RANKING_PORTALS[f.portal]}`} sub="Kliknij temat, żeby zobaczyć zarys i frazy. Najbardziej przydatne na górze.">
+        <Card flush className="mt-16" title={`Tematy: ${name}`} sub="Kliknij temat, żeby zobaczyć zarys i frazy. Najbardziej przydatne na górze.">
           {topics.length ? (
             <ul className="blog-list">{topics.map((t) => <Topic key={t.id} topic={t} domain={domain} />)}</ul>
           ) : (
@@ -112,7 +119,7 @@ export default async function AdminBlogQuestions({ searchParams }: { searchParam
           )}
         </Card>
       ) : (
-        <Card flush className="mt-16" title={`Pytania: ${RANKING_PORTALS[f.portal]}`} sub={`Frazy z pytaniem albo kosztem, co najmniej 30 wyszukiwań miesięcznie: ${formatInt(questions?.total ?? 0)}.`}>
+        <Card flush className="mt-16" title={`Pytania: ${name}`} sub={`Frazy z pytaniem albo kosztem, co najmniej 30 wyszukiwań miesięcznie: ${formatInt(questions?.total ?? 0)}.`}>
           <DataTable
             columns={[
               { header: "Co ludzie wpisują", cell: (r: QuestionRow) => <b>{r.keyword}</b> },
@@ -122,7 +129,7 @@ export default async function AdminBlogQuestions({ searchParams }: { searchParam
             ]}
             rows={questions?.rows ?? []}
             rowKey={(r) => r.keyword}
-            empty="Brak pytań dla tego portalu."
+            empty={own ? "Brak pytań dla tej strony." : "Brak pytań dla tego portalu."}
           />
           <div className="pager vis-pad">
             {f.page > 1 ? <Link href={blogHref(f, { page: f.page - 1 })}>Poprzednia</Link> : null}

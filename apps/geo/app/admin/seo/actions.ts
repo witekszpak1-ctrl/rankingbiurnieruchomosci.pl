@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { requireAdmin } from "@/lib/auth";
 import { insertPhrase } from "@/lib/ranking-repo";
+import { RANKING_PORTALS } from "@/lib/ranking-view";
 import { isResearched } from "@/lib/seo-repo";
 import { keywordsHref, parseKeywordFilters } from "@/lib/seo-view";
 
@@ -21,6 +22,7 @@ export async function measureKeywordAction(form: FormData): Promise<void> {
     const href = keywordsHref(f);
     redirect(`${href}${href.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(message)}`);
   };
+  if (!Object.hasOwn(RANKING_PORTALS, f.portal)) back("error", "Pomiar AI jest tylko dla portali rankingowych.");
   if (!(await isResearched(f.portal, keyword))) back("error", "Nie znam takiej frazy w tym portalu.");
   const added = await insertPhrase({ industry: f.portal, kind: "ogolna", template: keyword, everyDays: 7 });
   back(added ? "ok" : "error", added ? `"${keyword}" dodana do pomiaru AI, co tydzień. Zmienisz to w Widoczności w AI, zakładka Frazy.` : "Ta fraza jest już w pomiarze.");

@@ -8,6 +8,8 @@ describe("filtry badania fraz", () => {
     const f = parseKeywordFilters({ portal: "oze", strona_nasza: "brak", szukaj: " opinie ", strona: "3" });
     expect(keywordsHref(f)).toBe("/admin/seo?portal=oze&strona_nasza=brak&szukaj=opinie&strona=3");
     expect(keywordsHref(parseKeywordFilters({}))).toBe("/admin/seo");
+    expect(keywordsHref(parseKeywordFilters({ portal: "prime-us" }))).toBe("/admin/seo?portal=prime-us");
+    expect(parseKeywordFilters({ portal: "prime" }).portal).toBe("nieruchomosci"); // frazy są osobno dla USA i Tajlandii
   });
 });
 

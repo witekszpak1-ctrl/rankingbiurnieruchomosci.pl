@@ -615,7 +615,8 @@ td .hit { white-space: nowrap; }
 .providers .tile { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 12px 0; }
 .card .card-b .phrase-form { max-width: 520px; }
 .card .card-b .phrase-form button { align-self: flex-start; }
-.ptabs.multi { flex-wrap: wrap; overflow: visible; }
+.ptabs.multi { flex-wrap: wrap; overflow: visible; margin-bottom: 10px; }
+.ptabs-label { align-self: center; padding: 0 6px 0 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
 @media (max-width: 720px) {
   .vis-kpis { grid-template-columns: minmax(0, 1fr); }
   .vis-answer { grid-template-columns: minmax(0, 1fr); gap: 4px; }

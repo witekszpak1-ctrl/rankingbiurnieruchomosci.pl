@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .geo_ranking import ranking_configs
 
-MAX_TOPICS = 30
+MAX_TOPICS = 80  # strona o Tajlandii ma ich ok. 50
 MAX_QUESTIONS = 150
 MIN_VOLUME = 30
 AUTHOR = "claude-code"

@@ -1,4 +1,5 @@
 /** Czyste funkcje zakładki "Badanie fraz" (/admin/seo). */
+import { KEYWORD_SITES } from "./own-sites";
 import { RANKING_PORTALS } from "./ranking-view";
 
 export const PAGES = { wszystkie: "wszystkie", brak: "nie mamy strony", mamy: "mamy stronę" } as const;
@@ -15,7 +16,7 @@ export function parseKeywordFilters(sp: Raw): KeywordFilters {
   const show = first(sp.strona_nasza);
   const page = Number(first(sp.strona));
   return {
-    portal: Object.hasOwn(RANKING_PORTALS, portal) ? portal : "nieruchomosci",
+    portal: Object.hasOwn(RANKING_PORTALS, portal) || Object.hasOwn(KEYWORD_SITES, portal) ? portal : "nieruchomosci",
     show: Object.hasOwn(PAGES, show) ? (show as PageFilter) : "wszystkie",
     search: first(sp.szukaj).trim().slice(0, 80),
     page: Number.isInteger(page) && page > 1 ? page : 1,

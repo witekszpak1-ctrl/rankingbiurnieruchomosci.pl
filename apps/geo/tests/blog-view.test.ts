@@ -7,6 +7,8 @@ describe("filtry pytań na bloga", () => {
     expect(parseBlogFilters({ portal: "x", widok: "inne", strona: "0" })).toEqual({ portal: "nieruchomosci", view: "tematy", page: 1 });
     expect(blogHref(parseBlogFilters({ portal: "remonty", widok: "pytania", strona: "2" }))).toBe("/admin/seo/blog?portal=remonty&widok=pytania&strona=2");
     expect(blogHref(parseBlogFilters({}))).toBe("/admin/seo/blog");
+    expect(blogHref(parseBlogFilters({ portal: "prime" }))).toBe("/admin/seo/blog?portal=prime");
+    expect(parseBlogFilters({ portal: "prime-us" }).portal).toBe("nieruchomosci");
   });
 });
 

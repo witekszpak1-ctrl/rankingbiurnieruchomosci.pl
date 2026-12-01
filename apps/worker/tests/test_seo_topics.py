@@ -67,3 +67,33 @@ def test_db_export_questions_and_import_topics(topics_db):
     assert st.load_file(topics_db, str(folder / "tematy.json")) == {"remonty": 1}  # drugi raz zastępuje, nie dokłada
     rows = topics_db.execute("select * from geo.blog_topics").fetchall()
     assert len(rows) == 1 and rows[0]["volume"] == 1999 and rows[0]["author"] == "claude-code"
+
+
+def test_db_own_sites_import(topics_db):
+    from katalog_worker import seo_keywords as sk
+
+    for name in ("0017_strony_o_tajlandii.sql", "0017_strony_o_tajlandii.sql"):  # drugi raz: idempotentna
+        topics_db.execute((GEO_DIR / name).read_text(encoding="utf-8"))
+    topics_db.commit()
+    folder = Path(tempfile.mkdtemp())
+    rows = [
+        {"keyword": "Dom w  Tajlandii", "core_keyword": "dom tajland", "search_volume": 390, "difficulty": 140,
+         "trend": [1, 2], "page_path": "/blog/dom"},
+        {"keyword": "bez wyszukiwań", "search_volume": 0},
+        {"keyword": "pogoda koh samui", "search_volume": 1900, "page_path": "https://obca.example"},
+    ]
+    (folder / "frazy.json").write_text(json.dumps({"witek": rows, "prime-us": rows[:1]}), encoding="utf-8")
+    assert sk.load_file(topics_db, str(folder / "frazy.json")) == {"witek": 2, "prime-us": 1}
+    assert sk.load_file(topics_db, str(folder / "frazy.json")) == {"witek": 2, "prime-us": 1}  # zastępuje
+    got = topics_db.execute("select keyword, difficulty, page_path from geo.keywords where industry = 'witek' order by 1").fetchall()
+    assert [(r["keyword"], r["difficulty"], r["page_path"]) for r in got] == [
+        ("dom w tajlandii", 100, "/blog/dom"), ("pogoda koh samui", None, None)]
+    assert topics_db.execute("select count(*) as n from geo.keywords where industry = 'remonty'").fetchone()["n"] == len(SAMPLES)
+
+    st.save(topics_db, "prime", st.topics_from([{"title": "House in Thailand", "numbers": [1], "fit": 5}],
+                                              [{"keyword": "dom w tajlandii", "volume": 780}]))
+    assert topics_db.execute("select volume from geo.blog_topics where industry = 'prime'").fetchone()["volume"] == 780
+
+    (folder / "obce.json").write_text(json.dumps({"remonty": rows}), encoding="utf-8")
+    with pytest.raises(ValueError):
+        sk.load_file(topics_db, str(folder / "obce.json"))

@@ -67,30 +67,44 @@ export type TopicPhrase = { keyword: string; volume: number | null; difficulty: 
 export type BlogTopic = { id: string; title: string; volume: number; fit: number; reason: string | null; outline: string[]; existingPath: string | null; phrases: TopicPhrase[] };
 
 /** Tematy portalu (ułożone przez Claude Code): najbliżej wyboru firmy i najczęściej wpisywane na górze. */
-export async function loadBlogTopics(portal: string): Promise<BlogTopic[]> {
+export async function loadBlogTopics(site: string, sources: string[] = [site]): Promise<BlogTopic[]> {
   return query<BlogTopic>(
     `select t.id::text as id, t.title, t.volume, t.fit, t.reason, t.outline, t.existing_path as "existingPath",
-            coalesce((select json_agg(json_build_object('keyword', k.keyword, 'volume', k.search_volume, 'difficulty', k.difficulty)
-                                      order by k.search_volume desc nulls last, k.keyword)
-                        from geo.keywords k where k.industry = t.industry and k.keyword = any(t.keywords)), '[]'::json) as phrases
+            coalesce((select json_agg(json_build_object('keyword', x.keyword, 'volume', x.volume, 'difficulty', x.difficulty)
+                                      order by x.volume desc nulls last, x.keyword)
+                        from (select k.keyword, sum(k.search_volume)::int as volume, max(k.difficulty) as difficulty
+                                from geo.keywords k where k.industry = any($2) and k.keyword = any(t.keywords)
+                               group by k.keyword) x), '[]'::json) as phrases
        from geo.blog_topics t where t.industry = $1
       order by t.fit desc, t.volume desc, t.id`,
-    [portal],
+    [site, sources],
   );
 }
 
 export type QuestionRow = { keyword: string; volume: number; difficulty: number | null; topic: string | null };
 
-export async function loadQuestions(portal: string, page: number, perPage = 100): Promise<{ rows: QuestionRow[]; total: number }> {
-  const where = `k.industry = $1 and k.question and k.search_volume >= 30`;
-  const [count] = await query<{ n: number }>(`select count(*)::int as n from geo.keywords k where ${where}`, [portal]);
+// Polskie pytania znaczy kolumna question (db/geo/0016); dla stron po angielsku ten warunek.
+const ENGLISH_QUESTION = `k.keyword ~ '(^| )(how|can|what|where|why|which|is|are|do|does|cost|price|requirements)( |$)'`;
+
+export async function loadQuestions(
+  site: string,
+  page: number,
+  perPage = 100,
+  { sources = [site], english = false }: { sources?: string[]; english?: boolean } = {},
+): Promise<{ rows: QuestionRow[]; total: number }> {
+  // Ta sama fraza z dwóch badań (USA i Tajlandia) to jedna pozycja z sumą wyszukiwań.
+  const grouped = `
+    with q as (
+      select k.keyword, sum(k.search_volume)::int as volume, max(k.difficulty) as difficulty
+        from geo.keywords k where k.industry = any($1) and ${english ? ENGLISH_QUESTION : "k.question"}
+       group by k.keyword having sum(k.search_volume) >= 30)`;
+  const [count] = await query<{ n: number }>(`${grouped} select count(*)::int as n from q`, [sources]);
   const rows = await query<QuestionRow>(
-    `select k.keyword, k.search_volume as volume, k.difficulty,
-            (select t.title from geo.blog_topics t where t.industry = k.industry and k.keyword = any(t.keywords) limit 1) as topic
-       from geo.keywords k where ${where}
-      order by k.search_volume desc, k.keyword limit $2 offset $3`,
-    [portal, perPage, (page - 1) * perPage],
+    `${grouped}
+     select q.keyword, q.volume, q.difficulty,
+            (select t.title from geo.blog_topics t where t.industry = $2 and q.keyword = any(t.keywords) limit 1) as topic
+       from q order by q.volume desc, q.keyword limit $3 offset $4`,
+    [sources, site, perPage, (page - 1) * perPage],
   );
   return { rows, total: count?.n ?? 0 };
 }
-

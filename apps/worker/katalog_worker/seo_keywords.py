@@ -8,8 +8,10 @@ przed każdym zapytaniem liczymy najgorszy możliwy koszt i gdy się nie mieści
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .dataforseo import LANGUAGE, LOCATION_POLAND, DataForSeoError, DataForSeoUnavailable
 from .geo_measure import GeoStore, fold
@@ -24,6 +26,9 @@ SUGGEST_PATH = "/dataforseo_labs/google/keyword_suggestions/live"
 OVERVIEW_PATH = "/dataforseo_labs/google/keyword_overview/live"
 # Szukający pracy albo kursu nie szuka firmy z rankingu.
 _NOT_FOR_RANKING = re.compile(r"\b(praca|pracy|prace|kurs|kursy|egzamin|staz|wynagrodzenie|zarobki|studia)\b")
+# Nasze strony o Tajlandii (db/geo/0017, panel: apps/geo/lib/own-sites.ts). Frazy zbiera i filtruje Claude Code
+# jednorazowo; tu są tylko wczytywane.
+OWN_SITES = ("witek", "magnolia", "prime-us", "prime-th")
 
 
 def worst_cost(items: int) -> float:
@@ -143,6 +148,47 @@ def save(conn, portal: Portal, matcher: PageMatcher, items: list[dict], source: 
                        city = excluded.city, page_path = excluded.page_path, checked_at = now()""",
                 {**row, "industry": portal.slug, "city": city, "page_path": path, "source": source})
             saved += 1
+    conn.commit()
+    return saved
+
+
+def _file_row(raw: dict) -> dict | None:
+    keyword = " ".join(str(raw.get("keyword") or "").lower().split())[:200]
+    volume, difficulty, cpc = raw.get("search_volume"), raw.get("difficulty"), raw.get("cpc_usd")
+    if not keyword or not isinstance(volume, int) or volume <= 0:
+        return None
+    path = str(raw.get("page_path") or "")
+    return {
+        "keyword": keyword,
+        "core_keyword": str(raw.get("core_keyword") or "")[:200] or None,
+        "search_volume": volume,
+        "difficulty": max(0, min(100, int(difficulty))) if isinstance(difficulty, (int, float)) else None,
+        "cpc_usd": round(float(cpc), 2) if isinstance(cpc, (int, float)) and cpc < 100_000 else None,
+        "intent": str(raw.get("intent") or "")[:40] or None,
+        "trend": [int(v or 0) for v in raw.get("trend") or []][-12:],
+        "page_path": path[:200] if path.startswith("/") else None,
+    }
+
+
+def load_file(conn, path: str) -> dict:
+    """Wczytuje frazy naszych stron z pliku {strona: [wiersze]}. Zastępuje poprzednie frazy tej strony."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    unknown = sorted(set(data) - set(OWN_SITES))
+    if unknown:
+        raise ValueError(f"nieznana strona: {', '.join(unknown)}")
+    saved = {}
+    with conn.transaction():
+        for site, raws in data.items():
+            rows = {r["keyword"]: {**r, "industry": site} for r in map(_file_row, raws) if r}
+            conn.execute("delete from geo.keywords where industry = %s", (site,))
+            with conn.cursor() as cur:
+                cur.executemany(
+                    """insert into geo.keywords (industry, keyword, core_keyword, search_volume, difficulty, cpc_usd, intent,
+                           trend, page_path, source)
+                       values (%(industry)s, %(keyword)s, %(core_keyword)s, %(search_volume)s, %(difficulty)s, %(cpc_usd)s,
+                           %(intent)s, %(trend)s, %(page_path)s, 'podpowiedzi')""",
+                    list(rows.values()))
+            saved[site] = len(rows)
     conn.commit()
     return saved
 

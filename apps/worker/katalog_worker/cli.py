@@ -497,11 +497,15 @@ def cmd_dataforseo_check(args) -> int:
 
 
 def cmd_seo_keywords(args) -> int:
-    """Badanie fraz w Google (DataForSEO Labs). Płatne, z twardym limitem kosztu; --dry-run tylko liczy."""
+    """Badanie fraz w Google (DataForSEO Labs). Płatne, z twardym limitem kosztu; --dry-run tylko liczy.
+    --import wczytuje gotowy plik z frazami naszych stron o Tajlandii (bez żadnych zapytań)."""
     from . import seo_keywords
     from .dataforseo import open_client as open_dataforseo
 
     with connect() as conn:
+        if args.import_file:
+            _print({"frazy": seo_keywords.load_file(conn, args.import_file)})
+            return 0
         if args.dry_run:
             _print(seo_keywords.run(conn, None, only=args.only, budget_usd=args.budget, dry_run=True))
             return 0
@@ -927,6 +931,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only", help="tylko jeden portal")
     p.add_argument("--budget", type=float, default=3.0, help="najwyższy koszt przebiegu w USD")
     p.add_argument("--dry-run", action="store_true", help="tylko pokaż słowa i najwyższy koszt, bez zapytań")
+    p.add_argument("--import", dest="import_file", help="wczytaj frazy naszych stron o Tajlandii z pliku (bez opłat)")
     p = add("seo-topics", cmd_seo_topics, "pytania na bloga dla Claude Code i wczytanie tematów (bez opłat)")
     p.add_argument("--only", help="tylko jeden portal (przy --export)")
     p.add_argument("--export", help="zapisz ponumerowane pytania do pliku")

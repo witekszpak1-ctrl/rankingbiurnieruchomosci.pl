@@ -1,4 +1,5 @@
 /** Czyste funkcje zakładki "Pytania na bloga" (/admin/seo/blog). */
+import { TOPIC_SITES } from "./own-sites";
 import { RANKING_PORTALS } from "./ranking-view";
 
 // Blog ma dziś tylko ranking biur nieruchomości (apps/web/portals/*.ts, pole blog).
@@ -13,7 +14,7 @@ export function parseBlogFilters(sp: Raw): BlogFilters {
   const portal = first(sp.portal);
   const page = Number(first(sp.strona));
   return {
-    portal: Object.hasOwn(RANKING_PORTALS, portal) ? portal : "nieruchomosci",
+    portal: Object.hasOwn(RANKING_PORTALS, portal) || Object.hasOwn(TOPIC_SITES, portal) ? portal : "nieruchomosci",
     view: first(sp.widok) === "pytania" ? "pytania" : "tematy",
     page: Number.isInteger(page) && page > 1 ? page : 1,
   };
