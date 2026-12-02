@@ -34,11 +34,11 @@ export default async function AdminSettings({ searchParams }: { searchParams: SP
       <PageHeader
         eyebrow="Ustawienia"
         title="Klucze API i piksele"
-        sub="Tu wpisujesz klucze do usług AI (OpenAI, Anthropic) oraz identyfikatory pikseli reklamowych i statystyk dla każdego portalu. Klucze zapisujemy w bazie tylko w postaci zaszyfrowanej i nigdy nie pokazujemy ich z powrotem. Piksele portal wczytuje dopiero po zgodzie odwiedzającego w oknie cookies."
+        sub="Tu wpisujesz klucze do usług AI (LiteScrape, DataForSEO, Anthropic, OpenAI) oraz identyfikatory pikseli reklamowych i statystyk dla każdego portalu. Klucze zapisujemy w bazie tylko w postaci zaszyfrowanej i nigdy nie pokazujemy ich z powrotem. Piksele portal wczytuje dopiero po zgodzie odwiedzającego w oknie cookies."
       />
       <Notice error={one(sp.error)} ok={one(sp.ok)} />
 
-      <Card id="klucze" className="mt-16" title="Klucze API" sub="OpenAI i Anthropic. Na razie tylko zapisane na przyszłość: nic z nich jeszcze nie korzysta i nie wysyłamy z nimi żadnych zapytań.">
+      <Card id="klucze" className="mt-16" title="Klucze API" sub="Darmowa analiza na żywo (audyt dowolnej strony bez konta) korzysta z kluczy LiteScrape (strona firmy, Gemini, Google AI Mode, Google AI Overview, Bing AI), DataForSEO (ChatGPT) i Anthropic (Claude). Bez klucza LiteScrape analiza na żywo nie ruszy, bez pozostałych pominie ten asystent. Klucz OpenAI na razie nie jest używany. Przebiegi i koszty: Analizy na żywo.">
         {keyProblem ? (
           <p className="error" role="alert">
             Kluczy nie można teraz zapisać. {keyProblem} Ustaw w środowisku aplikacji GeoTrace zmienną GEO_SECRETS_KEY (losowy tekst, najmniej 32 znaki, np. wynik polecenia openssl rand -base64 36)

@@ -19,8 +19,8 @@ export default async function AuditHome({ searchParams }: { searchParams: SP }) 
         Sprawdź widoczność swojej firmy w AI
       </h1>
       <p className="muted" style={{ fontSize: 17, maxWidth: "62ch" }}>
-        Wpisz adres strony swojego biura nieruchomości. Pokażemy, czy Gemini, Google AI Mode i Google AI Overview wymieniają Twoją firmę w
-        odpowiedziach o biurach w Twoim mieście, kogo wymieniają częściej i z jakich stron korzystają.
+        Wpisz adres strony swojej firmy. Pokażemy, czy ChatGPT, Claude, Gemini, Google AI Mode, Google AI Overview i Bing AI wymieniają
+        Twoją firmę w odpowiedziach o firmach z Twojej branży w Twoim mieście, kogo wymieniają częściej i z jakich stron korzystają.
       </p>
       <div style={{ marginTop: 22 }}>
         <Notice error={one(sp.error)} />
@@ -34,11 +34,12 @@ export default async function AuditHome({ searchParams }: { searchParams: SP }) 
       <ul className="checks">
         <li><Icon name="check" size={16} strokeWidth={2.5} /> Bezpłatnie</li>
         <li><Icon name="check" size={16} strokeWidth={2.5} /> Bez rejestracji</li>
-        <li><Icon name="check" size={16} strokeWidth={2.5} /> Nie pobieramy Twojej strony</li>
+        <li><Icon name="check" size={16} strokeWidth={2.5} /> Wynik w kilka minut</li>
       </ul>
       <p className="muted small" style={{ marginTop: 22, maxWidth: "70ch" }}>
-        Wersja pierwsza korzysta z pomiarów, które już mamy dla największych miast, i z naszego katalogu biur nieruchomości. Nie wysyłamy nowych
-        zapytań do AI. Jeśli Twojej firmy nie ma w katalogu, napiszemy to wprost.
+        Jeśli Twoja firma jest w naszym katalogu, a dla jej miasta mamy świeże cotygodniowe pomiary, wynik pokażemy od razu. W innym
+        przypadku czytamy stronę główną pod podanym adresem (nazwa firmy, miasto, branża) i od razu zadajemy asystentom AI 4 pytania, które
+        zadają klienci. Trwa to zwykle 1-3 minuty. Z jednego adresu IP można zrobić 3 darmowe analizy na dobę.
       </p>
     </div>
   );

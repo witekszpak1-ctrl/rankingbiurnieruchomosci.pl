@@ -38,7 +38,7 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
         { href: "/admin/koszty", label: "Koszty API", icon: "wallet" },
       ],
     },
-    { title: "Widoczność AI", items: [{ href: "/admin/widocznosc", label: "Widoczność w AI", icon: "sparkle" }] },
+    { title: "Widoczność AI", items: [{ href: "/admin/widocznosc", label: "Widoczność w AI", icon: "sparkle" }, { href: "/admin/analizy", label: "Analizy na żywo", icon: "bolt" }] },
     { title: "SEO", items: [{ href: "/admin/seo", label: "Badanie fraz", icon: "search" }, { href: "/admin/seo/blog", label: "Pytania na bloga", icon: "quote" }] },
     { title: "Ruch", items: [{ href: "/admin/ruch", label: "Ruch i boty", icon: "eye" }] },
     { title: "Ustawienia", items: [{ href: "/admin/ustawienia", label: "Klucze API i piksele", icon: "settings" }] },

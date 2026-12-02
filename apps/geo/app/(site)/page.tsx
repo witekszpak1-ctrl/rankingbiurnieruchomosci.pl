@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: "Jakie platformy mierzycie?",
-    a: "W pomiarach pytamy ChatGPT, Claude, Gemini, Google AI Mode, Google AI Overview i Bing AI. Perplexity dodamy wkrótce. Darmowy audyt korzysta z pomiarów, które mamy już dla Twojego miasta, więc w raporcie widać te platformy, dla których mamy odpowiedzi.",
+    a: "W pomiarach pytamy ChatGPT, Claude, Gemini, Google AI Mode, Google AI Overview i Bing AI. Perplexity dodamy wkrótce. Darmowy audyt pokazuje cotygodniowe pomiary dla Twojego miasta, a gdy ich nie mamy, zadaje asystentom pytania na żywo, od razu po wpisaniu adresu.",
   },
   {
     q: "Jak pewny jest wynik?",
@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     q: "Czy audyt jest naprawdę bezpłatny?",
-    a: "Tak. Pierwsza wersja korzysta z pomiarów, które już mamy, dla firm z naszego katalogu. Pełny audyt z pomiarem na żywo dla każdej firmy jest w przygotowaniu.",
+    a: "Tak, bez rejestracji i bez podawania maila. Wpisujesz adres strony i dostajesz wynik. Z jednego adresu IP można zrobić 3 darmowe analizy na dobę.",
   },
   {
     q: "Kiedy ruszą płatne pakiety?",
@@ -49,7 +49,7 @@ const STEPS = [
   {
     n: "01",
     t: "Wpisujesz adres strony",
-    p: "Dopasowujemy firmę do naszego katalogu i jej miasta. Nie pobieramy Twojej strony i nie musisz zakładać konta.",
+    p: "Czytamy stronę główną: nazwę firmy, miasto i branżę. Nie musisz zakładać konta ani podawać maila.",
     tone: "blue",
   },
   {
@@ -88,7 +88,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       ) : null}
       {saved || err ? (
         <div className="wrap" style={{ paddingTop: 16 }}>
-          <Notice error={err} ok={saved ? "Zapisane. Napiszemy, gdy pełny audyt będzie gotowy." : null} />
+          <Notice error={err} ok={saved ? "Zapisane. Napiszemy, gdy pakiety będą gotowe." : null} />
         </div>
       ) : null}
 
@@ -363,11 +363,11 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         <div className="wrap">
           <div className="cta-final">
             <div>
-              <span className="lp-eyebrow">Pełny audyt</span>
-              <h2>Chcesz pomiar na żywo dla swojej firmy?</h2>
+              <span className="lp-eyebrow">Pakiety płatne</span>
+              <h2>Chcesz śledzić wynik co tydzień?</h2>
               <p className="muted">
-                Pierwsza wersja audytu opiera się na pomiarach biblioteki dla miasta. Pełny audyt, z pytaniami Twoich klientów o
-                Twoją firmę, jest w przygotowaniu. Zostaw adres, a wyślemy jedną wiadomość, gdy będzie gotowy.
+                Darmowa analiza działa od razu, bez konta i bez maila: wystarczy wpisać adres strony na górze tej strony. Pakiety z
+                cotygodniowym pomiarem i alertami ruszą wkrótce. Jeśli chcesz, zostaw adres, a wyślemy jedną wiadomość, gdy będą gotowe.
               </p>
             </div>
             <Card>

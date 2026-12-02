@@ -1,0 +1,387 @@
+{
+ "known": [
+  [
+   "b1",
+   "Metrohouse",
+   [
+    "metrohouse.pl"
+   ]
+  ],
+  [
+   "b2",
+   "Biuro Nieruchomości Kowalski Sp. z o.o.",
+   [
+    "kowalski-nieruchomosci.pl"
+   ]
+  ],
+  [
+   "b3",
+   "ABC Nieruchomości",
+   []
+  ],
+  [
+   "b4",
+   "Nieruchomości Kraków",
+   [
+    "nk.pl"
+   ]
+  ],
+  [
+   "b5",
+   "Lokalizacja Premium",
+   [
+    "lp.pl"
+   ]
+  ],
+  [
+   "b6",
+   "Zielony Dom Ćwikła",
+   [
+    "zielonydom.pl"
+   ]
+  ],
+  [
+   "__own__",
+   "Agencja Żółw",
+   [
+    "zolw.pl"
+   ]
+  ]
+ ],
+ "cases": [
+  {
+   "input": {
+    "text": "Oto polecane biura w Krakowie:\n\n| Biuro | Ocena |\n|---|---|\n| **Metrohouse** | 4,8 |\n| Domy Wawel | 4,5 |\n\nWarto też sprawdzić **Agencja Żółw** – godna polecenia. Biuro Nieruchomości Kowalski działa od 1999 r.",
+    "hl": [],
+    "cit": [
+     [
+      "https://www.metrohouse.pl/x",
+      "metrohouse.pl",
+      "M"
+     ],
+     [
+      "https://zolw.pl/",
+      "zolw.pl",
+      null
+     ]
+    ]
+   },
+   "mentions": [
+    {
+     "position": 1,
+     "name": "Metrohouse",
+     "brand_id": "b1",
+     "match_method": "domain",
+     "recommended": true,
+     "domain": "metrohouse.pl",
+     "snippet": "**Metrohouse** | 4,8",
+     "card_position": null
+    },
+    {
+     "position": 2,
+     "name": "Domy Wawel",
+     "brand_id": null,
+     "match_method": null,
+     "recommended": true,
+     "domain": null,
+     "snippet": "Domy Wawel | 4,5",
+     "card_position": null
+    },
+    {
+     "position": 3,
+     "name": "Żółw",
+     "brand_id": "__own__",
+     "match_method": "domain",
+     "recommended": true,
+     "domain": "zolw.pl",
+     "snippet": "Warto też sprawdzić **Agencja Żółw** – godna polecenia. Biuro Nieruchomości Kowalski działa od 1999 r.",
+     "card_position": null
+    },
+    {
+     "position": 4,
+     "name": "Kowalski",
+     "brand_id": "b2",
+     "match_method": "name_city",
+     "recommended": false,
+     "domain": null,
+     "snippet": "Warto też sprawdzić **Agencja Żółw** – godna polecenia. Biuro Nieruchomości Kowalski działa od 1999 r.",
+     "card_position": null
+    }
+   ]
+  },
+  {
+   "input": {
+    "text": "W Krakowie działa wiele agencji. ABC jest znane, podobnie jak abc nieruchomości. Nieruchomości Kraków to lokalna firma, a nieruchomości kraków to fraza.",
+    "hl": [
+     "Domy Wawel"
+    ],
+    "cit": []
+   },
+   "mentions": [
+    {
+     "position": 1,
+     "name": "ABC",
+     "brand_id": "b3",
+     "match_method": "name_city",
+     "recommended": false,
+     "domain": null,
+     "snippet": "W Krakowie działa wiele agencji. ABC jest znane, podobnie jak abc nieruchomości. Nieruchomości Kraków to lokalna firma, a nieruchomości kraków to fraza.",
+     "card_position": null
+    },
+    {
+     "position": 2,
+     "name": "Nieruchomości Kraków",
+     "brand_id": "b4",
+     "match_method": "name_city",
+     "recommended": false,
+     "domain": null,
+     "snippet": "W Krakowie działa wiele agencji. ABC jest znane, podobnie jak abc nieruchomości. Nieruchomości Kraków to lokalna firma, a nieruchomości kraków to fraza.",
+     "card_position": null
+    },
+    {
+     "position": 3,
+     "name": "Domy Wawel",
+     "brand_id": null,
+     "match_method": null,
+     "recommended": true,
+     "domain": null,
+     "snippet": null,
+     "card_position": null
+    }
+   ]
+  },
+  {
+   "input": {
+    "text": "Lokalizacja premium jest ważna. Firma Lokalizacja Premium oferuje mieszkania. ![obraz Metrohouse](https://x/y.png) Zielony Dom Ćwikła poleca.",
+    "hl": [],
+    "cit": [
+     [
+      "https://nk.pl/a",
+      "nk.pl",
+      "t"
+     ]
+    ]
+   },
+   "mentions": [
+    {
+     "position": 1,
+     "name": "Lokalizacja premium",
+     "brand_id": "b5",
+     "match_method": "name_city",
+     "recommended": false,
+     "domain": null,
+     "snippet": "Lokalizacja premium jest ważna. Firma Lokalizacja Premium oferuje mieszkania. Zielony Dom Ćwikła poleca.",
+     "card_position": null
+    },
+    {
+     "position": 2,
+     "name": "Nieruchomości Kraków",
+     "brand_id": "b4",
+     "match_method": "domain",
+     "recommended": false,
+     "domain": "nk.pl",
+     "snippet": null,
+     "card_position": null
+    }
+   ]
+  },
+  {
+   "input": {
+    "text": "1. **Wawel Estate** – rekomendowane.\n2. **Uwaga:** ceny rosną.\n3. **Kraków Invest Group Sp. z o.o.**\n4. **Prowizja**\nPolecam też Agencję Żółw.",
+    "hl": [
+     "Agencja Żółw"
+    ],
+    "cit": [
+     [
+      "https://inne.pl",
+      "inne.pl",
+      null
+     ]
+    ]
+   },
+   "mentions": [
+    {
+     "position": 1,
+     "name": "Wawel Estate",
+     "brand_id": null,
+     "match_method": null,
+     "recommended": true,
+     "domain": null,
+     "snippet": "1. **Wawel Estate** – rekomendowane.",
+     "card_position": null
+    },
+    {
+     "position": 2,
+     "name": "Żółw",
+     "brand_id": "__own__",
+     "match_method": "name_city",
+     "recommended": true,
+     "domain": null,
+     "snippet": "Polecam też Agencję Żółw.",
+     "card_position": null
+    }
+   ]
+  },
+  {
+   "input": {
+    "text": "",
+    "hl": [],
+    "cit": []
+   },
+   "mentions": []
+  }
+ ],
+ "cards_in": [
+  {
+   "name": "Metrohouse Kraków",
+   "domain": "metrohouse.pl",
+   "url": "https://metrohouse.pl"
+  },
+  {
+   "name": "Nowa Firma",
+   "domain": null,
+   "url": null
+  },
+  {
+   "name": "Agencja Żółw",
+   "domain": "zolw.pl",
+   "url": null
+  }
+ ],
+ "cards": [
+  {
+   "position": 1,
+   "name": "Metrohouse",
+   "brand_id": "b1",
+   "match_method": "name_city",
+   "recommended": true,
+   "domain": "metrohouse.pl",
+   "snippet": "**Metrohouse** | 4,8",
+   "card_position": 1
+  },
+  {
+   "position": 2,
+   "name": "Domy Wawel",
+   "brand_id": null,
+   "match_method": null,
+   "recommended": true,
+   "domain": null,
+   "snippet": "Domy Wawel | 4,5",
+   "card_position": null
+  },
+  {
+   "position": 3,
+   "name": "Żółw",
+   "brand_id": "__own__",
+   "match_method": "name_city",
+   "recommended": true,
+   "domain": "zolw.pl",
+   "snippet": "Warto też sprawdzić **Agencja Żółw** – godna polecenia. Biuro Nieruchomości Kowalski działa od 1999 r.",
+   "card_position": 3
+  },
+  {
+   "position": 4,
+   "name": "Kowalski",
+   "brand_id": "b2",
+   "match_method": "name_city",
+   "recommended": false,
+   "domain": null,
+   "snippet": "Warto też sprawdzić **Agencja Żółw** – godna polecenia. Biuro Nieruchomości Kowalski działa od 1999 r.",
+   "card_position": null
+  },
+  {
+   "position": 5,
+   "name": "Nowa Firma",
+   "brand_id": null,
+   "match_method": null,
+   "recommended": true,
+   "domain": null,
+   "snippet": null,
+   "card_position": 2
+  }
+ ],
+ "parsers": {
+  "ai_mode": {
+   "answer_text": "Najlepsze: Metrohouse i inne.\n\n- B\n\nA",
+   "citations": [
+    [
+     "https://www.src.pl/a",
+     "src.pl",
+     "Źródło"
+    ],
+    [
+     "https://a.pl/x",
+     "a.pl",
+     null
+    ]
+   ],
+   "highlighted": [
+    "Metrohouse"
+   ],
+   "model": null,
+   "cost_usd": null,
+   "task_id": null,
+   "cards": []
+  },
+  "ai_overview": {
+   "answer_text": "Tekst Domy Wawel\n\n| Firma | Ocena |\n\n| X | 5 |",
+   "citations": [
+    [
+     "https://b.pl",
+     "b.pl",
+     "B"
+    ]
+   ],
+   "highlighted": [
+    "Domy Wawel"
+   ],
+   "model": null,
+   "cost_usd": null,
+   "task_id": null,
+   "cards": []
+  },
+  "gemini": {
+   "answer_text": "**A** i B",
+   "citations": [],
+   "highlighted": [],
+   "model": null,
+   "cost_usd": null,
+   "task_id": null,
+   "cards": []
+  },
+  "chatgpt": {
+   "answer_text": "Odp **X**",
+   "citations": [
+    [
+     "https://s.pl/1",
+     "s.pl",
+     "S"
+    ],
+    [
+     "https://s.pl/2",
+     "s.pl",
+     null
+    ]
+   ],
+   "highlighted": [
+    "Brand1",
+    "Firma A"
+   ],
+   "model": "gpt-5",
+   "cost_usd": 0.004,
+   "task_id": "t1",
+   "cards": [
+    {
+     "name": "Firma A",
+     "domain": "firma-a.pl",
+     "url": "https://www.firma-a.pl/"
+    }
+   ]
+  }
+ },
+ "lowercase": [
+  "ala",
+  "kota"
+ ],
+ "fold": "zolc lodz es İ ß"
+}

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Notice, one, type SP } from "@/components/Notice";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { auditFormAction } from "@/app/actions";
+import { LiveAudit } from "@/components/LiveAudit";
+import { one, type SP } from "@/components/Notice";
 import { Icon } from "@/components/ui/Icon";
 import { LineChart } from "@/components/ui/LineChart";
 import { BarList, Card, Checklist, DataTable, EmptyState, Gauge, Pill, Segmented, StatTile, type BarItem } from "@/components/ui/ui";
 import { OWN_PORTAL_DOMAIN, normalizeDomain, type AuditResult, type MetricRow } from "@/lib/audit";
 import { loadAudit } from "@/lib/audit-cache";
 import { formatPct, shortDate } from "@/lib/chart";
+import { demoDone, isLiveDemo } from "@/lib/live/demo";
+import { INDUSTRIES } from "@/lib/live/prompts";
+import { catalogCities, latestDoneLive } from "@/lib/live/repo";
 import { MIN_SAMPLE, SCORE_WEIGHTS } from "@/lib/measure";
 
 // Wynik zależy od adresu i od bazy, ale jest tylko do odczytu: renderujemy na żądanie, a obliczony audyt jest trzymany
@@ -50,29 +54,6 @@ function metricValue(m: MetricRow, v: number | null): string {
 function metricTarget(m: MetricRow): string {
   if (m.target === null) return "-";
   return m.kind === "position" ? `do ${num1(m.target)}` : `od ${formatPct(m.target)}`;
-}
-
-function Missing({ domain, status, sp }: { domain: string; status: "not_in_catalog" | "no_measurements"; sp: Record<string, string | string[] | undefined> }) {
-  return (
-    <div className="wrap page mid">
-      <div className="eyebrow">Audyt widoczności w AI</div>
-      <h1 style={{ fontSize: 32, margin: "8px 0 14px" }}>{domain}</h1>
-      <Card>
-        <EmptyState icon="search" title={status === "not_in_catalog" ? "Nie znamy jeszcze tej strony" : "Brak świeżych pomiarów dla miasta tej firmy"}>
-          {status === "not_in_catalog"
-            ? "Tej strony nie ma w naszym katalogu biur nieruchomości, więc nie wiemy, w jakim mieście działa, i nie mamy pomiarów, które da się do niej przypisać. Nie zgadujemy wyniku."
-            : "Firma jest w naszym katalogu, ale nie mamy jeszcze świeżych pomiarów odpowiedzi AI dla jej miasta (z ostatnich 30 dni). Pomiary robimy co tydzień dla 20 największych miast, więc możliwe, że Twoje miasto jeszcze na nie czeka."}
-        </EmptyState>
-      </Card>
-      <Card className="mt-16" title="Pełny audyt" sub="Pomiar na żywo dla Twojej firmy i pytań Twoich klientów będzie osobną usługą. Zostaw adres, a wyślemy jedną wiadomość, gdy będzie gotowy.">
-        <Notice ok={sp.zapisano ? "Zapisane. Napiszemy, gdy pełny audyt będzie gotowy." : null} error={one(sp.error)} />
-        <WaitlistForm domain={domain} from={`/audyt/${encodeURIComponent(domain)}`} />
-      </Card>
-      <p className="small" style={{ marginTop: 16 }}>
-        <Link href="/audyt">Sprawdź inny adres</Link>
-      </p>
-    </div>
-  );
 }
 
 function Breakdown({ a }: { a: AuditResult }) {
@@ -170,6 +151,23 @@ export default async function AuditResultPage({ params, searchParams }: { params
     );
   }
 
+  // Podgląd lokalny bez bazy: przykładowy przebieg analizy na żywo (lib/live/demo.ts), nigdy na produkcji.
+  if (isLiveDemo()) {
+    const demo = demoDone(domain);
+    return (
+      <>
+        <div className="demo-bar">
+          <Icon name="info" size={15} /> Podgląd lokalny bez bazy: odpowiedzi AI i firmy są przykładowe, nic nie zostało wysłane do asystentów AI.
+        </div>
+        {demo ? (
+          <Report audit={demo.result} domain={domain} sp={sp} live={{ finishedAt: demo.finishedAt }} />
+        ) : (
+          <LiveAudit domain={domain} industries={INDUSTRIES.map((i) => ({ slug: i.slug, name: i.name }))} cities={["Kraków", "Warszawa", "Wrocław", "Gdańsk", "Poznań"]} />
+        )}
+      </>
+    );
+  }
+
   let audit: AuditResult;
   try {
     audit = await loadAudit(domain);
@@ -183,12 +181,26 @@ export default async function AuditResultPage({ params, searchParams }: { params
     );
   }
 
-  if (audit.status !== "ok") return <Missing domain={domain} status={audit.status} sp={sp} />;
+  if (audit.status === "ok") return <Report audit={audit} domain={domain} sp={sp} live={null} />;
 
+  // Domeny spoza katalogu (albo bez świeżych pomiarów miasta): wynik analizy na żywo z ostatnich 7 dni albo nowa analiza.
+  let live: Awaited<ReturnType<typeof latestDoneLive>> = null;
+  try {
+    live = await latestDoneLive(domain);
+  } catch {
+    live = null; // brak tabeli analiz (migracja 0019) albo bazy: komponent analizy pokaże, że jest niedostępna
+  }
+  if (live?.result) return <Report audit={live.result} domain={domain} sp={sp} live={{ finishedAt: live.finishedAt }} />;
+  const cities = await catalogCities().catch(() => [] as string[]);
+  return <LiveAudit domain={domain} industries={INDUSTRIES.map((i) => ({ slug: i.slug, name: i.name }))} cities={cities} />;
+}
+
+function Report({ audit, domain, sp, live }: { audit: AuditResult; domain: string; sp: Record<string, string | string[] | undefined>; live: { finishedAt: string | null } | null }) {
   const { usage } = audit;
   const n = usage.count;
   const cityName = audit.city?.name ?? "";
-  const view = one(sp.widok) === "historia" ? "historia" : "rozbicie";
+  // Analiza na żywo to jeden pomiar, więc nie ma historii tygodniowej.
+  const view = !live && one(sp.widok) === "historia" ? "historia" : "rozbicie";
   const base = `/audyt/${encodeURIComponent(domain)}`;
   const dates =
     usage.firstMeasuredAt && usage.lastMeasuredAt && fmtDate(usage.firstMeasuredAt) !== fmtDate(usage.lastMeasuredAt)
@@ -260,8 +272,10 @@ export default async function AuditResultPage({ params, searchParams }: { params
         <Link href="/audyt" className="btn ghost sm"><Icon name="search" size={14} /> Sprawdź inny adres</Link>
       </div>
       <p className="muted small" style={{ margin: "-6px 0 18px", maxWidth: "80ch" }}>
-        Platformy: {usage.platforms.map((p) => `${p.label} (${p.count})`).join(", ")}. To pomiar z biblioteki wspólnej dla wszystkich firm
-        w mieście, nie pytanie zadane specjalnie o Twoją firmę.
+        Platformy: {usage.platforms.map((p) => `${p.label} (${p.count})`).join(", ")}.{" "}
+        {live
+          ? `Pytania zadaliśmy asystentom AI na żywo ${fmtDate(live.finishedAt)}, po wpisaniu tego adresu. Wynik pokazujemy pod tym adresem przez 7 dni.`
+          : "To pomiar z biblioteki wspólnej dla wszystkich firm w mieście, nie pytanie zadane specjalnie o Twoją firmę."}
       </p>
 
       <div className="g-score">
@@ -279,13 +293,15 @@ export default async function AuditResultPage({ params, searchParams }: { params
           title="Analiza wyniku"
           sub={`Pomiary: ${dates}`}
           actions={
-            <Segmented
-              label="Widok analizy"
-              items={[
-                { label: "Rozbicie", href: `${base}#analiza`, active: view === "rozbicie" },
-                { label: "Historia", href: `${base}?widok=historia#analiza`, active: view === "historia" },
-              ]}
-            />
+            live ? undefined : (
+              <Segmented
+                label="Widok analizy"
+                items={[
+                  { label: "Rozbicie", href: `${base}#analiza`, active: view === "rozbicie" },
+                  { label: "Historia", href: `${base}?widok=historia#analiza`, active: view === "historia" },
+                ]}
+              />
+            )
           }
         >
           {view === "historia" ? <div style={{ padding: "4px 20px 20px" }}><History a={audit} /></div> : <Breakdown a={audit} />}
@@ -318,7 +334,9 @@ export default async function AuditResultPage({ params, searchParams }: { params
           <p className="note">
             {audit.ownPortal.cited
               ? `Nasz portal ${OWN_PORTAL_DOMAIN} jest cytowany w ${audit.ownPortal.answers} z ${n} odpowiedzi.`
-              : `Nasz portal ${OWN_PORTAL_DOMAIN} nie jest cytowany w żadnej z tych odpowiedzi.`}
+              : live
+                ? null
+                : `Nasz portal ${OWN_PORTAL_DOMAIN} nie jest cytowany w żadnej z tych odpowiedzi.`}
             {audit.profileUrl ? (
               <>
                 {" "}Twój profil w katalogu: <a href={audit.profileUrl} rel="noopener">{audit.profileUrl}</a>.
@@ -342,9 +360,18 @@ export default async function AuditResultPage({ params, searchParams }: { params
             ))}
           </ul>
         </Card>
-        <Card className="tint" title="Chcesz pełny audyt?" sub="Ta wersja opiera się na pomiarach biblioteki dla miasta. Pełny audyt zmierzy na żywo pytania Twoich klientów o Twoją firmę.">
-          <Notice ok={sp.zapisano ? "Zapisane. Napiszemy, gdy pełny audyt będzie gotowy." : null} error={one(sp.error)} />
-          <WaitlistForm domain={domain} from={base} />
+        <Card className="tint" title="Sprawdź konkurencję" sub="Wpisz adres strony innej firmy, np. tej, którą AI poleca zamiast Ciebie. Bez rejestracji i bez podawania maila.">
+          <form action={auditFormAction} className="stack">
+            <label>
+              Adres strony
+              <input name="domain" type="text" required maxLength={300} placeholder="np. konkurent.pl" autoComplete="url" />
+            </label>
+            <div>
+              <button type="submit" className="btn">
+                Sprawdź widoczność <Icon name="arrow" size={15} />
+              </button>
+            </div>
+          </form>
         </Card>
       </div>
     </div>

@@ -13,7 +13,11 @@ export type Provider = { name: string; label: string; prefix: string; hint: stri
 /** Dostawcy kluczy API. Nowego dodajemy tutaj; strona ustawień i getSecret działają dla każdej nazwy z tej listy. */
 export const PROVIDERS: Provider[] = [
   { name: "openai", label: "OpenAI", prefix: "sk-", hint: "Klucz zaczyna się od sk- (platform.openai.com > API keys).", check: /^sk-[A-Za-z0-9_-]{20,250}$/ },
-  { name: "anthropic", label: "Anthropic (Claude)", prefix: "sk-ant-", hint: "Klucz zaczyna się od sk-ant- (console.anthropic.com > API keys).", check: /^sk-ant-[A-Za-z0-9_-]{20,250}$/ },
+  { name: "anthropic", label: "Anthropic (Claude)", prefix: "sk-ant-", hint: "Klucz zaczyna się od sk-ant- (console.anthropic.com > API keys). Analiza na żywo pyta przez niego Claude.", check: /^sk-ant-[A-Za-z0-9_-]{20,250}$/ },
+  // Analiza na żywo (darmowy audyt dowolnej strony): LiteScrape czyta stronę firmy i pyta Gemini, Google AI Mode,
+  // Google AI Overview i Bing AI; DataForSEO pyta ChatGPT. Te same konta co w robocie pomiarów.
+  { name: "litescrape", label: "LiteScrape", prefix: "", hint: "Ten sam klucz co w panelu kosztów robota (litescrape.com > API keys). Bez niego analiza na żywo nie ruszy.", check: /^[A-Za-z0-9_.:-]{16,256}$/ },
+  { name: "dataforseo", label: "DataForSEO (ChatGPT)", prefix: "", hint: "Login i hasło API w jednym polu: login:hasło (panel DataForSEO > API Access). Bez niego analiza pominie ChatGPT.", check: /^[^\s:]{3,254}:[^\s]{6,200}$/ },
 ];
 
 export function providerByName(name: string): Provider | null {

@@ -1,5 +1,6 @@
 import { hostVariants, type AuditInput, type AuditMeasurement } from "./audit";
 import { query } from "./db";
+import { industryBySlug } from "./live/prompts";
 
 /**
  * Zapytania darmowego audytu. Tylko odczyt: katalog (public.*, rola geo_app ma SELECT z migracji 0004)
@@ -169,5 +170,6 @@ export async function loadAuditInput(domain: string): Promise<AuditInput> {
     profileUrl: firm.profileUrl,
     measurements,
     history,
+    topic: industryBySlug(firm.industry)?.topic,
   };
 }

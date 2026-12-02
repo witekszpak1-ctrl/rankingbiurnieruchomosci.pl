@@ -1,6 +1,6 @@
 import { joinWaitlistAction } from "@/app/actions";
 
-/** Zapis na listę oczekujących na pełny audyt (pomiary na żywo). Po zapisie wraca na stronę, z której przyszedł. */
+/** Zapis na listę oczekujących na pakiety płatne (pomiar co tydzień). Darmowa analiza nie wymaga maila. Po zapisie wraca na stronę, z której przyszedł. */
 export function WaitlistForm({ domain, from, button = "Zapisz mnie" }: { domain?: string; from: string; button?: string }) {
   return (
     <form action={joinWaitlistAction} className="stack">
@@ -15,7 +15,7 @@ export function WaitlistForm({ domain, from, button = "Zapisz mnie" }: { domain?
       </label>
       <label className="check">
         <input name="consent" type="checkbox" />
-        <span className="small">Zgadzam się na jedną wiadomość e-mail o uruchomieniu pełnego audytu dla mojej strony.</span>
+        <span className="small">Zgadzam się na jedną wiadomość e-mail o uruchomieniu płatnych pakietów.</span>
       </label>
       <button type="submit">{button}</button>
     </form>

@@ -86,9 +86,9 @@ export function attentionItems(facts: PanelFacts, audit: AuditResult | null): At
     items.push({ tone: "bad", text: `Abonament ma status: ${acc.status}.`, href: "/#cennik", action: "Zobacz pakiety" });
   }
   if (audit?.status === "not_in_catalog") {
-    items.push({ tone: "warn", text: `Domeny ${acc.domain} nie ma w naszym katalogu biur nieruchomości, więc nie mamy dla niej pomiarów.`, href: "/audyt", action: "Zapisz się na pełny audyt" });
+    items.push({ tone: "warn", text: `Domeny ${acc.domain} nie ma w naszym katalogu, a analizy na żywo dla niej jeszcze nie było.`, href: `/audyt/${encodeURIComponent(acc.domain)}`, action: "Zrób analizę" });
   } else if (audit?.status === "no_measurements") {
-    items.push({ tone: "warn", text: "Firma jest w katalogu, ale jej miasto nie ma jeszcze świeżych pomiarów (z ostatnich 30 dni)." });
+    items.push({ tone: "warn", text: "Firma jest w katalogu, ale jej miasto nie ma jeszcze świeżych pomiarów (z ostatnich 30 dni).", href: `/audyt/${encodeURIComponent(acc.domain)}`, action: "Zrób analizę na żywo" });
   } else if (audit?.status === "ok") {
     if (!audit.enoughData) {
       items.push({ tone: "warn", text: `Za mało danych: ${audit.usage.count} odpowiedzi, potrzeba ${audit.minSample}. Wynik pojawi się po kolejnych pomiarach.` });

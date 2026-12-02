@@ -111,6 +111,8 @@ export type AuditInput = {
   measurements: AuditMeasurement[];
   /** Wszystkie gotowe pomiary miasta z ostatnich tygodni (tylko wzmianki), do wykresu historii. */
   history?: AuditMeasurement[];
+  /** Czego dotyczyły pytania, w liczbie mnogiej (np. "biura rachunkowe"); domyślnie biura nieruchomości. */
+  topic?: string;
 };
 
 export type AuditStatus = "ok" | "not_in_catalog" | "no_measurements";
@@ -497,7 +499,7 @@ export function buildAudit(input: AuditInput): AuditResult {
   }
   if (mentionedAnswers === 0) {
     recs.push({
-      text: `Twoja firma nie pojawia się w żadnej z ${total} ${ANSWERS} AI na pytania o biura nieruchomości ${inCity}${enoughData ? "" : " (to mała próba, więc nie traktuj tego jako pewnego wyniku)"}.`,
+      text: `Twoja firma nie pojawia się w żadnej z ${total} ${ANSWERS} AI na pytania o ${input.topic ?? "biura nieruchomości"} ${inCity}${enoughData ? "" : " (to mała próba, więc nie traktuj tego jako pewnego wyniku)"}.`,
       anchor: "analiza",
     });
   } else {

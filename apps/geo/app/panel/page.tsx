@@ -33,7 +33,7 @@ export default async function PanelPage({ searchParams }: { searchParams: SP }) 
           </Link>
         }
       />
-      {one(sp.nowe) ? <p className="ok" style={{ marginBottom: 16 }}>Konto założone. Audyt widoczności pokażemy, gdy dla Twojej strony będą pomiary.</p> : null}
+      {one(sp.nowe) ? <p className="ok" style={{ marginBottom: 16 }}>Konto założone. Kliknij „Zobacz audyt”, żeby sprawdzić widoczność swojej strony w AI.</p> : null}
 
       <div className="g-score">
         <Card title="Wynik widoczności" sub={ok ? `${ok.firmName}, ${ok.city?.name ?? ""}` : "Twoja domena"}>
@@ -49,11 +49,11 @@ export default async function PanelPage({ searchParams }: { searchParams: SP }) 
             <EmptyState
               icon="chart"
               title={domain ? "Brak wyniku dla tej domeny" : "Dodaj domenę"}
-              action={<Link href={domain ? "/audyt" : "/panel/ustawienia"} className="btn sm soft">{domain ? "Sprawdź inny adres" : "Dodaj domenę"}</Link>}
+              action={<Link href={domain ? auditHref : "/panel/ustawienia"} className="btn sm soft">{domain ? "Zrób analizę" : "Dodaj domenę"}</Link>}
             >
               {domain
-                ? "Domeny nie ma w naszym katalogu albo jej miasto nie ma jeszcze świeżych pomiarów, więc nie pokazujemy wyniku."
-                : "Podaj adres strony firmy, a pokażemy wynik, jeśli mamy dla niej pomiary."}
+                ? "Nie mamy jeszcze wyniku dla tej domeny. Analiza na żywo zada asystentom AI pytania Twoich klientów i pokaże wynik w kilka minut."
+                : "Podaj adres strony firmy, a sprawdzimy, czy asystenci AI ją polecają."}
             </EmptyState>
           )}
         </Card>
