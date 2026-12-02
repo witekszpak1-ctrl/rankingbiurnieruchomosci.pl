@@ -34,7 +34,7 @@ export default async function CostsPage({ searchParams }: Props) {
       <section className="cost-card">
         <h2>LiteScrape: klucz i ustawienia</h2>
         <p className="page-sub">
-          LiteScrape dostarcza wyniki Google (szukanie nowych biur), ocenę i liczbę opinii z Map Google (bez treści opinii) oraz pobiera strony
+          LiteScrape dostarcza wyniki Google (szukanie nowych biur), oceny i treść opinii z Map Google oraz pobiera strony
           biur. Płacisz z góry za saldo ({COST_PER_1000_USD.toLocaleString("pl-PL")} USD za 1000 zapytań, nieudane
           zapytania są bezpłatne), więc bez doładowania nie wydasz więcej, niż wpłaciłeś. Gdy klucza nie ma albo saldo się
           skończy, automat szuka przez Serper, a strony pobiera własnym crawlerem. Google Places API jest wyłączone.

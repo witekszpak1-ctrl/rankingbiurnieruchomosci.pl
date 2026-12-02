@@ -1432,9 +1432,8 @@ def stage_details(
 def stage_google_reviews(
     ctx: Context, client, config, limit: int = 400, max_age_days: int = 30, ready_only: bool | None = None,
 ) -> dict:
-    """Ocena i liczba opinii z Map Google (LiteScrape) dla firm w katalogu: najpierw nigdy niepobrane, potem najdawniej
-    odświeżane. Jedno zapytanie na firmę (miejsce w Mapach), kilka firm naraz. Treści opinii nie pobieramy.
-    Bez klucza LiteScrape nic nie robi.
+    """Ocena i opinie z Map Google (LiteScrape) dla firm w katalogu: najpierw nigdy niepobrane, potem najdawniej
+    odświeżane. Dwa zapytania na firmę (miejsce i opinie), kilka firm naraz. Bez klucza LiteScrape nic nie robi.
 
     Dotyczy tylko firm branży ctx. Firma sprawdzona (wiersz google_places, także ze statusem not_found) wraca do
     kolejki dopiero po max_age_days; wiersz z błędem po dobie (tylko ready_only).
@@ -1460,7 +1459,8 @@ def stage_google_reviews(
             return None
         return fetch_place(
             client, row["name"], row["city"], row["website"],
-            lambda found: name_similarity(row["name"], found) >= 0.6, ctx.vertical.search.maps_label(),
+            lambda found: name_similarity(row["name"], found) >= 0.6, config.reviews_per_place,
+            ctx.vertical.search.maps_label(),
         )
 
     with ThreadPoolExecutor(max_workers=10) as pool:  # LiteScrape pozwala na 25 zapytań naraz
@@ -1475,6 +1475,7 @@ def stage_google_reviews(
                 continue  # klucz odrzucony albo brak salda: nie oznaczamy firmy jako błędnej
             repo.save_google_place(str(row["brand_id"]), result)
             counts[result.status] += 1
+            counts["reviews"] += len(result.reviews)
             repo.conn.commit()
     out = {**dict(counts), "firms": len(rows), "litescrape_calls": client.total}
     if client.disabled:

@@ -43,8 +43,8 @@ Główne tabele (pełne definicje w `db/migrations`):
 - **`price_items`** - ceny usług (prowizje) ze stron firm.
 - **`offers`** - oferty nieruchomości ze stron firm (tytuł, adres, cena, `is_active`, `last_seen_at`).
 - **`descriptions`** - opisy firm pisane przez sesje Claude (wersje, status `validated` lub `published`).
-- **`google_places`** - ocena i liczba opinii z Map Google (od 11.2026 przez LiteScrape; wcześniej Places API,
-  wyłączone jako za drogie). Od 2.12.2026 bez treści opinii: kolumna `reviews` jest pusta (migracja 0025).
+- **`google_places`** - ocena, liczba opinii i opinie z Map Google (od 11.2026 przez LiteScrape, do 50 opinii z
+  treścią, datą i odpowiedzią firmy; wcześniej Places API, wyłączone jako za drogie).
 - **`crawl_pages`** - pobrane strony (zrzuty), `queue_items` - zadania kolejki opisów, `search_queries`
   i `search_results` - historia wyszukiwań.
 - **`audit_log`** - dziennik zmian (kto, co, przed i po). Z niego wiadomo, które wpisy dodał krok miast dodatkowych

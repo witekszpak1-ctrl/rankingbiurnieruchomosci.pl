@@ -4,8 +4,8 @@
 #
 # Kolejność: najpierw firmy z opublikowanym wpisem (contacts --published-only, google-reviews zaczyna od opublikowanych),
 # potem reszta kolejki. Przebieg można powtarzać: firmy już sprawdzone są pomijane (contacts --only-new, oceny: max-age 30 dni).
-# Szacunek zapytań na firmę: contacts 2-4 pobrania strony (strona główna + do 3 podstron kontaktowych), google-reviews 1
-# zapytanie Map (ocena i liczba opinii, bez treści). Budżet przebiegu LITESCRAPE_RUN_BUDGET jest twardy.
+# Szacunek zapytań na firmę: contacts 2-4 pobrania strony (strona główna + do 3 podstron kontaktowych), google-reviews 1-2
+# zapytania Map (wyszukiwanie, plus opinie, gdy firma je ma). Budżet przebiegu LITESCRAPE_RUN_BUDGET jest twardy.
 name: backfill-logo-opinie
 
 on:

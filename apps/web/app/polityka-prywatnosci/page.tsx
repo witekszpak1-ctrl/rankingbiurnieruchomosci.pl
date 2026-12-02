@@ -244,7 +244,7 @@ export default async function PrivacyPolicyPage() {
             Zakres: nazwa firmy i marki, NIP, REGON, numer KRS, forma prawna, data rozpoczęcia działalności, status VAT, adres
             siedziby lub miejsca wykonywania działalności (u osób fizycznych bez wpisanego adresu działalności tylko miejscowość
             i kod pocztowy), adres strony internetowej, dane kontaktowe opublikowane przez firmę na jej stronie (telefon,
-            firmowy adres e-mail, profile w mediach społecznościowych), informacje o usługach{currentPortal().features.saleCommission ? ", cenach i prowizjach" : " i cenach"}{currentPortal().features.offers ? ", tytuły, ceny i linki do ofert nieruchomości" : ""}, zdjęcia i logo ze strony firmy, średnia ocena i liczba opinii z Map Google, opis przygotowany na
+            firmowy adres e-mail, profile w mediach społecznościowych), informacje o usługach{currentPortal().features.saleCommission ? ", cenach i prowizjach" : " i cenach"}{currentPortal().features.offers ? ", tytuły, ceny i linki do ofert nieruchomości" : ""}, zdjęcia i logo ze strony firmy, ocena i opinie z Google, opis przygotowany na
             podstawie tych danych oraz wynik w rankingu.
           </li>
           <li>
@@ -278,18 +278,22 @@ export default async function PrivacyPolicyPage() {
           </li>
         </ul>
 
-        <h3>2.8. Oceny z Google</h3>
+        <h3>2.8. Opinie z Google</h3>
         <p>
-          Na profilach firm pokazujemy tylko średnią ocenę i liczbę opinii z Map Google oraz link do profilu firmy w Mapach,
-          gdzie można przeczytać same opinie. Dane pobiera dostawca LiteScrape. Treści opinii, nazw autorów, dat ani odpowiedzi
-          firm nie pobieramy, nie przechowujemy i nie publikujemy.
+          {`Na profilach firm pokazujemy średnią ocenę i liczbę opinii z Map Google oraz link do profilu firmy w Mapach. Dane pobiera dostawca LiteScrape. Do zestawień w katalogu (np. czego dotyczą opinie o ${u.pl.loc} w danym mieście) przechowujemy też treść opinii: nazwę autora (tak jak jest widoczna w Google), ocenę, treść, datę i odpowiedź firmy. Treści opinii ani nazw autorów nie publikujemy.`}
         </p>
         <ul className="plain">
           <li>
-            Podstawa: nasz prawnie uzasadniony interes w informowaniu o ocenach firm, z oznaczeniem źródła (art. 6 ust. 1 lit. f
-            RODO).
+            Podstawa: nasz prawnie uzasadniony interes w informowaniu o opiniach klientów, z oznaczeniem źródła (art. 6 ust. 1
+            lit. f RODO).
           </li>
-          <li>Okres: ocenę i liczbę opinii regularnie odświeżamy, przez czas obecności firmy w katalogu.</li>
+          <li>
+            Okres: opinie regularnie odświeżamy. Opinia usunięta lub zmieniona w Google zmienia się u nas przy kolejnym
+            odświeżeniu.
+          </li>
+          <li>
+            Jeśli jesteś autorem opinii i nie chcesz, żebyśmy ją przechowywali, napisz do nas. Opinię możesz też usunąć w Google.
+          </li>
         </ul>
 
         <h2 id="odbiorcy">3. Komu powierzamy lub przekazujemy dane</h2>
@@ -330,8 +334,8 @@ export default async function PrivacyPolicyPage() {
               <tr>
                 <td>LiteScrape</td>
                 <td>
-                  wyniki wyszukiwarki Google, wyszukanie firmy w Mapach Google (średnia ocena i liczba opinii) oraz
-                  pobieranie stron internetowych firm
+                  wyniki wyszukiwarki Google, wyszukanie firmy w Mapach Google z oceną i opiniami oraz pobieranie stron
+                  internetowych firm
                 </td>
                 <td>według informacji dostawcy</td>
               </tr>

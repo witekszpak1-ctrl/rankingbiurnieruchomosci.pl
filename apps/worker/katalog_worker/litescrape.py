@@ -1,4 +1,4 @@
-"""Klient LiteScrape (https://litescrape.com): wyniki Google, Mapy Google (ocena i liczba opinii) i pobieranie stron biur.
+"""Klient LiteScrape (https://litescrape.com): wyniki Google, Mapy Google z opiniami i pobieranie stron biur.
 
 Klucz wpisuje się w panelu (/admin/koszty), zapis w settings.litescrape ({"apiKey": ..., ustawienia}). Zmienna
 LITESCRAPE_API_KEY działa jako zapas, gdy w panelu nie ma klucza. Klucz nigdy nie trafia do logów ani komunikatów.
@@ -11,7 +11,8 @@ sprawdzony na żywo 28.11.2026 (katalog litescrape-check):
   pagination,
 - GET /api/google/maps (q, type=search, hl, gl) -> local_results[] (title, place_id, data_id, rating, reviews,
   website, address, phone, permanently_closed),
-- GET /api/google/reviews (treści opinii) celowo nie jest używane: treści opinii nie pobieramy (2.12.2026),
+- GET /api/google/reviews (place_id, num 1-100, sort_by qualityScore|newestFirst, hl, gl) -> place_info, reviews[]
+  (snippet, extracted_snippet.original, rating, iso_date, date, user.name, response.snippet),
 - POST /api/web/fetch z JSON (url, respond_with=html, robots_txt, user_agent, assert_status_code jako liczba;
   timeout do 90 s w adresie),
 - GET /api/keys/status -> remaining_calls, concurrency_limit, status (bez kosztu).
@@ -45,6 +46,7 @@ BASE_URL = "https://api.litescrape.com"
 COST_PER_CALL_USD = 0.00015
 DEFAULT_SEARCH_RESULTS = 30  # wyników Google na frazę: 3 strony po 10
 MAX_SEARCH_RESULTS = 300
+DEFAULT_REVIEWS = 50  # opinii na firmę w jednym zapytaniu (API zwraca do 100)
 FATAL_STATUSES = {401, 402, 403}
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 BREAKER_THRESHOLD = 5  # tyle kolejnych zapytań z błędem 5xx albo sieci wyłącza klienta do końca przebiegu
@@ -59,6 +61,7 @@ class LiteScrapeConfig:
     use_search: bool = True
     use_maps: bool = True
     use_fetch: bool = True
+    reviews_per_place: int = DEFAULT_REVIEWS
 
     @property
     def search_pages(self) -> int:
@@ -84,6 +87,7 @@ def config_from_value(value: dict | None, env_key: str | None = None) -> LiteScr
         use_search=value.get("useSearch") is not False,
         use_maps=value.get("useMaps") is not False,
         use_fetch=value.get("useFetch") is not False,
+        reviews_per_place=_int(value.get("reviewsPerPlace"), DEFAULT_REVIEWS, 1, 100),
     )
 
 
@@ -237,6 +241,12 @@ class LiteScrapeClient:
 
     def maps_search(self, q: str, *, gl: str = "pl", hl: str = "pl") -> dict:
         return self._get("maps", "/api/google/maps", {"q": q, "type": "search", "gl": gl, "hl": hl, "timeout": 60})
+
+    def reviews(self, place_id: str, *, num: int = DEFAULT_REVIEWS, sort_by: str = "qualityScore",
+                gl: str = "pl", hl: str = "pl") -> dict:
+        return self._get("reviews", "/api/google/reviews", {
+            "place_id": place_id, "num": max(1, min(100, num)), "sort_by": sort_by, "gl": gl, "hl": hl, "timeout": 90,
+        })
 
     def fetch(self, url: str, *, user_agent: str | None = None, robots_token: str | None = None) -> dict:
         # Bez ponowień: nieudane pobranie od razu idzie na własny crawler.

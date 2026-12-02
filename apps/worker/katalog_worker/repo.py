@@ -1130,9 +1130,8 @@ class Repo:
 
     def save_google_place(self, brand_id: str, result) -> None:
         """Zapisuje wynik. Przy błędzie API poprzednie dane zostają, zmienia się tylko status i data.
-        Gdy Mapy nie znalazły firmy, a wcześniej miała ocenę, ocena zostaje (zmienia się tylko data):
-        wyszukiwanie po nazwie bywa zawodne, a lepiej pokazać starszą ocenę niż żadną.
-        Treści opinii nie przechowujemy: kolumna reviews zostaje pusta (2.12.2026)."""
+        Gdy Mapy nie znalazły firmy, a wcześniej miała ocenę, ocena i opinie zostają (zmienia się tylko data):
+        wyszukiwanie po nazwie bywa zawodne, a lepiej pokazać starszą ocenę niż żadną."""
         if result.status == "not_found":
             kept = self.conn.execute(
                 "update google_places set fetched_at = now() where brand_id = %s and status = 'ok' returning brand_id",
@@ -1152,9 +1151,12 @@ class Repo:
                values (%s, %s, %s, %s, %s, %s, %s)
                on conflict (brand_id) do update set place_id = excluded.place_id, rating = excluded.rating,
                  rating_count = excluded.rating_count, maps_url = excluded.maps_url,
-                 reviews = '[]'::jsonb, status = excluded.status, fetched_at = now()""",
+                 -- opinie nie doszły (chwilowy błąd drugiego zapytania): zostają poprzednie
+                 reviews = case when jsonb_array_length(excluded.reviews) = 0 and coalesce(excluded.rating_count, 0) > 0
+                                then google_places.reviews else excluded.reviews end,
+                 status = excluded.status, fetched_at = now()""",
             (brand_id, result.place_id, result.rating, result.rating_count, result.maps_url,
-             Jsonb([]), result.status),
+             Jsonb(result.reviews), result.status),
         )
 
     def save_brand_logo_cover(self, brand_id: str, images: dict) -> None:

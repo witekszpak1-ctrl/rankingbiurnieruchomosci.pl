@@ -640,9 +640,10 @@ def cmd_litescrape_check(args) -> int:
             out["maps"] = []
             for row in rows:
                 place = fetch_place(client, row["name"], row["city"], row["website"],
-                                    lambda found, n=row["name"]: name_similarity(n, found) >= 0.6)
+                                    lambda found, n=row["name"]: name_similarity(n, found) >= 0.6, config.reviews_per_place)
                 out["maps"].append({"firm": row["name"], "status": place.status, "rating": place.rating,
-                                    "count": place.rating_count})
+                                    "count": place.rating_count, "reviews": len(place.reviews),
+                                    "replies": sum(1 for r in place.reviews if r.get("reply"))})
             if rows:
                 fetcher = LiteScrapeFetcher(client, _fetcher(settings), settings.crawler_user_agent)
                 page = fetcher.fetch(rows[0]["website"])
@@ -939,7 +940,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("litescrape-check", cmd_litescrape_check, "test LiteScrape na żywo (najwyżej 4 zapytania)")
     p.add_argument("--city", default="Gdynia")
     p.add_argument("--firms", type=int, default=5)
-    p = add("google-reviews", cmd_google_reviews, "ocena i liczba opinii z Map Google, bez treści (LiteScrape, klucz w panelu)")
+    p = add("google-reviews", cmd_google_reviews, "ocena i opinie z Map Google (LiteScrape, klucz w panelu)")
     p.add_argument("--limit", type=int, default=400)
     p.add_argument("--max-age-days", type=int, default=30, help="odśwież firmy pobrane dawniej niż tyle dni (0 = wszystkie)")
     p.add_argument("--ready-only", action="store_true",

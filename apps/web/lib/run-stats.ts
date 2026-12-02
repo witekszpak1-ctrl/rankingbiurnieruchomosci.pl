@@ -72,12 +72,12 @@ const KEYS: Record<string, [string, Kind]> = {
   with_cover: ["firm ze zdjęciem", "done"],
   with_image: ["firm z obrazkiem", "skip"],
   home_failed: ["stron, które się nie otworzyły", "errors"],
-  // oceny z Map Google (treści opinii nie pobieramy od 2.12.2026; "reviews" zostaje dla starszych przebiegów)
+  // opinie z Map Google
   firms: ["firm sprawdzonych", "skip"],
   ok: ["firm z oceną z Map Google", "done"],
   reviews: ["opinii pobranych", "done"],
   not_found: ["firm bez profilu w Mapach", "missed"],
-  error: ["błędów pobierania ocen", "errors"],
+  error: ["błędów pobierania opinii", "errors"],
   stopped_litescrape: ["firm przerwanych (LiteScrape niedostępny)", "errors"],
   skipped_unavailable: ["firm pominiętych (LiteScrape niedostępny)", "errors"],
   // sesja Claude

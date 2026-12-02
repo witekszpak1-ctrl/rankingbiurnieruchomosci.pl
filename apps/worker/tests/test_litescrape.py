@@ -71,31 +71,48 @@ def test_monthly_budget_stops_before_sending():
     assert client.total == 1
 
 
-def maps_handler():
+def maps_handler(reviews_status=200):
     def handler(request):
-        assert request.url.path == "/api/google/maps", "treści opinii (/api/google/reviews) nie pobieramy"
-        assert request.url.params["type"] == "search" and request.url.params["hl"] == "pl"
-        return httpx.Response(200, json={"local_results": [
-            {"title": "Inna firma", "place_id": "other", "website": "https://inna.pl/", "rating": 3.1, "reviews": 4},
-            {"title": "Przykład Nieruchomości", "place_id": "ours", "website": "https://www.przyklad.pl/kontakt",
-             "rating": 4.7, "reviews": 31},
+        path = request.url.path
+        if path == "/api/google/maps":
+            assert request.url.params["type"] == "search" and request.url.params["hl"] == "pl"
+            return httpx.Response(200, json={"local_results": [
+                {"title": "Inna firma", "place_id": "other", "website": "https://inna.pl/", "rating": 3.1, "reviews": 4},
+                {"title": "Przykład Nieruchomości", "place_id": "ours", "website": "https://www.przyklad.pl/kontakt",
+                 "rating": 4.7, "reviews": 31},
+            ]})
+        assert path == "/api/google/reviews" and request.url.params["place_id"] == "ours"
+        assert request.url.params["num"] == "50"
+        if reviews_status != 200:
+            return httpx.Response(reviews_status, json={"error_code": "service_unavailable"})
+        return httpx.Response(200, json={"place_info": {"rating": 4.7, "reviews": 31}, "reviews": [
+            {"rating": 5, "snippet": "Bardzo pomocni (tłum.)", "extracted_snippet": {"original": "Bardzo pomocni."},
+             "user": {"name": "Anna K."}, "date": "miesiąc temu", "iso_date": "2026-10-20T10:00:00Z",
+             "response": {"snippet": "Dziękujemy!", "iso_date": "2026-10-21T08:00:00Z"}},
+            {"rating": 4, "snippet": None, "user": {"name": "Bez treści"}},
+            {"rating": 9, "snippet": "Zła ocena"},
         ]})
     return handler
 
 
-def test_place_matched_by_domain_rating_and_count_only():
+def test_place_matched_by_domain_with_full_reviews_and_owner_reply():
     client = client_for(maps_handler())
     result = fetch_place(client, "Przykład Nieruchomości", "Wrocław", "https://przyklad.pl/", lambda n: False)
     assert (result.place_id, result.rating, result.rating_count, result.status) == ("ours", 4.7, 31, "ok")
     assert "query_place_id=ours" in result.maps_url
-    assert not hasattr(result, "reviews")
-    assert client.usage() == {"litescrape:maps": 1, "litescrape": 1}
+    assert result.reviews == [{
+        "author": "Anna K.", "rating": 5, "text": "Bardzo pomocni.", "relative_time": "miesiąc temu",
+        "published_at": "2026-10-20T10:00:00Z", "reply": "Dziękujemy!", "reply_at": "2026-10-21T08:00:00Z",
+    }]
+    assert client.usage() == {"litescrape:maps": 1, "litescrape:reviews": 1, "litescrape": 2}
 
 
-def test_place_not_found():
+def test_place_not_found_and_rating_kept_when_reviews_fail():
     client = client_for(lambda r: httpx.Response(200, json={"local_results": [
         {"title": "Zupełnie inna", "place_id": "x", "website": "https://inna.pl/"}]}))
     assert fetch_place(client, "Przykład", "Wrocław", "https://przyklad.pl/", lambda n: False).status == "not_found"
+    partial = fetch_place(client_for(maps_handler(503)), "Przykład", "Wrocław", "https://przyklad.pl/", lambda n: False)
+    assert partial.status == "ok" and partial.rating == 4.7 and partial.reviews == []
 
 
 def test_search_pages_use_token_then_stop_when_google_has_no_more():
@@ -201,7 +218,7 @@ def test_exact_place_from_place_results_is_used():
             return httpx.Response(200, json={"place_results": {"title": "LDK Nieruchomości", "place_id": "ldk",
                                                                "website": "https://ldknieruchomosci.pl/", "rating": 4.9,
                                                                "reviews": 0}})
-        raise AssertionError("tylko jedno zapytanie (Mapy), treści opinii nie pobieramy")
+        raise AssertionError("bez opinii nie ma drugiego zapytania")
 
     result = fetch_place(client_for(handler), "LDK Nieruchomości", "Gdynia", "https://ldknieruchomosci.pl/", lambda n: False)
     assert (result.status, result.place_id, result.rating) == ("ok", "ldk", 4.9)

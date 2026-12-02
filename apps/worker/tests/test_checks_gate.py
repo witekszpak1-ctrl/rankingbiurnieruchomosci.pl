@@ -43,6 +43,7 @@ class _Client:
 
 class _Config:
     use_maps = True
+    reviews_per_place = 5
 
 
 def _set_status(ctx, listing_id, status):
@@ -65,7 +66,7 @@ def _fake_maps(monkeypatch, status="not_found"):
 
     asked: list[str] = []
 
-    def fake(client, name, city, website, name_ok, label):
+    def fake(client, name, city, website, name_ok, per_place, label):
         asked.append(name)
         return PlaceResult(status=status)
 

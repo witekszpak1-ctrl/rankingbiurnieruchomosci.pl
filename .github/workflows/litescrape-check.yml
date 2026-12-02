@@ -1,5 +1,5 @@
-# Test LiteScrape na żywo (ręcznie): saldo, wyszukiwanie, Mapy Google (ocena i liczba opinii) i pobranie jednej strony,
-# a potem mały przebieg ocen. Klucz jest w panelu (/admin/koszty), workflow go nie wypisuje.
+# Test LiteScrape na żywo (ręcznie): saldo, wyszukiwanie, Mapy Google z opiniami i pobranie jednej strony,
+# a potem mały przebieg ocen i opinii. Klucz jest w panelu (/admin/koszty), workflow go nie wypisuje.
 name: litescrape-check
 
 on:

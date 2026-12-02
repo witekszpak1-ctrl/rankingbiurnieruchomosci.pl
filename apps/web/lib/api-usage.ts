@@ -25,7 +25,7 @@ export type ServiceUsage = {
 export const LITESCRAPE_KINDS: [string, string][] = [
   ["search", "wyszukiwanie w Google"],
   ["maps", "miejsca w Mapach Google"],
-  ["reviews", "treści opinii z Map Google (wyłączone od 2.12.2026)"],
+  ["reviews", "opinie z Map Google"],
   ["fetch", "strony biur"],
 ];
 
