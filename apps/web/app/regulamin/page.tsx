@@ -62,7 +62,7 @@ export default function TermsPage() {
           <li>
             Operator świadczy bezpłatnie następujące usługi:
             <ul className="plain">
-              <li>przeglądanie katalogu i rankingu {firmPhrase("many")}, {`profili ${u.pl.gen}, `}{features.offers ? `ofert ${u.pl.gen} ` : ""}i opinii,</li>
+              <li>przeglądanie katalogu i rankingu {firmPhrase("many")}, {`profili ${u.pl.gen}, `}{features.offers ? `ofert ${u.pl.gen} ` : ""}i ocen z Map Google,</li>
               <li>{`wyszukiwanie ${u.pl.gen} według miasta,`}</li>
               <li>{`formularz zapytania do ${u.by("wybranego", "wybranej", "wybranego")} ${S.gen}, przekazywanego ${u.this.dat} ${S.dat} przez Operatora,`}</li>
               <li>{`formularze dla ${P.gen}: korekta danych, usunięcie wpisu, zgłoszenie właściciela firmy i inne sprawy.`}</li>
@@ -119,10 +119,10 @@ export default function TermsPage() {
         <h2 id="p6">§ 6. Opinie</h2>
         <ol>
           <li>
-            {`Serwis pokazuje ocenę i opinie o ${P.loc} pochodzące z Map Google, pobierane przez dostawcę danych (LiteScrape), z oznaczeniem źródła i bez zmian w treści. Operator nie zbiera własnych opinii od Użytkowników.`}
+            {`Serwis pokazuje średnią ocenę i liczbę opinii o ${P.loc} z Map Google, pobierane przez dostawcę danych (LiteScrape), z oznaczeniem źródła i linkiem do profilu w Mapach Google, gdzie można przeczytać same opinie. Serwis nie publikuje ani nie przechowuje treści opinii. Operator nie zbiera własnych opinii od Użytkowników.`}
           </li>
           <li>
-            {`Operator nie weryfikuje, czy opinie pochodzą od osób, które korzystały z usług ${S.gen}. Opinie nie są przez Operatora zmieniane ani wybierane według ich wydźwięku. Za ich treść odpowiadają autorzy, a za zasady ich publikacji Google.`}
+            {`Operator nie weryfikuje, czy opinie w Google pochodzą od osób, które korzystały z usług ${S.gen}. Ocena i liczba opinii nie są przez Operatora zmieniane. Za treść opinii odpowiadają autorzy, a za zasady ich publikacji Google.`}
           </li>
         </ol>
 

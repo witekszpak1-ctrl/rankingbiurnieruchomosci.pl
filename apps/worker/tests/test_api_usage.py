@@ -97,10 +97,13 @@ def test_not_found_keeps_previous_rating(db):
 
     repo = Repo(db)
     brand = str(db.execute("insert into brands (name, slug) values ('Beta', 'beta') returning id").fetchone()["id"])
-    repo.save_google_place(brand, PlaceResult(place_id="p", rating=4.5, rating_count=10, reviews=[{"author": "A", "rating": 5, "text": "Dobrze"}]))
+    # stary wiersz z treścią opinii (sprzed 2.12.2026): zapis nowego wyniku ją kasuje, zostaje ocena i liczba
+    db.execute("""insert into google_places (brand_id, rating, rating_count, reviews)
+                  values (%s, 4.0, 5, '[{"author": "A", "rating": 5, "text": "Dobrze"}]'::jsonb)""", (brand,))
+    repo.save_google_place(brand, PlaceResult(place_id="p", rating=4.5, rating_count=10))
     repo.save_google_place(brand, PlaceResult(status="not_found"))
-    row = db.execute("select status, rating, jsonb_array_length(reviews) as n from google_places where brand_id = %s", (brand,)).fetchone()
-    assert (row["status"], float(row["rating"]), row["n"]) == ("ok", 4.5, 1)
+    row = db.execute("select status, rating, rating_count, jsonb_array_length(reviews) as n from google_places where brand_id = %s", (brand,)).fetchone()
+    assert (row["status"], float(row["rating"]), row["rating_count"], row["n"]) == ("ok", 4.5, 10, 0)
     other = str(db.execute("insert into brands (name, slug) values ('Gamma', 'gamma') returning id").fetchone()["id"])
     repo.save_google_place(other, PlaceResult(status="not_found"))
     assert db.execute("select status from google_places where brand_id = %s", (other,)).fetchone()["status"] == "not_found"

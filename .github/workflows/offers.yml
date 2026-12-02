@@ -36,7 +36,7 @@ jobs:
       - run: pip install -e apps/worker
       - name: Migracje
         run: katalog migrate
-      # Oceny i opinie z Map Google najpierw: szybkie (dwa zapytania LiteScrape na firmę, kilka firm naraz), a nie
+      # Oceny z Map Google najpierw: szybkie (jedno zapytanie LiteScrape na firmę, kilka firm naraz, bez treści opinii), a nie
       # mogą czekać na długie kroki crawlera. Klucz LiteScrape jest w panelu (/admin/koszty), tam też licznik i limit.
       # Google Places API jest wyłączone (za drogie).
       - name: Oceny i opinie z Map Google (LiteScrape)

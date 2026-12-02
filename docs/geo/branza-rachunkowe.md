@@ -106,7 +106,7 @@ kandydatów (60 na miasto po 4 frazach), z tego ok. 250 trafia do weryfikacji i 
 | `probe` (strona główna, kontakt, ewentualnie 2 strony prawne) | 480 domen x ok. 2,7 | ok. 1300 |
 | `crawl-deep` (do 8 podstron, bez już pobranych) | 250 domen x ok. 7 | ok. 1750 |
 | `contacts` (strona główna i do 3 podstron kontaktu) | 200 firm x ok. 4 | do 800 |
-| `google-reviews` (miejsce i opinie) | 200 firm x 2 | do 400 |
+| `google-reviews` (miejsce w Mapach: ocena i liczba opinii) | 200 firm x 1 | do 200 |
 | Razem | | ok. 4400 |
 
 Koszt: 4400 x 0,00015 USD = **ok. 0,66 USD**. Przy dwa razy większej liczbie domen (12 miast, słabsza precyzja wyszukiwania):
