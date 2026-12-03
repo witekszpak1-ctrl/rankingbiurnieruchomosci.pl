@@ -12,6 +12,7 @@ import { query, withTransaction } from "@/lib/db";
 import { evaluateGate } from "@/lib/gate";
 import { REQUEST_STATUSES } from "@/lib/requests";
 import { slugify, uniqueSlug } from "@/lib/slug";
+import { SITE_DECISIONS, SITE_STAGE_LABELS } from "@/lib/site-review";
 import { getTracking, parseTrackingForm } from "@/lib/tracking";
 import { BLOG_OVERRIDES_KEY, cleanOverrides } from "@/lib/blog-overrides";
 import { API_USAGE_KEY } from "@/lib/api-usage";
@@ -97,6 +98,62 @@ export async function listingAction(formData: FormData) {
   revalidatePath("/sitemap.xml");
   const done = { publish: "Wpis opublikowany.", unpublish: "Wpis wycofany z publikacji.", reject: "Wpis odrzucony." }[action];
   back(path, "ok", done ?? "Zapisano.");
+}
+
+/**
+ * Przegląd strony firmy (site_reviews): decyzja właściciela, czy proponujemy nową stronę. Zmienia etap (wybrana,
+ * oferta wysłana, pominięta, cofnięcie decyzji) i notatkę; wpis audytu w tej samej transakcji. Ocenę zmienia tylko
+ * kolejny przegląd robota i Claude Code. Decyzja jest przypięta do przycisku (`siteReviewAction.bind(null, ...)`),
+ * bo formularz z kilkoma przyciskami nie przekazuje niezawodnie, który kliknięto.
+ */
+export async function siteReviewAction(decision: string, formData: FormData) {
+  const admin = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const domainId = String(formData.get("domain") ?? "");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  if (!UUID_RE.test(id) || !UUID_RE.test(domainId) || !(Object.hasOwn(SITE_DECISIONS, decision) || ["undo", "note"].includes(decision))) {
+    back("/admin/firms", "error", "Nieprawidłowe dane formularza.");
+  }
+  const path = `/admin/firms/${id}`;
+  const detail = await getFirm(id);
+  if (!detail || !detail.domains.some((d) => d.id === domainId)) back("/admin/firms", "error", "Nie znaleziono firmy.");
+
+  const changed = await withTransaction(async (client) => {
+    const current = await client.query<{ stage: string; note: string | null }>(
+      "select stage, note from site_reviews where domain_id = $1 for update",
+      [domainId],
+    );
+    const before = current.rows[0];
+    if (!before) return null;
+    // Cofnięcie: etap wraca do tego, co ustalił robot (nie udało się otworzyć) albo ocena (oceniona / czeka na ocenę).
+    const updated = await client.query<{ stage: string }>(
+      `update site_reviews set
+         stage = case $2::text
+                   when 'undo' then case when metrics ? 'error_kind' then 'failed' when rated_at is not null then 'rated' else 'shot' end
+                   when 'note' then stage
+                   else $2::text end,
+         note = $3::text,
+         decided_at = case when $2::text = 'note' then decided_at else now() end,
+         updated_at = now()
+       where domain_id = $1 returning stage`,
+      [domainId, decision, note],
+    );
+    const after = updated.rows[0];
+    await writeAudit(client, {
+      actor: admin,
+      action: `site_review.${decision}`,
+      entityType: "domain",
+      entityId: domainId,
+      before: { stage: before.stage, note: before.note },
+      after: { stage: after.stage, note },
+    });
+    return after.stage;
+  });
+  if (!changed) back(path, "error", "Ta strona nie ma jeszcze przeglądu.");
+  revalidatePath("/admin/firms");
+  const done =
+    decision === "note" ? "Notatka zapisana." : decision === "undo" ? "Decyzja cofnięta." : `Zapisano: ${SITE_STAGE_LABELS[changed]}.`;
+  back(path, "ok", done);
 }
 
 /** Ręczna decyzja w kolejce weryfikacji: zatwierdź albo odrzuć domenę (i powiązane wpisy). */

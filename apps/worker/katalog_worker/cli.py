@@ -720,7 +720,51 @@ def cmd_import(args) -> int:
         ctx, _ = _context(args, conn)
         result = stage_import(ctx)
         result["claude_sessions"] = import_sessions(ctx)
+        result["site_review"] = _site_review_import(ctx)
         _print(result)
+    return 0
+
+
+def _site_review_import(ctx) -> dict:
+    """Oceny stron z przeglądu (sesja Claude Code). Błąd tej części nie psuje importu opisów."""
+    from .site_review import stage_import as site_review_import
+
+    try:
+        return site_review_import(ctx.repo.conn, ctx.vertical_id, ctx.queue_dir, ctx.queue_vertical)
+    except Exception as exc:  # noqa: BLE001
+        ctx.repo.conn.rollback()
+        return {"error": str(exc)[:200]}
+
+
+def cmd_site_review(args) -> int:
+    """Przegląd stron firm: screeny i pomiary (shoot), wczytanie ocen (import), sprawdzenie wyniku (validate), liczby (status)."""
+    from . import site_review
+
+    if args.action == "validate":
+        if not args.bundle or not args.result:
+            print("validate wymaga --bundle i --result", file=sys.stderr)
+            return 2
+        bundle = json.loads(Path(args.bundle).read_text(encoding="utf-8"))
+        try:
+            result = json.loads(Path(args.result).read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            _print({"ok": False, "errors": [f"wynik nie jest poprawnym JSON: {exc}"]})
+            return 1
+        errors = site_review.validate_review(bundle, result)
+        _print({"ok": not errors, "errors": errors})
+        return 0 if not errors else 1
+    with connect() as conn:
+        ctx, settings = _context(args, conn)
+        if args.action == "shoot":
+            _print(site_review.stage_shoot(
+                conn, ctx.vertical_id, ctx.vertical.name, ctx.queue_dir, ctx.queue_vertical,
+                settings.crawler_user_agent, limit=args.limit, city=args.city, host=args.host,
+                again=args.again, retry_failed=args.retry_failed,
+            ))
+        elif args.action == "import":
+            _print(site_review.stage_import(conn, ctx.vertical_id, ctx.queue_dir, ctx.queue_vertical))
+        else:
+            _print(site_review.status(conn, ctx.vertical_id))
     return 0
 
 
@@ -967,6 +1011,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, default=50)
 
     add("import", cmd_import, "S7: zwaliduj i zaimportuj wyniki z kolejki")
+    p = add("site-review", cmd_site_review,
+            "przegląd stron firm: screeny i pomiary (shoot), oceny Claude Code (import), sprawdzenie wyniku (validate), "
+            "liczby (status); bez płatnych usług")
+    p.add_argument("action", choices=["shoot", "import", "validate", "status"])
+    p.add_argument("--limit", type=int, default=50, help="ile stron w jednym przebiegu (shoot)")
+    p.add_argument("--city", help="tylko firmy z miasta (slug, np. wroclaw)")
+    p.add_argument("--host", help="tylko jedna domena (np. przyklad.pl)")
+    p.add_argument("--again", action="store_true", help="także strony już przeglądane (nowe screeny zerują ocenę)")
+    p.add_argument("--retry-failed", action="store_true", help="ponów strony, które się nie otworzyły (do 3 prób, co dobę)")
+    p.add_argument("--bundle", help="paczka (validate)")
+    p.add_argument("--result", help="wynik oceny (validate)")
     p = add("validate", cmd_validate, "zwaliduj pojedynczy wynik względem paczki", vertical=False)
     p.add_argument("--bundle", required=True)
     p.add_argument("--result", required=True)

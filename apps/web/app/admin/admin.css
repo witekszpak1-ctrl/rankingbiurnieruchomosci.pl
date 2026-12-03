@@ -404,3 +404,14 @@
 .adm .stat-list { list-style: none; padding: 0; margin: 0; font-size: 0.86rem; line-height: 1.45; }
 .adm .stat-list b { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
 .adm .run-table tr.bad-row td { background: var(--a-bad-soft); }
+
+/* Przegląd strony firmy (karta firmy): screeny z komputera i telefonu obok siebie. */
+.adm .site-shots { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin: 14px 0; }
+.adm .site-shots figure { margin: 0; }
+.adm .site-shots img { display: block; height: auto; border: 1px solid var(--a-line); border-radius: 8px; background: var(--a-bg); }
+.adm .site-shots img { width: 100%; }
+.adm .site-shots .desktop { flex: 0 1 640px; min-width: 0; }
+.adm .site-shots .mobile { flex: 0 0 195px; }
+.adm .site-review h3 { margin-top: 18px; }
+.adm .site-shots figcaption { margin-top: 4px; font-size: 0.8rem; color: var(--a-muted); }
+.adm .panel textarea { width: 100%; resize: vertical; }

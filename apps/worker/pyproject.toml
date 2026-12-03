@@ -19,6 +19,8 @@ dependencies = [
 dev = ["pytest>=8.0"]
 # Crawl4AI (renderowanie JS) instalowany tylko na workerze produkcyjnym, nie jest wymagany do testów.
 crawl = ["crawl4ai"]
+# Przegląd stron firm (`katalog site-review shoot`): screeny przez Chromium. Crawl4AI ma już Playwright w zależnościach.
+screens = ["playwright>=1.40"]
 
 [project.scripts]
 katalog = "katalog_worker.cli:main"

@@ -1,4 +1,5 @@
 import type { RunRow } from "@/lib/admin-data";
+import { SITE_STAGE_LABELS, SITE_VERDICT_LABELS, SITE_VERDICT_TONE } from "@/lib/site-review";
 
 const LABELS: Record<string, string> = {
   candidate: "znaleziona",
@@ -147,5 +148,24 @@ export function ActivityFeed({ runs }: { runs: RunRow[] }) {
         );
       })}
     </ul>
+  );
+}
+
+
+/** Przegląd strony firmy w liście: grupa oceny z liczbą 1-10, pod spodem etap, jeśli to już decyzja albo czekanie. */
+export function SiteReviewBadge({ stage, verdict, score }: { stage: string | null; verdict: string | null; score: number | null }) {
+  if (!stage) return <span className="note">niesprawdzona</span>;
+  return (
+    <>
+      {verdict ? (
+        <span className={`badge ${SITE_VERDICT_TONE[verdict] ?? ""}`}>
+          {SITE_VERDICT_LABELS[verdict] ?? verdict}
+          {score != null && ` ${score}/10`}
+        </span>
+      ) : (
+        <span className="badge">{stage === "shot" ? "czeka na ocenę" : SITE_STAGE_LABELS[stage] ?? stage}</span>
+      )}
+      {verdict && stage !== "rated" && <div className="note">{SITE_STAGE_LABELS[stage] ?? stage}</div>}
+    </>
   );
 }

@@ -5,6 +5,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 
 ## Platforma GEO
 
+- [~] Przegląd stron firm pod nowe strony (3.12, `docs/przeglad-stron.md`): kod gotowy na gałęzi `claude/gifted-shannon-gldz6e`; do zrobienia za zgodą właściciela: migracja 0026 na serwerze, Chromium w obrazie robota, próba na 50 stronach i kalibracja ocen z właścicielem, potem harmonogram `site-review shoot` i krok „zbieranie materiałów” dla wybranych firm.
 - [x] Złe nazwy firm na nowych portalach (29.11): "przeprowadzki3", "przeprowadzki4", "small business", "Twoja Firma Remontowo Budowlana" zdjęte z portali; z treści paczek 3 z nich to strony zbierające zlecenia, a nie firmy (adres "00-000", ogólny tekst, brak nazwy), więc zostają zdjęte. `is_bad_name` odrzuca słowo branży, nazwy z szablonów stron i słowo małymi literami z numerem, a `publish-ready` nie publikuje wpisu ze złą nazwą (licznik `bad_name`). Do decyzji: opublikowana "Wulkanizacja" (warsztaty) i "instalujesz.pl" (oze) do zmiany nazwy przez `names-report`.
 - [x] Pobieranie wznowione 29.11 na własnym serwerze właściciela (`DECISIONS.md`); workflow w GitHub Actions zostają wyłączone, monitoring AI wyłączony.
 - [ ] Szybsze `katalog contacts` dla nowych branż: dziś strony pobierane po kolei, ok. 40 s na firmę, w imporcie limit 10 minut daje ok. 15 firm na branżę na przebieg (29.11). Równoległe pobieranie różnych domen (np. 4 naraz, ta sama liczba płatnych zapytań), z zachowaniem odstępu w obrębie jednej domeny i osobnym połączeniem do bazy na wątek. Testy w `apps/worker/tests`.

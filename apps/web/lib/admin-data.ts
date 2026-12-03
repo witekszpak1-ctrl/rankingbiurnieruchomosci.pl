@@ -2,6 +2,7 @@
 
 import { brandScope, domainScope, listingScope, runScope, usesVerticalCities } from "./admin-scope";
 import { query } from "./db";
+import { hasSiteReviews, siteReviewLateral, siteReviewWhere } from "./site-review";
 import { verticalIdSql } from "./vertical-scope";
 
 type Counts = Record<string, number>;
@@ -89,24 +90,49 @@ export type FirmRow = {
   prices: number;
   createdAt: Date;
   updatedAt: Date | null;
+  /** Przegląd strony (site_reviews): etap, grupa i ocena 1-10; null, gdy strona jeszcze nie była sprawdzana. */
+  siteStage: string | null;
+  siteVerdict: string | null;
+  siteScore: number | null;
 };
 
-export type FirmFilters = { status?: string; city?: string; q?: string; page?: number };
+/** `site` i `verdict`: filtry przeglądu strony (lib/site-review.ts), `sort`: kolejność (FIRM_SORTS). */
+export type FirmFilters = { status?: string; city?: string; q?: string; page?: number; site?: string; verdict?: string; sort?: string };
 export const FIRMS_PAGE = 100;
 
+/** Dołączenie przeglądu strony do list firm. Bez tabeli (przed migracją 0026) filtry przeglądu nic nie zwracają. */
+async function firmReviewSql(filters: FirmFilters): Promise<{ join: string; where: string; ready: boolean }> {
+  // Bez tabeli żadna strona nie jest sprawdzona: „jeszcze nie sprawdzona” to wszystkie firmy, inne filtry nic.
+  const wanted = !!filters.verdict || (!!filters.site && filters.site !== "brak");
+  if (!(await hasSiteReviews())) return { join: "", where: wanted ? "false" : "true", ready: false };
+  return { join: siteReviewLateral("b.id"), where: siteReviewWhere(filters.site, filters.verdict), ready: true };
+}
+
+function firmOrder(sort: string | undefined, ready: boolean): string {
+  if (ready && sort === "ocena") return "sr.score asc nulls last, sr.updated_at desc nulls last, b.name";
+  if (ready && sort === "przeglad") return "sr.updated_at desc nulls last, b.name";
+  return "l.created_at desc, b.name";
+}
+
 export async function countFirms(filters: FirmFilters): Promise<number> {
+  const review = await firmReviewSql(filters);
   const rows = await query<{ n: number }>(
     `select count(*)::int as n from listings l join brands b on b.id = l.brand_id join cities c on c.id = l.city_id
+     ${review.join}
      where ${listingScope("l")} and ($1::text is null or l.status = $1) and ($2::text is null or c.slug = $2)
-       and ($3::text is null or b.name ilike '%' || $3 || '%')`,
+       and ($3::text is null or b.name ilike '%' || $3 || '%') and ${review.where}`,
     [filters.status || null, filters.city || null, filters.q || null],
   );
   return rows[0]?.n ?? 0;
 }
 
 export async function listFirms(filters: FirmFilters): Promise<FirmRow[]> {
+  const review = await firmReviewSql(filters);
+  const site = review.ready
+    ? `sr.stage as "siteStage", sr.verdict as "siteVerdict", sr.score as "siteScore"`
+    : `null as "siteStage", null as "siteVerdict", null::int as "siteScore"`;
   return query<FirmRow>(
-    `select l.id, l.status, l.slug, b.name, c.name as city, c.slug as "citySlug", d.host,
+    `select l.id, l.status, l.slug, b.name, c.name as city, c.slug as "citySlug", d.host, ${site},
             d.verification_status as "domainStatus", d.verification_score as score,
             exists (select 1 from descriptions x where x.brand_id = b.id and x.status in ('validated', 'published')) as "hasDescription",
             (select count(*)::int from price_items p where p.brand_id = b.id and p.is_current) as prices,
@@ -121,10 +147,11 @@ export async function listFirms(filters: FirmFilters): Promise<FirmRow[]> {
        select host, verification_status, verification_score, last_checked_at, offers_checked_at from domains
        where brand_id = b.id order by verification_score desc nulls last limit 1
      ) d on true
+     ${review.join}
      where ${listingScope("l")} and ($1::text is null or l.status = $1)
        and ($2::text is null or c.slug = $2)
-       and ($3::text is null or b.name ilike '%' || $3 || '%')
-     order by l.created_at desc, b.name limit $4 offset $5`,
+       and ($3::text is null or b.name ilike '%' || $3 || '%') and ${review.where}
+     order by ${firmOrder(filters.sort, review.ready)} limit $4 offset $5`,
     [filters.status || null, filters.city || null, filters.q || null, FIRMS_PAGE, (filters.page ?? 0) * FIRMS_PAGE],
   );
 }

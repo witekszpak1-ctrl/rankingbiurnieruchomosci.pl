@@ -1,5 +1,15 @@
 # Postęp
 
+## 3.12.2026
+
+- Przegląd stron firm (gałąź `claude/gifted-shannon-gldz6e`, `docs/przeglad-stron.md`): migracja
+  `0026_site_reviews.sql` (tabele `site_reviews` i `site_review_shots`), `katalog site-review shoot|import|validate|status`
+  (Playwright, screeny 1280 px i 390 px, pomiary w przeglądarce, rodzaje błędów, paczki w `queue/pending/[<branża>/]site-review`),
+  import ocen w `katalog import`, instrukcja oceny `packages/site-review/ocena.md`, panel: filtry, kolumna, kafle i
+  sortowanie na liście firm, sekcja ze screenami i decyzjami na karcie firmy. Testy: worker (cały zestaw), web 291 testów
+  i typecheck; panel sprawdzony w przeglądarce na lokalnym PostgreSQL 16 (lista, karta firmy, zapis decyzji, screeny bez
+  logowania przekierowują do logowania). Bez płatnych zapytań. Migracja 0026 czeka na zgodę właściciela.
+
 ## 28.11.2026
 
 - Import i publish-ready zawieszały się (29.11, gałąź `claude/import-szybciej`, przebieg `import` 46199921056 anulowany po 100 minutach): przyczyna to blokada wiersza `verticals`. `ensure_vertical` robił `insert ... on conflict do update` przy każdym wywołaniu, a szukanie firm (`collect-sample`, `stage_discover`) trzyma tę transakcję otwartą przez wiele minut zapytań LiteScrape. Import i publish-ready tej samej branży czekały więc na jej zatwierdzenie: rachunkowe publish-ready 10 min, oze import 8,5 min i publish 12 min, remonty import 11 min i publish 10 min; budowlane (00:00:22, tuż po końcu jej szukania o 00:00:15) przeszły w 4 s. Zapytania na dużej bazie nie są wolne (lokalnie 100 tys. wpisów i 780 tys. faktów: import 0,03 s, publish 0,02 s). Poprawki: `ensure_vertical` pisze tylko przy zmianie nazwy lub domeny, `stage_publish_ready` kończy od razu bez zwalidowanych opisów (`has_validated_description`), `import_sessions` czyta znane raporty jednym zapytaniem, `lock_timeout` 120 s w poleceniach `import` i `publish-ready`, w `import.yml` `timeout 10m` na każde polecenie. Brak migracji, brak płatnych zapytań (`brand_city_decision` czyta tylko bazę). Testy w `test_multi_vertical.py`.

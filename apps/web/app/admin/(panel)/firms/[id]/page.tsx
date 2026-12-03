@@ -1,12 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { listingAction } from "../../../actions";
+import { listingAction, siteReviewAction } from "../../../actions";
 import { Flash, StatusBadge, when } from "@/components/admin";
 import { FirmImage } from "@/components/FirmImage";
 import { getFirm } from "@/lib/admin-data";
 import { addressText, formatPhone, formatPrice } from "@/lib/format";
 import { evaluateGate } from "@/lib/gate";
+import {
+  getSiteReview,
+  SITE_DECISIONS,
+  SITE_STAGE_LABELS,
+  SITE_VERDICT_LABELS,
+  SITE_VERDICT_TONE,
+  type SiteReview,
+} from "@/lib/site-review";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -52,6 +60,149 @@ function plainGate(reason: string): string {
   return reason;
 }
 
+const DECIDED = ["selected", "package", "built", "offered", "skipped"];
+const SHOT_LABEL: Record<string, string> = { desktop: "na komputerze (pierwsze 2 ekrany)", mobile: "na telefonie (pierwszy ekran)" };
+
+/** Przegląd strony firmy: ocena wyglądu, screeny, wady i decyzja, czy proponujemy nową stronę. */
+function SiteReviewSection({ listingId, review }: { listingId: string; review: SiteReview | null | "off" }) {
+  if (review === "off") {
+    return <p className="note">Przegląd wyglądu stron firm nie jest jeszcze włączony (czeka na zmianę w bazie danych).</p>;
+  }
+  if (!review) {
+    return (
+      <p className="note">
+        Strona tej firmy nie była jeszcze sprawdzona pod kątem wyglądu. Robot zrobi screeny przy kolejnym przeglądzie stron.
+      </p>
+    );
+  }
+  const version = review.shotId ?? "";
+  return (
+    <div className="panel site-review">
+      <p>
+        {review.verdict && (
+          <>
+            <span className={`badge ${SITE_VERDICT_TONE[review.verdict] ?? ""}`}>
+              {SITE_VERDICT_LABELS[review.verdict] ?? review.verdict}
+              {review.score != null && ` ${review.score}/10`}
+            </span>{" "}
+            ·{" "}
+          </>
+        )}
+        <b>{SITE_STAGE_LABELS[review.stage] ?? review.stage}</b>
+        {review.looksLike && <> · wygląda na zrobioną około {review.looksLike} roku</>}
+      </p>
+      {review.summary && <p>{review.summary}</p>}
+      {review.error && (
+        <p className="note">
+          {review.error}
+          {review.attempts > 1 && ` (prób: ${review.attempts})`}
+        </p>
+      )}
+      {review.shots.length > 0 && (
+        <div className="site-shots">
+          {review.shots.map((shot) => {
+            const src = `/admin/zrzut/${review.domainId}/${shot.kind}?v=${version}`;
+            return (
+              <figure key={shot.kind} className={shot.kind}>
+                <a href={src} target="_blank" rel="noopener">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`Strona firmy ${SHOT_LABEL[shot.kind] ?? shot.kind}`} loading="lazy" />
+                </a>
+                <figcaption>{SHOT_LABEL[shot.kind] ?? shot.kind}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      )}
+      {review.defects.length > 0 && (
+        <>
+          <h3>Co jest słabe</h3>
+          <ul className="checks">
+            {review.defects.map((d) => (
+              <li key={d} className="warn">
+                {d}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {review.strengths.length > 0 && (
+        <>
+          <h3>Co jest dobre</h3>
+          <ul className="checks">
+            {review.strengths.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {review.notes.length > 0 && (
+        <>
+          <h3>Pomiary robota</h3>
+          <ul className="checks">
+            {review.notes.map((d) => (
+              <li key={d} className="warn">
+                {d}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {review.pitch && (
+        <>
+          <h3>Początek wiadomości do firmy</h3>
+          <div className="answer">{review.pitch}</div>
+          <p className="note">
+            Ofertę mailem albo telefonem można wysłać tylko firmie, która zgodziła się na kontakt handlowy.
+          </p>
+        </>
+      )}
+      <p className="note">
+        Screeny: {when(review.shotAt)} · ocena: {when(review.ratedAt)}
+        {review.ratedBy && ` (${review.ratedBy === "robot" ? "robot, strona się nie otwiera" : review.ratedBy})`}
+        {review.decidedAt && <> · decyzja: {when(review.decidedAt)}</>}
+        {review.url && (
+          <>
+            {" "}
+            · sprawdzony adres:{" "}
+            <a href={review.url} target="_blank" rel="noopener nofollow">
+              {review.host}
+            </a>
+          </>
+        )}
+      </p>
+      <form action={siteReviewAction.bind(null, "note")}>
+        <input type="hidden" name="id" value={listingId} />
+        <input type="hidden" name="domain" value={review.domainId} />
+        <label htmlFor="site-note">Notatka (np. z kim rozmawiałem, co ustaliliśmy)</label>
+        <textarea id="site-note" name="note" rows={2} maxLength={1000} defaultValue={review.note ?? ""} />
+        <div className="actions">
+          {Object.entries(SITE_DECISIONS)
+            .filter(([value]) => value !== review.stage)
+            .map(([value, label]) => (
+              <button
+                key={value}
+                type="submit"
+                formAction={siteReviewAction.bind(null, value)}
+                className={value === "selected" ? "primary" : ""}
+              >
+                {label}
+              </button>
+            ))}
+          {DECIDED.includes(review.stage) && (
+            <button type="submit" formAction={siteReviewAction.bind(null, "undo")}>
+              Cofnij decyzję
+            </button>
+          )}
+          <button type="submit">
+            Zapisz tylko notatkę
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 function showValue(value: unknown): string {
   return typeof value === "string" ? value : JSON.stringify(value);
 }
@@ -62,6 +213,7 @@ export default async function FirmDetailPage({ params, searchParams }: Props) {
   if (!UUID_RE.test(id)) notFound();
   const firm = await getFirm(id);
   if (!firm) notFound();
+  const siteReview = await getSiteReview(firm.listing.brandId);
   const gate = evaluateGate(firm.gate);
   const { listing, entity } = firm;
   const isLive = listing.status === "published";
@@ -173,6 +325,9 @@ export default async function FirmDetailPage({ params, searchParams }: Props) {
         </div>
       </div>
       <p className="note">Telefon, e-mail i social media są pobierane automatycznie ze strony firmy raz dziennie.</p>
+
+      <h2 id="przeglad-strony">Przegląd strony (czy proponować nową)</h2>
+      <SiteReviewSection listingId={listing.id} review={siteReview} />
 
       <h2>Opis</h2>
       {firm.description ? (

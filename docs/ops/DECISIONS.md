@@ -2,6 +2,15 @@
 
 Jedno źródło prawdy dla agentów. Nowa decyzja na górze, z datą i źródłem.
 
+## 3.12.2026 (właściciel: przegląd stron firm pod nowe strony)
+
+Właściciel chce proponować firmom z katalogu nowe strony, ale tylko tam, gdzie obecna jest słaba, stara albo nie
+działa. Ustalenia: robot na serwerze robi 2 screeny strony głównej (komputer i telefon) i darmowe pomiary; ocenia sesja
+Claude Code w ramach abonamentu (bez płatnego API); każda strona ma od razu oznaczony etap przeglądu w tabeli
+`site_reviews` (migracja 0026, tylko nowe tabele), widoczny i filtrowany w panelu `/admin/firms`. Pełne zebranie
+materiałów i budowa nowej strony dopiero dla firm wybranych w panelu (następny krok). Opis: `docs/przeglad-stron.md`.
+Kontakt z ofertą tylko do firm, które zgodziły się na kontakt handlowy.
+
 ## 1.12.2026 (właściciel: monitoring AI raz w tygodniu)
 
 Właściciel włącza monitoring AI, pomiar raz w tygodniu:
