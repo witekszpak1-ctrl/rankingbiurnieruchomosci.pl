@@ -292,7 +292,8 @@ def cmd_contacts(args) -> int:
         ctx, settings = _context(args, conn)
         with _litescrape(ctx) as ls:
             _print(stage_contacts(ctx, _fetcher(settings, ls), args.limit, only_new=args.only_new,
-                                 published_only=args.published_only, ready_only=args.ready_only))
+                                 published_only=args.published_only, ready_only=args.ready_only,
+                                 missing_email=args.missing_email))
     return 0
 
 
@@ -950,6 +951,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only-new", action="store_true", help="tylko firmy jeszcze niesprawdzone (po każdym przebiegu)")
     p.add_argument("--published-only", action="store_true", help="tylko firmy z opublikowanym wpisem (uzupełnienie wstecz)")
     p.add_argument("--ready-only", action="store_true", help="tylko firmy z wpisem opublikowanym albo gotowym do publikacji (zwalidowany opis)")
+    p.add_argument("--missing-email", action="store_true", help="tylko firmy bez zapisanego adresu e-mail (ponowne szukanie maili)")
     p = add("details", cmd_details, "cennik i cechy firm z ich stron (LiteScrape tylko, gdy strona blokuje serwer)")
     p.add_argument("--limit", type=int, default=100)
     p.add_argument("--max-age-days", type=int, default=30, help="odczytaj ponownie firmy sprawdzone dawniej niż tyle dni")

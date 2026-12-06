@@ -1013,7 +1013,11 @@ def stage_offers(ctx: Context, fetcher: PoliteFetcher, limit: int = 200, dry_run
 
 # ----------------------------------------------------------------------------- kontakty
 
-_CONTACT_PAGE = re.compile(r"(?i)kontakt|contact|o-nas|onas|about|o-firmie|biuro")
+# Podstrony, na których bywa adres e-mail. "Kontakt" najpierw; dalej zakładki nazwane inaczej ("O biurze", "Zespół",
+# "Umów konsultację", "Napisz do nas", "Dane firmy", "Dojazd"), bo adres strony nie zawsze zawiera słowo kontakt.
+_CONTACT_PAGE = re.compile(
+    r"(?i)kontakt|contact|o-nas|onas|o nas|about|o-firmie|o firmie|biuro|biurz|zesp[oó]ł|zespol|team|napisz|skontaktuj|"
+    r"dane-firmy|dane firmy|dojazd|lokalizac|gdzie-jeste|gdzie jeste|um[oó]w|zapytaj")
 _FREE_MAIL = {"gmail.com", "wp.pl", "o2.pl", "onet.pl", "op.pl", "interia.pl", "interia.eu", "poczta.fm", "tlen.pl",
               "outlook.com", "hotmail.com", "icloud.com", "yahoo.com", "gazeta.pl", "vp.pl", "go2.pl"}
 
@@ -1031,11 +1035,48 @@ def contact_page_urls(links: list[tuple[str, str]], base_url: str, limit: int = 
         haystack = f"{urlsplit(absolute).path} {anchor}"
         if not _CONTACT_PAGE.search(haystack):
             continue
-        score = 3 if re.search(r"(?i)kontakt|contact", haystack) else 1
+        score = 3 if re.search(r"(?i)kontakt|contact", haystack) else 2 if re.search(r"(?i)o-nas|o nas|onas|biur|o-firmie|o firmie", haystack) else 1
         url = canonical_url(absolute)
         if url != canonical_url(base_url):
             scored[url] = max(scored.get(url, 0), score)
     return [u for u, _ in sorted(scored.items(), key=lambda i: (-i[1], i[0]))[:limit]]
+
+
+# Słowa ogólne w domenach biur: sam wspólny "nieruchomosci" nie znaczy, że to ta sama firma.
+_GENERIC_DOMAIN_WORDS = ("nieruchomosci", "nieruchomosc", "posrednictwo", "posrednik", "inwestycje", "mieszkania",
+                         "apartamenty", "kancelaria", "agencja", "realestate", "estate", "inwest", "invest", "biuro",
+                         "group", "grupa", "polska", "poland")
+
+
+def _domain_core(label: str) -> str:
+    core = re.sub(r"[^a-z0-9]", "", label.lower())
+    for word in _GENERIC_DOMAIN_WORDS:
+        core = core.replace(word, "")
+    return core
+
+
+def related_mail_domain(mail_domain: str, site_domain: str) -> bool:
+    """Domena poczty tej samej firmy pod inną końcówką albo z dopiskiem: biuro@domowy-zakatek.fc.pl przy stronie
+    domowy-zakatek.com.pl, biuro@atriumpiotrkow.com przy atriumryneknieruchomosci.pl. Porównuje człony domen bez
+    łączników i bez słów ogólnych (nieruchomosci, biuro...): ten sam, jeden zawiera drugi albo wspólny początek od 6 znaków."""
+    b = _domain_core(site_domain.split(".")[0])
+    if len(b) < 5:
+        return False
+    # Każdy człon domeny poczty poza końcówką: "domowy-zakatek.fc.pl" to dla listy domen publicznych domena "fc.pl".
+    for label in mail_domain.lower().split(".")[:-1]:
+        a = _domain_core(label)
+        if len(a) < 5:
+            continue
+        if a in b or b in a:
+            return True
+        common = 0
+        for x, y in zip(a, b):
+            if x != y:
+                break
+            common += 1
+        if common >= 6:
+            return True
+    return False
 
 
 def pick_contacts(pages: list[PageExtraction], host: str) -> dict:
@@ -1058,9 +1099,14 @@ def pick_contacts(pages: list[PageExtraction], host: str) -> dict:
             if hit.kind == "personal_like":
                 continue
             mail_domain = hit.address.rsplit("@", 1)[-1].lower()
-            if mail_domain != domain and not mail_domain.endswith("." + domain) and mail_domain not in _FREE_MAIL:
+            own = mail_domain == domain or mail_domain.endswith("." + domain)
+            if hit.source == "html":
+                # z samego kodu strony tylko adres w domenie firmy (w skryptach bywają adresy dostawców)
+                if not own:
+                    continue
+            elif not own and mail_domain not in _FREE_MAIL and not related_mail_domain(mail_domain, domain):
                 continue
-            rank = (0 if hit.kind == "role" else 1) + (0 if hit.source == "mailto" else 1)
+            rank = (0 if hit.kind == "role" else 1) + (0 if hit.source == "mailto" else 1) + (0 if own else 1)
             if hit.address.lower() not in emails or emails[hit.address.lower()][0] > rank:
                 emails[hit.address.lower()] = (rank, page.url)
         for link in page.socials:
@@ -1326,11 +1372,11 @@ def pick_images(html: str, page_url: str) -> dict:
 
 def stage_contacts(
     ctx: Context, fetcher: PoliteFetcher, limit: int = 300, only_new: bool = False,
-    published_only: bool = False, ready_only: bool = False,
+    published_only: bool = False, ready_only: bool = False, missing_email: bool = False,
 ) -> dict:
     """Telefon, e-mail firmowy i profile społecznościowe ze strony głównej i podstrony Kontakt zweryfikowanych biur.
 
-    Dotyczy tylko firm branży ctx. Do 1 + 3 pobrań stron na firmę (strona główna i najwyżej 3 podstrony kontaktowe).
+    Dotyczy tylko firm branży ctx. Do 1 + 4 pobrań stron na firmę (strona główna i najwyżej 4 podstrony kontaktowe).
     Firma jest "sprawdzona" (brands.image_checked_at), gdy odczyt strony głównej się udał; w nowych branżach także gdy
     się nie udał (bramka publikacji pyta o sprawdzenie, a firma bez działającej strony nie może blokować wpisu ani
     kosztować kolejnego pobrania przy każdym przebiegu --only-new)."""
@@ -1338,6 +1384,7 @@ def stage_contacts(
     counts: Counter = Counter()
     rows = repo.domains_for_contacts(
         limit, only_new=only_new, vertical_id=ctx.vertical_id, published_only=published_only, ready_only=ready_only,
+        missing_email=missing_email,
     )
     for row in rows:
         home_url = row["canonical_url"] or f"https://{row['host']}/"
@@ -1349,7 +1396,7 @@ def stage_contacts(
                 repo.conn.commit()
             continue
         pages = [extract_page(home.text, home.final_url)]
-        for url in contact_page_urls(pages[0].links, home.final_url, limit=3):
+        for url in contact_page_urls(pages[0].links, home.final_url, limit=4):
             result = fetcher.fetch(url)
             if result.ok:
                 pages.append(extract_page(result.text, result.final_url))

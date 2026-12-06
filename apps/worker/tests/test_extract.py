@@ -63,6 +63,25 @@ def test_classify_email_kinds():
     assert classify_email("agencjaabc@x.pl") == "unknown"
 
 
+def test_role_word_with_suffix_is_not_a_person():
+    # "biuro.krakow" pasowało dawniej do wzorca imię.nazwisko i adres firmy przepadał
+    assert classify_email("biuro.krakow@x.pl") == "role"
+    assert classify_email("kontakt-agencja@x.pl") == "role"
+    assert classify_email("nieruchomosci.kowalski@gmail.com") == "role"
+    assert classify_email("jan.kowalski@x.pl") == "personal_like"
+
+
+def test_placeholder_and_code_only_emails():
+    html = """<html><body><form><input placeholder="twoj@email.pl"></form>
+      <script>var cfg = {"mail": "biuro@firma.pl", "cdn": "support@wix.com"};</script>
+      <p>Napisz: <a href="mailto:kontakt@firma.pl">kontakt@firma.pl</a></p></body></html>"""
+    page = extract_page(html, "https://firma.pl/")
+    by = {e.address: e.source for e in page.emails}
+    assert by["kontakt@firma.pl"] == "mailto"
+    assert by["biuro@firma.pl"] == "html"  # tylko w skrypcie
+    assert "twoj@email.pl" not in by
+
+
 def test_phones_normalized_and_ids_not_mistaken():
     page = _page()
     numbers = {p.e164 for p in page.phones}

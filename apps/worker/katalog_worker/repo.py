@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import psycopg
 from psycopg.types.json import Jsonb
 
-from .extract import _ROLE_LOCALPARTS
+from .extract import classify_email
 from .registry.base import RegistryEntity
 from .verticals import VerticalConfig
 
@@ -1005,12 +1005,13 @@ class Repo:
 
     def domains_for_contacts(
         self, limit: int, only_new: bool = False, vertical_id: str | None = None,
-        published_only: bool = False, ready_only: bool = False,
+        published_only: bool = False, ready_only: bool = False, missing_email: bool = False,
     ) -> list[dict]:
         """Zweryfikowane domeny marek z wpisem w katalogu albo w przygotowaniu, jedna domena na markę.
         Najpierw marki jeszcze nigdy niesprawdzone; only_new = tylko takie (szybkie uzupełnienie nowych firm).
         published_only: tylko marki z opublikowanym wpisem (uzupełnienie wstecz); ready_only: tylko marki z wpisem
-        opublikowanym albo gotowym do publikacji (zwalidowany opis)."""
+        opublikowanym albo gotowym do publikacji (zwalidowany opis); missing_email: tylko marki bez zapisanego adresu
+        e-mail (ponowne szukanie maili bez ruszania firm, które adres już mają)."""
         scope, params = self.domain_scope(vertical_id)
         if published_only:
             statuses = "l.status = 'published'"
@@ -1025,10 +1026,11 @@ class Repo:
                  where d.verification_status in ('verified', 'needs_review')
                    and exists (select 1 from listings l where l.brand_id = d.brand_id and {statuses})
                    and (not %s or b.image_checked_at is null)
+                   and (not %s or not exists (select 1 from contacts c where c.brand_id = d.brand_id and c.kind = 'email'))
                    and {scope}
                  order by d.brand_id, d.verification_score desc nulls last
                ) x order by image_checked_at nulls first limit %s""",
-            (only_new, *params, limit),
+            (only_new, missing_email, *params, limit),
         ).fetchall()
 
     def domains_for_details(
@@ -1087,7 +1089,7 @@ class Repo:
             self.conn.execute(
                 """insert into contacts (brand_id, kind, value, email_kind, source_url)
                    values (%s, 'email', %s, %s, %s) on conflict do nothing""",
-                (brand_id, value, "role" if value.split("@")[0] in _ROLE_LOCALPARTS else "unknown", source),
+                (brand_id, value, "role" if classify_email(value) == "role" else "unknown", source),
             )
         self.conn.execute("delete from social_links where brand_id = %s", (brand_id,))
         for network, url, source in found.get("socials", []):

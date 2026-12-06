@@ -28,7 +28,7 @@ from .urls import registrable_domain
 class EmailHit:
     address: str
     kind: str  # role | personal_like | unknown
-    source: str  # mailto | cfemail | jsonld | text
+    source: str  # mailto | cfemail | jsonld | text | html (tylko w kodzie strony, np. w skrypcie albo atrybucie)
 
     @property
     def storable(self) -> bool:
@@ -92,7 +92,9 @@ class PageExtraction:
 
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
 _IMAGE_TLDS = {"png", "jpg", "jpeg", "gif", "webp", "svg", "ico", "css", "js", "avif"}
-_JUNK_DOMAINS = {"example.com", "domain.com", "email.com", "sentry.io", "wixpress.com", "yoursite.com", "twoja-domena.pl"}
+_JUNK_DOMAINS = {"example.com", "domain.com", "email.com", "sentry.io", "wixpress.com", "yoursite.com", "twoja-domena.pl",
+                 # przykładowe adresy z formularzy i szablonów ("twoj@email.pl")
+                 "email.pl", "example.pl", "twojadomena.pl", "domena.pl", "adres.pl"}
 _ROLE_LOCALPARTS = {
     "biuro", "kontakt", "info", "office", "sekretariat", "oferta", "oferty", "sprzedaz", "wynajem",
     "rekrutacja", "praca", "bok", "recepcja", "marketing", "hello", "contact", "mail", "poczta",
@@ -107,7 +109,8 @@ _OBFUSCATED_DOT = re.compile(r"\s*[\[(]\s*(?:dot|kropka)\s*[\])]\s*", re.I)
 
 def classify_email(address: str) -> str:
     local = address.split("@", 1)[0].lower()
-    if local in _ROLE_LOCALPARTS:
+    # "biuro", ale też "biuro.krakow", "kontakt-agencja" (słowo ogólne z dopiskiem to nadal adres firmy, nie osoby)
+    if local in _ROLE_LOCALPARTS or any(part in _ROLE_LOCALPARTS for part in re.split(r"[._-]+", local)):
         return "role"
     if _PERSONAL_LIKE_RE.match(local):
         return "personal_like"
@@ -470,6 +473,10 @@ def extract_page(html: str, url: str) -> PageExtraction:
     plain = _OBFUSCATED_DOT.sub(".", _OBFUSCATED_AT.sub("@", page.text))
     for match in _EMAIL_RE.finditer(plain):
         add_email(match.group(0), "text")
+    # Adresy widoczne tylko w kodzie strony (skrypty, atrybuty, dane kreatorów stron). pick_contacts bierze je tylko
+    # w domenie strony firmy, bo w kodzie bywają adresy dostawców skryptów i szablonów.
+    for match in _EMAIL_RE.finditer(html):
+        add_email(match.group(0), "html")
     for hit in _phones_from_text(page.text):
         add_phone(hit)
 

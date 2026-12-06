@@ -743,6 +743,39 @@ def test_pick_contacts_prefers_tel_links_and_skips_personal_and_foreign_emails()
     assert {n for n, _, _ in found["socials"]} == {"facebook", "instagram"}
 
 
+def test_pick_contacts_related_domain_and_code_only_emails():
+    from katalog_worker.extract import extract_page
+    from katalog_worker.pipeline import pick_contacts, related_mail_domain
+
+    assert related_mail_domain("domowy-zakatek.fc.pl", "domowy-zakatek.com.pl")
+    assert related_mail_domain("atriumpiotrkow.com", "atriumryneknieruchomosci.pl")
+    assert not related_mail_domain("nieruchomosci-web.pl", "nieruchomosci-kowalski.pl")  # agencja od stron
+    assert not related_mail_domain("webstudio.pl", "kowalski.pl")
+
+    related = extract_page('<a href="mailto:biuro@domowy-zakatek.fc.pl">napisz</a>', "https://domowy-zakatek.com.pl/kontakt")
+    assert [v for v, _ in pick_contacts([related], "domowy-zakatek.com.pl")["emails"]] == ["biuro@domowy-zakatek.fc.pl"]
+
+    footer = extract_page('<p>Strona: <a href="mailto:biuro@nieruchomosci-web.pl">x</a></p>', "https://nieruchomosci-kowalski.pl/")
+    assert pick_contacts([footer], "nieruchomosci-kowalski.pl")["emails"] == []
+
+    code = extract_page('<script>x={"e":"biuro@maklerhaus.pl","s":"help@cdn-dostawca.com"}</script>', "https://maklerhaus.pl/")
+    assert [v for v, _ in pick_contacts([code], "maklerhaus.pl")["emails"]] == ["biuro@maklerhaus.pl"]
+
+    both = extract_page('<a href="mailto:biuro@firma-krak.pl">a</a><a href="mailto:kontakt@firma.pl">b</a>', "https://firma.pl/")
+    assert [v for v, _ in pick_contacts([both], "firma.pl")["emails"]][0] == "kontakt@firma.pl"  # własna domena pierwsza
+
+
+def test_contact_pages_with_other_names():
+    from katalog_worker.extract import extract_page
+    from katalog_worker.pipeline import contact_page_urls
+
+    html = """<a href="/uslugi">Usługi</a><a href="/o-biurze">O biurze</a><a href="/zespol">Zespół</a>
+      <a href="/konsultacja">Umów konsultację</a><a href="/strona-7">Kontakt</a><a href="/oferty">Oferty</a>"""
+    urls = contact_page_urls(extract_page(html, "https://biuro-x.pl/").links, "https://biuro-x.pl/", limit=4)
+    assert urls[0] == "https://biuro-x.pl/strona-7"  # zakładka "Kontakt" z adresem bez tego słowa
+    assert set(urls[1:]) == {"https://biuro-x.pl/o-biurze", "https://biuro-x.pl/zespol", "https://biuro-x.pl/konsultacja"}
+
+
 def test_pick_image_prefers_og_then_logo_then_icon_and_skips_svg():
     from katalog_worker.pipeline import pick_image
 
