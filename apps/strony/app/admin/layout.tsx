@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { IcExt, IcMenu, IcOut, IcSearch } from "@/components/admin/icons";
 import OpNav from "@/components/admin/OpNav";
 import { isOperator, sessionEmail } from "@/lib/auth";
-import { operators } from "@/lib/config";
+import { isProd, operators } from "@/lib/config";
 import { BRAND } from "@/lib/landing";
 import { loadSettings } from "@/lib/settings";
 import { countAnalyses, listInquiries, listMails, listOrders } from "@/lib/store";
@@ -72,7 +72,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </div>
         </header>
         <main className="op-content">
-          {!operators().length && (
+          {!operators().length && !isProd && (
             <p className="op-test">
               Tryb lokalny: lista operatorów (STRONY_OPERATORS) jest pusta, więc każdy zalogowany widzi ten panel. Na serwerze trzeba ją ustawić.
             </p>

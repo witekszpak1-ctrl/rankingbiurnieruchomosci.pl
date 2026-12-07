@@ -95,7 +95,10 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
       x.gen = { ...x.gen, status: "gotowa", step: "Gotowe", slug: site.slug, ai: result.ai, usage: result.usage, finishedAt: Date.now(), error: null };
     });
     const url = siteUrl(origin, site.slug);
-    await sendMail(mails.siteReady(a.contact.email, site.company.name, url, `${url}/panel`, site.previewDays)).catch(() => {});
+    // Strona z bazy firm (ranking): firma jeszcze o niej nie wie, mail do niej wysyła dopiero operator, po decyzji.
+    if (a.contact.source !== "ranking") {
+      await sendMail(mails.siteReady(a.contact.email, site.company.name, url, `${url}/panel`, site.previewDays)).catch(() => {});
+    }
     await notifyOperators(
       `Nowa strona: ${site.company.name}`,
       `Zrobiliśmy stronę dla ${a.domain} (${result.ai ? "AI" : "szablon"}).\nWłaściciel: ${a.contact.name || "-"}, ${a.contact.email}${a.contact.phone ? `, tel. ${a.contact.phone}` : ""}\nZgody: ${consentText(a.contact.consents)}\nŻyczenia: ${a.contact.wishes || "-"}\nZrzuty lubianych stron: ${shots.length || "brak"}\n\nStrona: ${url}\nPanel operatora: ${origin}/admin/klienci`,
@@ -111,4 +114,29 @@ export function consentText(c: Consents | undefined): string {
   if (!c) return "tylko e-mail (formularz sprzed zmiany zgód)";
   const list = ["e-mail", c.phone && "telefon", c.whatsapp && "WhatsApp", c.portfolio && "pokazanie w realizacjach"].filter(Boolean);
   return list.join(", ");
+}
+
+/** Analizy wielu stron z bazy firm, jedna po drugiej (nie obciążamy serwera i limitów pobierania naraz). */
+export function startAnalysesInRow(jobs: { id: string; url: string; domain: string }[]): void {
+  after(async () => {
+    for (const j of jobs) await runAnalysis(j.id, j.url, j.domain).catch((e) => console.error(`[baza] analiza ${j.domain}: ${(e as Error).message}`));
+  });
+}
+
+/**
+ * Nowa strona dla firmy z bazy (operator klika "Zrób stronę"): kontakt = firma z rankingu, bez maila do firmy.
+ * Zwraca powód odmowy albo null, gdy robienie strony ruszyło.
+ */
+export async function generateForProspect(id: string, company: string, email: string, origin: string): Promise<string | null> {
+  const a = await getAnalysis(id);
+  if (!a?.report || a.status !== "gotowa") return "Analiza nie jest jeszcze gotowa.";
+  const running = a.gen.status === "czeka" || a.gen.status === "trwa";
+  if (a.gen.status === "gotowa" || (running && Date.now() - a.updatedAt < STALE_GENERATION_MS)) return "Strona już jest albo właśnie powstaje.";
+  if ((await countStoredSites(Date.now() - 24 * 3600_000)) >= dailyGenerationLimit()) return `Dzienny limit stron (${dailyGenerationLimit()}) wyczerpany.`;
+  await patchAnalysis(id, (x) => {
+    x.contact = { name: company, email, wishes: "", shots: [], confirmedAt: Date.now(), source: "ranking" };
+    x.gen = { status: "czeka", step: "Zaczynamy", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null };
+  });
+  after(() => runGeneration(id, origin));
+  return null;
 }

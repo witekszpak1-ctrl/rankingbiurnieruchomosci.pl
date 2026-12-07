@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IcBoard, IcBolt, IcCard, IcChat, IcCog, IcGlobe, IcHome, IcMail, IcScan } from "./icons";
+import { IcBoard, IcBolt, IcCard, IcChat, IcCog, IcGlobe, IcHome, IcList, IcMail, IcScan } from "./icons";
 
 type Item = { href: string; label: string; icon: React.ReactNode; badge?: number; alert?: boolean; title?: string };
 
@@ -23,6 +23,7 @@ export default function OpNav({ counts }: { counts: { questions: number; newPros
         { href: "/admin/klienci", label: "Klienci", icon: <IcBoard />, badge: counts.newProspects || undefined, title: counts.newProspects ? `Nowi w ostatniej dobie: ${counts.newProspects}` : undefined },
         { href: "/admin/pytania", label: "Pytania klientów", icon: <IcChat />, badge: counts.questions || undefined, alert: counts.questions > 0, title: counts.questions ? `Bez odpowiedzi: ${counts.questions}` : undefined },
         { href: "/admin/analizy", label: "Analizy stron", icon: <IcScan /> },
+        { href: "/admin/baza", label: "Baza z rankingu", icon: <IcList /> },
         { href: "/admin/zapytania", label: "Aplikacje na zamówienie", icon: <IcBolt />, badge: counts.inquiries || undefined, alert: counts.inquiries > 0, title: counts.inquiries ? `Nowe zapytania: ${counts.inquiries}` : undefined },
       ],
     },
