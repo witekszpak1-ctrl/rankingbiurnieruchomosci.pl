@@ -128,13 +128,6 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
               </option>
             ))}
           </select>
-          <select name="strona" defaultValue={siteF}>
-            {SITES.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.label} ({siteCounts[x.id]})
-              </option>
-            ))}
-          </select>
           <select name="wyglad" defaultValue={look}>
             {LOOKS.map((x) => (
               <option key={x.id} value={x.id}>
@@ -208,7 +201,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                             <a href={p.url} target="_blank" rel="noopener nofollow">
                               {p.host}
                             </a>
-                            {p.site === "niepewna" && <div className="ui-small ui-muted">niepotwierdzona</div>}
+                            
                           </>
                         ) : (
                           <span className="ui-muted">bez strony</span>
