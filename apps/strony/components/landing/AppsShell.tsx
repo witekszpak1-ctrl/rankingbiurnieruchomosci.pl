@@ -1,6 +1,6 @@
 import { BRAND } from "@/lib/landing";
 import { Logo } from "../Logo";
-import { Arrow } from "../Icons";
+import { SiteHeader } from "./Landing";
 import "./landing.css";
 import "./wiedza.css";
 
@@ -26,31 +26,10 @@ export function Md({ text }: { text: string }) {
 }
 
 /** Wspólna rama podstron aplikacji (/aplikacje/problemy): nagłówek i stopka. */
-export function AppsShell({ children, active }: { children: React.ReactNode; active: "problemy" }) {
+export function AppsShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lp lp-wz">
-      <header className="lp-h">
-        <div className="lp-wrap lp-h-in">
-          <a className="lp-logo" href="/" aria-label={`${BRAND.name}, strona główna`}>
-            <Logo height={30} />
-          </a>
-          <nav className="lp-nav" aria-label="Menu">
-            <a href="/aplikacje">Aplikacje</a>
-            <a href="/aplikacje/problemy" aria-current={active === "problemy" ? "page" : undefined}>
-              Problemy, które rozwiązujemy
-            </a>
-            <a href="/aplikacje#cena">Cena</a>
-            <a href="/aplikacje#pomoc">Czat AI</a>
-          </nav>
-          <a className="lp-h-login" href="/">
-            Strony WWW
-          </a>
-          <a className="lp-btn lp-btn-sm" href="/aplikacje#zapytaj">
-            Opisz problem
-            <Arrow />
-          </a>
-        </div>
-      </header>
+      <SiteHeader active="aplikacje" />
 
       <main>{children}</main>
 

@@ -66,7 +66,7 @@ export default function Problemy() {
   const w = wiedza();
   const count = w.groups.reduce((n, g) => n + g.items.length, 0);
   return (
-    <AppsShell active="problemy">
+    <AppsShell>
       <section className="wz-hero">
         <div className="lp-wrap">
           <span className="lp-eyebrow">Baza wiedzy</span>

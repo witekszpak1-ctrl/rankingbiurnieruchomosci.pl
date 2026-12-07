@@ -3893,3 +3893,9 @@
 .lp-dark .lp-ex-card {
   color: var(--ink);
 }
+
+/* Menu: aktywna podstrona */
+.lp-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
