@@ -43,7 +43,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="op-me-av">{me.slice(0, 2).toUpperCase()}</span>
           <div className="op-me-t">
             <b title={email ?? ""}>{email}</b>
-            <span>Operator</span>
+            <span>
+              Operator · <a href="/ustaw-haslo">hasło</a>
+            </span>
           </div>
           <form action="/api/wyloguj" method="post">
             <input type="hidden" name="back" value="/logowanie" />

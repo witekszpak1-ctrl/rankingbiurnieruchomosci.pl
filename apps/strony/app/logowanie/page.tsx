@@ -18,6 +18,7 @@ const ERRORS: Record<string, string> = {
   brak: "Nie ma aktywnego kodu dla tego adresu. Wyślij nowy.",
   sesja: "Minęło za dużo czasu. Wpisz adres e-mail jeszcze raz.",
   wylaczone: "Logowanie jest chwilowo wyłączone. Spróbuj później.",
+  haslo: "Login albo hasło się nie zgadza.",
 };
 
 function cleanNext(v: string | null): string {
@@ -83,6 +84,39 @@ export default async function Logowanie({ searchParams }: { searchParams: Search
             !operator && <p className="ui-muted">Na tym adresie nie ma jeszcze żadnej strony.</p>
           )}
         </div>
+      </Shell>
+    );
+  }
+
+  if (one(sp.tryb) === "haslo") {
+    return (
+      <Shell narrow>
+        <span className="ui-kicker">
+          <span className="dot" />
+          Panel operatora
+        </span>
+        <h1 className="ui-h1">
+          <Em text="Zaloguj się *loginem i hasłem*" />
+        </h1>
+        <div className="ui-card ui-sec">
+          {error && <p className="ui-msg ui-msg-err" style={{ marginBottom: 14 }}>{error}</p>}
+          <form className="ui-form" action="/api/logowanie/haslo" method="post">
+            <label>
+              Login
+              <input name="login" autoComplete="username" maxLength={64} required autoFocus />
+            </label>
+            <label>
+              Hasło
+              <input name="haslo" type="password" autoComplete="current-password" maxLength={200} required />
+            </label>
+            <button className="ui-btn ui-btn-wide" type="submit">
+              Zaloguj
+            </button>
+          </form>
+        </div>
+        <p className="ui-small" style={{ marginTop: 18 }}>
+          <a href="/logowanie">Logowanie kodem z maila (właściciele stron)</a>
+        </p>
       </Shell>
     );
   }
@@ -154,7 +188,7 @@ export default async function Logowanie({ searchParams }: { searchParams: Search
         )}
       </div>
       <p className="ui-small" style={{ marginTop: 18 }}>
-        Nie masz jeszcze strony? <a href="/">Zamów darmową analizę i nową stronę</a>. <a href="/regulamin">Regulamin</a>. <a href="/polityka-prywatnosci">Polityka prywatności</a>.
+        <a href="/logowanie?tryb=haslo">Logowanie loginem i hasłem (administrator)</a>. Nie masz jeszcze strony? <a href="/">Zamów darmową analizę i nową stronę</a>. <a href="/regulamin">Regulamin</a>. <a href="/polityka-prywatnosci">Polityka prywatności</a>.
       </p>
     </Shell>
   );

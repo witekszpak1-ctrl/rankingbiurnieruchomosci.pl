@@ -77,7 +77,9 @@ function cookieDomain(req: Request): string | null {
 
 function cookieLine(req: Request, name: string, value: string, maxAge: number): string {
   const parts = [`${name}=${value}`, "Path=/", `Max-Age=${maxAge}`, "HttpOnly", "SameSite=Lax"];
-  if (isProd) parts.push("Secure");
+  // Secure tylko przy https: na adresie tymczasowym bez https (http://...sslip.io) przeglądarka odrzuciłaby ciasteczko.
+  const proto = (req.headers.get("x-forwarded-proto") ?? new URL(req.url).protocol.replace(":", "")).split(",")[0].trim();
+  if (isProd && proto === "https") parts.push("Secure");
   const d = cookieDomain(req);
   if (d) parts.push(`Domain=${d}`);
   return parts.join("; ");
@@ -112,9 +114,10 @@ export async function pendingEmail(): Promise<string | null> {
 
 // ---------- Uprawnienia ----------
 
-/** Operator: adres z STRONY_OPERATORS. Lokalnie, gdy lista jest pusta, każdy zalogowany jest operatorem (do testów). */
+/** Operator: adres z STRONY_OPERATORS albo administrator zalogowany hasłem. Lokalnie, gdy lista jest pusta, każdy zalogowany jest operatorem (do testów). */
 export function isOperator(email: string | null): boolean {
   if (!email) return false;
+  if (email.startsWith("admin ")) return true; // sesja z logowania loginem i hasłem (lib/admin-haslo.ts)
   const list = operators();
   if (!list.length) return !isProd;
   return list.includes(email);

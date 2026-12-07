@@ -161,7 +161,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
             <a href="#przyklady">Przykłady</a>
             <a href="#cena">Cena</a>
             <a href="#faq">Pytania</a>
-            <a href="/aplikacje">Aplikacje AI</a>
+            <a href="/aplikacje">Aplikacje na zamówienie</a>
           </nav>
           <a className="lp-h-login" href="/logowanie">
             Zaloguj się

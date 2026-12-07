@@ -1,10 +1,11 @@
-import { APP_IDEAS, APPS_FAQ, APPS_HERO, APPS_PRICES, APPS_STEPS, APPS_VS } from "@/lib/aplikacje";
+import { APP_IDEAS, APPS_CRM, APPS_CRM_TABS, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, type AppShot } from "@/lib/aplikacje";
 import { BRAND, REALIZATIONS } from "@/lib/landing";
 import { OPERATOR } from "@/lib/operator";
 import { Logo } from "../Logo";
 import { Arrow, Book, Camera, Chart, ChatIcon, Check, Clock, Doc, Inbox, Key, Layout, Pen, Phone, Plus, Ruler, Spark, Users } from "../Icons";
 import { Emph } from "../site/Emph";
 import { Head, ShotFrame } from "./Landing";
+import { ProductTabs, type ProductTab } from "./ProductTabs";
 import "./landing.css";
 
 const IDEA_ICON: Record<string, React.ReactNode> = {
@@ -21,6 +22,31 @@ const IDEA_ICON: Record<string, React.ReactNode> = {
   teren: <Camera />,
   marketing: <Spark />,
 };
+
+const SHOT_ICON: Record<string, React.ReactNode> = {
+  leady: <Users />,
+  asystent: <ChatIcon />,
+  content: <Camera />,
+  reklamy: <Spark />,
+  raporty: <Chart />,
+  start: <Doc />,
+  warianty: <Layout />,
+  cena: <Check />,
+  plan: <Clock />,
+  tablica: <Inbox />,
+};
+const MODULE_TINT = ["t-blue", "t-mint", "t-sun", "t-lilac", "t-blue", "t-mint"];
+
+function toTabs(list: AppShot[], chip: string, host: string): ProductTab[] {
+  return list.map((t) => ({
+    key: t.key,
+    icon: SHOT_ICON[t.key],
+    title: t.title,
+    text: t.text,
+    chip,
+    shot: { src: `/landing/app-${t.img}.webp`, alt: t.alt, url: `${host}${t.url}`, width: 2560, height: 1600 },
+  }));
+}
 
 const STEP_ICON = [<Pen key="p" />, <Phone key="t" />, <Layout key="l" />, <Check key="c" />];
 
@@ -122,9 +148,9 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </a>
           <nav className="lp-nav" aria-label="Menu">
             <a href="#co-robimy">Co robimy</a>
-            <a href="#jak">Jak to działa</a>
+            <a href="#crm">Przykłady</a>
+            <a href="#funkcje">Funkcje</a>
             <a href="#cena">Cena</a>
-            <a href="#realizacje">Realizacje</a>
             <a href="#faq">Pytania</a>
           </nav>
           <a className="lp-h-login" href="/">
@@ -250,6 +276,60 @@ export function AppsLanding({ state }: { state: AppsState }) {
               <span>
                 <b>Masz inny pomysł?</b>
                 <small>Opisz go własnymi słowami, a powiemy, jak go zrobimy i ile to będzie kosztować.</small>
+              </span>
+              <span className="lp-btn">
+                Opisz pomysł
+                <Arrow />
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section className="lp-sec lp-sec-tint" id="crm">
+          <div className="lp-wrap">
+            <Head eyebrow={APPS_CRM.eyebrow} title={APPS_CRM.title} text={APPS_CRM.text} center />
+            <div className="lp-product lp-ap-show">
+              <ProductTabs tabs={toTabs(APPS_CRM_TABS, APPS_CRM.chip, APPS_CRM.host)} />
+            </div>
+          </div>
+        </section>
+
+        <section className="lp-sec" id="oferty">
+          <div className="lp-wrap">
+            <Head eyebrow={APPS_OFFER.eyebrow} title={APPS_OFFER.title} text={APPS_OFFER.text} center />
+            <div className="lp-product lp-ap-show">
+              <ProductTabs tabs={toTabs(APPS_OFFER_TABS, APPS_OFFER.chip, APPS_OFFER.host)} />
+            </div>
+          </div>
+        </section>
+
+        <section className="lp-sec lp-sec-tint" id="funkcje">
+          <div className="lp-wrap">
+            <Head
+              eyebrow="Funkcje"
+              title="Co może mieć *Twoja aplikacja*"
+              text="Wszystko to działa już w naszych systemach. Wybierasz to, czego potrzebujesz, a my dopasowujemy to do Twojej firmy."
+              center
+            />
+            <div className="lp-ap-mods">
+              {APPS_MODULES.map((m, i) => (
+                <article className={`lp-card lp-ap-mod ${MODULE_TINT[i % MODULE_TINT.length]}`} key={m.title}>
+                  <h3>{m.title}</h3>
+                  <ul>
+                    {m.items.map((it) => (
+                      <li key={it}>
+                        <Check />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <a className="lp-ap-more" href="#zapytaj">
+              <span>
+                <b>Potrzebujesz czegoś podobnego?</b>
+                <small>Napisz, które funkcje są dla Ciebie ważne. Resztę dopasujemy do tego, jak pracuje Twoja firma.</small>
               </span>
               <span className="lp-btn">
                 Opisz pomysł
