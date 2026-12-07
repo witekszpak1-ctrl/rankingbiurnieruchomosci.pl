@@ -4,7 +4,7 @@ import { OPERATOR } from "@/lib/operator";
 import { Logo } from "../Logo";
 import { Arrow, Book, Camera, Chart, ChatIcon, Check, Clock, Doc, Inbox, Key, Layout, Pen, Phone, Plus, Ruler, Spark, Users } from "../Icons";
 import { Emph } from "../site/Emph";
-import { Head, ShotFrame } from "./Landing";
+import { Head, ShotFrame, SiteHeader } from "./Landing";
 import { AppsChat, ChatCarry } from "./AppsChat";
 import { CrmShow } from "./CrmShow";
 import { ProductTabs, type ProductTab } from "./ProductTabs";
@@ -157,27 +157,7 @@ function AskForm({ state }: { state: AppsState }) {
 export function AppsLanding({ state }: { state: AppsState }) {
   return (
     <div className="lp">
-      <header className="lp-h">
-        <div className="lp-wrap lp-h-in">
-          <a className="lp-logo" href="/" aria-label={`${BRAND.name}, strona główna`}>
-            <Logo height={30} />
-          </a>
-          <nav className="lp-nav" aria-label="Menu">
-            <a href="#co-robimy">Co robimy</a>
-            <a href="#crm">Przykłady</a>
-            <a href="#funkcje">Funkcje</a>
-            <a href="#cena">Cena</a>
-            <a href="#faq">Pytania</a>
-          </nav>
-          <a className="lp-h-login" href="/">
-            Strony WWW
-          </a>
-          <a className="lp-btn lp-btn-sm" href="#zapytaj">
-            Opisz pomysł
-            <Arrow />
-          </a>
-        </div>
-      </header>
+      <SiteHeader active="aplikacje" />
 
       <main className="lp-ap-main">
         <section className="lp-hero lp-ap-hero" id="start">
