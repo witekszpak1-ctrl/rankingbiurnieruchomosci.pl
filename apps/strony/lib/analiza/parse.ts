@@ -249,7 +249,23 @@ export function ageFacts(html: string, nowYear = new Date().getFullYear()): AgeF
   if (tables >= 3 && (html.match(/<div\b/gi) ?? []).length < tables * 3) oldTech.push("układ strony na tabelach");
   if (/<!--\[if (?:lt |lte )?IE [5-8]/i.test(html)) oldTech.push("kod dla Internet Explorera");
   if (/\.(?:gif)["')\s]/i.test(html) && (html.match(/\.gif\b/gi) ?? []).length >= 8) oldTech.push("dużo obrazków GIF");
-  return { copyrightYear, jquery: jq?.[1] ?? "", oldTech };
+  return { copyrightYear, jquery: jq?.[1] ?? "", oldTech, template: crmTemplate(html), shopLeftovers: shopLeftovers(html) };
+}
+
+/** Szablony stron z programów do ofert dla biur nieruchomości (wszystkie biura z danym szablonem wyglądają podobnie). */
+export function crmTemplate(html: string): string {
+  if (/asaritemplate|asaricrm\.com|asari\.pro/i.test(html)) return "Asari";
+  if (/galactica|virgo\.galactica/i.test(html)) return "Galactica";
+  if (/esticrm|estiweb/i.test(html)) return "EstiCRM";
+  if (/imo-?crm|imoti/i.test(html)) return "IMO";
+  return "";
+}
+
+/** Koszyk i zamówienie (np. WooCommerce) na stronie biura, które nic nie sprzedaje online: zostawiony szablon sklepu. */
+export function shopLeftovers(html: string): boolean {
+  const cart = /href=["'][^"']*\/(koszyk|cart|zamowienie|checkout)\/?["']/i.test(html) || />\s*(Koszyk|Zamówienie)\s*</i.test(html);
+  const products = (html.match(/class=["'][^"']*\bproduct\b/gi) ?? []).length;
+  return cart && products < 3;
 }
 
 export function parsePage(html: string, finalUrl: string, extraCss: string[] = []): Omit<PageFacts, "url" | "status" | "ms" | "bytes"> {
