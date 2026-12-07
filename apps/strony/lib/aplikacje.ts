@@ -185,3 +185,95 @@ export const APPS_MODULES: { title: string; items: string[] }[] = [
     ],
   },
 ];
+
+/**
+ * Pytania kwalifikacyjne w formularzu na /aplikacje (wybór z listy, bez pisania). Odpowiedzi trafiają do zapytania
+ * w panelu, żeby przed rozmową było wiadomo: kto pisze, jaki problem, ile czasu zabiera, budżet i termin.
+ */
+export type QualifyQuestion = { name: string; label: string; multi?: boolean; options: string[] };
+
+export const QUALIFY: QualifyQuestion[] = [
+  {
+    name: "branza",
+    label: "Branża",
+    options: [
+      "Nieruchomości",
+      "Budowlanka i remonty",
+      "OZE i instalacje",
+      "Biuro rachunkowe",
+      "Gabinet (medyczny, beauty, weterynarz)",
+      "Warsztat i serwis",
+      "Transport i przeprowadzki",
+      "Gastronomia i catering",
+      "Sklep internetowy",
+      "Szkoła i kursy",
+      "Agencja i usługi B2B",
+      "Produkcja i hurt",
+      "Inna",
+    ],
+  },
+  { name: "zespol", label: "Ile osób pracuje w firmie?", options: ["Tylko ja", "2-5", "6-20", "21-50", "Ponad 50"] },
+  {
+    name: "problem",
+    label: "Co najbardziej zabiera Wam czas? (możesz zaznaczyć kilka)",
+    multi: true,
+    options: [
+      "Przepisywanie danych między programami",
+      "Gubione zapytania i wolne odpowiedzi klientom",
+      "Oferty i wyceny robione ręcznie",
+      "Telefony klientów o status zlecenia",
+      "Faktury, umowy i dokumenty",
+      "Grafik, rezerwacje i terminy",
+      "Raporty zbierane z kilku miejsc",
+      "Wiedza tylko w głowach pracowników",
+      "Coś innego",
+    ],
+  },
+  { name: "czas", label: "Ile godzin tygodniowo to zabiera całemu zespołowi?", options: ["Do 5 godzin", "5-10 godzin", "10-20 godzin", "Ponad 20 godzin", "Nie wiem"] },
+  {
+    name: "narzedzia",
+    label: "Z czego korzystacie teraz? (możesz zaznaczyć kilka)",
+    multi: true,
+    options: ["Excel albo Arkusze Google", "Papier i notatki", "Program księgowy (Subiekt, Optima, Fakturownia)", "CRM (np. Pipedrive, HubSpot)", "Poczta i WhatsApp", "Własny system", "Nic na stałe"],
+  },
+  { name: "budzet", label: "Budżet na rozwiązanie", options: ["Do 10 tys. zł", "10-20 tys. zł", "20-30 tys. zł", "Ponad 30 tys. zł", "Jeszcze nie wiem"] },
+  { name: "termin", label: "Kiedy chcesz zacząć?", options: ["Jak najszybciej", "W ciągu miesiąca", "W ciągu kwartału", "Na razie sprawdzam możliwości"] },
+  { name: "rola", label: "Kim jesteś w firmie?", options: ["Właściciel", "Członek zarządu albo menedżer", "Pracownik"] },
+];
+
+/** Odpowiedzi z formularza jako tekst do zapytania ("Branża: ..."), tylko z opcji z listy. */
+export function qualifyText(get: (name: string) => string[]): string {
+  const lines: string[] = [];
+  for (const q of QUALIFY) {
+    const picked = get(q.name).filter((v) => q.options.includes(v));
+    const vals = q.multi ? picked : picked.slice(0, 1);
+    if (vals.length) lines.push(`${q.label.replace(/ \(.*\)$/, "").replace(/\?$/, "")}: ${vals.join(", ")}`);
+  }
+  return lines.join("\n");
+}
+
+/** Sekcja "Rozwiązujemy problemy": problem firmy, co budujemy, efekt. Efekty to szacunki z researchu (docs/aplikacje-wiedza.md). */
+export type AppProblem = { problem: string; solution: string; gain: string };
+
+export const APPS_PROBLEMS_HEAD = {
+  eyebrow: "Problemy, nie aplikacje",
+  title: "Nie sprzedajemy aplikacji. *Rozwiązujemy problemy.*",
+  text: "Zaczynamy od tego, co w Twojej firmie zabiera czas i pieniądze. Aplikacja to tylko sposób, żeby to zniknęło.",
+};
+
+export const APPS_PROBLEMS: AppProblem[] = [
+  { problem: "Zapytania giną w mailach i na WhatsAppie", solution: "Jedna skrzynka na wszystkie zapytania, AI sortuje je i szykuje odpowiedź", gain: "odpowiedź w minuty zamiast godzin" },
+  { problem: "Oferta zajmuje godzinę w Wordzie", solution: "Generator ofert z Twoim cennikiem, logo i zdjęciami", gain: "oferta w kilka minut" },
+  { problem: "Te same dane wpisujecie w trzech miejscach", solution: "Integracja programów, dane przechodzą same", gain: "koniec przepisywania i pomyłek" },
+  { problem: "Klienci dzwonią zapytać o status", solution: "Portal klienta albo automatyczne wiadomości o postępie", gain: "mniej telefonów, spokojniejszy dzień" },
+  { problem: "Faktury i dokumenty przepisywane ręcznie", solution: "AI czyta dokumenty i wpisuje dane do systemu", gain: "godziny tygodniowo mniej pracy" },
+  { problem: "Wiedza jest tylko w głowach pracowników", solution: "Asystent AI, który zna Wasze procedury, cenniki i oferty", gain: "nowa osoba szybciej wdrożona" },
+];
+
+/** Gotowe pytania w czacie "jak możemy pomóc". */
+export const APPS_CHAT_SUGG = [
+  "Gubimy zapytania od klientów",
+  "Oferty robimy ręcznie, trwa to wieki",
+  "Ile to kosztuje i jak szybko?",
+  "Czy to zadziała z naszym Excelem?",
+];

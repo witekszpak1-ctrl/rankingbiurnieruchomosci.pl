@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 /** Zakładka karty produktu ze zrzutem ekranu (strona albo widok panelu, scripts/zrzuty.mjs). */
 export type ProductTab = {
@@ -17,15 +17,29 @@ export type ProductTab = {
  * bez przechodzenia do demo, bo panel klient dostaje dopiero razem z gotową stroną.
  * Zrzuty ładują się dopiero po najechaniu na zakładki, więc nie spowalniają wejścia na stronę.
  */
-export function ProductTabs({ tabs, floats }: { tabs: ProductTab[]; floats?: React.ReactNode }) {
+export function ProductTabs({ tabs, floats, autoplay }: { tabs: ProductTab[]; floats?: React.ReactNode; autoplay?: number }) {
   const [on, setOn] = useState(0);
   const [warm, setWarm] = useState(false);
+  // Prezentacja: zakładki zmieniają się same co `autoplay` ms, stop po najechaniu i po kliknięciu.
+  const [playing, setPlaying] = useState(Boolean(autoplay));
+  const [paused, setPaused] = useState(false);
   const id = useId();
   const heat = () => setWarm(true);
   const pick = (i: number) => {
     setOn(i);
     setWarm(true);
+    setPlaying(false);
   };
+
+  useEffect(() => {
+    if (!autoplay || !playing || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => {
+      setWarm(true);
+      setOn((x) => (x + 1) % tabs.length);
+    }, autoplay);
+    return () => clearTimeout(t);
+  }, [autoplay, playing, paused, on, tabs.length]);
 
   function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -37,7 +51,12 @@ export function ProductTabs({ tabs, floats }: { tabs: ProductTab[]; floats?: Rea
   }
 
   return (
-    <div className="lp-pt">
+    <div
+      className={`lp-pt${autoplay && playing ? " lp-pt-play" : ""}${paused ? " lp-pt-paused" : ""}`}
+      style={autoplay ? ({ "--pt-dur": `${autoplay}ms` } as React.CSSProperties) : undefined}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+    >
       <div className="lp-pt-tabs" role="tablist" aria-label="Strona i panel" onPointerEnter={heat} onFocus={heat} onKeyDown={onKey}>
         {tabs.map((t, i) => (
           <button
@@ -52,6 +71,7 @@ export function ProductTabs({ tabs, floats }: { tabs: ProductTab[]; floats?: Rea
             onClick={() => pick(i)}
           >
             {t.icon}
+            {i === on && autoplay && playing ? <i className="lp-pt-bar" key={`bar-${on}`} aria-hidden="true" /> : null}
             <b>{t.title}</b>
             <span>{t.text}</span>
           </button>

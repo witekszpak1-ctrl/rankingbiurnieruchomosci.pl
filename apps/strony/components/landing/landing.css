@@ -1202,21 +1202,57 @@
   --tc: 37 99 235;
 }
 .t-sun {
-  --tc: 245 158 11;
+  --tc: 234 88 12;
 }
 .t-lilac {
-  --tc: 6 182 212;
+  --tc: 124 58 237;
 }
 .t-mint {
-  --tc: 16 185 129;
+  --tc: 22 163 74;
+}
+/* Wyraźne kolory kart: pasek u góry, mocniejszy róg, kolorowa ramka, pełna ikona i kolorowe ptaszki. */
+.lp-card.t-blue,
+.lp-card.t-sun,
+.lp-card.t-lilac,
+.lp-card.t-mint {
+  border-color: rgb(var(--tc) / 0.28);
+  box-shadow: 0 1px 2px rgb(var(--tc) / 0.08), 0 22px 40px -30px rgb(var(--tc) / 0.55);
+}
+.lp-card.t-blue:hover,
+.lp-card.t-sun:hover,
+.lp-card.t-lilac:hover,
+.lp-card.t-mint:hover {
+  border-color: rgb(var(--tc) / 0.6);
+  box-shadow: 0 30px 56px -26px rgb(var(--tc) / 0.55);
 }
 .t-blue::before,
 .t-sun::before,
 .t-lilac::before,
 .t-mint::before {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgb(var(--tc) / 0.22) 0%, rgb(var(--tc) / 0.08) 38%, transparent 66%);
+    linear-gradient(90deg, rgb(var(--tc)), rgb(var(--tc) / 0.55)) top / 100% 5px no-repeat,
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--tc) / 0.3) 0%, rgb(var(--tc) / 0.12) 40%, transparent 70%);
   transition: opacity 0.3s var(--ease);
+}
+.t-blue h3,
+.t-sun h3,
+.t-lilac h3,
+.t-mint h3 {
+  color: color-mix(in srgb, rgb(var(--tc)) 30%, var(--ink));
+}
+.t-blue .lp-tile-ic,
+.t-sun .lp-tile-ic,
+.t-lilac .lp-tile-ic,
+.t-mint .lp-tile-ic {
+  background: linear-gradient(145deg, rgb(var(--tc)), color-mix(in srgb, rgb(var(--tc)) 70%, #000));
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgb(var(--tc) / 0.7);
+}
+.t-blue li svg,
+.t-sun li svg,
+.t-lilac li svg,
+.t-mint li svg {
+  color: rgb(var(--tc)) !important;
 }
 .lp-pain {
   display: flex;
@@ -3297,6 +3333,253 @@
   .lp-ap-mods {
     grid-template-columns: 1fr;
   }
+}
+
+/* /aplikacje: problemy -> rozwiązania i czat "jak możemy pomóc". */
+.lp-help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: start;
+}
+.lp-probs {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-prob {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 18px 24px;
+  border: 1px solid rgb(var(--tc) / 0.25);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 30px -26px rgb(var(--tc) / 0.6);
+}
+.lp-prob::before {
+  background: linear-gradient(180deg, rgb(var(--tc)), rgb(var(--tc) / 0.5)) left / 5px 100% no-repeat !important;
+}
+.lp-prob b {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.lp-prob span {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.lp-prob em {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgb(var(--tc) / 0.12);
+  color: color-mix(in srgb, rgb(var(--tc)) 75%, #000);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+.lp-chat {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  max-height: 640px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0b1020;
+  color: #e7ebf3;
+  box-shadow: 0 40px 80px -36px rgb(37 99 235 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.lp-chat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(120deg, rgb(37 99 235 / 0.35), rgb(124 58 237 / 0.3));
+}
+.lp-chat-top small {
+  color: #a9b4cc;
+}
+.lp-chat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgb(34 197 94 / 0.2);
+}
+.lp-chat-new {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 99px;
+  background: transparent;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.lp-chat-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+.lp-msg {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.lp-msg-a {
+  align-self: flex-start;
+  background: rgb(255 255 255 / 0.07);
+  border-bottom-left-radius: 6px;
+}
+.lp-msg-u {
+  align-self: flex-end;
+  background: linear-gradient(120deg, #2563eb, #7c3aed);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.lp-msg-typing {
+  color: #94a3b8;
+  font-style: italic;
+}
+.lp-chat-sugg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 12px;
+}
+.lp-chat-sugg button {
+  padding: 8px 12px;
+  border: 1px solid rgb(96 165 250 / 0.45);
+  border-radius: 99px;
+  background: rgb(37 99 235 / 0.12);
+  color: #bfdbfe;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.lp-chat-sugg button:hover {
+  background: rgb(37 99 235 / 0.3);
+}
+.lp-chat-cta {
+  margin: 0 20px 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgb(34 197 94 / 0.14);
+  color: #86efac;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.lp-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+.lp-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+.lp-chat-form input:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+.lp-chat-form .lp-btn:disabled {
+  opacity: 0.5;
+}
+
+/* Pytania kwalifikacyjne w formularzu: odpowiedzi jako klikane kafelki. */
+.lp-q {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lp-q legend {
+  margin-bottom: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.lp-q-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lp-ask .lp-q-opt {
+  display: inline-flex;
+  flex-direction: row;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lp-ask .lp-q-opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.lp-q-opt span {
+  padding: 8px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  font-size: 14px;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.lp-q-opt:hover span {
+  border-color: rgb(37 99 235 / 0.5);
+}
+.lp-q-opt input:checked + span {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.lp-q-opt input:focus-visible + span {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.lp-ask-carry {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #166534;
+  font-size: 14px;
+}
+@media (max-width: 960px) {
+  .lp-help {
+    grid-template-columns: 1fr;
+  }
+  .lp-chat {
+    position: relative;
+    top: 0;
+  }
+}
+.lp-chat-form .lp-btn {
+  background: linear-gradient(120deg, #2563eb, #7c3aed);
+  color: #fff;
+  border: 0;
 }
 
 /* /aplikacje: karty w wersji B (wybór Witka 7.12) - białe karty, gruby kolorowy pasek z boku, kolorowa ikona. */

@@ -183,52 +183,61 @@ async function googlePresence(domain: string, page: PageFacts | null): Promise<G
   };
 }
 
+/**
+ * Sam raport, bez zapisu: strona i podstrony, roboty AI, PageSpeed (telefon i komputer), opcjonalnie Google (płatne skrapery).
+ * Używa go analiza z landingu i hurtowa analiza bazy (tam bez Google, żeby nie wydawać na skrapery).
+ */
+export async function buildReport(url: string, domain: string, opts: { google?: boolean; onStep?: (text: string) => Promise<void> } = {}): Promise<Report> {
+  // PageSpeed trwa najdłużej (do ok. minuty), więc startuje od razu i równolegle z czytaniem strony.
+  const speedP = Promise.allSettled([pagespeed(url, "mobile"), pagespeed(url, "desktop")]);
+  let page: PageFacts | null = null;
+  let pageError: string | null = null;
+  let subpages: SubPage[] = [];
+  let linkCheck: LinkCheck | undefined;
+  let redirect: boolean | null = null;
+  try {
+    const r = await readPage(url);
+    page = r.facts;
+    subpages = r.subpages;
+    linkCheck = r.links;
+    redirect = r.httpsRedirect;
+  } catch (err) {
+    pageError = (err as Error).name === "TimeoutError" ? "Strona nie odpowiedziała w ciągu 20 sekund." : (err as Error).message;
+  }
+  await opts.onStep?.("Sprawdzamy widoczność w Google i AI");
+  const origin = page ? new URL(page.finalUrl).origin : new URL(url).origin;
+  const [ai, google] = await Promise.all([aiReadiness(origin), opts.google === false ? Promise.resolve(undefined) : googlePresence(domain, page).catch(() => undefined)]);
+  await opts.onStep?.("Mierzymy szybkość w Google PageSpeed");
+  const [mob, desk] = await speedP;
+  const val = (x: PromiseSettledResult<SpeedResult>) => (x.status === "fulfilled" ? x.value : null);
+  const speedErr = [mob, desk].find((x): x is PromiseRejectedResult => x.status === "rejected");
+  const partial: Omit<Report, "findings"> = {
+    domain,
+    checkedAt: Date.now(),
+    page,
+    pageError,
+    subpages,
+    speed: { mobile: val(mob), desktop: val(desk), error: speedErr ? String((speedErr.reason as Error)?.message ?? speedErr.reason) : null },
+    ai,
+    ...(google ? { google } : {}),
+    ...(linkCheck ? { links: linkCheck } : {}),
+    ...(page ? { httpsRedirect: redirect } : {}),
+  };
+  return { ...partial, findings: buildFindings(partial) };
+}
+
 export async function runAnalysis(id: string, url: string, domain: string): Promise<void> {
   await patchAnalysis(id, (a) => {
     a.status = "trwa";
     a.step = "Pobieramy stronę";
   });
   try {
-    // PageSpeed trwa najdłużej (do ok. minuty), więc startuje od razu i równolegle z czytaniem strony.
-    const speedP = Promise.allSettled([pagespeed(url, "mobile"), pagespeed(url, "desktop")]);
-    let page: PageFacts | null = null;
-    let pageError: string | null = null;
-    let subpages: SubPage[] = [];
-    let linkCheck: LinkCheck | undefined;
-    let redirect: boolean | null = null;
-    try {
-      const r = await readPage(url);
-      page = r.facts;
-      subpages = r.subpages;
-      linkCheck = r.links;
-      redirect = r.httpsRedirect;
-    } catch (err) {
-      pageError = (err as Error).name === "TimeoutError" ? "Strona nie odpowiedziała w ciągu 20 sekund." : (err as Error).message;
-    }
-    await step(id, "Sprawdzamy widoczność w Google i AI");
-    const origin = page ? new URL(page.finalUrl).origin : new URL(url).origin;
-    const [ai, google] = await Promise.all([aiReadiness(origin), googlePresence(domain, page).catch(() => undefined)]);
-    await step(id, "Mierzymy szybkość w Google PageSpeed");
-    const [mob, desk] = await speedP;
-    const val = (x: PromiseSettledResult<SpeedResult>) => (x.status === "fulfilled" ? x.value : null);
-    const speedErr = [mob, desk].find((x): x is PromiseRejectedResult => x.status === "rejected");
-    const partial: Omit<Report, "findings"> = {
-      domain,
-      checkedAt: Date.now(),
-      page,
-      pageError,
-      subpages,
-      speed: { mobile: val(mob), desktop: val(desk), error: speedErr ? String((speedErr.reason as Error)?.message ?? speedErr.reason) : null },
-      ai,
-      ...(google ? { google } : {}),
-      ...(linkCheck ? { links: linkCheck } : {}),
-      ...(page ? { httpsRedirect: redirect } : {}),
-    };
-    const report: Report = { ...partial, findings: buildFindings(partial) };
+    const report = await buildReport(url, domain, { onStep: (t) => step(id, t) });
+    const ok = !!(report.page || report.speed.mobile);
     await patchAnalysis(id, (a) => {
       a.report = report;
-      a.status = page || report.speed.mobile ? "gotowa" : "blad";
-      a.error = page || report.speed.mobile ? null : (pageError ?? "Nie udało się sprawdzić tej strony.");
+      a.status = ok ? "gotowa" : "blad";
+      a.error = ok ? null : (report.pageError ?? "Nie udało się sprawdzić tej strony.");
       a.step = "Gotowe";
     });
   } catch (err) {
