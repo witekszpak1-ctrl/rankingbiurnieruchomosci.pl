@@ -1,0 +1,26 @@
+# Typecheck, testy i build aplikacji flyilo (apps/strony). Build nie wymaga bazy ani kluczy.
+name: strony-ci
+
+on:
+  push:
+    paths: ["apps/strony/**", ".github/workflows/strony-ci.yml"]
+  pull_request:
+    paths: ["apps/strony/**", ".github/workflows/strony-ci.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/strony
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/strony/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
