@@ -3299,7 +3299,7 @@
   }
 }
 
-/* /aplikacje: wyraźne kolory kart (prośba Witka 7.12) - sześć mocnych barw na zmianę. */
+/* /aplikacje: karty w wersji B (wybór Witka 7.12) - białe karty, gruby kolorowy pasek z boku, kolorowa ikona. */
 .lp-ap-main .v-1 { --tc: 37 99 235; }
 .lp-ap-main .v-2 { --tc: 124 58 237; }
 .lp-ap-main .v-3 { --tc: 234 88 12; }
@@ -3308,23 +3308,24 @@
 .lp-ap-main .v-6 { --tc: 22 163 74; }
 .lp-ap-main .lp-ap-idea,
 .lp-ap-main .lp-ap-mod {
-  border: 1px solid rgb(var(--tc) / 0.28);
-  border-top: 5px solid rgb(var(--tc));
-  background: linear-gradient(165deg, rgb(var(--tc) / 0.13) 0%, rgb(var(--tc) / 0.04) 45%, #fff 80%);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid rgb(var(--tc));
 }
 .lp-ap-main .lp-ap-idea::before,
 .lp-ap-main .lp-ap-mod::before {
-  background: radial-gradient(110% 80% at 100% 0%, rgb(var(--tc) / 0.3) 0%, rgb(var(--tc) / 0.1) 40%, transparent 70%);
+  display: none;
 }
 .lp-ap-main .lp-ap-idea:hover,
 .lp-ap-main .lp-ap-mod:hover {
-  border-color: rgb(var(--tc) / 0.5);
-  box-shadow: 0 30px 60px -30px rgb(var(--tc) / 0.55), 0 2px 6px rgb(var(--p-sh) / 0.05);
+  border-color: #e5e7eb;
+  border-left-color: rgb(var(--tc));
+  box-shadow: 0 26px 50px -30px rgb(var(--tc) / 0.55), 0 2px 6px rgb(var(--p-sh) / 0.05);
 }
 .lp-ap-main .lp-ap-idea .lp-tile-ic {
   background: rgb(var(--tc));
   color: #fff;
-  box-shadow: 0 14px 26px -12px rgb(var(--tc) / 0.75);
+  box-shadow: 0 12px 24px -12px rgb(var(--tc) / 0.75);
 }
 .lp-ap-main .lp-ap-idea:hover .lp-tile-ic {
   transform: rotate(-6deg) scale(1.08);
@@ -3336,14 +3337,17 @@
   color: rgb(var(--tc));
 }
 .lp-ap-main .lp-step {
-  border-top: 5px solid rgb(var(--tc));
-  background: linear-gradient(165deg, rgb(var(--tc) / 0.12) 0%, #fff 60%);
+  background: #fff;
+  border-left: 6px solid rgb(var(--tc));
+}
+.lp-ap-main .lp-step::before {
+  display: none;
 }
 .lp-ap-main .lp-ap-side-us {
-  background: linear-gradient(160deg, rgb(37 99 235 / 0.12), #fff 70%);
-  box-shadow: 0 0 0 2px rgb(37 99 235), 0 30px 60px -32px rgb(37 99 235 / 0.55);
+  box-shadow: 0 0 0 2px rgb(37 99 235), 0 30px 60px -32px rgb(37 99 235 / 0.5);
 }
 .lp-ap-main .lp-ap-more {
-  border: 1px solid rgb(37 99 235 / 0.3);
-  background: linear-gradient(120deg, rgb(37 99 235 / 0.1), rgb(124 58 237 / 0.1));
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid rgb(37 99 235);
 }
