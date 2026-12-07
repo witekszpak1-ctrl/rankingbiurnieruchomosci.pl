@@ -3298,3 +3298,230 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* /aplikacje: ciemna prezentacja CRM (CrmShow) */
+.cs-sec {
+  background: radial-gradient(90% 60% at 50% 0%, #1b2550 0%, #0b1020 60%);
+  color: #fff;
+}
+.cs-sec .lp-head h2,
+.cs-sec h2 {
+  color: #fff;
+}
+.cs-sec .lp-head p,
+.cs-sec .lp-head > p {
+  color: #aab3c5;
+}
+.cs {
+  margin-top: 40px;
+}
+.cs-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.cs-bar {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a94ab;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.cs-bar::before {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.14);
+  grid-area: 1 / 1;
+}
+.cs-bar i {
+  grid-area: 1 / 1;
+  display: block;
+  height: 4px;
+  width: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+}
+.cs-bar.done i {
+  width: 100%;
+}
+.cs-bar.on i {
+  animation-name: cs-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.cs-bar.on,
+.cs-bar:hover {
+  color: #fff;
+}
+.cs-bar span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes cs-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.cs-body {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.cs-n {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #60a5fa;
+}
+.cs-copy h3 {
+  margin: 10px 0 12px;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #fff;
+  animation: cs-in 0.5s ease both;
+}
+.cs-copy p {
+  color: #c3cadb;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.cs-copy ul {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-copy li {
+  position: relative;
+  padding-left: 26px;
+  color: #e5e9f2;
+  font-size: 15px;
+}
+.cs-copy li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+}
+.cs-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+.cs-nav button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.cs-nav button:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.cs-win {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #05070f;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 40px 100px -30px rgb(96 165 250 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+.cs-winbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #0d1222;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.cs-dots {
+  display: flex;
+  gap: 6px;
+}
+.cs-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a4258;
+}
+.cs-url {
+  flex: 1;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  color: #aab3c5;
+  font-size: 12.5px;
+  text-align: center;
+}
+.cs-shots {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.cs-shots img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  opacity: 0;
+  transform: scale(1.015);
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s ease;
+}
+.cs-shots img.on {
+  opacity: 1;
+  transform: none;
+}
+@keyframes cs-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 960px) {
+  .cs-body {
+    grid-template-columns: 1fr;
+  }
+  .cs-stage {
+    order: -1;
+  }
+  .cs-bar span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-shots img,
+  .cs-copy h3 {
+    transition: none;
+    animation: none;
+  }
+}
