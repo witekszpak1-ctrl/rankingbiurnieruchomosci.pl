@@ -113,6 +113,8 @@ export type Analysis = {
     shots?: string[];
     consents?: Consents;
     confirmedAt: number | null;
+    /** "ranking": stronę zamówił operator z bazy firm (/admin/baza), firma o niej nie wie, więc nie wysyłamy jej maila. */
+    source?: "ranking";
   } | null;
   gen: {
     status: GenStatus;
