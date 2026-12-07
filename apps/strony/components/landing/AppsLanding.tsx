@@ -1,11 +1,11 @@
 import { APP_IDEAS, APPS_CRM, APPS_CRM_SLIDES, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, APPS_PROBLEMS, APPS_PROBLEMS_HEAD, APPS_CHAT_SUGG, QUALIFY, type AppShot } from "@/lib/aplikacje";
 import { allProblems } from "@/lib/aplikacje-wiedza";
-import { BRAND, REALIZATIONS } from "@/lib/landing";
+import { BRAND } from "@/lib/landing";
 import { OPERATOR } from "@/lib/operator";
 import { Logo } from "../Logo";
 import { Arrow, Book, Camera, Chart, ChatIcon, Check, Clock, Doc, Inbox, Key, Layout, Pen, Phone, Plus, Ruler, Spark, Users } from "../Icons";
 import { Emph } from "../site/Emph";
-import { Head, ShotFrame, SiteHeader } from "./Landing";
+import { Head, SiteHeader } from "./Landing";
 import { AppsChat, ChatCarry } from "./AppsChat";
 import { CrmShow } from "./CrmShow";
 import { QSelect } from "./QSelect";
@@ -408,33 +408,6 @@ export function AppsLanding({ state }: { state: AppsState }) {
               ))}
             </div>
             <p className="lp-plan-note">Bez przedpłat, zadatków i umów na start. Jeśli gotowa aplikacja Ci nie pasuje, nic nie płacisz. Po zapłacie dostajesz kod na własność.</p>
-          </div>
-        </section>
-
-        <section className="lp-sec lp-dark" id="realizacje">
-          <div className="lp-wrap">
-            <Head eyebrow="Realizacje" title="Serwisy, które *już zbudowaliśmy*" text="Działają na co dzień. Twoją aplikację zrobimy tak samo: z AI, szybko i bez zbędnych kosztów." light />
-            <div className="lp-ex">
-              {REALIZATIONS.map((r) => (
-                <article className="lp-card lp-ex-card" key={r.host}>
-                  <a className="lp-ex-shot" href={r.url} target="_blank" rel="noopener" aria-label={`${r.name}, otwiera się w nowej karcie`}>
-                    <ShotFrame src={r.img} alt={`Strona ${r.name}`} url={r.host} />
-                  </a>
-                  <div className="lp-ex-body">
-                    <div>
-                      <span className="lp-ex-tag lp-ex-tag-real">Realizacja</span>
-                      <h3>{r.name}</h3>
-                      <p>{r.text}</p>
-                    </div>
-                    <div className="lp-ex-links">
-                      <a className="lp-btn lp-btn-sm" href={r.url} target="_blank" rel="noopener">
-                        Zobacz <Arrow />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
