@@ -71,3 +71,105 @@ export const APPS_FAQ: { q: string; a: string }[] = [
   { q: "Czy aplikacja musi mieć AI?", a: "Nie. Robimy też zwykłe aplikacje, systemy i integracje. AI dodajemy tam, gdzie oszczędza czas Tobie albo Twoim klientom." },
   { q: "Robicie tylko to, co jest na liście?", a: "Nie, to tylko przykłady. Robimy każdą aplikację na zamówienie. Opisz, czego potrzebujesz, a powiemy, jak to zrobimy." },
 ];
+
+/**
+ * Pokaz realizacji na /aplikacje (Witek 7.12.2026): zrzuty z własnego CRM Witka i z aplikacji OfertaFlow (strona oferty
+ * dla klienta końcowego). Zrzuty na danych demo, bez danych klientów (public/landing/app-*.webp, 2560 i 1280 px).
+ */
+export type AppShot = { key: string; title: string; text: string; img: string; alt: string; url: string };
+
+export const APPS_CRM = {
+  eyebrow: "Realizacja: CRM",
+  title: "Tak wygląda *CRM, który zbudowaliśmy*",
+  text: "Nasz własny system do sprzedaży nieruchomości. Używamy go codziennie: leady, AI, filmy, reklamy i raporty w jednym miejscu. Każdy z tych modułów może być w Twojej aplikacji.",
+  chip: "CRM na zamówienie, dane przykładowe",
+  host: "crm.twojafirma.pl",
+};
+
+export const APPS_CRM_TABS: AppShot[] = [
+  { key: "leady", title: "Leady", text: "lejek sprzedaży", img: "crm-leady", url: "/leady", alt: "CRM: leady z reklam i formularzy na tablicy etapów sprzedaży" },
+  { key: "asystent", title: "Asystent AI", text: "zna Twoje oferty", img: "crm-asystent", url: "/asystent", alt: "CRM: asystent AI odpowiada na pytania o oferty, ceny i proces zakupu" },
+  { key: "content", title: "Content Studio", text: "filmy i posty", img: "crm-content", url: "/content-studio", alt: "CRM: Content Studio, tablica filmów od pomysłu do publikacji" },
+  { key: "reklamy", title: "Reklamy", text: "wydatki i leady", img: "crm-reklamy", url: "/reklamy", alt: "CRM: pulpit reklam Meta z wydatkami, leadami i kosztem leada" },
+  { key: "raporty", title: "Raporty", text: "lejek i konwersja", img: "crm-raporty", url: "/raporty", alt: "CRM: raporty z lejkiem konwersji i trendem miesięcznym" },
+];
+
+export const APPS_OFFER = {
+  eyebrow: "Realizacja: generator ofert",
+  title: "Oferta, którą *klient klika, a nie czyta*",
+  text: "OfertaFlow to aplikacja do ofert dla firm cateringowych. Klient dostaje link do strony oferty: wybiera wariant, cena przelicza się od razu, pyta AI o szczegóły i akceptuje ofertę jednym kliknięciem. Firma widzi, co klient oglądał.",
+  chip: "Oferta dla klienta, dane przykładowe",
+  host: "oferta.twojafirma.pl",
+};
+
+export const APPS_OFFER_TABS: AppShot[] = [
+  { key: "start", title: "Strona oferty", text: "zamiast PDF", img: "oferta-start", url: "/oferta", alt: "Strona oferty cateringu dla klienta: nagłówek, termin, liczba gości i cena" },
+  { key: "warianty", title: "Warianty", text: "cena liczy się sama", img: "oferta-warianty", url: "/oferta#menu", alt: "Strona oferty: wybór wariantu menu i dodatków z przeliczeniem ceny" },
+  { key: "cena", title: "Cena i akceptacja", text: "jednym kliknięciem", img: "oferta-cena", url: "/oferta#cena", alt: "Strona oferty: rozbicie ceny, VAT, płatności i przycisk akceptacji" },
+  { key: "plan", title: "Plan dnia", text: "godzina po godzinie", img: "oferta-plan", url: "/oferta#plan", alt: "Strona oferty: plan wydarzenia godzina po godzinie i zespół" },
+  { key: "tablica", title: "Panel firmy", text: "wszystkie oferty", img: "oferta-tablica", url: "/panel/oferty", alt: "Panel firmy: tablica ofert od szkicu do akceptacji" },
+];
+
+/** Moduły z naszych systemów, które mogą trafić do aplikacji klienta (lista funkcji). */
+export const APPS_MODULES: { title: string; items: string[] }[] = [
+  {
+    title: "Sprzedaż i klienci",
+    items: [
+      "Leady z formularzy, reklam Meta i WhatsAppa w jednym miejscu",
+      "Lejek sprzedaży na tablicy: przeciągasz klienta do kolejnego etapu",
+      "Kontakty, transakcje i prowizje handlowców",
+      "Zadania, przypomnienia i plan dnia dla każdego",
+      "Kalendarz zespołu połączony z Kalendarzem Google",
+      "Katalog produktów albo ofert ze zdjęciami i cenami",
+    ],
+  },
+  {
+    title: "AI w codziennej pracy",
+    items: [
+      "Asystent AI, który zna Twoje oferty, cenniki i dokumenty",
+      "Agent AI: mówisz albo piszesz zadanie, a on je wykonuje",
+      "Odczyt dokumentów i umów przez AI",
+      "AI pisze odpowiedzi, opisy i posty w Twoim stylu",
+      "Research: AI sprawdza nowe firmy i projekty, zanim trafią do oferty",
+    ],
+  },
+  {
+    title: "Marketing i reklamy",
+    items: [
+      "Content Studio: filmy i posty od pomysłu, przez scenariusz, do publikacji",
+      "Publikacja na Instagramie, Facebooku i YouTube z jednego miejsca",
+      "Pulpit reklam Meta: wydatki, leady i koszt leada dzień po dniu",
+      "Najlepsze i najsłabsze reklamy według jakości leadów, nie tylko kliknięć",
+      "Blog i strony ofert zasilane z systemu",
+    ],
+  },
+  {
+    title: "Komunikacja i automatyzacje",
+    items: [
+      "Mailing i kampanie e-mail z listami, segmentami i szablonami",
+      "WhatsApp i SMS w tym samym okienku co e-mail",
+      "Automatyczne ścieżki: powitanie, przypomnienie, ponowny kontakt",
+      "Nagrania rozmów telefonicznych przy kliencie",
+      "Powiadomienia dla zespołu o nowych leadach i terminach",
+    ],
+  },
+  {
+    title: "Oferty i dokumenty",
+    items: [
+      "Oferta jako strona dla klienta zamiast PDF",
+      "Warianty i dodatki z automatycznym przeliczeniem ceny",
+      "Akceptacja oferty online i informacja, co klient oglądał",
+      "Umowy, faktury i dokumenty przy kliencie",
+      "Portal klienta: dokumenty i status sprawy bez dzwonienia",
+    ],
+  },
+  {
+    title: "Wyniki i kontrola",
+    items: [
+      "Raporty: lejek, konwersja, utracone leady, trend miesięczny",
+      "Statystyki kanałów i kampanii",
+      "Role i uprawnienia: każdy widzi tylko swoje",
+      "Historia zmian i dziennik działań",
+    ],
+  },
+];

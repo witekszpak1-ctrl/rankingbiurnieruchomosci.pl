@@ -3253,3 +3253,48 @@
     padding: 20px;
   }
 }
+
+/* /aplikacje: pokaz realizacji (zakładki ze zrzutami) i lista funkcji. */
+.lp-ap-show {
+  margin-top: 40px;
+}
+.lp-ap-mods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.lp-ap-mod h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.lp-ap-mod ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-ap-mod li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.lp-ap-mod li svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: #16a34a;
+}
+@media (max-width: 960px) {
+  .lp-ap-mods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .lp-ap-mods {
+    grid-template-columns: 1fr;
+  }
+}
