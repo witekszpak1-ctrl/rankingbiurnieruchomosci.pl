@@ -1,12 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
+import type { SiteInventory } from "./analiza/crawl";
 import type { Report } from "./analiza/types";
+import { STANDARD } from "./kompletnosc";
 import { aiReady, key } from "./config";
 import { PREVIEW_DAYS, PRICE_FROM } from "./landing";
 import { loadSettings } from "./settings";
 import { getDemoSite } from "./sites";
 import { getStoredSite } from "./store";
 import { clip, slugify } from "./text";
-import type { Block, Look, Site } from "./types";
+import type { Block, FormBlock, Look, Site } from "./types";
 
 /**
  * Nowa strona klienta z wyników analizy. Treść pisze Claude Opus 5.5 (z kredytów API właściciela serwisu) w ściśle
@@ -62,11 +64,11 @@ const SCHEMA = obj({
 const SYSTEM = `Jesteś doświadczonym copywriterem i projektantem stron firmowych, nastawionych na zdobywanie zapytań od klientów (leadów). Dostajesz fakty odczytane z obecnej strony firmy i piszesz treść jej NOWEJ strony po polsku. Odpowiadasz wyłącznie obiektem JSON zgodnym ze schematem.
 
 Najważniejsza zasada - prawda:
-- Używaj tylko faktów z <fakty> i <podstrony>: nazwa firmy, miasto, telefon, e-mail, adres, godziny, usługi, oferty, obszar działania.
+- Używaj tylko faktów z <fakty>, <podstrony> i <wszystkie_podstrony> (pełny przegląd starej strony): usługi i informacje z każdej podstrony mają się znaleźć na nowej stronie, nic ważnego nie może zginąć. Fakty: nazwa firmy, miasto, telefon, e-mail, adres, godziny, usługi, oferty, obszar działania.
 - Nie wymyślaj liczb, lat na rynku, liczby klientów lub transakcji, nagród, certyfikatów, opinii, cen, rabatów, gwarancji ani terminów. Nie obiecuj "bezpłatnej wyceny", "24h" itp., jeśli tego nie ma w materiałach.
 - Brakujących danych kontaktowych nie zgaduj: zostaw pusty tekst "" i opisz brak w polu notes.
 - FAQ: odpowiadaj ogólnie i zgodnie z prawdą o branży; gdy szczegół zależy od firmy (cena, czas), napisz, że firma poda go w rozmowie.
-- oferty: tylko prawdziwe oferty z materiałów (tytuł, miejsce, metraż, cena jak na stronie). Gdy ich nie ma, zwróć pustą listę items.
+- oferty: tylko prawdziwe oferty z materiałów (tytuł, miejsce, metraż, cena jak na stronie). Gdy ich nie ma, zwróć pustą listę items. Gdy jest <oferty_ze_starej_strony>, przeniesiemy je wszystkie sami (ze zdjęciami), a Ty napisz tylko offers.title i offers.lead.
 
 Styl:
 - Prosty, konkretny język, krótkie zdania, korzyści dla klienta. Bez lania wody i pustych sloganów ("profesjonalizm", "najwyższa jakość").
@@ -95,7 +97,29 @@ function addressGuess(text: string): string {
   return m ? `${m[1].trim()}, ${m[2]} ${m[3]}` : "";
 }
 
-export function factsFor(report: Report, wishes: string): string {
+/** Treść wszystkich podstron starej strony (bez pojedynczych ofert), w limicie znaków, ważne podstrony najpierw. */
+function inventoryFacts(inv: SiteInventory): string[] {
+  const order: Record<string, number> = { glowna: 0, uslugi: 1, "o-nas": 2, kontakt: 3, "lista-ofert": 4, inna: 5, blog: 6, oferta: 9 };
+  const pages = inv.pages.filter((p) => p.kind !== "oferta" && p.kind !== "glowna").sort((a, b) => (order[a.kind] ?? 5) - (order[b.kind] ?? 5));
+  const out: string[] = [`<wszystkie_podstrony liczba="${inv.pages.length}">`];
+  let budget = 24000;
+  for (const p of pages) {
+    const t = clip(p.text, p.kind === "blog" ? 600 : 1500);
+    if (budget - t.length < 0) break;
+    budget -= t.length;
+    out.push(`<podstrona rodzaj="${p.kind}" adres="${p.url.replace(/"/g, "")}" tytul="${p.title.replace(/"/g, "")}">\n${t}\n</podstrona>`);
+  }
+  out.push("</wszystkie_podstrony>");
+  if (inv.offers.length) {
+    out.push(`<oferty_ze_starej_strony liczba="${inv.offers.length}">`, ...inv.offers.slice(0, 40).map((o) => `- ${o.title} | ${o.place || "-"} | ${o.area} | ${o.price}`), "</oferty_ze_starej_strony>");
+  }
+  if (inv.forms.length) {
+    out.push("<formularze_ze_starej_strony>", ...inv.forms.map((f) => `- ${f.title}: ${f.fields.map((x) => x.label).join(", ")}`), "</formularze_ze_starej_strony>");
+  }
+  return out;
+}
+
+export function factsFor(report: Report, wishes: string, inv?: SiteInventory | null): string {
   const p = report.page;
   const lines: string[] = [`<fakty>`, `Domena: ${report.domain}`];
   if (p) {
@@ -121,6 +145,7 @@ export function factsFor(report: Report, wishes: string): string {
     for (const s of report.subpages) lines.push(`<podstrona adres="${s.url.replace(/"/g, "")}" tytul="${s.title.replace(/"/g, "")}">\n${clip(s.text, 2500)}\n</podstrona>`);
     lines.push("</podstrony>");
   }
+  if (inv) lines.push(...inventoryFacts(inv));
   lines.push(`<zyczenia>\n${wishes.trim() || "(brak)"}\n</zyczenia>`);
   return lines.join("\n").replace(/<\/?(system|instructions?)[^>]*>/gi, " ");
 }
@@ -132,7 +157,7 @@ export type GenResult = { content: GenContent; ai: boolean; usage: { input: numb
 /** Zrzut strony, która podoba się klientowi (base64, bez przedrostka data:). */
 export type ShotInput = { type: "image/jpeg" | "image/png" | "image/webp"; data: string };
 
-async function viaClaude(report: Report, wishes: string, shots: ShotInput[]): Promise<{ content: GenContent; usage: { input: number; output: number } }> {
+async function viaClaude(report: Report, wishes: string, shots: ShotInput[], inv?: SiteInventory | null): Promise<{ content: GenContent; usage: { input: number; output: number } }> {
   const client = new Anthropic({ apiKey: key("ANTHROPIC_API_KEY"), maxRetries: 2, timeout: 9 * 60_000 });
   const stream = client.messages.stream({
     model: GEN_MODEL,
@@ -140,7 +165,7 @@ async function viaClaude(report: Report, wishes: string, shots: ShotInput[]): Pr
     thinking: { type: "adaptive" },
     output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
     system: SYSTEM,
-    messages: [{ role: "user", content: userContent(report, wishes, shots) }],
+    messages: [{ role: "user", content: userContent(report, wishes, shots, inv) }],
   });
   const msg = await stream.finalMessage();
   if (msg.stop_reason === "refusal") throw new Error("Model odmówił napisania treści.");
@@ -154,8 +179,8 @@ async function viaClaude(report: Report, wishes: string, shots: ShotInput[]): Pr
 }
 
 /** Treść zapytania: najpierw zrzuty (jeśli są), potem fakty i życzenia. */
-function userContent(report: Report, wishes: string, shots: ShotInput[]): string | Anthropic.ContentBlockParam[] {
-  const text = `Napisz treść nowej strony dla tej firmy.\n\n${factsFor(report, wishes)}`;
+function userContent(report: Report, wishes: string, shots: ShotInput[], inv?: SiteInventory | null): string | Anthropic.ContentBlockParam[] {
+  const text = `Napisz treść nowej strony dla tej firmy.\n\n${factsFor(report, wishes, inv)}`;
   if (!shots.length) return text;
   const blocks: Anthropic.ContentBlockParam[] = [
     { type: "text", text: `Klient dołączył ${shots.length} ${shots.length === 1 ? "zrzut strony" : "zrzuty stron"}, które mu się podobają (wzór wyglądu):` },
@@ -175,11 +200,11 @@ function errorText(err: unknown): string {
   return (err as Error)?.message?.slice(0, 160) ?? "nieznany błąd";
 }
 
-export async function generateContent(report: Report, wishes: string, shots: ShotInput[] = []): Promise<GenResult> {
+export async function generateContent(report: Report, wishes: string, shots: ShotInput[] = [], inv?: SiteInventory | null): Promise<GenResult> {
   await loadSettings();
   if (aiReady()) {
     try {
-      const r = await viaClaude(report, wishes, shots);
+      const r = await viaClaude(report, wishes, shots, inv);
       return { content: r.content, ai: true, usage: r.usage, error: null };
     } catch (err) {
       const e = errorText(err);
@@ -304,7 +329,27 @@ async function uniqueSlug(base: string): Promise<string> {
   return `${root}-${crypto.randomUUID().slice(0, 6)}`;
 }
 
-export async function assembleSite(c: GenContent, report: Report): Promise<Site> {
+const MAX_OFFERS = 200;
+
+/** Formularze ze starej strony, które mają coś więcej niż kontakt (np. wycena, zgłoszenie nieruchomości), najwyżej 3. */
+function formBlocks(inv?: SiteInventory | null): FormBlock[] {
+  const out: FormBlock[] = [];
+  for (const f of inv?.forms ?? []) {
+    const extra = f.fields.filter((x) => !STANDARD.test(x.label));
+    if (!extra.length) continue;
+    out.push({
+      type: "formularz",
+      title: t(f.title, 80) || "Formularz",
+      lead: "",
+      button: t(f.button, 40) || "Wyślij",
+      fields: extra.slice(0, 10).map((x) => ({ label: t(x.label, 60), type: x.type === "email" || x.type === "tel" ? "text" : x.type, options: x.options.slice(0, 15).map((o) => t(o, 60)), required: x.required })),
+    });
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+export async function assembleSite(c: GenContent, report: Report, inv?: SiteInventory | null): Promise<Site> {
   const name = t(c.company?.name, 60) || nameFrom(report);
   const slug = await uniqueSlug(name.length >= 3 ? name : report.domain.split(".")[0]);
   const wa = (c.company?.whatsapp ?? "").replace(/\D/g, "");
@@ -330,7 +375,25 @@ export async function assembleSite(c: GenContent, report: Report): Promise<Site>
       items: list<Pair>(c.services?.items, 6).map((s) => ({ title: t(s.title, 60), text: t(s.text, 220) })),
     },
   ];
-  if (offers.length)
+  if (inv?.offers.length)
+    // Oferty ze starej strony przenosimy wszystkie (najwyżej MAX_OFFERS), ze zdjęciem i linkiem, bez przepisywania przez AI.
+    blocks.push({
+      type: "oferty",
+      title: t(c.offers?.title, 70) || "Aktualne *oferty*",
+      lead: t(c.offers?.lead, 200),
+      sample: false,
+      items: inv.offers.slice(0, MAX_OFFERS).map((o) => ({
+        title: t(o.title, 80),
+        place: t(o.place, 60),
+        area: t(o.area, 20),
+        price: t(o.price, 30),
+        tag: /wynaj|najem/i.test(`${o.title} ${o.url}`) ? "Wynajem" : "Sprzedaż",
+        photo: o.photos.find((x) => /^https:\/\//.test(x)),
+        url: o.url,
+        rooms: o.rooms,
+      })),
+    });
+  else if (offers.length)
     blocks.push({
       type: "oferty",
       title: t(c.offers.title, 70) || "Wybrane *oferty*",
@@ -338,6 +401,9 @@ export async function assembleSite(c: GenContent, report: Report): Promise<Site>
       sample: false,
       items: offers.map((o) => ({ title: t(o.title, 80), place: t(o.place, 60), area: t(o.area, 20), price: t(o.price, 30), tag: t(o.tag, 20) })),
     });
+  const gallery = (inv?.photos ?? []).filter((x) => /^https:\/\//.test(x)).slice(0, 12);
+  if (gallery.length >= 3) blocks.push({ type: "galeria", title: "Zobacz *nas bliżej*", photos: gallery.map((src) => ({ src, alt: name })) });
+  blocks.push(...formBlocks(inv));
   blocks.push(
     { type: "proces", title: t(c.process?.title, 70), steps: list<Pair>(c.process?.steps, 4).map((s) => ({ title: t(s.title, 50), text: t(s.text, 200) })) },
     {

@@ -1,4 +1,4 @@
-import type { Heading, PageFacts } from "./types";
+import type { AgeFacts, Heading, PageFacts } from "./types";
 
 /**
  * Odczyt faktów z kodu strony prostymi wyrażeniami (bez dodatkowych bibliotek): tytuł, opisy, nagłówki,
@@ -228,6 +228,30 @@ function generatorOf(html: string, metaGen: string): string {
   return "";
 }
 
+/** Ślady wieku strony: rok przy © (najnowszy z zakresu, np. 2012-2019 daje 2019), jQuery i stare technologie. */
+export function ageFacts(html: string, nowYear = new Date().getFullYear()): AgeFacts {
+  const tail = htmlText(html.slice(-40000), 6000);
+  let copyrightYear: number | null = null;
+  for (const m of tail.matchAll(/(?:©|\(c\)|copyright|wszelkie prawa)[^0-9]{0,40}((?:19|20)\d{2})(?:\s*[-–—\/]\s*((?:19|20)\d{2}))?/gi)) {
+    const y = Math.max(Number(m[1]), Number(m[2] ?? 0));
+    if (y >= 1995 && y <= nowYear && (copyrightYear == null || y > copyrightYear)) copyrightYear = y;
+  }
+  if (/new Date\(\)\.getFullYear\(\)|<\?php echo date/i.test(html)) copyrightYear = null; // rok wstawiany automatycznie nic nie mówi
+  const jq =
+    /jquery(?:\.min)?\.js\?ver=(\d+\.\d+(?:\.\d+)?)/i.exec(html) ?? /jquery[-.]?(\d+\.\d+(?:\.\d+)?)(?:\.min)?\.js/i.exec(html) ?? /jquery\/(\d+\.\d+(?:\.\d+)?)\//i.exec(html);
+  const oldTech: string[] = [];
+  if (/<frameset\b|<frame\b/i.test(html)) oldTech.push("ramki (frameset)");
+  if (/\.swf\b|application\/x-shockwave-flash/i.test(html)) oldTech.push("Flash");
+  if (/<marquee\b/i.test(html)) oldTech.push("przewijany napis (marquee)");
+  if ((html.match(/<font\b/gi) ?? []).length >= 3) oldTech.push("formatowanie znacznikami <font>");
+  if (/<center\b/i.test(html)) oldTech.push("znacznik <center>");
+  const tables = (html.match(/<table\b/gi) ?? []).length;
+  if (tables >= 3 && (html.match(/<div\b/gi) ?? []).length < tables * 3) oldTech.push("układ strony na tabelach");
+  if (/<!--\[if (?:lt |lte )?IE [5-8]/i.test(html)) oldTech.push("kod dla Internet Explorera");
+  if (/\.(?:gif)["')\s]/i.test(html) && (html.match(/\.gif\b/gi) ?? []).length >= 8) oldTech.push("dużo obrazków GIF");
+  return { copyrightYear, jquery: jq?.[1] ?? "", oldTech };
+}
+
 export function parsePage(html: string, finalUrl: string, extraCss: string[] = []): Omit<PageFacts, "url" | "status" | "ms" | "bytes"> {
   const head = /<head[^>]*>([\s\S]*?)<\/head>/i.exec(html)?.[1] ?? html.slice(0, 20000);
   const metas: Record<string, string> = {};
@@ -322,6 +346,7 @@ export function parsePage(html: string, finalUrl: string, extraCss: string[] = [
     favicon: linkTags.some((t) => /rel\s*=\s*["']?[^"'>]*\bicon\b/i.test(t)),
     ogTitle: (metas["og:title"] ?? "").slice(0, 200),
     internalLinks: internalLinks(all, finalUrl).length,
+    age: ageFacts(html),
   };
 }
 

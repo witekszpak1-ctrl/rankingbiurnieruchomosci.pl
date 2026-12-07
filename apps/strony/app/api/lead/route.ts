@@ -25,7 +25,14 @@ export async function POST(req: Request) {
   const name = field(form.get("name"), 120);
   const phone = field(form.get("phone"), 40);
   const email = field(form.get("email"), 160);
-  const message = field(form.get("message"), 2000);
+  // Dodatkowe pola z formularzy przeniesionych ze starej strony klienta (name="pole:<etykieta>"), dopisane do wiadomości.
+  const extras: string[] = [];
+  for (const [k, v] of form.entries()) {
+    if (!k.startsWith("pole:") || typeof v !== "string" || extras.length >= 15) continue;
+    const val = field(v, 500);
+    if (val) extras.push(`${field(k.slice(5), 60)}: ${val}`);
+  }
+  const message = [field(form.get("message"), 2000), extras.join("\n")].filter(Boolean).join("\n\n").slice(0, 4000);
   const phoneOk = phone.replace(/\D/g, "").length >= 7;
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   if (!phoneOk && !emailOk) return seeOther(withQuery(back, { blad: "kontakt", f: source }, anchor));

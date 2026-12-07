@@ -8,7 +8,7 @@ import net from "node:net";
 
 export const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 (compatible; StronaW20minut-analiza)";
 
-export type Fetched = { url: string; status: number; contentType: string; body: string; bytes: number; ms: number };
+export type Fetched = { url: string; status: number; contentType: string; body: string; bytes: number; ms: number; raw?: Uint8Array };
 
 function privateV4(ip: string): boolean {
   const [a, b] = ip.split(".").map(Number);
@@ -79,7 +79,7 @@ async function readCapped(res: Response, maxBytes: number): Promise<Uint8Array> 
   return out;
 }
 
-export async function safeFetch(rawUrl: string, opts: { maxBytes?: number; timeoutMs?: number; accept?: string } = {}): Promise<Fetched> {
+export async function safeFetch(rawUrl: string, opts: { maxBytes?: number; timeoutMs?: number; accept?: string; raw?: boolean } = {}): Promise<Fetched> {
   const maxBytes = opts.maxBytes ?? 2_000_000;
   const started = Date.now();
   const deadline = AbortSignal.timeout(opts.timeoutMs ?? 15_000);
@@ -104,7 +104,7 @@ export async function safeFetch(rawUrl: string, opts: { maxBytes?: number; timeo
     } catch {
       body = new TextDecoder("utf-8").decode(raw);
     }
-    return { url: url.toString(), status: res.status, contentType, body, bytes: raw.length, ms: Date.now() - started };
+    return { url: url.toString(), status: res.status, contentType, body, bytes: raw.length, ms: Date.now() - started, ...(opts.raw ? { raw } : {}) };
   }
   throw new Error("Za dużo przekierowań.");
 }

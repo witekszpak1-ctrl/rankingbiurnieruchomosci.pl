@@ -1,6 +1,6 @@
 import { telHref, waHref } from "@/lib/sites";
 import { areaText, listingPath, priceText, type Listing } from "@/lib/oferty";
-import type { Block, BlogPost, Site } from "@/lib/types";
+import type { Block, BlogPost, FormBlock, OffersBlock, Site } from "@/lib/types";
 import { Arrow, Camera, Chart, Check, Clock, Doc, Eye, House, Key2, Mail, Phone, Pin, Plus, Ruler, Shield, Whatsapp } from "../Icons";
 import { Emph } from "./Emph";
 import { LeadForm, PhoneForm, type FormState } from "./LeadForm";
@@ -9,6 +9,7 @@ import { LeadForm, PhoneForm, type FormState } from "./LeadForm";
 export const SECTION_IDS: Partial<Record<Block["type"], { id: string; label: string }>> = {
   uslugi: { id: "uslugi", label: "Usługi" },
   oferty: { id: "oferty", label: "Oferty" },
+  galeria: { id: "galeria", label: "Galeria" },
   proces: { id: "jak-dzialamy", label: "Jak działamy" },
   onas: { id: "o-nas", label: "O nas" },
   faq: { id: "faq", label: "Pytania" },
@@ -16,9 +17,11 @@ export const SECTION_IDS: Partial<Record<Block["type"], { id: string; label: str
   kontakt: { id: "kontakt", label: "Kontakt" },
 };
 
+const OFFERS_SHOWN = 9;
+
 const WA_TEXT = "Dzień dobry, piszę ze strony internetowej.";
 
-type Ctx = { site: Site; base: string; back: string; state: FormState; posts: BlogPost[]; alt: boolean; listings?: Listing[] };
+type Ctx = { site: Site; base: string; back: string; state: FormState; posts: BlogPost[]; alt: boolean; listings?: Listing[]; formIndex: (b: FormBlock) => number };
 
 /** Ikona usługi dobrana po słowach w nazwie, żeby karty nie wyglądały tak samo. */
 function serviceIcon(title: string) {
@@ -136,7 +139,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           </div>
         </section>
       );
-    case "oferty":
+    case "oferty": {
       if (ctx.listings?.length)
         return (
           <section className={secClass} id="oferty">
@@ -153,39 +156,83 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             </div>
           </section>
         );
+      const offerCard = (o: OffersBlock["items"][number], i: number) => (
+          <article className="offer" key={`${o.title}-${i}`}>
+            <div className={`offer-img offer-img-${(i % 3) + 1}${o.photo ? " offer-img-photo" : ""}`}>
+              {o.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={o.photo} alt={o.title} loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+              ) : (
+                <House className="offer-house" />
+              )}
+              <div className="offer-tags">
+                <span>{o.tag}</span>
+                {b.sample && <span className="offer-sample">Przykładowa oferta</span>}
+              </div>
+            </div>
+            <div className="offer-body">
+              <h3>{o.title}</h3>
+              <div className="offer-meta">
+                {o.place && (
+                  <span>
+                    <Pin />
+                    {o.place}
+                  </span>
+                )}
+                <span>
+                  <Ruler />
+                  {o.area}
+                </span>
+                {o.rooms && <span>{o.rooms} pok.</span>}
+              </div>
+              <div className="offer-price">
+                <span>Cena</span>
+                <b>{o.price}</b>
+              </div>
+              {!b.sample && (
+                <a className="offer-ask" href={`${base || ""}#kontakt`}>
+                  Zapytaj o tę ofertę <Arrow />
+                </a>
+              )}
+            </div>
+          </article>
+      );
       return (
         <section className={secClass} id="oferty">
           <div className="wrap">
             <Head kicker="Oferty" title={b.title} lead={b.lead} />
-            <div className="offers">
-              {b.items.map((o, i) => (
-                <article className="offer" key={o.title}>
-                  <div className={`offer-img offer-img-${(i % 3) + 1}`}>
-                    <div className="offer-tags">
-                      <span>{o.tag}</span>
-                      {b.sample && <span className="offer-sample">Przykładowa oferta</span>}
-                    </div>
-                    <House className="offer-house" />
-                  </div>
-                  <div className="offer-body">
-                    <h3>{o.title}</h3>
-                    <div className="offer-meta">
-                      <span>
-                        <Pin />
-                        {o.place}
-                      </span>
-                      <span>
-                        <Ruler />
-                        {o.area}
-                      </span>
-                    </div>
-                    <div className="offer-price">
-                      <span>Cena</span>
-                      <b>{o.price}</b>
-                    </div>
-                  </div>
-                </article>
+            <div className="offers">{b.items.slice(0, OFFERS_SHOWN).map((o, i) => offerCard(o, i))}</div>
+            {b.items.length > OFFERS_SHOWN && (
+              <details className="offers-more">
+                <summary>Pokaż wszystkie oferty ({b.items.length})</summary>
+                <div className="offers">{b.items.slice(OFFERS_SHOWN).map((o, i) => offerCard(o, i + OFFERS_SHOWN))}</div>
+              </details>
+            )}
+          </div>
+        </section>
+      );
+    }
+    case "galeria":
+      return (
+        <section className={secClass} id="galeria">
+          <div className="wrap">
+            <Head kicker="Galeria" title={b.title} />
+            <div className="gallery">
+              {b.photos.map((p, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={p.src} src={p.src} alt={p.alt} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
               ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "formularz":
+      return (
+        <section className={secClass} id={`formularz-${ctx.formIndex(b)}`}>
+          <div className="wrap form-wrap">
+            <Head kicker="Formularz" title={b.title} lead={b.lead} />
+            <div className="contact-form" id={`f-formularz${"abc"[ctx.formIndex(b)] ?? ""}`}>
+              <LeadForm site={site} back={back} source={`formularz${"abc"[ctx.formIndex(b)] ?? ""}`} state={state} button={b.button} withEmail extra={b.fields} />
             </div>
           </div>
         </section>
@@ -446,14 +493,16 @@ export function OfferCards({ listings, base }: { listings: Listing[]; base: stri
 }
 
 /** Składa stronę z bloków. Sekcje z tłem przeplatają się automatycznie, żeby układ był czytelny bez ręcznego ustawiania. */
-export function Blocks({ site, base, back, state, posts, listings }: Omit<Ctx, "alt">) {
+export function Blocks({ site, base, back, state, posts, listings }: Omit<Ctx, "alt" | "formIndex">) {
   let alt = true;
+  const forms = site.blocks.filter((b): b is FormBlock => b.type === "formularz");
+  const formIndex = (b: FormBlock) => forms.indexOf(b);
   return (
     <>
       {site.blocks.map((b, i) => {
         const plain = b.type === "hero" || b.type === "cta";
         if (!plain) alt = !alt;
-        return <BlockView key={`${b.type}-${i}`} b={b} ctx={{ site, base, back, state, posts, listings, alt: !plain && alt }} />;
+        return <BlockView key={`${b.type}-${i}`} b={b} ctx={{ site, base, back, state, posts, listings, alt: !plain && alt, formIndex }} />;
       })}
     </>
   );

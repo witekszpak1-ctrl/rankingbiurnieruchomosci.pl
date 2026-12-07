@@ -1,4 +1,4 @@
-import type { Site } from "@/lib/types";
+import type { FormBlock, Site } from "@/lib/types";
 
 export type FormState = { ok: string | null; error: string | null; errorFor: string | null };
 
@@ -68,8 +68,10 @@ export function LeadForm(props: {
   messageLabel?: string;
   /** Adres polityki prywatności strony (link w zdaniu o zgodzie). */
   policy?: string;
+  /** Dodatkowe pola z formularza starej strony (np. metraż, lokalizacja); trafiają do treści zgłoszenia. */
+  extra?: FormBlock["fields"];
 }) {
-  const { site, back, source, state, button, withEmail, messageLabel, policy } = props;
+  const { site, back, source, state, button, withEmail, messageLabel, policy, extra } = props;
   if (state.ok === source) return <Status state={state} source={source} />;
   const id = (n: string) => `${source}-${n}`;
   return (
@@ -91,6 +93,39 @@ export function LeadForm(props: {
           <span>E-mail</span>
           <input id={id("email")} name="email" type="email" autoComplete="email" maxLength={160} placeholder="twoj@email.pl" />
         </label>
+      )}
+      {extra && extra.length > 0 && (
+        <div className="lf-extra">
+          {extra.map((f, i) => {
+            const fid = id(`x${i}`);
+            const name = `pole:${f.label}`;
+            if (f.type === "checkbox")
+              return (
+                <label className="field field-check" htmlFor={fid} key={fid}>
+                  <input id={fid} name={name} type="checkbox" value="tak" required={f.required} /> <span>{f.label}</span>
+                </label>
+              );
+            return (
+              <label className="field" htmlFor={fid} key={fid}>
+                <span>{f.label}</span>
+                {f.type === "select" && f.options.length ? (
+                  <select id={fid} name={name} required={f.required} defaultValue="">
+                    <option value="" disabled>
+                      Wybierz
+                    </option>
+                    {f.options.map((o) => (
+                      <option key={o}>{o}</option>
+                    ))}
+                  </select>
+                ) : f.type === "textarea" ? (
+                  <textarea id={fid} name={name} maxLength={500} rows={2} required={f.required} />
+                ) : (
+                  <input id={fid} name={name} type={f.type === "number" || f.type === "date" ? f.type : "text"} maxLength={200} required={f.required} />
+                )}
+              </label>
+            );
+          })}
+        </div>
       )}
       <label className="field" htmlFor={id("message")}>
         <span>{messageLabel ?? "Wiadomość (opcjonalnie)"}</span>

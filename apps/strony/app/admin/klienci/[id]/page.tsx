@@ -259,7 +259,47 @@ export default async function KlientKarta({ params, searchParams }: { params: Pr
                   </>
                 )}
               </dl>
-            ) : (
+            ) : null}
+            {p.slug && p.site?.completeness && (
+              <div style={{ marginTop: 14 }}>
+                <h3 className="ui-small" style={{ margin: "0 0 6px", fontWeight: 700 }}>
+                  Kompletność względem starej strony: {p.site.completeness.ok ? "wszystko przeniesione" : "są braki, sprawdź"}
+                </h3>
+                <table className="ui-table ui-small">
+                  <thead>
+                    <tr>
+                      <th>Co</th>
+                      <th>Stara strona</th>
+                      <th>Nowa strona</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.site.completeness.items.map((i) => (
+                      <tr key={i.label}>
+                        <td>
+                          {i.label}
+                          {i.missing.length > 0 && (
+                            <details>
+                              <summary>Brakuje ({i.missing.length})</summary>
+                              <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+                                {i.missing.map((m) => (
+                                  <li key={m}>{m}</li>
+                                ))}
+                              </ul>
+                            </details>
+                          )}
+                        </td>
+                        <td>{i.before}</td>
+                        <td>{i.after}</td>
+                        <td style={{ color: i.ok ? "#067647" : "#b42318" }}>{i.ok ? "ok" : "brak"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {p.slug ? null : (
               <p className="ui-muted">
                 {a.gen.status === "blad" ? `Nie udało się: ${a.gen.error ?? "błąd"}` : a.gen.status === "brak" ? "Strona jeszcze nie powstała." : "Strona w trakcie."}
               </p>

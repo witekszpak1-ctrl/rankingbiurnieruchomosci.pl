@@ -34,10 +34,14 @@ function blockChunks(b: Block, i: number, base: string): Chunk[] {
           id,
           source: "strona",
           title: b.title,
-          text: [b.sample ? "Oferty na stronie są przykładowe." : "", b.lead, ...b.items.map((o) => `${o.title}, ${o.place}, ${o.area}, cena ${o.price}, ${o.tag}`)].join(" "),
+          text: [b.sample ? "Oferty na stronie są przykładowe." : "", b.lead, ...b.items.map((o) => [o.title, o.place, o.area, o.rooms ? `${o.rooms} pok.` : "", `cena ${o.price}`, o.tag].filter(Boolean).join(", "))].join(" "),
           href: home,
         },
       ];
+    case "galeria":
+      return [];
+    case "formularz":
+      return [{ id, source: "strona", title: b.title, text: [b.lead, `Pola formularza: ${b.fields.map((f) => f.label).join(", ")}.`].join(" "), href: home }];
     case "proces":
       return [{ id, source: "strona", title: b.title, text: b.steps.map((s, j) => `${j + 1}. ${s.title}: ${s.text}`).join(" "), href: home }];
     case "onas":

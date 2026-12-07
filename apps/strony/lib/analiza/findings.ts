@@ -1,5 +1,5 @@
 import { headingSkips } from "./parse";
-import type { Finding, Report } from "./types";
+import type { Finding, Report, SiteVerdict } from "./types";
 
 /**
  * Wnioski z analizy prostym językiem. Liczby tylko z pomiarów (Google PageSpeed) i z tego, co policzyliśmy na stronie,
@@ -34,6 +34,39 @@ export function canonicalProblem(canonical: string, finalUrl: string): "inna-dom
     return null;
   }
 }
+
+/**
+ * Czy strona jest porządna, do odświeżenia, czy stara. Punkty za ślady wieku i braki, które widać od razu:
+ * brak dopasowania do telefonu (3), brak https (2), rok w stopce sprzed 4+ lat (2) albo 2-3 lat (1), stare technologie
+ * (po 1, najwyżej 3), jQuery 1.x (1), bardzo wolny telefon <30 (2) albo wolny <50 (1), dużo niedziałających linków (1).
+ * 0-1 pkt porządna, 2-3 do odświeżenia, 4+ stara. Działa też dla starszych raportów (bez śladów wieku liczy resztę).
+ */
+export function siteVerdict(r: Omit<Report, "findings">): SiteVerdict | null {
+  const p = r.page;
+  if (!p) return null;
+  const year = new Date(r.checkedAt).getFullYear();
+  const reasons: string[] = [];
+  let points = 0;
+  const add = (n: number, why: string) => {
+    points += n;
+    reasons.push(why);
+  };
+  if (!p.viewport) add(3, "nie dopasowuje się do telefonu");
+  if (!p.https) add(2, "brak https");
+  const cy = p.age?.copyrightYear;
+  if (cy != null && year - cy >= 4) add(2, `rok w stopce: ${cy}`);
+  else if (cy != null && year - cy >= 2) add(1, `rok w stopce: ${cy}`);
+  const old = p.age?.oldTech ?? [];
+  if (old.length) add(Math.min(3, old.length), `stare technologie: ${old.join(", ")}`);
+  if (p.age?.jquery && /^1\./.test(p.age.jquery)) add(1, `stara biblioteka jQuery ${p.age.jquery}`);
+  const perf = r.speed.mobile?.performance;
+  if (perf != null && perf < 30) add(2, `bardzo wolna na telefonie (${perf}/100)`);
+  else if (perf != null && perf < 50) add(1, `wolna na telefonie (${perf}/100)`);
+  if ((r.links?.broken.length ?? 0) >= 3) add(1, `niedziałające linki (${r.links!.broken.length})`);
+  return { level: points >= 4 ? "stara" : points >= 2 ? "do-odswiezenia" : "porzadna", points, reasons };
+}
+
+export const VERDICT_LABEL: Record<SiteVerdict["level"], string> = { porzadna: "porządna", "do-odswiezenia": "do odświeżenia", stara: "stara" };
 
 export function buildFindings(r: Omit<Report, "findings">): Finding[] {
   const f: Finding[] = [];
@@ -347,6 +380,19 @@ export function buildFindings(r: Omit<Report, "findings">): Finding[] {
   else f.push({ area: "ai", level: "ok", title: "Są dane o firmie dla Google i AI", text: `Znaleźliśmy: ${p.jsonLd.slice(0, 3).join(", ")}.` });
   if (!r.ai.llmsTxt)
     f.push({ area: "ai", level: "uwaga", title: "Brak opisu firmy dla asystentów AI", text: "Nowy, prosty plik llms.txt z opisem firmy i usług. Nowa strona będzie go miała." });
+
+  // Wiek strony
+  const v = siteVerdict(r);
+  if (v?.level === "stara")
+    f.push({
+      area: "tresc",
+      level: "zle",
+      title: "Strona wygląda na przestarzałą",
+      text: `Widać to po: ${v.reasons.join("; ")}. Klienci oceniają firmę po stronie w kilka sekund, a stara strona obniża zaufanie.`,
+    });
+  else if (v?.level === "do-odswiezenia")
+    f.push({ area: "tresc", level: "uwaga", title: "Strona wymaga odświeżenia", text: `Widać to po: ${v.reasons.join("; ")}.` });
+  else if (v) f.push({ area: "tresc", level: "ok", title: "Strona nie wygląda na starą", text: "Nie znaleźliśmy śladów przestarzałej technologii ani starego roku w stopce." });
 
   const order = { zle: 0, uwaga: 1, ok: 2 } as const;
   return f.sort((a, b) => order[a.level] - order[b.level]);

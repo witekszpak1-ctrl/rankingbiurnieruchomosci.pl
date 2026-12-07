@@ -43,7 +43,17 @@ export type OffersBlock = {
   title: string;
   lead: string;
   sample: boolean; // przykładowe oferty w demo, oznaczone na stronie
-  items: { title: string; place: string; area: string; price: string; tag: string }[];
+  items: { title: string; place: string; area: string; price: string; tag: string; photo?: string; url?: string; rooms?: string }[];
+};
+/** Zdjęcia przeniesione ze starej strony firmy. */
+export type GalleryBlock = { type: "galeria"; title: string; photos: { src: string; alt: string }[] };
+/** Formularz przeniesiony ze starej strony (np. zgłoszenie nieruchomości, wycena). Imię, telefon i e-mail są zawsze. */
+export type FormBlock = {
+  type: "formularz";
+  title: string;
+  lead: string;
+  button: string;
+  fields: { label: string; type: "text" | "textarea" | "select" | "number" | "date" | "checkbox"; options: string[]; required: boolean }[];
 };
 export type ProcessBlock = { type: "proces"; title: string; steps: { title: string; text: string }[] };
 export type AboutBlock = { type: "onas"; title: string; paragraphs: string[]; points: string[] };
@@ -52,7 +62,7 @@ export type BlogBlock = { type: "blog"; title: string; lead: string };
 export type CtaBlock = { type: "cta"; title: string; text: string; button: string };
 export type ContactBlock = { type: "kontakt"; title: string; lead: string };
 
-export type Block = HeroBlock | ServicesBlock | OffersBlock | ProcessBlock | AboutBlock | FaqBlock | BlogBlock | CtaBlock | ContactBlock;
+export type Block = HeroBlock | ServicesBlock | OffersBlock | GalleryBlock | FormBlock | ProcessBlock | AboutBlock | FaqBlock | BlogBlock | CtaBlock | ContactBlock;
 
 export type Site = {
   slug: string;
