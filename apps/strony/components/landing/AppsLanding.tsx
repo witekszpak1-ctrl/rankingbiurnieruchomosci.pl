@@ -1,10 +1,11 @@
-import { APP_IDEAS, APPS_CRM, APPS_CRM_TABS, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, type AppShot } from "@/lib/aplikacje";
+import { APP_IDEAS, APPS_CRM, APPS_CRM_TABS, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, APPS_PROBLEMS, APPS_PROBLEMS_HEAD, APPS_CHAT_SUGG, QUALIFY, type AppShot } from "@/lib/aplikacje";
 import { BRAND, REALIZATIONS } from "@/lib/landing";
 import { OPERATOR } from "@/lib/operator";
 import { Logo } from "../Logo";
 import { Arrow, Book, Camera, Chart, ChatIcon, Check, Clock, Doc, Inbox, Key, Layout, Pen, Phone, Plus, Ruler, Spark, Users } from "../Icons";
 import { Emph } from "../site/Emph";
 import { Head, ShotFrame } from "./Landing";
+import { AppsChat, ChatCarry } from "./AppsChat";
 import { ProductTabs, type ProductTab } from "./ProductTabs";
 import "./landing.css";
 
@@ -80,7 +81,7 @@ function AskForm({ state }: { state: AppsState }) {
     <form className="lp-ask" action="/api/aplikacja" method="post">
       {state.status === "blad" && (
         <div className="err lp-ask-full" role="alert">
-          Opisz w kilku słowach, czego potrzebujesz, i podaj imię oraz e-mail.
+          Zaznacz, co zabiera Wam czas (albo opisz problem), i podaj imię oraz e-mail.
         </div>
       )}
       {state.status === "limit" && (
@@ -94,17 +95,31 @@ function AskForm({ state }: { state: AppsState }) {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      {QUALIFY.map((q) => (
+        <fieldset className="lp-ask-full lp-q" key={q.name}>
+          <legend>{q.label}</legend>
+          <div className="lp-q-opts">
+            {q.options.map((o) => (
+              <label className="lp-q-opt" key={o}>
+                <input type={q.multi ? "checkbox" : "radio"} name={q.name} value={o} />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
       <label className="lp-ask-full">
-        Co ma robić aplikacja?
+        <span>
+          Opisz problem własnymi słowami <small>(opcjonalnie, jeśli zaznaczyłeś problem wyżej)</small>
+        </span>
         <textarea
           name="message"
-          required
-          minLength={10}
           maxLength={4000}
-          rows={5}
-          placeholder="Np. Potrzebujemy CRM dla 5 handlowców: klienci z formularzy na stronie, przypomnienia o telefonach i oferty w PDF z naszego cennika."
+          rows={4}
+          placeholder="Np. Oferty dla klientów robimy w Wordzie po godzinie każda, a zapytania z maila i WhatsAppa giną, bo nikt nie wie, kto odpisał."
         />
       </label>
+      <ChatCarry />
       <label>
         Imię
         <input name="name" required maxLength={120} autoComplete="given-name" />
@@ -251,6 +266,24 @@ export function AppsLanding({ state }: { state: AppsState }) {
                 <b>1</b>
                 <span>formularz na start, bez specyfikacji i spotkań</span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="lp-sec lp-sec-tint" id="pomoc">
+          <div className="lp-wrap">
+            <Head eyebrow={APPS_PROBLEMS_HEAD.eyebrow} title={APPS_PROBLEMS_HEAD.title} text={APPS_PROBLEMS_HEAD.text} center />
+            <div className="lp-help">
+              <ol className="lp-probs">
+                {APPS_PROBLEMS.map((p, i) => (
+                  <li key={p.problem} className={`lp-prob t-${["blue", "sun", "lilac", "mint"][i % 4]}`}>
+                    <b>{p.problem}</b>
+                    <span>{p.solution}</span>
+                    <em>{p.gain}</em>
+                  </li>
+                ))}
+              </ol>
+              <AppsChat suggestions={APPS_CHAT_SUGG} />
             </div>
           </div>
         </section>
@@ -458,7 +491,7 @@ export function AppsLanding({ state }: { state: AppsState }) {
               <Head
                 eyebrow="Niczym nie ryzykujesz"
                 title="Powiedz nam, *czego potrzebujesz*"
-                text="Opisz pomysł w kilku zdaniach. Dopytamy o szczegóły, podamy cenę i zbudujemy aplikację. Zapłacisz dopiero, gdy będzie Ci pasować."
+                text="Zaznacz kilka odpowiedzi, to zajmie minutę. Dopytamy o szczegóły, podamy cenę i rozwiążemy problem. Zapłacisz dopiero, gdy będzie Ci pasować."
                 light
                 center
               />
