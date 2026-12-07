@@ -25,6 +25,8 @@ export type QuickAnalysis = {
   bad: string[];
   warn: number;
   error: string | null;
+  /** Wygląd 1-5 z AI (gdy był klucz i zrzut). */
+  design?: number | null;
 };
 
 /** manual: kolejkę włączył człowiek przyciskiem w panelu. Bez tego analiza nie rusza (decyzja Witka 7.12). */
@@ -48,6 +50,7 @@ export function summarize(r: Report): QuickAnalysis {
     bad: r.findings.filter((f) => f.level === "zle").map((f) => f.title).slice(0, 8),
     warn: r.findings.filter((f) => f.level === "uwaga").length,
     error: r.page ? null : (r.pageError ?? "Strona się nie otworzyła."),
+    design: r.design?.score ?? null,
   };
 }
 

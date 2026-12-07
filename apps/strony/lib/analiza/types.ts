@@ -107,6 +107,8 @@ export type Report = {
   ai: AiReadiness;
   google?: GooglePresence;
   links?: LinkCheck;
+  /** Ocena wyglądu 1-5 przez AI ze zrzutów (lib/analiza/wyglad-ai.ts). */
+  design?: { score: 1 | 2 | 3 | 4 | 5; reasons: string[]; checkedAt: number } | null;
   httpsRedirect?: boolean | null; // czy adres http:// przenosi na https:// (null = nie udało się sprawdzić)
   findings: Finding[];
 };
