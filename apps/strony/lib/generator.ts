@@ -6,9 +6,10 @@ import { aiReady, key } from "./config";
 import { PREVIEW_DAYS, PRICE_FROM } from "./landing";
 import { loadSettings } from "./settings";
 import { getDemoSite } from "./sites";
-import { getStoredSite } from "./store";
+import { getStoredSite, listStoredSites } from "./store";
 import { clip, slugify } from "./text";
-import type { Block, FormBlock, Look, Site } from "./types";
+import { CHARACTERS, designSignature, lookFor, pickDesign, type Character } from "./styl-strony";
+import type { Block, Design, FormBlock, Look, Site } from "./types";
 
 /**
  * Nowa strona klienta z wyników analizy. Treść pisze Claude Opus 5.5 (z kredytów API właściciela serwisu) w ściśle
@@ -23,7 +24,7 @@ type Pair = { title: string; text: string };
 export type GenContent = {
   isRealEstate: boolean;
   company: { name: string; city: string; phone: string; whatsapp: string; email: string; address: string; hours: string; logoText: string };
-  theme: { primary: string; accent: string; look: Look };
+  theme: { primary: string; accent: string; look: Look; character: Character };
   highlights: { label: string; value: string }[];
   seo: { title: string; description: string };
   hero: { variant: "split" | "centered"; eyebrow: string; title: string; lead: string; bullets: string[]; formTitle: string };
@@ -47,7 +48,7 @@ const pair = obj({ title: S, text: S });
 const SCHEMA = obj({
   isRealEstate: { type: "boolean" },
   company: obj({ name: S, city: S, phone: S, whatsapp: S, email: S, address: S, hours: S, logoText: S }),
-  theme: obj({ primary: S, accent: S, look: { type: "string", enum: ["elegancki", "nowoczesny", "butikowy"] } }),
+  theme: obj({ primary: S, accent: S, look: { type: "string", enum: ["elegancki", "nowoczesny", "butikowy"] }, character: { type: "string", enum: [...CHARACTERS] } }),
   highlights: arr(obj({ label: S, value: S })),
   seo: obj({ title: S, description: S }),
   hero: obj({ variant: { type: "string", enum: ["split", "centered"] }, eyebrow: S, title: S, lead: S, bullets: arr(S), formTitle: S }),
@@ -83,6 +84,7 @@ Styl:
 Wygląd:
 - theme.primary i theme.accent w formacie #rrggbb. Weź je z kolorów firmy z <fakty> (primary: główny, raczej ciemniejszy kolor marki; accent: drugi kolor marki albo pasujący do niego akcent). Gdy kolorów brak, dobierz spokojne kolory pasujące do branży.
 - theme.look: "elegancki" (klasycznie, premium: nieruchomości, prawnicy, finanse), "nowoczesny" (jasno, świeżo: usługi, technologia, młodsza marka), "butikowy" (ciemno i luksusowo: segment premium, luksusowe nieruchomości). Wybierz to, co pasuje do firmy i jej obecnego stylu.
+- theme.character: charakter biura po jego obecnej stronie, ofertach i tonie: "premium" (drogie nieruchomości, elegancja), "rodzinne" (lokalne, ciepłe, osobiste), "nowoczesne" (młoda marka, wynajem, technologia), "inwestycje" (inwestorzy, grunty, lokale, rynek pierwotny, liczby). Od tego zależą fonty, kształty i układ strony.
 - hero.variant: "split" (tekst i formularz obok siebie, domyślnie) albo "centered" (gdy firma ma krótki, mocny przekaz).
 - isRealEstate: true tylko dla biur nieruchomości i pośredników.
 
@@ -256,7 +258,7 @@ export function templateContent(report: Report): GenContent {
       hours: "",
       logoText: initials || "F",
     },
-    theme: { primary: p?.colors[0] ?? "#1f3a5f", accent: p?.colors[1] ?? "#d08c2b", look: "elegancki" },
+    theme: { primary: p?.colors[0] ?? "#1f3a5f", accent: p?.colors[1] ?? "#d08c2b", look: "elegancki", character: "rodzinne" },
     highlights: [
       { label: "Kontakt", value: p?.whatsapp.length ? "telefon i WhatsApp" : "telefon i e-mail" },
       { label: "Obszar", value: city || "cała okolica" },
@@ -356,11 +358,18 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   const realEstate = Boolean(c.isRealEstate);
   const offers = list<GenContent["offers"]["items"][number]>(c.offers?.items, 6).filter((o) => o && o.title);
   const logo = report.page?.logo && /^https:\/\//.test(report.page.logo) && !/\.ico(\?|$)/i.test(report.page.logo) ? report.page.logo : null;
+  const primary = HEX.test(c.theme?.primary ?? "") ? c.theme.primary.toLowerCase() : "#1f3a5f";
+  const accent = HEX.test(c.theme?.accent ?? "") ? c.theme.accent.toLowerCase() : "#d08c2b";
+  const city = t(c.company?.city, 40);
+  // Zdjęcie do nagłówka: najpierw zdjęcia firmy, potem pierwsza oferta. Bez zdjęcia nie wybieramy układu "foto".
+  const heroPhoto = [...(inv?.photos ?? []), ...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1))].find((x) => /^https:\/\//.test(x));
+  const design = await designFor(c.theme?.character, primary, report.domain, Boolean(heroPhoto), city);
 
   const blocks: Block[] = [
     {
       type: "hero",
-      variant: c.hero?.variant === "centered" ? "centered" : "split",
+      variant: design.hero,
+      photo: design.hero === "foto" || design.hero === "redakcja" ? heroPhoto : undefined,
       eyebrow: t(c.hero?.eyebrow, 70),
       title: t(c.hero?.title, 110),
       lead: t(c.hero?.lead, 260),
@@ -369,7 +378,7 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
     },
     {
       type: "uslugi",
-      variant: "cards",
+      variant: design.services,
       title: t(c.services?.title, 70),
       lead: t(c.services?.lead, 200),
       items: list<Pair>(c.services?.items, 6).map((s) => ({ title: t(s.title, 60), text: t(s.text, 220) })),
@@ -418,7 +427,7 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   if (realEstate) blocks.push({ type: "blog", title: "*Poradnik* dla sprzedających i kupujących", lead: "Praktyczne wskazówki, które pomagają podjąć dobrą decyzję." });
   blocks.push({ type: "kontakt", title: t(c.contact?.title, 60) || "Napisz *do nas.*", lead: t(c.contact?.lead, 200) });
 
-  const look: Look = c.theme?.look === "nowoczesny" || c.theme?.look === "butikowy" ? c.theme.look : "elegancki";
+  const look: Look = lookFor(design);
   return {
     slug,
     industry: realEstate ? "nieruchomosci" : "inna",
@@ -427,7 +436,7 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
     price: PRICE_FROM,
     company: {
       name,
-      city: t(c.company?.city, 40),
+      city,
       phone: t(c.company?.phone, 30),
       whatsapp: wa.length >= 9 && wa.length <= 15 ? wa : null,
       email: t(c.company?.email, 120),
@@ -436,14 +445,38 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
       logoText: t(c.company?.logoText, 3).toUpperCase() || name.slice(0, 2).toUpperCase(),
       logoUrl: logo,
     },
-    theme: {
-      primary: HEX.test(c.theme?.primary ?? "") ? c.theme.primary.toLowerCase() : "#1f3a5f",
-      accent: HEX.test(c.theme?.accent ?? "") ? c.theme.accent.toLowerCase() : "#d08c2b",
-      ink: "#16181d",
-      look,
-    },
+    theme: { primary, accent, ink: "#16181d", look, design },
     highlights: list<{ label: string; value: string }>(c.highlights, 3).map((h) => ({ label: t(h.label, 24), value: t(h.value, 40) })),
     seo: { title: t(c.seo?.title, 70), description: t(c.seo?.description, 160) },
-    blocks,
+    blocks: reorder(blocks, design.order),
   };
+}
+
+/** Wygląd strony: charakter z AI, kolor marki, ziarno z domeny i bez powtórki zestawu w tym samym mieście. */
+async function designFor(character: string | undefined, primary: string, domain: string, hasPhoto: boolean, city: string): Promise<Design> {
+  const ch: Character = (CHARACTERS as readonly string[]).includes(character ?? "") ? (character as Character) : "nowoczesne";
+  const taken = new Set<string>();
+  if (city) {
+    for (const s of await listStoredSites().catch(() => [])) {
+      const d = s.site.theme.design;
+      if (d && s.site.company.city.toLowerCase() === city.toLowerCase()) taken.add(designSignature(d));
+    }
+  }
+  return pickDesign({ character: ch, primary, seed: domain, hasPhoto, taken });
+}
+
+/** Trzy kolejności sekcji środkowych. Nagłówek zawsze pierwszy, kontakt zawsze ostatni. */
+const ORDERS: Block["type"][][] = [
+  ["uslugi", "oferty", "galeria", "formularz", "proces", "onas", "cta", "faq", "blog"],
+  ["oferty", "onas", "uslugi", "cta", "galeria", "formularz", "proces", "blog", "faq"],
+  ["uslugi", "proces", "oferty", "onas", "galeria", "formularz", "faq", "cta", "blog"],
+];
+
+function reorder(blocks: Block[], order: Design["order"]): Block[] {
+  const rank = ORDERS[order] ?? ORDERS[0];
+  const head = blocks.filter((b) => b.type === "hero");
+  const tail = blocks.filter((b) => b.type === "kontakt");
+  const mid = blocks.filter((b) => b.type !== "hero" && b.type !== "kontakt");
+  mid.sort((a, b) => rank.indexOf(a.type) - rank.indexOf(b.type));
+  return [...head, ...mid, ...tail];
 }

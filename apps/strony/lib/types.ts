@@ -9,11 +9,24 @@
  */
 export type Look = "elegancki" | "nowoczesny" | "butikowy";
 
+/** Cechy wyglądu, które odróżniają strony od siebie (lib/styl-strony.ts). Starsze strony ich nie mają i wyglądają po staremu. */
+export type Design = {
+  fonts: "fraunces" | "playfair" | "marcellus" | "dmserif" | "bricolage" | "sora" | "grotesk" | "intertight";
+  shape: "ostry" | "miekki" | "okragly";
+  shadow: "linia" | "warstwy" | "gleboki";
+  surface: "bialy" | "kremowy" | "barwiony" | "ciemny";
+  hero: "split" | "centered" | "foto" | "redakcja";
+  heads: "zwykle" | "wersaliki";
+  order: 0 | 1 | 2;
+  services: "cards" | "list";
+};
+
 export type Theme = {
   primary: string; // główny kolor marki (z logo albo obecnej strony klienta)
   accent: string; // kolor wyróżnień (kursywa w nagłówkach, akcenty)
   ink: string; // kolor tekstu na jasnym tle
   look: Look;
+  design?: Design;
 };
 
 export type Company = {
@@ -30,7 +43,8 @@ export type Company = {
 
 export type HeroBlock = {
   type: "hero";
-  variant: "split" | "centered";
+  variant: "split" | "centered" | "foto" | "redakcja";
+  photo?: string; // zdjęcie firmy albo oferty w tle (wariant foto) albo obok tytułu (redakcja)
   eyebrow: string;
   title: string; // fragment w *gwiazdkach* jest wyróżniony (kursywa albo gradient, zależnie od stylu)
   lead: string;

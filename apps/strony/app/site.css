@@ -2163,3 +2163,173 @@
     border-radius: 14px;
   }
 }
+
+/* =====================================================================
+   Cechy wyglądu (lib/styl-strony.ts): fonty, kształty, cienie, tło, nagłówek.
+   Działają tylko na stronach z atrybutem data-design, starsze strony bez zmian.
+   ===================================================================== */
+.site[data-design] .sf {
+  --r-md: var(--d-r-md);
+  --r-lg: var(--d-r-lg);
+  --r-xl: var(--d-r-xl);
+  --sh-card: var(--d-sh-card);
+  --sh-lift: var(--d-sh-lift);
+  --sh-form: var(--d-sh-form);
+}
+.site[data-design] .sf h1,
+.site[data-design] .sf h2 {
+  font-weight: var(--h-weight);
+}
+.site[data-design] .sf h3 {
+  font-weight: calc(var(--h-weight) - 100);
+}
+.site[data-design] .sf em {
+  font-style: var(--em-style);
+  font-weight: inherit;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--em);
+}
+.site[data-design] .sf .hero h1 em {
+  color: var(--hero-em);
+}
+.site[data-design] .sf .sbtn,
+.site[data-design] .sf .nav-phone,
+.site[data-design] .sf .nav-wa,
+.site[data-design] .sf .hero-pills li,
+.site[data-design] .sf .hero-tags span {
+  border-radius: var(--d-r-btn);
+}
+.site[data-design] .sf .hero-form,
+.site[data-design] .sf .contact-form,
+.site[data-design] .sf .cta-panel {
+  border-radius: var(--d-r-xl);
+  box-shadow: var(--sh-form);
+}
+.site[data-design] .sf .nav-in {
+  border-radius: var(--d-r-lg);
+}
+.site[data-design] .sf .logo-mark {
+  border-radius: var(--d-r-sm);
+}
+.site[data-design] .sf .field input,
+.site[data-design] .sf .field select,
+.site[data-design] .sf .field textarea {
+  border-radius: var(--d-r-sm);
+}
+/* nagłówki sekcji wersalikami: spokojniej, bardziej "katalogowo" */
+.site[data-heads="wersaliki"] .sf .sec-head h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(26px, 3vw, 40px);
+}
+.site[data-heads="wersaliki"] .sf .sec-head h2 em {
+  text-transform: none;
+}
+/* tło barwione: delikatny kolor marki zamiast bieli */
+.site[data-surface="barwiony"] .sf .hl,
+.site[data-surface="barwiony"] .sf .svc,
+.site[data-surface="barwiony"] .sf .step {
+  background: #fff;
+}
+
+/* ----- Nagłówek "foto": zdjęcie firmy na całą szerokość, ciemna warstwa, jasny tekst ----- */
+.site[data-design] .sf .hero-panel.hero-foto {
+  background: var(--hero-to);
+  color: #fff;
+  border: 0;
+  --hero-ink: #fff;
+  --hero-muted: rgb(255 255 255 / 0.88);
+  --hero-em: color-mix(in srgb, var(--c-accent) 45%, #fff);
+  min-height: 640px;
+}
+.site[data-design] .sf .hero-foto .hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.site[data-design] .sf .hero-foto .hero-deco {
+  background: linear-gradient(100deg, rgb(8 10 14 / 0.82) 0%, rgb(8 10 14 / 0.62) 46%, rgb(8 10 14 / 0.2) 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.site[data-design] .sf .hero-foto .hero-tags span,
+.site[data-design] .sf .hero-foto .hero-pills li,
+.site[data-design] .sf .hero-foto .sbtn-glass {
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  color: #fff;
+  box-shadow: none;
+}
+.site[data-design] .sf .hero-foto .hero-pills svg {
+  background: #fff;
+  color: var(--hero-to);
+}
+
+/* ----- Nagłówek "redakcja": duży tytuł na tle strony, bez panelu, zdjęcie pasem pod spodem ----- */
+.site[data-design] .sf .hero-panel.hero-redakcja {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  --hero-ink: var(--ink);
+  --hero-muted: var(--muted);
+  --hero-em: var(--em-page);
+  min-height: 0;
+  padding: clamp(28px, 5vw, 72px) 0 clamp(28px, 4vw, 48px);
+  border-radius: 0;
+  align-items: center;
+}
+.site[data-design] .sf .hero-redakcja .hero-deco {
+  display: none;
+}
+.site[data-design] .sf .hero-redakcja h1 {
+  font-size: clamp(44px, 6.6vw, 96px);
+  line-height: 0.98;
+  max-width: 13ch;
+}
+.site[data-design] .sf .hero-redakcja .hero-tags span {
+  background: color-mix(in srgb, var(--c-primary) 10%, transparent);
+  color: var(--eyebrow);
+  box-shadow: none;
+}
+.site[data-design] .sf .hero-redakcja .hero-pills li,
+.site[data-design] .sf .hero-redakcja .sbtn-glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: var(--sh-card);
+}
+.site[data-design] .sf .hero-redakcja .hero-pills svg {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.sf .hero-band {
+  margin: 0 0 8px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--sh-lift);
+  aspect-ratio: 21 / 8;
+  background: var(--bg-2);
+}
+.sf .hero-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 960px) {
+  .site[data-design] .sf .hero-panel.hero-foto,
+  .site[data-design] .sf .hero-panel.hero-redakcja {
+    min-height: 0;
+  }
+  .site[data-design] .sf .hero-redakcja h1 {
+    font-size: clamp(38px, 10vw, 60px);
+  }
+  .sf .hero-band {
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -37,8 +37,18 @@ export default async function SiteLayout({ children, params }: Props & { childre
   const { slug } = await params;
   const site = await getSite(slug);
   if (!site) notFound();
+  const d = site.theme.design;
   return (
-    <div className="site" data-look={site.theme.look} style={themeVars(site.theme)}>
+    <div
+      className="site"
+      data-look={site.theme.look}
+      data-design={d ? "" : undefined}
+      data-surface={d?.surface}
+      data-shape={d?.shape}
+      data-heads={d?.heads}
+      data-fonts={d?.fonts}
+      style={themeVars(site.theme)}
+    >
       {children}
     </div>
   );
