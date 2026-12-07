@@ -60,6 +60,8 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const city = one(sp.miasto) ?? "";
   const siteF = (SITES.find((x) => x.id === one(sp.strona))?.id ?? "") as SiteKind | "";
   const q = (one(sp.q) ?? "").trim().toLowerCase();
+  // Domyślnie tylko firmy z mailem: bez maila nie wyślemy oferty.
+  const mailF = one(sp.mail) === "bez" ? "bez" : one(sp.mail) === "wszystkie" ? "wszystkie" : "";
   const page = Math.max(1, Number(one(sp.s)) || 1);
   const info = one(sp.info);
   const look = (LOOKS.find((x) => x.id === one(sp.wyglad))?.id ?? "") as (typeof LOOKS)[number]["id"];
@@ -77,6 +79,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
       (status === "wszystkie" || p.status === status) &&
       (!city || p.city === city) &&
       (!siteF || p.site === siteF) &&
+      (mailF === "wszystkie" || (mailF === "bez" ? !p.email : !!p.email)) &&
       (!q || p.name.toLowerCase().includes(q) || (p.host ?? "").includes(q) || (p.email ?? "").includes(q)) &&
       (!look || (look === "przerobka" ? toRedo(rating(p)) : look === "ocenione" ? !!rating(p) : !!p.host && !rating(p))),
   );
@@ -90,6 +93,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
     return (r ? (6 - r.score) * 3 : 0) + (qa?.verdict?.points ?? 0) * 2 + (qa?.mobile != null ? (100 - qa.mobile) / 20 : 0) + (qa?.bad.length ?? 0);
   };
   if (sort === "najgorsze") filtered.sort((a, b) => badness(b) - badness(a));
+  const withMail = baza.items.filter((p) => p.email).length;
   const withSite = baza.items.filter((p) => p.url && p.host && p.status !== "pominieta").length;
   const analysed = baza.items.filter((p) => p.quick).length;
   const redoCount = baza.items.filter((p) => toRedo(rating(p))).length;
@@ -98,7 +102,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const rows = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const analyses = new Map((await Promise.all(rows.filter((p) => p.analysisId).map((p) => getAnalysis(p.analysisId!)))).filter(Boolean).map((a) => [a!.id, a!]));
   const qs = (patch: Record<string, string>) => {
-    const u = new URLSearchParams({ ...(status !== "wszystkie" ? { status } : {}), ...(city ? { miasto: city } : {}), ...(siteF ? { strona: siteF } : {}), ...(q ? { q } : {}), ...(look ? { wyglad: look } : {}), ...(sort ? { sort } : {}), ...patch });
+    const u = new URLSearchParams({ ...(status !== "wszystkie" ? { status } : {}), ...(city ? { miasto: city } : {}), ...(siteF ? { strona: siteF } : {}), ...(mailF ? { mail: mailF } : {}), ...(q ? { q } : {}), ...(look ? { wyglad: look } : {}), ...(sort ? { sort } : {}), ...patch });
     return `/admin/baza?${u.toString()}`;
   };
   const back = qs(page > 1 ? { s: String(page) } : {});
@@ -143,6 +147,11 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
               </option>
             ))}
           </select>
+          <select name="mail" defaultValue={mailF}>
+            <option value="">Z mailem ({withMail})</option>
+            <option value="bez">Bez maila ({baza.items.length - withMail})</option>
+            <option value="wszystkie">Z mailem i bez</option>
+          </select>
           <select name="wyglad" defaultValue={look}>
             {LOOKS.map((x) => (
               <option key={x.id} value={x.id}>
@@ -168,7 +177,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
           <b>Analiza wszystkich stron</b>
           <div className="ui-small">
             Przeanalizowane: {analysed} z {withSite} stron
-            {queue.active ? ` · trwa (w tej rundzie ${queue.done}, nieudane ${queue.failed})` : ""}. Szybkość (telefon i komputer), SEO, dostępność, wiek strony i główne problemy. Bez płatnych zapytań do Google.
+            {queue.active ? ` · trwa (w tej rundzie ${queue.done}, nieudane ${queue.failed})` : ""}. Szybkość (telefon i komputer), SEO, dostępność, wiek strony i główne problemy. Najpierw firmy z mailem, potem pozostałe (szukamy maila na ich stronie). Bez płatnych zapytań do Google.
           </div>
         </div>
         {queue.active ? (
@@ -263,7 +272,10 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                           );
                         })()}
                       </td>
-                      <td className="ui-small">{p.email ?? <span className="ui-muted">brak</span>}</td>
+                      <td className="ui-small">
+                        {p.email ?? <span className="ui-muted">brak</span>}
+                        {p.emailFrom === "strona" && <div className="ui-muted">ze strony</div>}
+                      </td>
                       <td>
                         {a ? (
                           <>

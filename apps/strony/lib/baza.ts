@@ -17,6 +17,8 @@ export type Prospect = RankingFirm & {
   updatedAt: number;
   /** Skrót analizy hurtowej (szybkość, SEO, wiek strony, główne problemy). */
   quick?: QuickAnalysis;
+  /** "strona": mail znaleziony na stronie firmy przy analizie (ranking go nie miał). */
+  emailFrom?: "strona";
 };
 
 type Store = { importedAt: number; items: Prospect[] };
@@ -47,7 +49,11 @@ async function mergeNow(firms: RankingFirm[]): Promise<{ added: number; updated:
   for (const f of firms) {
     const prev = byId.get(f.brandId);
     if (prev) {
+      // Mail znaleziony na stronie zostaje, dopóki ranking nie poda własnego.
+      const found = !f.email && prev.emailFrom === "strona" ? prev.email : null;
       Object.assign(prev, f, { updatedAt: now });
+      if (found) prev.email = found;
+      else delete prev.emailFrom;
       updated++;
     } else {
       byId.set(f.brandId, { ...f, status: "nowa", analysisId: null, note: "", importedAt: now, updatedAt: now });

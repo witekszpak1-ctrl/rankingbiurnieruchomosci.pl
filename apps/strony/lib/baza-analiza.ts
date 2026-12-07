@@ -50,6 +50,16 @@ export function summarize(r: Report): QuickAnalysis {
   };
 }
 
+/** Mail firmy ze strony: najpierw w domenie firmy, potem inne; bez adresów plików, przykładów i serwisów zewnętrznych. */
+export function pickEmail(emails: string[], host: string): string | null {
+  const domain = host.toLowerCase().replace(/^www\./, "");
+  const ok = emails
+    .map((e) => e.trim().toLowerCase())
+    .filter((e) => /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e))
+    .filter((e) => !/\.(png|jpe?g|gif|webp|svg)$/.test(e) && !/(example|domain|sentry|wixpress|test)\./.test(e.split("@")[1]));
+  return ok.find((e) => e.endsWith("@" + domain) || e.endsWith("." + domain)) ?? ok[0] ?? null;
+}
+
 export async function loadQueue(): Promise<Queue> {
   return (await db.get<Queue>("prospect", QID))?.data ?? { active: false, startedAt: 0, done: 0, failed: 0, stoppedAt: null };
 }
@@ -81,7 +91,9 @@ export function ensureBulkRunning(): void {
       const taken = new Set<string>();
       const next = async () => {
         const items = (await loadBaza()).items;
-        const p = items.find((x) => x.url && x.host && !x.quick && x.status !== "pominieta" && !taken.has(x.brandId));
+        const open = (x: (typeof items)[number]) => !!x.url && !!x.host && !x.quick && x.status !== "pominieta" && !taken.has(x.brandId);
+        // Najpierw firmy z mailem (tylko do nich wyślemy ofertę), potem reszta: przy analizie szukamy maila na ich stronie.
+        const p = items.find((x) => open(x) && x.email) ?? items.find(open);
         if (p) taken.add(p.brandId);
         return p;
       };
@@ -91,13 +103,20 @@ export function ensureBulkRunning(): void {
           const p = await next();
           if (!p?.url || !p.host) return;
           let quick: QuickAnalysis;
+          let found: string | null = null;
           try {
-            quick = summarize(await buildReport(p.url, p.host, { google: false }));
+            const report = await buildReport(p.url, p.host, { google: false });
+            quick = summarize(report);
+            if (!p.email) found = pickEmail(report.page?.emails ?? [], p.host);
           } catch (err) {
             quick = { checkedAt: Date.now(), mobile: null, desktop: null, seo: null, a11y: null, lcpMs: null, https: null, viewport: null, verdict: null, bad: [], warn: 0, error: (err as Error).message.slice(0, 120) };
           }
           await patchProspects([p.brandId], (x) => {
             x.quick = quick;
+            if (found && !x.email) {
+              x.email = found;
+              x.emailFrom = "strona";
+            }
           });
           const q = await loadQueue();
           await saveQueue({ ...q, done: q.done + 1, failed: q.failed + (quick.error ? 1 : 0) });
