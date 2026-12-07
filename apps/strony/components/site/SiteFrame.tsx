@@ -52,7 +52,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
           </a>
           <nav className="nav-links" aria-label="Menu">
             {nav.slice(0, 5).map((n) => (
-              <a key={n.id} href={`${base}/#${n.id}`}>
+              <a key={n.id} href={n.id === "oferty" ? `${base}/oferty` : `${base}/#${n.id}`}>
                 {n.label}
               </a>
             ))}
@@ -81,7 +81,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
               </summary>
               <div className="nav-mobile">
                 {nav.map((n) => (
-                  <a key={n.id} href={`${base}/#${n.id}`}>
+                  <a key={n.id} href={n.id === "oferty" ? `${base}/oferty` : `${base}/#${n.id}`}>
                     {n.label}
                   </a>
                 ))}
@@ -136,7 +136,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
               <ul>
                 {nav.map((n) => (
                   <li key={n.id}>
-                    <a href={`${base}/#${n.id}`}>{n.label}</a>
+                    <a href={n.id === "oferty" ? `${base}/oferty` : `${base}/#${n.id}`}>{n.label}</a>
                   </li>
                 ))}
               </ul>

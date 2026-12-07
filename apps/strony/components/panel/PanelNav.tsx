@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Book, Chart, Eye, Gauge, Inbox, Key, Layout, Pen, Spark, Tag, Users } from "../Icons";
+import { Book, Chart, Eye, Gauge, House, Inbox, Key, Layout, Pen, Spark, Tag, Users } from "../Icons";
 
 type Item = { href: string; label: string; icon: React.ReactNode; soon?: boolean };
 
@@ -14,6 +14,7 @@ export default function PanelNav({ base, logoText, name }: { base: string; logoT
     {
       title: "Sprzedaż",
       items: [
+        { href: `${p}/oferty`, label: "Oferty", icon: <House /> },
         { href: `${p}/leady`, label: "Leady i CRM", icon: <Users /> },
         { href: `${p}/wiadomosci`, label: "Wiadomości i poczta", icon: <Inbox /> },
       ],
