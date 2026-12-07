@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 
 export default async function Aplikacje({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  return <AppsLanding state={{ status: one(sp.zapytanie) }} ideas={one(sp.uslugi) ?? undefined} />;
+  return <AppsLanding state={{ status: one(sp.zapytanie) }} />;
 }

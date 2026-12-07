@@ -9,7 +9,7 @@ import { Head, ShotFrame, SiteHeader } from "./Landing";
 import { AppsChat, ChatCarry } from "./AppsChat";
 import { CrmShow } from "./CrmShow";
 import { QSelect } from "./QSelect";
-import { IdeasBento, IdeasSwap } from "./IdeasShow";
+import { IdeasBento } from "./IdeasShow";
 import { ProductTabs, type ProductTab } from "./ProductTabs";
 import "./wiedza.css";
 import "./landing.css";
@@ -148,7 +148,7 @@ function AskForm({ state }: { state: AppsState }) {
 }
 
 /** Strona sprzedażowa aplikacji na zamówienie (/aplikacje). Ten sam wygląd co strona główna, klasy lp-*. */
-export function AppsLanding({ state, ideas }: { state: AppsState; ideas?: string }) {
+export function AppsLanding({ state }: { state: AppsState }) {
   return (
     <div className="lp">
       <SiteHeader active="aplikacje" />
@@ -277,17 +277,7 @@ export function AppsLanding({ state, ideas }: { state: AppsState; ideas?: string
               text="Kilka przykładów. Jeśli Twojego pomysłu tu nie ma, opisz go: robimy każdą aplikację na zamówienie."
               center
             />
-            {ideas === "b" ? <IdeasSwap icons={IDEA_ICON} /> : ideas === "a" ? <IdeasBento icons={IDEA_ICON} /> : (
-              <div className="lp-ap-ideas">
-                {APP_IDEAS.map((i, n) => (
-                  <article className={`lp-card lp-ap-idea ${i.tint} v-${(n % 6) + 1}`} key={i.key}>
-                    <span className="lp-tile-ic">{IDEA_ICON[i.key]}</span>
-                    <h3>{i.title}</h3>
-                    <p>{i.text}</p>
-                  </article>
-                ))}
-              </div>
-            )}
+            <IdeasBento icons={IDEA_ICON} />
             <a className="lp-ap-more" href="#zapytaj">
               <span>
                 <b>Masz inny pomysł?</b>
