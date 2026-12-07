@@ -1,4 +1,4 @@
-import { APP_IDEAS, APPS_CRM, APPS_CRM_TABS, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, APPS_PROBLEMS, APPS_PROBLEMS_HEAD, APPS_CHAT_SUGG, QUALIFY, type AppShot } from "@/lib/aplikacje";
+import { APP_IDEAS, APPS_CRM, APPS_CRM_SLIDES, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, APPS_PROBLEMS, APPS_PROBLEMS_HEAD, APPS_CHAT_SUGG, QUALIFY, type AppShot } from "@/lib/aplikacje";
 import { BRAND, REALIZATIONS } from "@/lib/landing";
 import { OPERATOR } from "@/lib/operator";
 import { Logo } from "../Logo";
@@ -6,6 +6,7 @@ import { Arrow, Book, Camera, Chart, ChatIcon, Check, Clock, Doc, Inbox, Key, La
 import { Emph } from "../site/Emph";
 import { Head, ShotFrame } from "./Landing";
 import { AppsChat, ChatCarry } from "./AppsChat";
+import { CrmShow } from "./CrmShow";
 import { ProductTabs, type ProductTab } from "./ProductTabs";
 import "./landing.css";
 
@@ -178,7 +179,7 @@ export function AppsLanding({ state }: { state: AppsState }) {
         </div>
       </header>
 
-      <main>
+      <main className="lp-ap-main">
         <section className="lp-hero lp-ap-hero" id="start">
           <div className="lp-hero-bg" />
           <div className="lp-wrap lp-hero-in">
@@ -297,8 +298,8 @@ export function AppsLanding({ state }: { state: AppsState }) {
               center
             />
             <div className="lp-ap-ideas">
-              {APP_IDEAS.map((i) => (
-                <article className={`lp-card lp-ap-idea ${i.tint}`} key={i.key}>
+              {APP_IDEAS.map((i, n) => (
+                <article className={`lp-card lp-ap-idea ${i.tint} v-${(n % 6) + 1}`} key={i.key}>
                   <span className="lp-tile-ic">{IDEA_ICON[i.key]}</span>
                   <h3>{i.title}</h3>
                   <p>{i.text}</p>
@@ -318,12 +319,10 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </div>
         </section>
 
-        <section className="lp-sec lp-sec-dark" id="crm">
+        <section className="lp-sec lp-dark cs-sec" id="crm">
           <div className="lp-wrap">
-            <Head eyebrow={APPS_CRM.eyebrow} title={APPS_CRM.title} text={APPS_CRM.text} center />
-            <div className="lp-product lp-ap-show">
-              <ProductTabs tabs={toTabs(APPS_CRM_TABS, APPS_CRM.chip, APPS_CRM.host)} autoplay={6000} />
-            </div>
+            <Head eyebrow={APPS_CRM.eyebrow} title={APPS_CRM.title} text={APPS_CRM.text} center light />
+            <CrmShow slides={APPS_CRM_SLIDES} host={APPS_CRM.host} />
           </div>
         </section>
 
@@ -336,17 +335,18 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </div>
         </section>
 
-        <section className="lp-sec lp-sec-tint" id="funkcje">
+        <section className="lp-sec lp-dark" id="funkcje">
           <div className="lp-wrap">
             <Head
               eyebrow="Funkcje"
               title="Co może mieć *Twoja aplikacja*"
               text="Wszystko to działa już w naszych systemach. Wybierasz to, czego potrzebujesz, a my dopasowujemy to do Twojej firmy."
               center
+              light
             />
             <div className="lp-ap-mods">
               {APPS_MODULES.map((m, i) => (
-                <article className={`lp-card lp-ap-mod ${MODULE_TINT[i % MODULE_TINT.length]}`} key={m.title}>
+                <article className={`lp-card lp-ap-mod ${MODULE_TINT[i % MODULE_TINT.length]} v-${(i % 6) + 1}`} key={m.title}>
                   <h3>{m.title}</h3>
                   <ul>
                     {m.items.map((it) => (
@@ -395,9 +395,9 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </div>
         </section>
 
-        <section className="lp-sec" id="jak">
+        <section className="lp-sec lp-dark" id="jak">
           <div className="lp-wrap">
-            <Head eyebrow="Jak to działa" title="Od pomysłu *do działającej aplikacji*" text="Cztery kroki. Ryzyko jest po naszej stronie, nie po Twojej." />
+            <Head eyebrow="Jak to działa" title="Od pomysłu *do działającej aplikacji*" text="Cztery kroki. Ryzyko jest po naszej stronie, nie po Twojej." light />
             <ol className="lp-steps">
               {APPS_STEPS.map((s, i) => (
                 <li className={`lp-step ${s.tint}`} key={s.title}>
@@ -439,9 +439,9 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </div>
         </section>
 
-        <section className="lp-sec lp-sec-tint" id="realizacje">
+        <section className="lp-sec lp-dark" id="realizacje">
           <div className="lp-wrap">
-            <Head eyebrow="Realizacje" title="Serwisy, które *już zbudowaliśmy*" text="Działają na co dzień. Twoją aplikację zrobimy tak samo: z AI, szybko i bez zbędnych kosztów." />
+            <Head eyebrow="Realizacje" title="Serwisy, które *już zbudowaliśmy*" text="Działają na co dzień. Twoją aplikację zrobimy tak samo: z AI, szybko i bez zbędnych kosztów." light />
             <div className="lp-ex">
               {REALIZATIONS.map((r) => (
                 <article className="lp-card lp-ex-card" key={r.host}>
