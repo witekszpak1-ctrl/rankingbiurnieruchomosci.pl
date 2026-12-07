@@ -3,7 +3,7 @@ import { Pool } from "pg";
 /**
  * Odczyt firm z katalogu rankingów (rankingbiurnieruchomosci.pl i inne portale, apps/web) do bazy firm we flyilo.
  * Tylko SELECT, przez osobny adres bazy KATALOG_DATABASE_URL (najlepiej rola tylko do odczytu).
- * Bierzemy opublikowane wpisy z oficjalną stroną firmy i adresem e-mail firmy (role, nie osobisty), z pominięciem
+ * Bierzemy opublikowane wpisy ze stroną firmy (każdą: potwierdzoną i do sprawdzenia, z flagą siteVerified) i adresem e-mail firmy (role, nie osobisty), z pominięciem
  * adresów z listy mail_suppressions (wypisani, odbicia, prośby o usunięcie).
  */
 
@@ -15,6 +15,8 @@ export type RankingFirm = {
   url: string;
   host: string;
   email: string | null;
+  /** Strona potwierdzona przez robota rankingu (false = robot nie był pewien, czy to strona tej firmy). */
+  siteVerified?: boolean;
 };
 
 const g = globalThis as unknown as { __katalogPool?: Pool };
@@ -38,13 +40,11 @@ with firms as (
   order by b.id, l.published_at desc nulls last
 ),
 sites as (
-  select distinct on (d.brand_id) d.brand_id, d.host, d.canonical_url
+  select distinct on (d.brand_id) d.brand_id, d.host, d.canonical_url, d.verification_status in ('verified', 'probable') as verified
   from domains d
   where d.brand_id is not null
-    and d.classification = 'official'
-    and d.verification_status in ('verified', 'probable')
-    and coalesce(d.robots_status, 'unknown') <> 'disallowed'
-  order by d.brand_id, (d.verification_status = 'verified') desc, d.verification_score desc nulls last
+    and d.classification in ('official', 'uncertain')
+  order by d.brand_id, (d.classification = 'official') desc, (d.verification_status = 'verified') desc, d.verification_score desc nulls last
 ),
 mails as (
   select distinct on (ct.brand_id) ct.brand_id, ct.value as email
@@ -54,7 +54,7 @@ mails as (
     and not exists (select 1 from mail_suppressions s where s.email_norm = lower(trim(ct.value)))
   order by ct.brand_id, (ct.email_kind = 'role') desc, ct.created_at
 )
-select f.brand_id, f.name, f.city, f.city_slug, f.listing_slug, f.portal, s.host, s.canonical_url, m.email
+select f.brand_id, f.name, f.city, f.city_slug, f.listing_slug, f.portal, s.host, s.canonical_url, s.verified, m.email
 from firms f
 join sites s on s.brand_id = f.brand_id
 left join mails m on m.brand_id = f.brand_id
@@ -75,6 +75,7 @@ export async function fetchRankingFirms(vertical = "nieruchomosci"): Promise<Ran
       url,
       host,
       email: r.email ? String(r.email).trim().toLowerCase() : null,
+      siteVerified: Boolean(r.verified),
     };
   });
 }

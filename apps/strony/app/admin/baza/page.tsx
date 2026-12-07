@@ -163,6 +163,11 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                         <a href={p.url} target="_blank" rel="noopener nofollow">
                           {p.host}
                         </a>
+                        {p.siteVerified === false && (
+                          <div className="ui-small ui-muted" title="Robot rankingu nie był pewien, czy to strona tej firmy">
+                            niepotwierdzona
+                          </div>
+                        )}
                       </td>
                       <td className="ui-small">{p.email ?? <span className="ui-muted">brak</span>}</td>
                       <td>
