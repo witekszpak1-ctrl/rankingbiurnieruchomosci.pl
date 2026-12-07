@@ -1,4 +1,5 @@
 import { scrapersReady } from "../config";
+import { rateDesign } from "./wyglad-ai";
 import { fetchViaScraper, googleIndex, googleMaps } from "../scrapers";
 import { loadSettings } from "../settings";
 import { patchAnalysis } from "../store";
@@ -187,7 +188,7 @@ async function googlePresence(domain: string, page: PageFacts | null): Promise<G
  * Sam raport, bez zapisu: strona i podstrony, roboty AI, PageSpeed (telefon i komputer), opcjonalnie Google (płatne skrapery).
  * Używa go analiza z landingu i hurtowa analiza bazy (tam bez Google, żeby nie wydawać na skrapery).
  */
-export async function buildReport(url: string, domain: string, opts: { google?: boolean; onStep?: (text: string) => Promise<void> } = {}): Promise<Report> {
+export async function buildReport(url: string, domain: string, opts: { google?: boolean; design?: boolean; onStep?: (text: string) => Promise<void> } = {}): Promise<Report> {
   // PageSpeed trwa najdłużej (do ok. minuty), więc startuje od razu i równolegle z czytaniem strony.
   const speedP = Promise.allSettled([pagespeed(url, "mobile"), pagespeed(url, "desktop")]);
   let page: PageFacts | null = null;
@@ -211,6 +212,7 @@ export async function buildReport(url: string, domain: string, opts: { google?: 
   const [mob, desk] = await speedP;
   const val = (x: PromiseSettledResult<SpeedResult>) => (x.status === "fulfilled" ? x.value : null);
   const speedErr = [mob, desk].find((x): x is PromiseRejectedResult => x.status === "rejected");
+  const design = opts.design === false || !page ? null : await rateDesign(domain, [val(desk)?.screenshot, val(mob)?.screenshot]);
   const partial: Omit<Report, "findings"> = {
     domain,
     checkedAt: Date.now(),
@@ -222,6 +224,7 @@ export async function buildReport(url: string, domain: string, opts: { google?: 
     ...(google ? { google } : {}),
     ...(linkCheck ? { links: linkCheck } : {}),
     ...(page ? { httpsRedirect: redirect } : {}),
+    ...(design ? { design } : {}),
   };
   return { ...partial, findings: buildFindings(partial) };
 }

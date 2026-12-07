@@ -90,7 +90,7 @@ export function scoreSite(i: ScoreInput): Scores {
 export function scoreReport(r: Omit<Report, "findings">, design?: number | null): Scores {
   const p = r.page;
   return scoreSite({
-    design,
+    design: design ?? r.design?.score ?? null,
     mobile: r.speed.mobile?.performance,
     desktop: r.speed.desktop?.performance,
     seo: r.speed.mobile?.seo ?? r.speed.desktop?.seo,

@@ -92,7 +92,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
     const r = rating(p);
     const qa = p.quick;
     if (!r && !qa) return -1;
-    const o = scoreSite({ design: r?.score, mobile: qa?.mobile, desktop: qa?.desktop, seo: qa?.seo, viewport: qa?.viewport, https: qa?.https, verdict: qa?.verdict }).ogolna;
+    const o = scoreSite({ design: r?.score ?? qa?.design, mobile: qa?.mobile, desktop: qa?.desktop, seo: qa?.seo, viewport: qa?.viewport, https: qa?.https, verdict: qa?.verdict }).ogolna;
     return o == null ? -1 : 6 - o;
   };
   if (sort === "najgorsze") filtered.sort((a, b) => badness(b) - badness(a));
@@ -294,11 +294,11 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                                 analizuj ponownie
                               </button>
                             )}
-                            {a.report && <ScoresCell s={scoreReport(a.report, rating(p)?.score)} reasons={siteVerdict(a.report)?.reasons ?? []} />}
+                            {a.report && <ScoresCell s={scoreReport(a.report, rating(p)?.score ?? a.report.design?.score)} reasons={siteVerdict(a.report)?.reasons ?? []} />}
                           </>
                         ) : p.quick ? (
                           <>
-                            <QuickCell q={p.quick} design={rating(p)?.score} />
+                            <QuickCell q={p.quick} design={rating(p)?.score ?? p.quick.design ?? undefined} />
                             {p.url && (
                               <button className="ui-link ui-small" type="submit" name="action" value={`analizuj:${p.brandId}`}>
                                 pełna analiza z raportem
