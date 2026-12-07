@@ -1326,3 +1326,12 @@ textarea.copy {
   background: #fef2f2;
   color: #7f1d1d;
 }
+
+/* Zmienne fontów (lib/fonts.ts, paczki @fontsource). */
+.ff-vars {
+  --ff-marcellus: "Marcellus", serif;
+  --ff-cormorant: "Cormorant Garamond", serif;
+  --ff-manrope: "Manrope Variable", sans-serif;
+  --ff-intertight: "Inter Tight Variable", sans-serif;
+  --ff-fraunces: "Fraunces Variable", serif;
+}

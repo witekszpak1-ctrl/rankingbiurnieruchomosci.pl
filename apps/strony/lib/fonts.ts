@@ -1,13 +1,14 @@
-import { Cormorant_Garamond, Fraunces, Inter_Tight, Manrope, Marcellus } from "next/font/google";
+import "@fontsource/marcellus/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
 
 /**
- * Fonty z Google, ale pobierane przy budowaniu i serwowane z naszego serwera (next/font): bez zapytań do Google u odwiedzających,
- * bez przesunięć układu. Przeglądarka pobiera tylko te, których strona naprawdę używa.
+ * Fonty z paczek @fontsource, serwowane z naszego serwera (bez zapytań do Google u odwiedzających i przy budowaniu).
+ * Przeglądarka pobiera tylko te, których strona naprawdę używa. Zmienne --ff-* ustawia klasa "ff-vars" (app/globals.css).
+ * Wcześniej next/font/google: od 12.2026 budowanie padało na plikach fontów z Google.
  */
-export const marcellus = Marcellus({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--ff-marcellus", display: "swap", preload: false });
-export const cormorant = Cormorant_Garamond({ weight: ["400", "500"], style: ["italic"], subsets: ["latin", "latin-ext"], variable: "--ff-cormorant", display: "swap", preload: false });
-export const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--ff-manrope", display: "swap", preload: false });
-export const interTight = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--ff-intertight", display: "swap", preload: false });
-export const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], variable: "--ff-fraunces", display: "swap", preload: false });
-
-export const fontVars = [marcellus, cormorant, manrope, interTight, fraunces].map((f) => f.variable).join(" ");
+export const fontVars = "ff-vars";
