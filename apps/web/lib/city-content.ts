@@ -90,7 +90,11 @@ export function cityIntro(d: CityData): string {
   const confirmed = d.firms.filter((f) => f.registryConfirmed).length;
   const withPrices = d.firms.filter((f) => f.hasPublicPrices).length;
   const withOffers = d.firms.filter((f) => f.offersCount > 0).length;
+  // Odpowiedź na pytanie z tytułu w pierwszym zdaniu (zasada Witka 7.12.2026): najpierw nazwy najlepszych firm.
+  const top = topThree(d);
+  const topNames = top.map((f, i) => `${i > 0 ? (i === top.length - 1 ? " i " : ", ") : ""}${f.name} (${f.score}/100)`).join("");
   const parts = [
+    ...(top.length > 0 ? [`Najwyższe wyniki w rankingu ${where} mają ${topNames}.`] : []),
     `Zestawienie obejmuje ${nFirmPhrase(n)} ${where}, które mają własną stronę internetową.`,
     confirmed === n
       ? `${unitForms().by("Każde", "Każdą", "Każdy")} z nich potwierdziliśmy w rejestrach publicznych (KRS lub wykaz podatników VAT).`

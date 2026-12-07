@@ -65,15 +65,25 @@ export function planAmount(plan: Plan, billing: Billing): string {
 
 /** Nagłówek i przykładowa rozmowa na stronie głównej (bez wybranej branży). */
 export const GENERAL = {
-  h1: ["Najpierw zrobimy", "*Ci stronę.*"],
+  h1: ["Klienci pytają ChatGPT", "o firmę w mieście.", "*Czy poleca Ciebie?*"],
   /** Druga, mniejsza linia nagłówka. */
-  h1Sub: "Potem zdecydujesz, czy ją kupisz.",
-  lead: "Wpisz adres swojej obecnej strony. W kilka minut sprawdzimy ją i udostępnimy Ci darmowy audyt, a w około 3 godziny przygotujemy nową, kompletną, szybką i nowoczesną witrynę z panelem do obsługi klientów, zoptymalizowaną pod wyszukiwarkę Google i chaty AI. Z wbudowanym CRM do zarządzania klientami, statystykami i blogiem. Bez zaliczek i bez zobowiązań.",
+  h1Sub: "Zrobimy Ci stronę, którą AI rozumie. Zapłacisz, gdy Ci się spodoba.",
+  lead: "Wpisz adres swojej strony. Za darmo sprawdzimy, czy ChatGPT, Gemini i Google AI mogą ją przeczytać i zrozumieć, czym się zajmujesz i gdzie działasz. W około 3 godziny przygotujemy nową stronę przyjazną AI i Google, z odpowiedziami na pytania klientów na samej górze i panelem do obsługi zgłoszeń. Bez zaliczek i bez zobowiązań.",
   chat: {
     q: "Czy jesteście otwarci w sobotę?",
     a: "Tak, w soboty od 10:00 do 14:00. Jeśli wolisz, zostaw numer telefonu, a oddzwonimy w najbliższym dniu roboczym.",
   },
 };
+
+/** Lista "Co ma strona przyjazna AI" na stronie głównej. */
+export const AI_READY: { title: string; text: string }[] = [
+  { title: "Odpowiedź na górze strony", text: "Pierwsze zdanie mówi, kim jesteś, gdzie działasz i w czym jesteś najlepszy. Tak samo na każdej podstronie." },
+  { title: "Dane firmy dla AI i Google", text: "Nazwa, adres, telefon i godziny zapisane w schema.org, wszędzie takie same." },
+  { title: "Opis firmy w pliku llms.txt", text: "Krótki opis usług i miasta przygotowany specjalnie dla asystentów AI." },
+  { title: "Otwarte roboty AI", text: "Roboty ChatGPT, Claude, Perplexity i Google mogą czytać stronę i ją cytować." },
+  { title: "Strona dla każdej usługi i okolicy", text: "Osobne podstrony z konkretami, które AI może zacytować, zamiast jednej ogólnej." },
+  { title: "Pytania klientów z odpowiedziami", text: "FAQ i poradnik z liczbami i źródłami. Takie treści asystenci cytują najchętniej." },
+];
 
 export type Industry = {
   slug: string;
@@ -96,29 +106,29 @@ export const INDUSTRIES: Industry[] = [
     name: "Biura nieruchomości",
     forWhom: "dla biur nieruchomości",
     heroTitle: "Strona biura nieruchomości, która zbiera zgłoszenia od sprzedających",
-    h1: ["Strona biura,", "*która zbiera*", "zgłoszenia."],
+    h1: ["Klienci pytają ChatGPT", "o biuro nieruchomości.", "*Czy poleca Ciebie?*"],
     chat: {
       q: "Jakie dokumenty są potrzebne do sprzedaży mieszkania?",
       a: "Najczęściej akt notarialny lub inny dokument własności, numer księgi wieczystej i zaświadczenie o braku zaległości w opłatach. Pomożemy skompletować resztę. Zostaw numer, oddzwonimy w godzinach pracy biura.",
     },
     heroLead:
-      "Wpisz adres swojej strony. Sprawdzimy ją za darmo, a potem w ciągu 3 godzin przygotujemy nową: z formularzem wyceny na górze, ofertami, poradnikiem i panelem, w którym widać każde zgłoszenie.",
+      "Wpisz adres swojej strony. Za darmo sprawdzimy, czy daje ChatGPT, Gemini i Google AI powód, żeby polecić właśnie Ciebie. W około 3 godziny przygotujemy nową stronę, którą AI i Google czytają bez problemu, z panelem do obsługi zgłoszeń. Płacisz dopiero, gdy Ci się spodoba.",
     pains: [
       {
-        title: "Oferty są na portalach, a strona milczy",
-        text: "Sprzedający szukają biura w Google i w czatach AI. Jeśli strona nie mówi jasno, co robisz i w jakim mieście, trafiają do konkurencji.",
+        title: "Strona nie mówi, gdzie i w czym jesteś najlepszy",
+        text: "AI poleca biura, o których wie, w jakim mieście i dzielnicach działają i czym się zajmują. Na nowej stronie mówi o tym już pierwsze zdanie.",
       },
       {
-        title: "Formularz schowany na dole",
-        text: "Na nowej stronie formularz wyceny jest od razu na górze, a przycisk telefonu i WhatsApp jest zawsze pod ręką, także na telefonie.",
+        title: "AI czyta katalogi zamiast Twojej strony",
+        text: "Gdy na stronie nie ma konkretów, asystenci biorą wiedzę z katalogów i portali. Nowa strona ma usługi, dzielnice, ceny i odpowiedzi na pytania, które AI może zacytować.",
       },
       {
-        title: "Zgłoszenia giną w skrzynce",
-        text: "Każdy lead trafia do panelu z prostym CRM: etap rozmowy, notatka, historia. Cały zespół wie, kto do kogo dzwoni.",
+        title: "Szablon z programu do ofert",
+        text: "Sama lista ogłoszeń nie odpowiada na żadne pytanie sprzedającego. Dodajemy poradnik: dokumenty, koszty, czas sprzedaży, z odpowiedzią na górze każdej strony.",
       },
       {
-        title: "Klienci pytają o to samo",
-        text: "Czat AI na stronie odpowiada na pytania o wycenę, dokumenty i dojazd na podstawie treści Twojej strony, o każdej porze.",
+        title: "Roboty AI nie mają wstępu",
+        text: "Zablokowane roboty AI, brak danych firmy dla wyszukiwarek, wolna strona na telefonie. Nowa strona ma dane schema.org, plik llms.txt i otwarte roboty asystentów.",
       },
     ],
     examples: ["demo", "zielony-dom", "atelier-mieszkan"],
@@ -130,6 +140,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Co z artykułami na blogu?",
         a: "Na start dostajesz 3 artykuły przygotowane dla biur nieruchomości. Są ukryte przed Google, dopóki ich nie zatwierdzisz albo nie podmienisz na własne.",
+      },
+      {
+        q: "Moi klienci nie pytają AI. Po co mi to?",
+        a: "W 2026 roku z narzędzi AI korzystało już 39,8% Polaków, rok wcześniej niecałe 23% (GUS). A od października 2025 Google ma po polsku Tryb AI, więc odpowiedź AI widzi nawet ktoś, kto nigdy nie otworzył ChatGPT.",
+      },
+      {
+        q: "Gwarantujecie, że ChatGPT mnie poleci?",
+        a: "Nie, i nikt uczciwy tego nie zagwarantuje. Google też pisze, że do odpowiedzi AI nie ma drogi na skróty. Dajemy stronę, którą AI łatwo przeczyta i zrozumie, a reszta zależy też od opinii i obecności Twojej firmy w sieci.",
+      },
+      {
+        q: "Mam oferty na Otodom. To nie wystarczy?",
+        a: "Portal pokaże ogłoszenie, ale nie powie, że jesteś najlepszym biurem na danym osiedlu. To musi powiedzieć Twoja strona.",
+      },
+      {
+        q: "Czy to nie jest zwykłe SEO?",
+        a: "W dużej części tak: to, co lubi AI (jasna treść, dane firmy, szybkość), pomaga też w Google. Dlatego dostajesz jedno i drugie w jednej stronie.",
       },
       {
         q: "Czy zobaczę frazy dla mojego miasta?",

@@ -1,7 +1,7 @@
 import { CITIES, PHRASE_GROUPS, phrasesFor } from "@/lib/branze/nieruchomosci";
 import { Logo } from "../Logo";
 import { factsFor } from "@/lib/fakty";
-import { BRAND, COMMON_FAQ, GENERAL, HOSTING_MONTHS, INDUSTRIES, MIN_MONTHS, PLANS, PRICE_FROM, READY_IN, REALIZATIONS, SITE_SHOTS, type Industry } from "@/lib/landing";
+import { AI_READY, BRAND, COMMON_FAQ, GENERAL, HOSTING_MONTHS, INDUSTRIES, MIN_MONTHS, PLANS, PRICE_FROM, READY_IN, REALIZATIONS, SITE_SHOTS, type Industry } from "@/lib/landing";
 import type { Look, Site } from "@/lib/types";
 import { Arrow, Book, ChatIcon, Check, Doc, Eye, Gauge, Globe, Inbox, Key, Layout, Pen, Phone, Plus, Spark, Tag, Users } from "../Icons";
 import { Emph } from "../site/Emph";
@@ -192,7 +192,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
                 <span>{industry ? `Przykładowe strony ${industry.forWhom}` : `Nowa strona z panelem ${READY_IN}`}</span>
                 <Arrow />
               </a>
-              <h1 className="lp-h1">
+              <h1 className={`lp-h1${h1.join("").length > 30 ? " lp-h1-long" : ""}`}>
                 {h1.map((line) => (
                   <span key={line}>
                     <Emph text={line} />
@@ -302,7 +302,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
         {industry && (
           <section className="lp-sec">
             <div className="lp-wrap">
-              <Head eyebrow={industry.name} title="Dlaczego strona biura *traci klientów*" text="I co zmieniamy na nowej stronie, żeby sprzedający zostawiali numer." />
+              <Head eyebrow={industry.name} title="Dlaczego AI *pomija Twoje biuro*" text="Sprzedający coraz częściej pytają czat AI, komu powierzyć mieszkanie. Oto co zmieniamy, żeby padła Twoja nazwa." />
               <div className="lp-grid2">
                 {industry.pains.map((p, i) => (
                   <article className={`lp-card lp-pain t-${["blue", "sun", "lilac", "mint"][i % 4]}`} key={p.title}>
@@ -315,6 +315,23 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
             </div>
           </section>
         )}
+
+        <section className="lp-sec" id="ai">
+          <div className="lp-wrap">
+            <Head eyebrow="Strona przyjazna AI" title="Co ma strona, *którą AI może polecić*" text="ChatGPT, Gemini i Google AI polecają firmy, o których łatwo się czegoś dowiedzieć. Każda nasza strona ma to od pierwszego dnia." />
+            <ul className="lp-ai-list">
+              {AI_READY.map((item) => (
+                <li key={item.title}>
+                  <Check />
+                  <div>
+                    <b>{item.title}</b>
+                    <span>{item.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section className="lp-sec" id="jak">
           <div className="lp-wrap">
