@@ -3350,6 +3350,8 @@
   background: #fff;
   border: 1px solid #e5e7eb;
   border-left: 6px solid rgb(37 99 235);
+}
+
 /* /aplikacje: ciemna prezentacja CRM (CrmShow) */
 .cs-sec {
   background: radial-gradient(90% 60% at 50% 0%, #1b2550 0%, #0b1020 60%);
@@ -3575,4 +3577,36 @@
     transition: none;
     animation: none;
   }
+}
+
+/* /aplikacje: sekcje na przemian jasne i ciemne */
+.lp-dark {
+  margin-top: 96px;
+  padding: 96px 0;
+  background: radial-gradient(90% 60% at 50% 0%, #1b2550 0%, #0b1020 62%);
+  color: #fff;
+}
+.lp-dark + .lp-sec:not(.lp-dark) {
+  padding-top: 96px;
+}
+.lp-dark + .lp-dark {
+  margin-top: 0;
+}
+.lp-dark .lp-ap-more {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.lp-dark .lp-ap-more small {
+  color: #aab3c5;
+}
+.lp-dark .lp-step,
+.lp-dark .lp-card {
+  border-color: transparent;
+  box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.7);
+}
+.lp-dark .lp-card,
+.lp-dark .lp-step,
+.lp-dark .lp-ex-card {
+  color: var(--ink);
 }
