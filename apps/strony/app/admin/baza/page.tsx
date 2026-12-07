@@ -5,6 +5,7 @@ import { katalogReady } from "@/lib/katalog";
 import { one, type SearchParams } from "@/lib/page";
 import { requireOperator } from "@/lib/panel";
 import { getAnalysis } from "@/lib/store";
+import { siteVerdict, VERDICT_LABEL } from "@/lib/analiza/findings";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
 
@@ -174,6 +175,17 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                               </a>
                               {a.report && ` · telefon ${a.report.speed.mobile?.performance ?? "-"}/100`}
                             </div>
+                            {(() => {
+                              const v = a.report ? siteVerdict(a.report) : null;
+                              if (!v) return null;
+                              const color = v.level === "stara" ? "#b42318" : v.level === "do-odswiezenia" ? "#b54708" : "#067647";
+                              return (
+                                <div className="ui-small" style={{ marginTop: 2, color }} title={v.reasons.join("; ") || "bez uwag"}>
+                                  strona: {VERDICT_LABEL[v.level]}
+                                  {v.reasons.length > 0 && <span className="ui-muted"> ({v.reasons.join("; ")})</span>}
+                                </div>
+                              );
+                            })()}
                           </>
                         ) : (
                           <span className="ui-muted">-</span>

@@ -58,7 +58,14 @@ export type PageFacts = {
   favicon?: boolean; // ikona karty przeglądarki
   ogTitle?: string; // tytuł do podglądu linku w Facebooku i komunikatorach
   internalLinks?: number; // ile różnych linków prowadzi do innych podstron tej domeny
+  age?: AgeFacts; // ślady wieku strony (rok w stopce, stare technologie)
 };
+
+/** Ślady wieku strony z jej kodu: najnowszy rok przy © w stopce, wersja jQuery i przestarzałe technologie. */
+export type AgeFacts = { copyrightYear: number | null; jquery: string; oldTech: string[] };
+
+/** Ocena strony jednym słowem: porządna, do odświeżenia albo stara (do wymiany), z powodami. */
+export type SiteVerdict = { level: "porzadna" | "do-odswiezenia" | "stara"; points: number; reasons: string[] };
 
 export type SubPage = { url: string; title: string; text: string; description?: string; h1?: string[] };
 
