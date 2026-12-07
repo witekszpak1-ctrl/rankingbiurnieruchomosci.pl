@@ -6,7 +6,7 @@ import { one, type SearchParams } from "@/lib/page";
 import { requireOperator } from "@/lib/panel";
 import { getAnalysis } from "@/lib/store";
 import { siteVerdict } from "@/lib/analiza/findings";
-import { CRITERIA, CRITERION_LABEL, SCORE_HEX, SCORE_WORD, scoreReport, scoreSite, type Scores } from "@/lib/analiza/oceny";
+import { CRITERIA, CRITERION_LABEL, SCORE_HEX, SCORE_WORD, scoreReport, scoreSite, MOBILE_REDO_BELOW, type Scores } from "@/lib/analiza/oceny";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
 import { DESIGN_LABEL, loadRatings, toRedo } from "@/lib/wyglad";
@@ -32,7 +32,7 @@ const SITES: { id: SiteKind | ""; label: string }[] = [
 
 const LOOKS = [
   { id: "", label: "Każdy wygląd" },
-  { id: "przerobka", label: "Do przeróbki (wygląd 1-2)" },
+  { id: "przerobka", label: "Do przeróbki (wygląd 1-2 albo telefon poniżej 50)" },
   { id: "ocenione", label: "Ocenione" },
   { id: "nieocenione", label: "Bez oceny wyglądu" },
 ] as const;
@@ -83,7 +83,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
       (!siteF || p.site === siteF) &&
       (mailF === "wszystkie" || (mailF === "bez" ? !p.email : !!p.email)) &&
       (!q || p.name.toLowerCase().includes(q) || (p.host ?? "").includes(q) || (p.email ?? "").includes(q)) &&
-      (!look || (look === "przerobka" ? toRedo(rating(p)) : look === "ocenione" ? !!rating(p) : !!p.host && !rating(p))),
+      (!look || (look === "przerobka" ? toRedo(rating(p)) || (p.quick?.mobile != null && p.quick.mobile < MOBILE_REDO_BELOW) : look === "ocenione" ? !!rating(p) : !!p.host && !rating(p))),
   );
   // Ocenione najgorzej na górze, żeby od razu widać było strony do przeróbki.
   if (look === "przerobka" || look === "ocenione") filtered.sort((a, b) => (rating(a)?.score ?? 9) - (rating(b)?.score ?? 9));
@@ -99,7 +99,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const withMail = baza.items.filter((p) => p.email).length;
   const withSite = baza.items.filter((p) => p.url && p.host && p.status !== "pominieta").length;
   const analysed = baza.items.filter((p) => p.quick).length;
-  const redoCount = baza.items.filter((p) => toRedo(rating(p))).length;
+  const redoCount = baza.items.filter((p) => toRedo(rating(p)) || (p.quick?.mobile != null && p.quick.mobile < MOBILE_REDO_BELOW)).length;
   const ratedCount = baza.items.filter((p) => rating(p)).length;
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const rows = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -389,6 +389,11 @@ function QuickCell({ q, design }: { q: QuickAnalysis; design?: number }) {
 function ScoresCell({ s, reasons }: { s: Scores; reasons: string[] }) {
   return (
     <div className="ui-small" style={{ marginTop: 4 }}>
+      {s.redo.length > 0 && (
+        <div style={{ display: "inline-block", marginBottom: 3, padding: "2px 8px", borderRadius: 6, background: "#b42318", color: "#fff", fontWeight: 700 }} title={s.redo.join("; ")}>
+          DO PRZERÓBKI: {s.redo.join("; ")}
+        </div>
+      )}
       {s.ogolna != null && (
         <div style={{ fontSize: 15, fontWeight: 700, color: SCORE_HEX[s.ogolna] }}>
           Ocena {s.ogolna}/5 <span style={{ fontWeight: 500 }}>· {SCORE_WORD[s.ogolna]}</span>

@@ -7,7 +7,14 @@ import type { Report, SiteVerdict } from "./types";
  * Ogólna: średnia ważona dostępnych kryteriów. Najwięcej waży to, co klient widzi od razu: wygląd x3, nowoczesność i treść x2.
  */
 export type Criterion = "wyglad" | "nowoczesnosc" | "telefon" | "szybkosc" | "seo" | "tresc" | "kontakt";
-export type Scores = Partial<Record<Criterion, number | null>> & { ogolna: number | null };
+export type Scores = Partial<Record<Criterion, number | null>> & {
+  ogolna: number | null;
+  /** Powody, dla których strona jest do przeróbki (pusta lista = nie jest). */
+  redo: string[];
+};
+
+/** Próg Witka 7.12: słaby wynik PageSpeed na telefonie sam w sobie oznacza stronę do przeróbki. */
+export const MOBILE_REDO_BELOW = 50;
 
 export const CRITERION_LABEL: Record<Criterion, string> = {
   wyglad: "Wygląd",
@@ -43,7 +50,7 @@ const clamp = (n: number) => Math.max(1, Math.min(5, Math.round(n)));
 export const from100 = (v: number | null | undefined) => (v == null ? null : v >= 90 ? 5 : v >= 70 ? 4 : v >= 50 ? 3 : v >= 30 ? 2 : 1);
 
 export function scoreSite(i: ScoreInput): Scores {
-  const s: Scores = { ogolna: null };
+  const s: Scores = { ogolna: null, redo: [] };
   s.wyglad = i.design ?? null;
   if (i.verdict) {
     // Nowoczesność: punkty za ślady wieku (stara technika, rok w stopce, szablon, resztki sklepu, brak https...).
@@ -73,6 +80,10 @@ export function scoreSite(i: ScoreInput): Scores {
     w += WEIGHT[c];
   }
   s.ogolna = w ? clamp(sum / w) : null;
+  if (i.mobile != null && i.mobile < MOBILE_REDO_BELOW) s.redo.push(`słaby wynik Google na telefonie (${i.mobile}/100)`);
+  if (i.viewport === false) s.redo.push("nie działa dobrze na telefonie");
+  if (s.wyglad != null && s.wyglad <= 2) s.redo.push(`słaby wygląd (${s.wyglad}/5)`);
+  if (s.ogolna != null && s.ogolna <= 2) s.redo.push(`niska ocena ogólna (${s.ogolna}/5)`);
   return s;
 }
 
