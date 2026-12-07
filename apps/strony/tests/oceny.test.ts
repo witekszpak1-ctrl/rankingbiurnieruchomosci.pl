@@ -21,3 +21,11 @@ describe("oceny 1-5", () => {
     expect(s.redo[0]).toContain("telefonie");
   });
 });
+
+describe("przestarzała strona nie dostaje dobrej oceny", () => {
+  it("szablon ogranicza wygląd i ocenę ogólną", () => {
+    const s = scoreSite({ design: 3, mobile: 98, desktop: 100, seo: 100, viewport: true, verdict: { level: "stara", points: 2, reasons: [] }, words: 900, photos: 10, template: "Asari", phones: 1, emails: 1, forms: 1 });
+    expect(s.wyglad).toBe(2);
+    expect(s.ogolna).toBeLessThanOrEqual(2);
+  });
+});

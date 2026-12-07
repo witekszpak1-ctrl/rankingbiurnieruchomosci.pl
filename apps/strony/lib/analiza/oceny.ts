@@ -52,6 +52,8 @@ export const from100 = (v: number | null | undefined) => (v == null ? null : v >
 export function scoreSite(i: ScoreInput): Scores {
   const s: Scores = { ogolna: null, redo: [] };
   s.wyglad = i.design ?? null;
+  // Gotowy szablon albo resztki sklepu = strona przestarzała (Witek 7.12), więc wygląd najwyżej 2.
+  if (s.wyglad != null && (i.template || i.shop)) s.wyglad = Math.min(s.wyglad, 2);
   if (i.verdict) {
     // Nowoczesność: punkty za ślady wieku (stara technika, rok w stopce, szablon, resztki sklepu, brak https...).
     const p = i.verdict.points;
@@ -80,6 +82,9 @@ export function scoreSite(i: ScoreInput): Scores {
     w += WEIGHT[c];
   }
   s.ogolna = w ? clamp(sum / w) : null;
+  // Słaby wygląd albo przestarzała strona nie może dać dobrej oceny ogólnej, nawet gdy technika jest w porządku.
+  const worst = Math.min(s.wyglad ?? 5, s.nowoczesnosc ?? 5);
+  if (s.ogolna != null && worst <= 2) s.ogolna = Math.min(s.ogolna, worst);
   if (i.mobile != null && i.mobile < MOBILE_REDO_BELOW) s.redo.push(`słaby wynik Google na telefonie (${i.mobile}/100)`);
   if (i.viewport === false) s.redo.push("nie działa dobrze na telefonie");
   if (s.wyglad != null && s.wyglad <= 2) s.redo.push(`słaby wygląd (${s.wyglad}/5)`);
