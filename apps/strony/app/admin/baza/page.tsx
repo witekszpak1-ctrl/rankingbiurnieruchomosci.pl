@@ -8,6 +8,7 @@ import { getAnalysis } from "@/lib/store";
 import { siteVerdict, VERDICT_LABEL } from "@/lib/analiza/findings";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
+import { DESIGN_LABEL, loadRatings, toRedo } from "@/lib/wyglad";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,14 @@ const SITES: { id: SiteKind | ""; label: string }[] = [
   { id: "niepewna", label: "Strona niepewna" },
   { id: "brak", label: "Bez strony" },
 ];
+
+const LOOKS = [
+  { id: "", label: "Każdy wygląd" },
+  { id: "przerobka", label: "Do przeróbki (wygląd 1-2)" },
+  { id: "ocenione", label: "Ocenione" },
+  { id: "nieocenione", label: "Bez oceny wyglądu" },
+] as const;
+const SCORE_COLOR = ["", "#b42318", "#b54708", "#667085", "#067647", "#067647"];
 
 const INFO: Record<string, (sp: Record<string, string | null>) => string> = {
   import: (sp) => `Pobrano z rankingu. Nowych firm: ${sp.nowe ?? 0}, razem w bazie: ${sp.razem ?? 0}.`,
@@ -50,6 +59,9 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const q = (one(sp.q) ?? "").trim().toLowerCase();
   const page = Math.max(1, Number(one(sp.s)) || 1);
   const info = one(sp.info);
+  const look = (LOOKS.find((x) => x.id === one(sp.wyglad))?.id ?? "") as (typeof LOOKS)[number]["id"];
+  const ratings = await loadRatings();
+  const rating = (p: { host: string | null }) => (p.host ? ratings[p.host.toLowerCase()] : undefined);
 
   const baza = await loadBaza();
   const siteCounts = Object.fromEntries(SITES.map((x) => [x.id, x.id ? baza.items.filter((p) => p.site === x.id).length : baza.items.length]));
@@ -60,13 +72,18 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
       (status === "wszystkie" || p.status === status) &&
       (!city || p.city === city) &&
       (!siteF || p.site === siteF) &&
-      (!q || p.name.toLowerCase().includes(q) || (p.host ?? "").includes(q) || (p.email ?? "").includes(q)),
+      (!q || p.name.toLowerCase().includes(q) || (p.host ?? "").includes(q) || (p.email ?? "").includes(q)) &&
+      (!look || (look === "przerobka" ? toRedo(rating(p)) : look === "ocenione" ? !!rating(p) : !!p.host && !rating(p))),
   );
+  // Ocenione najgorzej na górze, żeby od razu widać było strony do przeróbki.
+  if (look === "przerobka" || look === "ocenione") filtered.sort((a, b) => (rating(a)?.score ?? 9) - (rating(b)?.score ?? 9));
+  const redoCount = baza.items.filter((p) => toRedo(rating(p))).length;
+  const ratedCount = baza.items.filter((p) => rating(p)).length;
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const rows = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const analyses = new Map((await Promise.all(rows.filter((p) => p.analysisId).map((p) => getAnalysis(p.analysisId!)))).filter(Boolean).map((a) => [a!.id, a!]));
   const qs = (patch: Record<string, string>) => {
-    const u = new URLSearchParams({ ...(status !== "wszystkie" ? { status } : {}), ...(city ? { miasto: city } : {}), ...(siteF ? { strona: siteF } : {}), ...(q ? { q } : {}), ...patch });
+    const u = new URLSearchParams({ ...(status !== "wszystkie" ? { status } : {}), ...(city ? { miasto: city } : {}), ...(siteF ? { strona: siteF } : {}), ...(q ? { q } : {}), ...(look ? { wyglad: look } : {}), ...patch });
     return `/admin/baza?${u.toString()}`;
   };
   const back = qs(page > 1 ? { s: String(page) } : {});
@@ -118,6 +135,14 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
               </option>
             ))}
           </select>
+          <select name="wyglad" defaultValue={look}>
+            {LOOKS.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.label}
+                {x.id === "przerobka" ? ` (${redoCount})` : x.id === "ocenione" ? ` (${ratedCount})` : ""}
+              </option>
+            ))}
+          </select>
           <input name="q" defaultValue={q} placeholder="Nazwa, domena albo e-mail" />
           <button className="ui-btn-o" type="submit">
             Filtruj
@@ -149,6 +174,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                   <th aria-label="Zaznacz" />
                   <th>Firma</th>
                   <th>Strona</th>
+                  <th>Wygląd</th>
                   <th>E-mail</th>
                   <th>Analiza</th>
                   <th>Nowa strona</th>
@@ -187,6 +213,24 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                         ) : (
                           <span className="ui-muted">bez strony</span>
                         )}
+                      </td>
+                      <td style={{ minWidth: 190 }}>
+                        {(() => {
+                          const r = rating(p);
+                          if (!r) return <span className="ui-muted ui-small">{p.host ? "bez oceny" : "-"}</span>;
+                          return (
+                            <>
+                              <a href={`/api/admin/wyglad/${p.host}.jpg`} target="_blank" rel="noopener">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={`/api/admin/wyglad/${p.host}.jpg`} alt={`Zrzut ${p.host}`} loading="lazy" style={{ width: 180, height: 112, objectFit: "cover", objectPosition: "top", borderRadius: 6, border: "1px solid #e4e7ec", display: "block" }} />
+                              </a>
+                              <div className="ui-small" style={{ marginTop: 4, color: SCORE_COLOR[r.score], fontWeight: 600 }}>
+                                {r.score}/5 · {DESIGN_LABEL[r.score]}
+                              </div>
+                              {r.note && <div className="ui-small ui-muted">{r.note}</div>}
+                            </>
+                          );
+                        })()}
                       </td>
                       <td className="ui-small">{p.email ?? <span className="ui-muted">brak</span>}</td>
                       <td>
@@ -245,7 +289,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                 })}
                 {!rows.length && (
                   <tr>
-                    <td colSpan={6} className="ui-muted">
+                    <td colSpan={7} className="ui-muted">
                       {baza.items.length ? "Brak firm dla tych filtrów." : "Baza jest pusta. Kliknij „Pobierz z rankingu”."}
                     </td>
                   </tr>
