@@ -3,7 +3,8 @@ import { Pool } from "pg";
 /**
  * Odczyt firm z katalogu rankingów (rankingbiurnieruchomosci.pl i inne portale, apps/web) do bazy firm we flyilo.
  * Tylko SELECT, przez osobny adres bazy KATALOG_DATABASE_URL (najlepiej rola tylko do odczytu).
- * Bierzemy opublikowane wpisy z oficjalną stroną firmy i adresem e-mail firmy (role, nie osobisty), z pominięciem
+ * Bierzemy wszystkie opublikowane firmy (jedna pozycja na firmę), z oficjalną stroną, jeśli jest (także niepotwierdzoną),
+ * i adresem e-mail firmy (role, nie osobisty), z pominięciem
  * adresów z listy mail_suppressions (wypisani, odbicia, prośby o usunięcie).
  */
 
@@ -12,10 +13,15 @@ export type RankingFirm = {
   name: string;
   city: string;
   rankingUrl: string | null;
-  url: string;
-  host: string;
+  /** Oficjalna strona firmy; null, gdy ranking jej nie zna (firma bez strony). */
+  url: string | null;
+  host: string | null;
+  /** potwierdzona = zweryfikowana w katalogu, niepewna = oficjalna, ale niepotwierdzona, brak = bez strony. */
+  site: SiteKind;
   email: string | null;
 };
+
+export type SiteKind = "potwierdzona" | "niepewna" | "brak";
 
 const g = globalThis as unknown as { __katalogPool?: Pool };
 
@@ -38,13 +44,15 @@ with firms as (
   order by b.id, l.published_at desc nulls last
 ),
 sites as (
-  select distinct on (d.brand_id) d.brand_id, d.host, d.canonical_url
+  select distinct on (d.brand_id) d.brand_id, d.host, d.canonical_url,
+    (d.classification = 'official' and d.verification_status in ('verified', 'probable')) as confirmed
   from domains d
   where d.brand_id is not null
-    and d.classification = 'official'
-    and d.verification_status in ('verified', 'probable')
+    and d.classification in ('official', 'uncertain')
+    and d.verification_status <> 'rejected'
     and coalesce(d.robots_status, 'unknown') <> 'disallowed'
-  order by d.brand_id, (d.verification_status = 'verified') desc, d.verification_score desc nulls last
+  order by d.brand_id, (d.classification = 'official') desc, (d.verification_status = 'verified') desc, (d.verification_status = 'probable') desc,
+    d.verification_score desc nulls last
 ),
 mails as (
   select distinct on (ct.brand_id) ct.brand_id, ct.value as email
@@ -54,9 +62,9 @@ mails as (
     and not exists (select 1 from mail_suppressions s where s.email_norm = lower(trim(ct.value)))
   order by ct.brand_id, (ct.email_kind = 'role') desc, ct.created_at
 )
-select f.brand_id, f.name, f.city, f.city_slug, f.listing_slug, f.portal, s.host, s.canonical_url, m.email
+select f.brand_id, f.name, f.city, f.city_slug, f.listing_slug, f.portal, s.host, s.canonical_url, s.confirmed, m.email
 from firms f
-join sites s on s.brand_id = f.brand_id
+left join sites s on s.brand_id = f.brand_id
 left join mails m on m.brand_id = f.brand_id
 order by f.city, f.name
 limit 20000`;
@@ -65,8 +73,9 @@ limit 20000`;
 export async function fetchRankingFirms(vertical = "nieruchomosci"): Promise<RankingFirm[]> {
   const { rows } = await pool().query(SQL, [vertical]);
   return rows.map((r) => {
-    const host = String(r.host).toLowerCase();
-    const url = typeof r.canonical_url === "string" && /^https?:\/\//.test(r.canonical_url) ? r.canonical_url : `https://${host}/`;
+    const host = r.host ? String(r.host).toLowerCase() : null;
+    const url = !host ? null : typeof r.canonical_url === "string" && /^https?:\/\//.test(r.canonical_url) ? r.canonical_url : `https://${host}/`;
+    const site: SiteKind = !host ? "brak" : r.confirmed ? "potwierdzona" : "niepewna";
     return {
       brandId: String(r.brand_id),
       name: String(r.name),
@@ -74,6 +83,7 @@ export async function fetchRankingFirms(vertical = "nieruchomosci"): Promise<Ran
       rankingUrl: r.portal && r.city_slug && r.listing_slug ? `https://${r.portal}/${r.city_slug}/${r.listing_slug}` : null,
       url,
       host,
+      site,
       email: r.email ? String(r.email).trim().toLowerCase() : null,
     };
   });
