@@ -1,0 +1,20 @@
+import { notFound } from "next/navigation";
+import { Blocks } from "@/components/site/Blocks";
+import { SiteFrame } from "@/components/site/SiteFrame";
+import { postsFor } from "@/lib/knowledge";
+import { formState, type SearchParams } from "@/lib/page";
+import { getSite, siteBase } from "@/lib/sites";
+
+export default async function SitePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: SearchParams }) {
+  const { slug } = await params;
+  const site = await getSite(slug);
+  if (!site) notFound();
+  const base = await siteBase(slug);
+  const back = base || "/";
+  const state = formState(await searchParams);
+  return (
+    <SiteFrame site={site} base={base} back={back}>
+      <Blocks site={site} base={base} back={back} state={state} posts={postsFor(site)} />
+    </SiteFrame>
+  );
+}

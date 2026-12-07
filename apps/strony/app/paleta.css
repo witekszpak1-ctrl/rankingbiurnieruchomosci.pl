@@ -1,0 +1,114 @@
+/* Paleta naszych stron (landing, raport z analizy, logowanie, panel operatora). Strony klientów mają własne kolory
+   i tych zmiennych nie używają. Domyślnie "kobalt"; inne można obejrzeć dopisując do adresu ?paleta=granat
+   albo ?paleta=lazur (wybór zapamiętuje przeglądarka, ?paleta=kobalt wraca do domyślnej). */
+
+:root {
+  /* Czerń i kobalt: biała baza, czarny tekst i przyciski, kobaltowy niebieski jako akcent. */
+  --p-ink: #0a0a0b;
+  --p-ink-2: #3b4250;
+  --p-muted: #5f6878;
+  --p-line: #e5e8ee;
+  --p-line-2: #d3d9e3;
+  --p-soft: #f6f8fb;
+  --p-soft-2: #eef2f7;
+  --p-accent: #2563eb;
+  --p-accent-ink: #1d4ed8;
+  --p-accent-deep: #1e3a8a;
+  --p-accent-2: #38bdf8;
+  --p-accent-soft: #eaf1ff;
+  --p-accent-line: #c6d6fb;
+  --p-accent-light: #9cc4ff;
+  --p-acc-rgb: 37 99 235;
+  --p-acc2-rgb: 56 189 248;
+  --p-sh: 15 23 42;
+  --p-dark: #0a0a0b;
+  --p-grad: linear-gradient(90deg, #0b3be0 0%, #1d4ed8 32%, #2563eb 62%, #3aa6f8 100%);
+  --p-avatar: linear-gradient(135deg, #1d4ed8, #38bdf8);
+  --p-hero:
+    radial-gradient(900px 620px at -5% -10%, #d3e2ff 0%, transparent 62%),
+    radial-gradient(800px 560px at 38% 0%, #e8f0ff 0%, transparent 60%),
+    radial-gradient(760px 640px at 105% 35%, #d9edff 0%, transparent 60%),
+    linear-gradient(180deg, #eef4ff 0%, #f6f9ff 62%, #fff 100%);
+  --p-glow:
+    radial-gradient(800px 520px at 0% 0%, #1e40af 0%, transparent 62%),
+    radial-gradient(900px 620px at 100% 10%, #38bdf8 0%, transparent 60%),
+    linear-gradient(115deg, #0b1d5c 0%, #1d4ed8 52%, #3b8cf6 100%);
+  --p-page:
+    radial-gradient(1200px 520px at 15% -10%, #e4edff 0%, transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, #edf5ff 0%, transparent 55%),
+    #fafbfd;
+}
+
+/* Granat i błękit: spokojniejsza, "bankowa" wersja z granatowymi przyciskami. */
+:root[data-paleta="granat"] {
+  --p-ink: #0c1a3a;
+  --p-ink-2: #3a4763;
+  --p-muted: #5d6a82;
+  --p-line: #e3e8f1;
+  --p-line-2: #d0d8e6;
+  --p-soft: #f5f8fc;
+  --p-soft-2: #edf2f9;
+  --p-accent: #3b82f6;
+  --p-accent-ink: #1e5fd8;
+  --p-accent-deep: #172554;
+  --p-accent-2: #7cc0ff;
+  --p-accent-soft: #ebf3ff;
+  --p-accent-line: #c8dafc;
+  --p-accent-light: #a9cdff;
+  --p-acc-rgb: 59 130 246;
+  --p-acc2-rgb: 124 192 255;
+  --p-sh: 12 26 58;
+  --p-dark: #0c1a3a;
+  --p-grad: linear-gradient(90deg, #1e3a8a 0%, #2563eb 48%, #60a5fa 100%);
+  --p-avatar: linear-gradient(135deg, #1e3a8a, #60a5fa);
+  --p-hero:
+    radial-gradient(900px 620px at -5% -10%, #d9e5fb 0%, transparent 62%),
+    radial-gradient(800px 560px at 38% 0%, #edf3fd 0%, transparent 60%),
+    radial-gradient(760px 640px at 105% 35%, #e1ecfc 0%, transparent 60%),
+    linear-gradient(180deg, #f0f5fd 0%, #f7f9fe 62%, #fff 100%);
+  --p-glow:
+    radial-gradient(800px 520px at 0% 0%, #0c1a3a 0%, transparent 62%),
+    radial-gradient(900px 620px at 100% 10%, #60a5fa 0%, transparent 60%),
+    linear-gradient(115deg, #0c1a3a 0%, #1e3a8a 46%, #3b82f6 100%);
+  --p-page:
+    radial-gradient(1200px 520px at 15% -10%, #e5edfb 0%, transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, #eef4fd 0%, transparent 55%),
+    #fafbfd;
+}
+
+/* Grafit i lazur: chłodny grafit z jasnym, morskim niebieskim, bardziej "technologiczna". */
+:root[data-paleta="lazur"] {
+  --p-ink: #111418;
+  --p-ink-2: #3a424c;
+  --p-muted: #5c6672;
+  --p-line: #e3e8ec;
+  --p-line-2: #d0d8de;
+  --p-soft: #f5f8fa;
+  --p-soft-2: #ecf2f5;
+  --p-accent: #0284c7;
+  --p-accent-ink: #0369a1;
+  --p-accent-deep: #0c4a6e;
+  --p-accent-2: #22d3ee;
+  --p-accent-soft: #e6f5fc;
+  --p-accent-line: #bfe3f5;
+  --p-accent-light: #8fdcf5;
+  --p-acc-rgb: 2 132 199;
+  --p-acc2-rgb: 34 211 238;
+  --p-sh: 12 20 28;
+  --p-dark: #111418;
+  --p-grad: linear-gradient(90deg, #075985 0%, #0284c7 45%, #1fc0ea 100%);
+  --p-avatar: linear-gradient(135deg, #0369a1, #22d3ee);
+  --p-hero:
+    radial-gradient(900px 620px at -5% -10%, #d4edf9 0%, transparent 62%),
+    radial-gradient(800px 560px at 38% 0%, #eaf7fc 0%, transparent 60%),
+    radial-gradient(760px 640px at 105% 35%, #d9f4f8 0%, transparent 60%),
+    linear-gradient(180deg, #eef8fc 0%, #f6fbfd 62%, #fff 100%);
+  --p-glow:
+    radial-gradient(800px 520px at 0% 0%, #08263a 0%, transparent 62%),
+    radial-gradient(900px 620px at 100% 10%, #22d3ee 0%, transparent 60%),
+    linear-gradient(115deg, #08263a 0%, #0369a1 50%, #0ea5e9 100%);
+  --p-page:
+    radial-gradient(1200px 520px at 15% -10%, #e1f2fa 0%, transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, #ecf8fb 0%, transparent 55%),
+    #fafcfd;
+}

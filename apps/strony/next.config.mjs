@@ -1,0 +1,17 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      // Podgląd strony klienta i jego panel: poza wyszukiwarką, panel nigdy w publicznej pamięci podręcznej.
+      { source: "/s/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/s/:slug/panel/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/:path*", headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "X-Frame-Options", value: "DENY" },
+      ] },
+    ];
+  },
+};
+export default nextConfig;

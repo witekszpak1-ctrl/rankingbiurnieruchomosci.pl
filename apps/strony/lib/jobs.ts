@@ -1,0 +1,114 @@
+import { after } from "next/server";
+import { runAnalysis } from "./analiza/run";
+import { isOperator } from "./auth";
+import { dailyGenerationLimit, siteUrl } from "./config";
+import { assembleSite, generateContent, type ShotInput } from "./generator";
+import { mails, notifyOperators, sendMail } from "./mail";
+import { hit } from "./ratelimit";
+import { countStoredSites, getAnalysis, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents } from "./store";
+
+/**
+ * Zadania w tle: analiza strony i robienie nowej strony. Startują po odpowiedzi na formularz (next/server `after`),
+ * a stan zapisujemy przy analizie, więc strona z postępem odświeża się sama. Zadanie przerwane restartem serwera
+ * strona raportu rozpoznaje po braku zmian i pozwala zacząć od nowa.
+ */
+
+export const STALE_ANALYSIS_MS = 5 * 60_000;
+export const STALE_GENERATION_MS = 12 * 60_000;
+
+export function startAnalysis(id: string, url: string, domain: string): void {
+  after(() => runAnalysis(id, url, domain));
+}
+
+async function failGen(id: string, error: string) {
+  await patchAnalysis(id, (a) => {
+    a.gen.status = "blad";
+    a.gen.error = error;
+    a.gen.step = "Błąd";
+    a.gen.finishedAt = Date.now();
+  });
+}
+
+/** Po wpisaniu poprawnego kodu: potwierdza e-mail i (jeśli limity pozwalają) zaczyna robić stronę. */
+export async function confirmAndGenerate(id: string, email: string, origin: string, ip: string): Promise<void> {
+  const a = await getAnalysis(id);
+  if (!a || !a.report || !a.contact || a.contact.email !== email) return;
+  const running = a.gen.status === "czeka" || a.gen.status === "trwa";
+  const stale = running && Date.now() - a.updatedAt > STALE_GENERATION_MS;
+  if (a.gen.status === "gotowa" || (running && !stale)) return;
+
+  await patchAnalysis(id, (x) => {
+    if (x.contact) x.contact.confirmedAt = Date.now();
+  });
+
+  const operator = isOperator(email);
+  if (!operator) {
+    const since = Date.now() - 24 * 3600_000;
+    if ((await countStoredSites(since)) >= dailyGenerationLimit()) {
+      await failGen(id, "Na dziś zrobiliśmy już wszystkie zaplanowane strony. Twoje zgłoszenie mamy, odezwiemy się jutro na podany e-mail.");
+      await notifyOperators(
+        `Limit dzienny: ${a.domain}`,
+        `Osiągnięty dzienny limit stron (${dailyGenerationLimit()}). Czeka zgłoszenie: ${a.domain}, ${email}.\n\n${origin}/admin/analizy`,
+      ).catch(() => {});
+      return;
+    }
+    const sameDomain = (await listAnalyses(1000)).filter((x) => x.domain === a.domain && x.gen.status === "gotowa").length;
+    if (sameDomain >= 2) {
+      await failGen(id, "Dla tej strony przygotowaliśmy już podgląd. Napisz do nas z adresu, na który go wysłaliśmy, a dokończymy sprawę.");
+      return;
+    }
+    if (!hit(`gen:${ip}`, 3, 24 * 3600_000)) {
+      await failGen(id, "Z tego połączenia zamówiono dziś już kilka stron. Spróbuj jutro albo napisz do nas.");
+      return;
+    }
+  }
+
+  await patchAnalysis(id, (x) => {
+    x.gen = { status: "czeka", step: "Zaczynamy", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null };
+  });
+  after(() => runGeneration(id, origin));
+}
+
+export async function runGeneration(id: string, origin: string): Promise<void> {
+  try {
+    const a = await patchAnalysis(id, (x) => {
+      x.gen.status = "trwa";
+      x.gen.step = "Piszemy treść strony";
+    });
+    if (!a?.report || !a.contact) return failGen(id, "Brak wyników analizy.");
+    const shots = (await getUploads(a.contact.shots)).map((u) => ({ type: u.type as ShotInput["type"], data: u.data }));
+    const result = await generateContent(a.report, a.contact.wishes, shots);
+    await patchAnalysis(id, (x) => {
+      x.gen.step = "Składamy stronę i panel";
+    });
+    const site = await assembleSite(result.content, a.report);
+    await saveStoredSite({
+      site,
+      ownerEmail: a.contact.email,
+      analysisId: id,
+      source: result.ai ? "ai" : "szablon",
+      notes: [typeof result.content.notes === "string" ? result.content.notes : "", result.error ?? ""].filter(Boolean).join(" "),
+      paidAt: null,
+      createdAt: Date.now(),
+    });
+    await patchAnalysis(id, (x) => {
+      x.gen = { ...x.gen, status: "gotowa", step: "Gotowe", slug: site.slug, ai: result.ai, usage: result.usage, finishedAt: Date.now(), error: null };
+    });
+    const url = siteUrl(origin, site.slug);
+    await sendMail(mails.siteReady(a.contact.email, site.company.name, url, `${url}/panel`, site.previewDays)).catch(() => {});
+    await notifyOperators(
+      `Nowa strona: ${site.company.name}`,
+      `Zrobiliśmy stronę dla ${a.domain} (${result.ai ? "AI" : "szablon"}).\nWłaściciel: ${a.contact.name || "-"}, ${a.contact.email}${a.contact.phone ? `, tel. ${a.contact.phone}` : ""}\nZgody: ${consentText(a.contact.consents)}\nŻyczenia: ${a.contact.wishes || "-"}\nZrzuty lubianych stron: ${shots.length || "brak"}\n\nStrona: ${url}\nPanel operatora: ${origin}/admin/klienci`,
+    ).catch(() => {});
+  } catch (err) {
+    console.error(`[generowanie] ${id}: ${(err as Error).message}`);
+    await failGen(id, "Coś poszło nie tak przy robieniu strony. Spróbuj ponownie albo napisz do nas.");
+  }
+}
+
+/** Zgody z formularza w jednej linii (do maila dla operatora). */
+export function consentText(c: Consents | undefined): string {
+  if (!c) return "tylko e-mail (formularz sprzed zmiany zgód)";
+  const list = ["e-mail", c.phone && "telefon", c.whatsapp && "WhatsApp", c.portfolio && "pokazanie w realizacjach"].filter(Boolean);
+  return list.join(", ");
+}

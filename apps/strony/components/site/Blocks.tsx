@@ -1,0 +1,402 @@
+import { telHref, waHref } from "@/lib/sites";
+import type { Block, BlogPost, Site } from "@/lib/types";
+import { Arrow, Camera, Chart, Check, Clock, Doc, Eye, House, Key2, Mail, Phone, Pin, Plus, Ruler, Shield, Whatsapp } from "../Icons";
+import { Emph } from "./Emph";
+import { LeadForm, PhoneForm, type FormState } from "./LeadForm";
+
+/** Kotwice sekcji, z których korzysta menu w nagłówku. */
+export const SECTION_IDS: Partial<Record<Block["type"], { id: string; label: string }>> = {
+  uslugi: { id: "uslugi", label: "Usługi" },
+  oferty: { id: "oferty", label: "Oferty" },
+  proces: { id: "jak-dzialamy", label: "Jak działamy" },
+  onas: { id: "o-nas", label: "O nas" },
+  faq: { id: "faq", label: "Pytania" },
+  blog: { id: "poradnik", label: "Poradnik" },
+  kontakt: { id: "kontakt", label: "Kontakt" },
+};
+
+const WA_TEXT = "Dzień dobry, piszę ze strony internetowej.";
+
+type Ctx = { site: Site; base: string; back: string; state: FormState; posts: BlogPost[]; alt: boolean };
+
+/** Ikona usługi dobrana po słowach w nazwie, żeby karty nie wyglądały tak samo. */
+function serviceIcon(title: string) {
+  const t = title.toLowerCase();
+  if (/wycen|cen[ay]/.test(t)) return <Chart />;
+  if (/wynaj|najem|najm/.test(t)) return <Key2 />;
+  if (/kredyt|finans|bezpiecz/.test(t)) return <Shield />;
+  if (/dokument|notariusz|formaln|praw/.test(t)) return <Doc />;
+  if (/staging|zdj|sesj|foto/.test(t)) return <Camera />;
+  if (/zakup|kup|szuka|poszuk/.test(t)) return <Eye />;
+  return <House />;
+}
+
+function Head({ kicker, title, lead, center }: { kicker: string; title: string; lead?: string; center?: boolean }) {
+  return (
+    <div className={`sec-head${center ? " sec-head-c" : ""}`}>
+      <span className="eyebrow">{kicker}</span>
+      <h2>
+        <Emph text={title} />
+      </h2>
+      {lead && <p>{lead}</p>}
+    </div>
+  );
+}
+
+function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
+  const { site, base, back, state, posts, alt } = ctx;
+  const c = site.company;
+  const secClass = `sec${alt ? " sec-alt" : ""}`;
+  switch (b.type) {
+    case "hero":
+      return (
+        <section className="hero" id="start">
+          <div className="wrap">
+            <div className={`hero-panel hero-${b.variant}`}>
+              <div className="hero-deco" aria-hidden="true" />
+              <div className="hero-copy">
+                <div className="hero-tags">
+                  <span>{b.eyebrow}</span>
+                </div>
+                <h1>
+                  <Emph text={b.title} />
+                </h1>
+                <p className="hero-lead">{b.lead}</p>
+                <ul className="hero-pills">
+                  {b.bullets.map((t) => (
+                    <li key={t}>
+                      <Check />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="hero-actions">
+                  {c.whatsapp && (
+                    <a className="sbtn sbtn-wa" href={waHref(c.whatsapp, WA_TEXT)} rel="noopener" target="_blank">
+                      <Whatsapp />
+                      Napisz na WhatsApp
+                    </a>
+                  )}
+                  {c.phone && (
+                    <a className="sbtn sbtn-glass" href={telHref(c.phone)}>
+                      <Phone />
+                      {c.phone}
+                    </a>
+                  )}
+                </div>
+              </div>
+              <div className="hero-form" id="f-hero">
+                <span className="form-kicker">Formularz kontaktowy</span>
+                <h2>{b.formTitle}</h2>
+                <p className="sub">Zostaw numer, oddzwonimy w godzinach pracy biura.</p>
+                <LeadForm site={site} back={back} source="hero" state={state} button={b.formTitle} messageLabel="Czego dotyczy sprawa? (opcjonalnie)" policy={`${base}/polityka-prywatnosci`} />
+              </div>
+            </div>
+            {site.highlights.length > 0 && (
+              <ul className="hl">
+                {site.highlights.map((h) => (
+                  <li key={h.label}>
+                    <span className="hl-l">{h.label}</span>
+                    <span className="hl-v">{h.value}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      );
+    case "uslugi":
+      return (
+        <section className={secClass} id="uslugi">
+          <div className="wrap">
+            <Head kicker="Usługi" title={b.title} lead={b.lead} />
+            {b.variant === "cards" ? (
+              <div className="svc-grid">
+                {b.items.map((s) => (
+                  <article className="svc" key={s.title}>
+                    <span className="svc-ic">{serviceIcon(s.title)}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <ol className="svc-rows">
+                {b.items.map((s, i) => (
+                  <li key={s.title}>
+                    <span className="svc-n">{String(i + 1).padStart(2, "0")}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                    <span className="svc-ic">{serviceIcon(s.title)}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </section>
+      );
+    case "oferty":
+      return (
+        <section className={secClass} id="oferty">
+          <div className="wrap">
+            <Head kicker="Oferty" title={b.title} lead={b.lead} />
+            <div className="offers">
+              {b.items.map((o, i) => (
+                <article className="offer" key={o.title}>
+                  <div className={`offer-img offer-img-${(i % 3) + 1}`}>
+                    <div className="offer-tags">
+                      <span>{o.tag}</span>
+                      {b.sample && <span className="offer-sample">Przykładowa oferta</span>}
+                    </div>
+                    <House className="offer-house" />
+                  </div>
+                  <div className="offer-body">
+                    <h3>{o.title}</h3>
+                    <div className="offer-meta">
+                      <span>
+                        <Pin />
+                        {o.place}
+                      </span>
+                      <span>
+                        <Ruler />
+                        {o.area}
+                      </span>
+                    </div>
+                    <div className="offer-price">
+                      <span>Cena</span>
+                      <b>{o.price}</b>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "proces":
+      return (
+        <section className={secClass} id="jak-dzialamy">
+          <div className="wrap">
+            <Head kicker="Jak działamy" title={b.title} />
+            <ol className="steps">
+              {b.steps.map((s, i) => (
+                <li className="step" key={s.title}>
+                  <span className="step-n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    case "onas":
+      return (
+        <section className={secClass} id="o-nas">
+          <div className="wrap about">
+            <div className="about-dark">
+              <span className="about-mono" aria-hidden="true">
+                {c.logoText}
+              </span>
+              <p className="about-name">{c.name}</p>
+              <p className="about-city">{c.city}</p>
+              <ul>
+                {site.highlights.map((h) => (
+                  <li key={h.label}>
+                    <span>{h.label}</span>
+                    <b>{h.value}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="about-card">
+              <span className="eyebrow">O nas</span>
+              <h2>
+                <Emph text={b.title === "O nas" ? `Poznaj *${c.name}*` : b.title} />
+              </h2>
+              {b.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+              <ul className="checks">
+                {b.points.map((p) => (
+                  <li key={p}>
+                    <Check />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    case "cta":
+      return (
+        <section className="sec sec-cta">
+          <div className="wrap">
+            <div className="cta-panel" id="f-cta">
+              <div>
+                <span className="eyebrow eyebrow-light">Bezpłatnie i bez zobowiązań</span>
+                <h2>
+                  <Emph text={b.title} />
+                </h2>
+                <p>{b.text}</p>
+              </div>
+              <PhoneForm site={site} back={back} source="cta" state={state} button={b.button} policy={`${base}/polityka-prywatnosci`} />
+            </div>
+          </div>
+        </section>
+      );
+    case "faq":
+      return (
+        <section className={secClass} id="faq">
+          <div className="wrap faq-wrap">
+            <Head kicker="Pytania" title={b.title} lead="Nie ma tu Twojego pytania? Zapytaj asystenta w prawym dolnym rogu albo zadzwoń." />
+            <div className="faq">
+              {b.items.map((q) => (
+                <details key={q.q}>
+                  <summary>
+                    {q.q}
+                    <span className="faq-ic" aria-hidden="true">
+                      <Plus />
+                    </span>
+                  </summary>
+                  <p>{q.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "blog":
+      if (!posts.length) return null;
+      return (
+        <section className={secClass} id="poradnik">
+          <div className="wrap">
+            <div className="sec-row">
+              <Head kicker="Poradnik" title={b.title} lead={b.lead} />
+              <a className="sbtn sbtn-ghost" href={`${base}/blog`}>
+                Wszystkie artykuły
+                <Arrow />
+              </a>
+            </div>
+            <PostGrid posts={posts.slice(0, 3)} base={base} />
+          </div>
+        </section>
+      );
+    case "kontakt":
+      return (
+        <section className={secClass} id="kontakt">
+          <div className="wrap contact">
+            <div className="contact-side">
+              <Head kicker="Kontakt" title={b.title} lead={b.lead} />
+              <ul className="contact-list">
+                {c.phone && (
+                  <li>
+                    <span className="ci">
+                      <Phone />
+                    </span>
+                    <div>
+                      <small>Telefon</small>
+                      <a href={telHref(c.phone)}>{c.phone}</a>
+                    </div>
+                  </li>
+                )}
+                {c.email && (
+                  <li>
+                    <span className="ci">
+                      <Mail />
+                    </span>
+                    <div>
+                      <small>E-mail</small>
+                      <a href={`mailto:${c.email}`}>{c.email}</a>
+                    </div>
+                  </li>
+                )}
+                {c.address && (
+                <li>
+                  <span className="ci">
+                    <Pin />
+                  </span>
+                  <div>
+                    <small>Adres</small>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, ${c.address}`)}`} rel="noopener" target="_blank">
+                      {c.address}
+                    </a>
+                  </div>
+                </li>
+                )}
+                {c.hours && (
+                <li>
+                  <span className="ci">
+                    <Clock />
+                  </span>
+                  <div>
+                    <small>Godziny pracy</small>
+                    <span>{c.hours}</span>
+                  </div>
+                </li>
+                )}
+              </ul>
+              {c.whatsapp && (
+                <a className="wa-card" href={waHref(c.whatsapp, WA_TEXT)} rel="noopener" target="_blank">
+                  <span className="wa-ic">
+                    <Whatsapp />
+                  </span>
+                  <span>
+                    <b>Najszybciej przez WhatsApp</b>
+                    <small>Odpisujemy zwykle w ciągu kilku godzin</small>
+                  </span>
+                  <Arrow />
+                </a>
+              )}
+            </div>
+            <div className="contact-form" id="f-kontakt">
+              <span className="form-kicker">Formularz kontaktowy</span>
+              <h3>
+                Wypełnij <em>formularz</em>
+              </h3>
+              <p className="sub">Odpowiemy na e-mail albo oddzwonimy, jak wolisz.</p>
+              <LeadForm site={site} back={back} source="kontakt" state={state} button="Wyślij wiadomość" withEmail messageLabel="Wiadomość" policy={`${base}/polityka-prywatnosci`} />
+            </div>
+          </div>
+        </section>
+      );
+  }
+}
+
+/** Karty artykułów: na stronie głównej i na liście poradnika. */
+export function PostGrid({ posts, base }: { posts: BlogPost[]; base: string }) {
+  return (
+    <div className="posts">
+      {posts.map((p, i) => (
+        <a className="post" href={`${base}/blog/${p.slug}`} key={p.slug}>
+          <div className={`post-top post-top-${(i % 3) + 1}`} aria-hidden="true">
+            <span className="post-mins">{p.minutes} min czytania</span>
+          </div>
+          <div className="post-body">
+            <h3>{p.title}</h3>
+            <p>{p.lead}</p>
+            <span className="post-more">
+              Czytaj dalej
+              <Arrow />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** Składa stronę z bloków. Sekcje z tłem przeplatają się automatycznie, żeby układ był czytelny bez ręcznego ustawiania. */
+export function Blocks({ site, base, back, state, posts }: Omit<Ctx, "alt">) {
+  let alt = true;
+  return (
+    <>
+      {site.blocks.map((b, i) => {
+        const plain = b.type === "hero" || b.type === "cta";
+        if (!plain) alt = !alt;
+        return <BlockView key={`${b.type}-${i}`} b={b} ctx={{ site, base, back, state, posts, alt: !plain && alt }} />;
+      })}
+    </>
+  );
+}

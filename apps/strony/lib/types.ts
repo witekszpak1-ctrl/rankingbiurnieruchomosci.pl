@@ -1,0 +1,77 @@
+/**
+ * Model strony klienta. Strona to lista bloków z gotowej biblioteki; AI tylko wybiera bloki, warianty i wypełnia treść,
+ * a wygląd składa nasz kod (components/site). Dzięki temu każda strona jest szybka, poprawna i da się ją edytować.
+ */
+
+/**
+ * Styl strony: elegancki (jasne kremowe tło, szeryfowe nagłówki z kursywą), nowoczesny (biel, pastelowe tła, mocny bezszeryfowy krój),
+ * butikowy (ciemne tło, szeryf z kursywą, złote akcenty). Ten sam układ sekcji wygląda w każdym stylu zupełnie inaczej, a kolory i tak bierzemy od klienta.
+ */
+export type Look = "elegancki" | "nowoczesny" | "butikowy";
+
+export type Theme = {
+  primary: string; // główny kolor marki (z logo albo obecnej strony klienta)
+  accent: string; // kolor wyróżnień (kursywa w nagłówkach, akcenty)
+  ink: string; // kolor tekstu na jasnym tle
+  look: Look;
+};
+
+export type Company = {
+  name: string;
+  city: string;
+  phone: string; // do wyświetlenia, np. "+48 500 000 000"
+  whatsapp: string | null; // same cyfry z kodem kraju, np. "48500000000"
+  email: string;
+  address: string;
+  hours: string;
+  logoText: string; // zapas, gdy nie ma pliku logo
+  logoUrl?: string | null; // logo z obecnej strony klienta (adres https), gdy udało się je znaleźć
+};
+
+export type HeroBlock = {
+  type: "hero";
+  variant: "split" | "centered";
+  eyebrow: string;
+  title: string; // fragment w *gwiazdkach* jest wyróżniony (kursywa albo gradient, zależnie od stylu)
+  lead: string;
+  bullets: string[];
+  formTitle: string;
+};
+export type ServicesBlock = { type: "uslugi"; variant: "cards" | "list"; title: string; lead: string; items: { title: string; text: string }[] };
+export type OffersBlock = {
+  type: "oferty";
+  title: string;
+  lead: string;
+  sample: boolean; // przykładowe oferty w demo, oznaczone na stronie
+  items: { title: string; place: string; area: string; price: string; tag: string }[];
+};
+export type ProcessBlock = { type: "proces"; title: string; steps: { title: string; text: string }[] };
+export type AboutBlock = { type: "onas"; title: string; paragraphs: string[]; points: string[] };
+export type FaqBlock = { type: "faq"; title: string; items: { q: string; a: string }[] };
+export type BlogBlock = { type: "blog"; title: string; lead: string };
+export type CtaBlock = { type: "cta"; title: string; text: string; button: string };
+export type ContactBlock = { type: "kontakt"; title: string; lead: string };
+
+export type Block = HeroBlock | ServicesBlock | OffersBlock | ProcessBlock | AboutBlock | FaqBlock | BlogBlock | CtaBlock | ContactBlock;
+
+export type Site = {
+  slug: string;
+  industry: "nieruchomosci" | "inna"; // inna = firma spoza nieruchomości: bez bloga i fraz z tej branży
+  status: "podglad" | "kupiona";
+  previewDays: number;
+  price: number; // zł, cena pakietu podstawowego (pakiety i abonament: lib/landing.ts PLANS)
+  company: Company;
+  theme: Theme;
+  // Trzy krótkie fakty pod nagłówkiem (np. "Wycena" / "bezpłatna"). Tylko prawdziwe informacje z materiałów klienta, bez wymyślonych liczb.
+  highlights: { label: string; value: string }[];
+  seo: { title: string; description: string };
+  blocks: Block[];
+};
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  lead: string;
+  minutes: number;
+  body: string; // prosty markdown: "## nagłówek", "- punkt", akapity oddzielone pustą linią
+};
