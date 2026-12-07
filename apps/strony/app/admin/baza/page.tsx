@@ -9,6 +9,7 @@ import { siteVerdict, VERDICT_LABEL } from "@/lib/analiza/findings";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
 import { DESIGN_LABEL, loadRatings, toRedo } from "@/lib/wyglad";
+import { ensureBulkRunning, loadQueue, type QuickAnalysis } from "@/lib/baza-analiza";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,8 @@ const INFO: Record<string, (sp: Record<string, string | null>) => string> = {
   "bez-analizy": () => "Najpierw zrób analizę strony tej firmy.",
   "bez-maila": () => "Ta firma nie ma adresu e-mail w rankingu.",
   zapisano: () => "Zapisano.",
+  wszystkie: () => "Ruszyła analiza wszystkich stron (szybkość, SEO, wiek strony). Idzie w tle, wyniki dochodzą w tabeli.",
+  zatrzymano: () => "Analiza wszystkich stron zatrzymana. Można ją wznowić tym samym przyciskiem.",
   nic: () => "Zaznacz przynajmniej jedną firmę.",
 };
 
@@ -61,10 +64,12 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const info = one(sp.info);
   const look = (LOOKS.find((x) => x.id === one(sp.wyglad))?.id ?? "") as (typeof LOOKS)[number]["id"];
   const ratings = await loadRatings();
+  const queue = await loadQueue();
+  if (queue.active) ensureBulkRunning();
+  const sort = one(sp.sort) === "najgorsze" ? "najgorsze" : "";
   const rating = (p: { host: string | null }) => (p.host ? ratings[p.host.toLowerCase()] : undefined);
 
   const baza = await loadBaza();
-  const siteCounts = Object.fromEntries(SITES.map((x) => [x.id, x.id ? baza.items.filter((p) => p.site === x.id).length : baza.items.length]));
   const counts = Object.fromEntries(STATUSES.map((s) => [s.id, s.id === "wszystkie" ? baza.items.length : baza.items.filter((p) => p.status === s.id).length]));
   const cities = [...new Set(baza.items.map((p) => p.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pl"));
   const filtered = baza.items.filter(
@@ -77,13 +82,23 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   );
   // Ocenione najgorzej na górze, żeby od razu widać było strony do przeróbki.
   if (look === "przerobka" || look === "ocenione") filtered.sort((a, b) => (rating(a)?.score ?? 9) - (rating(b)?.score ?? 9));
+  // Najgorsze najpierw: wygląd (1-5), wiek strony i szybkość na telefonie razem. Bez danych trafiają na koniec.
+  const badness = (p: { host: string | null; quick?: QuickAnalysis }) => {
+    const r = rating(p);
+    const qa = p.quick;
+    if (!r && !qa) return -1;
+    return (r ? (6 - r.score) * 3 : 0) + (qa?.verdict?.points ?? 0) * 2 + (qa?.mobile != null ? (100 - qa.mobile) / 20 : 0) + (qa?.bad.length ?? 0);
+  };
+  if (sort === "najgorsze") filtered.sort((a, b) => badness(b) - badness(a));
+  const withSite = baza.items.filter((p) => p.url && p.host && p.status !== "pominieta").length;
+  const analysed = baza.items.filter((p) => p.quick).length;
   const redoCount = baza.items.filter((p) => toRedo(rating(p))).length;
   const ratedCount = baza.items.filter((p) => rating(p)).length;
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const rows = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const analyses = new Map((await Promise.all(rows.filter((p) => p.analysisId).map((p) => getAnalysis(p.analysisId!)))).filter(Boolean).map((a) => [a!.id, a!]));
   const qs = (patch: Record<string, string>) => {
-    const u = new URLSearchParams({ ...(status !== "wszystkie" ? { status } : {}), ...(city ? { miasto: city } : {}), ...(siteF ? { strona: siteF } : {}), ...(q ? { q } : {}), ...(look ? { wyglad: look } : {}), ...patch });
+    const u = new URLSearchParams({ ...(status !== "wszystkie" ? { status } : {}), ...(city ? { miasto: city } : {}), ...(siteF ? { strona: siteF } : {}), ...(q ? { q } : {}), ...(look ? { wyglad: look } : {}), ...(sort ? { sort } : {}), ...patch });
     return `/admin/baza?${u.toString()}`;
   };
   const back = qs(page > 1 ? { s: String(page) } : {});
@@ -136,12 +151,36 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
               </option>
             ))}
           </select>
+          <select name="sort" defaultValue={sort}>
+            <option value="">Kolejność: miasto i nazwa</option>
+            <option value="najgorsze">Najgorsze strony najpierw</option>
+          </select>
           <input name="q" defaultValue={q} placeholder="Nazwa, domena albo e-mail" />
           <button className="ui-btn-o" type="submit">
             Filtruj
           </button>
         </form>
       </div>
+
+      <form action="/api/admin/baza" method="post" className="op-card" style={{ marginBottom: 14, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+        <input type="hidden" name="back" value={back} />
+        <div style={{ flex: "1 1 320px" }}>
+          <b>Analiza wszystkich stron</b>
+          <div className="ui-small">
+            Przeanalizowane: {analysed} z {withSite} stron
+            {queue.active ? ` · trwa (w tej rundzie ${queue.done}, nieudane ${queue.failed})` : ""}. Szybkość (telefon i komputer), SEO, dostępność, wiek strony i główne problemy. Bez płatnych zapytań do Google.
+          </div>
+        </div>
+        {queue.active ? (
+          <button className="ui-btn-o" type="submit" name="action" value="zatrzymaj">
+            Zatrzymaj
+          </button>
+        ) : (
+          <button className="ui-btn" type="submit" name="action" value="wszystkie" disabled={analysed >= withSite}>
+            {analysed ? "Analizuj pozostałe" : "Analizuj wszystkie"}
+          </button>
+        )}
+      </form>
 
       <form action="/api/admin/baza" method="post">
         <input type="hidden" name="back" value={back} />
@@ -201,7 +240,6 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                             <a href={p.url} target="_blank" rel="noopener nofollow">
                               {p.host}
                             </a>
-                            
                           </>
                         ) : (
                           <span className="ui-muted">bez strony</span>
@@ -248,6 +286,8 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                               );
                             })()}
                           </>
+                        ) : p.quick ? (
+                          <QuickCell q={p.quick} />
                         ) : (
                           <span className="ui-muted">-</span>
                         )}
@@ -302,5 +342,30 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
         </div>
       )}
     </>
+  );
+}
+
+const scoreColor = (v: number | null) => (v == null ? "#667085" : v < 50 ? "#b42318" : v < 90 ? "#b54708" : "#067647");
+
+/** Skrót analizy hurtowej w tabeli bazy. */
+function QuickCell({ q }: { q: QuickAnalysis }) {
+  if (q.error && q.mobile == null) return <span className="ui-small" style={{ color: "#b42318" }}>nie otwiera się: {q.error}</span>;
+  const v = q.verdict;
+  const vColor = v?.level === "stara" ? "#b42318" : v?.level === "do-odswiezenia" ? "#b54708" : "#067647";
+  return (
+    <div className="ui-small" style={{ minWidth: 200 }}>
+      <div>
+        telefon <b style={{ color: scoreColor(q.mobile) }}>{q.mobile ?? "-"}</b> · komputer <b style={{ color: scoreColor(q.desktop) }}>{q.desktop ?? "-"}</b> · SEO{" "}
+        <b style={{ color: scoreColor(q.seo) }}>{q.seo ?? "-"}</b>
+      </div>
+      {q.lcpMs != null && <div className="ui-muted">ładowanie na telefonie: {(q.lcpMs / 1000).toFixed(1)} s</div>}
+      {v && (
+        <div style={{ color: vColor }} title={v.reasons.join("; ")}>
+          strona: {VERDICT_LABEL[v.level]}
+          {v.reasons.length > 0 && <span className="ui-muted"> ({v.reasons.join("; ")})</span>}
+        </div>
+      )}
+      {q.bad.length > 0 && <div style={{ color: "#b42318" }}>{q.bad.slice(0, 4).join(" · ")}</div>}
+    </div>
   );
 }

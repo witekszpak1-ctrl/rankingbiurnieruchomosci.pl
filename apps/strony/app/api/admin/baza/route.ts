@@ -3,6 +3,7 @@ import { loadBaza, mergeRanking, patchProspects } from "@/lib/baza";
 import { originFrom } from "@/lib/config";
 import { safeBack, sameOrigin, seeOther, withQuery } from "@/lib/http";
 import { generateForProspect, startAnalysesInRow } from "@/lib/jobs";
+import { startBulk, stopBulk } from "@/lib/baza-analiza";
 import { fetchRankingFirms, katalogReady } from "@/lib/katalog";
 import { createAnalysis } from "@/lib/store";
 import { field } from "@/lib/text";
@@ -36,6 +37,15 @@ export async function POST(req: Request) {
       console.error(`[baza] import: ${(err as Error).message}`);
       return seeOther(withQuery(back, { info: "blad-importu" }));
     }
+  }
+
+  if (action === "wszystkie") {
+    await startBulk();
+    return seeOther(withQuery(back, { info: "wszystkie" }));
+  }
+  if (action === "zatrzymaj") {
+    await stopBulk();
+    return seeOther(withQuery(back, { info: "zatrzymano" }));
   }
 
   if (!ids.length) return seeOther(withQuery(back, { info: "nic" }));

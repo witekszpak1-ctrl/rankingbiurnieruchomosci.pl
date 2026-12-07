@@ -1,5 +1,6 @@
 import { db } from "./db";
 import type { RankingFirm } from "./katalog";
+import type { QuickAnalysis } from "./baza-analiza";
 
 /**
  * Baza firm z rankingu (zakładka /admin/baza): firmy (ze stroną albo bez) i ich maile, które analizujemy i dla których robimy nowe strony.
@@ -14,6 +15,8 @@ export type Prospect = RankingFirm & {
   note: string;
   importedAt: number;
   updatedAt: number;
+  /** Skrót analizy hurtowej (szybkość, SEO, wiek strony, główne problemy). */
+  quick?: QuickAnalysis;
 };
 
 type Store = { importedAt: number; items: Prospect[] };
@@ -31,7 +34,11 @@ async function saveBaza(s: Store): Promise<void> {
 }
 
 /** Import: nowe firmy dochodzą ze statusem "nowa", istniejące dostają świeży adres i e-mail, a ich status zostaje. */
-export async function mergeRanking(firms: RankingFirm[]): Promise<{ added: number; updated: number; total: number }> {
+export function mergeRanking(firms: RankingFirm[]): Promise<{ added: number; updated: number; total: number }> {
+  return serial(() => mergeNow(firms));
+}
+
+async function mergeNow(firms: RankingFirm[]): Promise<{ added: number; updated: number; total: number }> {
   const now = Date.now();
   const s = await loadBaza();
   const byId = new Map(s.items.map((p) => [p.brandId, p]));
@@ -52,7 +59,19 @@ export async function mergeRanking(firms: RankingFirm[]): Promise<{ added: numbe
   return { added, updated, total: items.length };
 }
 
-export async function patchProspects(ids: string[], fn: (p: Prospect) => void): Promise<Prospect[]> {
+// Zapisy bazy po kolei: analiza hurtowa zapisuje wyniki z kilku wątków naraz, a cała lista to jeden rekord.
+let chain: Promise<unknown> = Promise.resolve();
+function serial<T>(fn: () => Promise<T>): Promise<T> {
+  const run = chain.then(fn, fn);
+  chain = run.catch(() => undefined);
+  return run;
+}
+
+export function patchProspects(ids: string[], fn: (p: Prospect) => void): Promise<Prospect[]> {
+  return serial(() => patchNow(ids, fn));
+}
+
+async function patchNow(ids: string[], fn: (p: Prospect) => void): Promise<Prospect[]> {
   const set = new Set(ids);
   const s = await loadBaza();
   const hit: Prospect[] = [];
