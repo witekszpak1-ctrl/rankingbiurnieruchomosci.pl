@@ -1,4 +1,5 @@
 import { telHref, waHref } from "@/lib/sites";
+import { areaText, listingPath, priceText, type Listing } from "@/lib/oferty";
 import type { Block, BlogPost, FormBlock, OffersBlock, Site } from "@/lib/types";
 import { Arrow, Camera, Chart, Check, Clock, Doc, Eye, House, Key2, Mail, Phone, Pin, Plus, Ruler, Shield, Whatsapp } from "../Icons";
 import { Emph } from "./Emph";
@@ -20,7 +21,7 @@ const OFFERS_SHOWN = 9;
 
 const WA_TEXT = "Dzień dobry, piszę ze strony internetowej.";
 
-type Ctx = { site: Site; base: string; back: string; state: FormState; posts: BlogPost[]; alt: boolean; formIndex: (b: FormBlock) => number };
+type Ctx = { site: Site; base: string; back: string; state: FormState; posts: BlogPost[]; alt: boolean; listings?: Listing[]; formIndex: (b: FormBlock) => number };
 
 /** Ikona usługi dobrana po słowach w nazwie, żeby karty nie wyglądały tak samo. */
 function serviceIcon(title: string) {
@@ -139,6 +140,22 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         </section>
       );
     case "oferty": {
+      if (ctx.listings?.length)
+        return (
+          <section className={secClass} id="oferty">
+            <div className="wrap">
+              <Head kicker="Oferty" title={b.title} lead={b.lead} />
+              <OfferCards listings={ctx.listings.slice(0, 6)} base={base} />
+              {ctx.listings.length > 6 && (
+                <p style={{ textAlign: "center", marginTop: 28 }}>
+                  <a className="btn-o" href={`${base}/oferty`}>
+                    Wszystkie oferty ({ctx.listings.length})
+                  </a>
+                </p>
+              )}
+            </div>
+          </section>
+        );
       const offerCard = (o: OffersBlock["items"][number], i: number) => (
           <article className="offer" key={`${o.title}-${i}`}>
             <div className={`offer-img offer-img-${(i % 3) + 1}${o.photo ? " offer-img-photo" : ""}`}>
@@ -434,8 +451,49 @@ export function PostGrid({ posts, base }: { posts: BlogPost[]; base: string }) {
   );
 }
 
+/** Karty prawdziwych ofert biura (z panelu albo importu), każda prowadzi do swojej podstrony. */
+export function OfferCards({ listings, base }: { listings: Listing[]; base: string }) {
+  return (
+    <div className="offers">
+      {listings.map((o, i) => (
+        <a className="offer offer-link" key={o.id} href={`${base}/oferty/${listingPath(o)}`}>
+          <div className={`offer-img offer-img-${(i % 3) + 1}${o.photos[0] ? " offer-photo" : ""}`} style={o.photos[0] ? { backgroundImage: `url("${o.photos[0].replace(/"/g, "%22")}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+            <div className="offer-tags">
+              <span>{o.deal === "wynajem" ? "Wynajem" : "Sprzedaż"}</span>
+              {o.status === "sprzedana" && <span className="offer-sample">{o.deal === "wynajem" ? "Wynajęte" : "Sprzedane"}</span>}
+            </div>
+            {!o.photos[0] && <House className="offer-house" />}
+          </div>
+          <div className="offer-body">
+            <h3>{o.title}</h3>
+            <div className="offer-meta">
+              {o.place && (
+                <span>
+                  <Pin />
+                  {o.place}
+                </span>
+              )}
+              {o.area && (
+                <span>
+                  <Ruler />
+                  {areaText(o)}
+                  {o.rooms ? `, ${o.rooms} pok.` : ""}
+                </span>
+              )}
+            </div>
+            <div className="offer-price">
+              <span>Cena</span>
+              <b>{priceText(o)}</b>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 /** Składa stronę z bloków. Sekcje z tłem przeplatają się automatycznie, żeby układ był czytelny bez ręcznego ustawiania. */
-export function Blocks({ site, base, back, state, posts }: Omit<Ctx, "alt" | "formIndex">) {
+export function Blocks({ site, base, back, state, posts, listings }: Omit<Ctx, "alt" | "formIndex">) {
   let alt = true;
   const forms = site.blocks.filter((b): b is FormBlock => b.type === "formularz");
   const formIndex = (b: FormBlock) => forms.indexOf(b);
@@ -444,7 +502,7 @@ export function Blocks({ site, base, back, state, posts }: Omit<Ctx, "alt" | "fo
       {site.blocks.map((b, i) => {
         const plain = b.type === "hero" || b.type === "cta";
         if (!plain) alt = !alt;
-        return <BlockView key={`${b.type}-${i}`} b={b} ctx={{ site, base, back, state, posts, alt: !plain && alt, formIndex }} />;
+        return <BlockView key={`${b.type}-${i}`} b={b} ctx={{ site, base, back, state, posts, listings, alt: !plain && alt, formIndex }} />;
       })}
     </>
   );

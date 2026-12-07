@@ -9,7 +9,7 @@ import { Pool } from "pg";
  * Każdy rekord ma rodzaj (kind), identyfikator, opcjonalnie stronę (slug) i treść w JSON.
  */
 
-export type Kind = "lead" | "order" | "file" | "chat" | "analysis" | "site" | "code" | "mail" | "payment" | "setting" | "inquiry" | "upload" | "prospect";
+export type Kind = "lead" | "order" | "file" | "chat" | "analysis" | "site" | "code" | "mail" | "payment" | "setting" | "inquiry" | "upload" | "prospect" | "listing";
 
 export type Row<T = unknown> = { kind: Kind; id: string; slug: string | null; data: T; createdAt: number };
 

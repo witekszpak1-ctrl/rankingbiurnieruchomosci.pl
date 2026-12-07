@@ -764,6 +764,93 @@
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
+.sf .offer-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.sf .offer-photo::before {
+  display: none;
+}
+/* Podstrona oferty */
+.sf .of-page {
+  padding: 40px 0 70px;
+}
+.sf .of-gal {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+.sf .of-gal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+.sf .of-gal .of-main {
+  grid-row: span 2;
+  aspect-ratio: 4 / 3;
+}
+.sf .of-gal .of-side {
+  aspect-ratio: 4 / 3;
+}
+.sf .of-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.sf .of-more img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.sf .of-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 36px;
+  align-items: start;
+}
+.sf .of-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 10px 0 22px;
+  color: var(--muted, #555);
+}
+.sf .of-price {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 6px 0 4px;
+}
+.sf .of-desc {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+.sf .of-aside {
+  position: sticky;
+  top: 90px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--sh-card);
+}
+@media (max-width: 860px) {
+  .sf .of-cols,
+  .sf .of-gal {
+    grid-template-columns: 1fr;
+  }
+  .sf .of-gal .of-main {
+    grid-row: auto;
+  }
+  .sf .of-aside {
+    position: static;
+  }
+}
 .sf .offer:hover {
   transform: translateY(-4px);
   box-shadow: var(--sh-lift);

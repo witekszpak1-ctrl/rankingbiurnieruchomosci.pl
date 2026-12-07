@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Blocks } from "@/components/site/Blocks";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { postsFor } from "@/lib/knowledge";
+import { publicListings } from "@/lib/oferty";
 import { formState, type SearchParams } from "@/lib/page";
 import { getSite, siteBase } from "@/lib/sites";
 
@@ -14,7 +15,7 @@ export default async function SitePage({ params, searchParams }: { params: Promi
   const state = formState(await searchParams);
   return (
     <SiteFrame site={site} base={base} back={back}>
-      <Blocks site={site} base={base} back={back} state={state} posts={postsFor(site)} />
+      <Blocks site={site} base={base} back={back} state={state} posts={postsFor(site)} listings={await publicListings(slug)} />
     </SiteFrame>
   );
 }
