@@ -62,11 +62,15 @@ export function siteVerdict(r: Omit<Report, "findings">): SiteVerdict | null {
   const perf = r.speed.mobile?.performance;
   if (perf != null && perf < 30) add(2, `bardzo wolna na telefonie (${perf}/100)`);
   else if (perf != null && perf < 50) add(1, `wolna na telefonie (${perf}/100)`);
+  if (p.age?.template) add(2, `gotowy szablon z programu do ofert (${p.age.template}), taki sam jak u wielu biur`);
+  if (p.age?.shopLeftovers) add(2, "zostawione elementy sklepu (koszyk, zamówienie)");
+  if (p.words < 200) add(1, `mało treści (${p.words} słów)`);
+  if ((p.photos?.length ?? 0) < 3) add(1, "prawie bez zdjęć");
   if ((r.links?.broken.length ?? 0) >= 3) add(1, `niedziałające linki (${r.links!.broken.length})`);
   return { level: points >= 4 ? "stara" : points >= 2 ? "do-odswiezenia" : "porzadna", points, reasons };
 }
 
-export const VERDICT_LABEL: Record<SiteVerdict["level"], string> = { porzadna: "porządna", "do-odswiezenia": "do odświeżenia", stara: "stara" };
+export const VERDICT_LABEL: Record<SiteVerdict["level"], string> = { porzadna: "bez błędów technicznych (wygląd do oceny)", "do-odswiezenia": "do odświeżenia", stara: "stara" };
 
 export function buildFindings(r: Omit<Report, "findings">): Finding[] {
   const f: Finding[] = [];
@@ -106,6 +110,22 @@ export function buildFindings(r: Omit<Report, "findings">): Finding[] {
   }
 
   if (!p) return f;
+
+  // Wygląd i wiek strony (to, co klient widzi od razu)
+  if (p.age?.template)
+    f.push({
+      area: "tresc",
+      level: "zle",
+      title: `Strona to gotowy szablon z programu ${p.age.template}`,
+      text: "Taki sam układ ma wiele innych biur. Klient nie odróżni Twojej firmy od konkurencji, a szablonu nie da się dobrze dopasować do marki.",
+    });
+  if (p.age?.shopLeftovers)
+    f.push({
+      area: "tresc",
+      level: "zle",
+      title: "Na stronie zostały elementy sklepu",
+      text: "W menu albo na stronie widać koszyk lub zamówienie, choć nic nie sprzedajesz online. Wygląda to na niedokończoną stronę.",
+    });
 
   // Telefon
   if (!p.viewport)

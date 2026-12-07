@@ -62,7 +62,15 @@ export type PageFacts = {
 };
 
 /** Ślady wieku strony z jej kodu: najnowszy rok przy © w stopce, wersja jQuery i przestarzałe technologie. */
-export type AgeFacts = { copyrightYear: number | null; jquery: string; oldTech: string[] };
+export type AgeFacts = {
+  copyrightYear: number | null;
+  jquery: string;
+  oldTech: string[];
+  /** Gotowy szablon z programu do ofert (np. Asari), taki sam jak u wielu biur. */
+  template?: string;
+  /** Resztki sklepu (koszyk, zamówienie) na stronie, która nie jest sklepem. */
+  shopLeftovers?: boolean;
+};
 
 /** Ocena strony jednym słowem: porządna, do odświeżenia albo stara (do wymiany), z powodami. */
 export type SiteVerdict = { level: "porzadna" | "do-odswiezenia" | "stara"; points: number; reasons: string[] };
