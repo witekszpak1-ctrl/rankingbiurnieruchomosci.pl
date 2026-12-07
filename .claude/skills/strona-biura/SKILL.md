@@ -44,3 +44,12 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
 4. PageSpeed telefon: `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=<adres>&strategy=mobile`
    (z przeglądarki na Macu albo przez serwer z kluczem). Wynik min. 90, inaczej popraw i zmierz jeszcze raz.
 5. Dopiero potem link do Witka, z wynikami: kontrola OK, PageSpeed telefon X.
+
+## 4. Wzory wyglądu (Witek 7.12, po 3 odrzuconych makietach)
+
+- Układ, typografia i szybkość jak rankingbiurnieruchomosci.pl: jasny papier #f2f1ed, czarny tekst, Archivo 800 w tytułach,
+  ramka "W skrócie" (żółta) z odpowiedzią na frazę pod H1, ciemne sekcje, fonty z własnego serwera (bez Google Fonts).
+- Boksy, cienie, pola i przyciski jak witekwtajlandii.pl: białe boksy r=22px z warstwowym ciepłym cieniem i cienką
+  obwódką, pola z cieniem wewnętrznym r=14px, przyciski-pigułki z wewnętrznym światłem.
+- Bez etykiet nad nagłówkami (eyebrow), bez siatek identycznych kart z ikoną, bez wiersza "duża liczba + podpis".
+- Źródło makiety: `scripts/makieta-biuro/build.py` + `style.css` + `app.js`; strony ofert generowane z danych.

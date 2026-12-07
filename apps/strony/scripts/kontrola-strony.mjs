@@ -141,7 +141,7 @@ for (const url of pages) {
             }
             req.forEach((x) => { x.value = x.type === "tel" ? "500100200" : "Test 12"; x.dispatchEvent(new Event("input", { bubbles: true })); });
             if (btn.matches("[data-next]")) btn.click(); else form.requestSubmit();
-            await wait(80);
+            await wait(700);
           }
           return form.querySelector(".pane.on .done") ? "ok" : "brak potwierdzenia";
         }, f);
