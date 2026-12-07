@@ -3298,3 +3298,56 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* /aplikacje: karty w wersji B (wybór Witka 7.12) - białe karty, gruby kolorowy pasek z boku, kolorowa ikona. */
+.lp-ap-main .v-1 { --tc: 37 99 235; }
+.lp-ap-main .v-2 { --tc: 124 58 237; }
+.lp-ap-main .v-3 { --tc: 234 88 12; }
+.lp-ap-main .v-4 { --tc: 13 148 136; }
+.lp-ap-main .v-5 { --tc: 219 39 119; }
+.lp-ap-main .v-6 { --tc: 22 163 74; }
+.lp-ap-main .lp-ap-idea,
+.lp-ap-main .lp-ap-mod {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid rgb(var(--tc));
+}
+.lp-ap-main .lp-ap-idea::before,
+.lp-ap-main .lp-ap-mod::before {
+  display: none;
+}
+.lp-ap-main .lp-ap-idea:hover,
+.lp-ap-main .lp-ap-mod:hover {
+  border-color: #e5e7eb;
+  border-left-color: rgb(var(--tc));
+  box-shadow: 0 26px 50px -30px rgb(var(--tc) / 0.55), 0 2px 6px rgb(var(--p-sh) / 0.05);
+}
+.lp-ap-main .lp-ap-idea .lp-tile-ic {
+  background: rgb(var(--tc));
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgb(var(--tc) / 0.75);
+}
+.lp-ap-main .lp-ap-idea:hover .lp-tile-ic {
+  transform: rotate(-6deg) scale(1.08);
+}
+.lp-ap-main .lp-ap-mod h3 {
+  color: rgb(var(--tc));
+}
+.lp-ap-main .lp-ap-mod li svg {
+  color: rgb(var(--tc));
+}
+.lp-ap-main .lp-step {
+  background: #fff;
+  border-left: 6px solid rgb(var(--tc));
+}
+.lp-ap-main .lp-step::before {
+  display: none;
+}
+.lp-ap-main .lp-ap-side-us {
+  box-shadow: 0 0 0 2px rgb(37 99 235), 0 30px 60px -32px rgb(37 99 235 / 0.5);
+}
+.lp-ap-main .lp-ap-more {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid rgb(37 99 235);
+}
