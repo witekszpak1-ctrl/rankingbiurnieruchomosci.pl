@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Lumen Nieruchomości Gdańsk - makieta flyilo</title>
+<title>Biuro nieruchomości w Gdańsku - Lumen Nieruchomości (makieta flyilo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap"></noscript>
 <style>
 :root{
   --ink:#14202e; --ink2:#46546a; --mute:#7a8699; --line:#e6e9ef; --bg:#fbfaf7; --card:#fff;
@@ -20,6 +21,18 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+section[id],form[id]{scroll-margin-top:96px}
+body{overflow-x:hidden}
+.drawer{position:fixed;inset:0;z-index:80;pointer-events:none}
+.drawer .shade{position:absolute;inset:0;background:rgba(9,20,34,.5);opacity:0;transition:opacity .3s}
+.drawer nav{position:absolute;top:0;right:0;bottom:0;width:min(340px,86vw);background:#fff;box-shadow:var(--sh3);padding:24px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .4s var(--ease)}
+.drawer nav a{padding:14px 12px;border-radius:12px;font-weight:600;font-size:18px}
+.drawer nav a:hover{background:#f5f6f9}
+.drawer nav .btn{margin-top:14px;color:#fff}
+.drawer.open{pointer-events:auto}
+.drawer.open .shade{opacity:1}
+.drawer.open nav{transform:none}
+.drawer .x{position:static;align-self:flex-end;margin-bottom:10px}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -69,25 +82,47 @@ header.solid{background:rgba(251,250,247,.86);backdrop-filter:saturate(1.4) blur
 .nav .btn{height:44px;padding:0 20px}
 header:not(.solid) .menu a,header:not(.solid) .tel,header:not(.solid) .logo{color:#fff}
 header:not(.solid) .logo small{color:rgba(255,255,255,.7)}
+header:not(.solid) .burger{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
 .burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;place-items:center}
 
 /* hero */
 .hero{position:relative;margin-top:-76px;min-height:min(820px,100vh);display:flex;align-items:center;color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=80) center/cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
+.hero-txt>*{animation:up .7s var(--ease) both}
+.hero-txt>*:nth-child(2){animation-delay:.06s}.hero-txt>*:nth-child(3){animation-delay:.12s}.hero-txt>*:nth-child(4){animation-delay:.18s}
+@keyframes up{from{transform:translateY(16px)}}
+.phero{position:relative;background:var(--brand);color:#fff;margin-top:-76px;padding:150px 0 70px;overflow:hidden}
+.phero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(201,151,75,.22),transparent 65%);top:-280px;right:-160px}
+.phero .wrap{position:relative}
+.phero h1{font-size:clamp(36px,5vw,56px);margin:14px 0 12px}
+.phero p{color:rgba(255,255,255,.78);font-size:18px;max-width:620px}
+.crumbs{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.crumbs a:hover{color:#fff}
+.prose{max-width:760px}
+.prose h2{font-size:26px;margin:34px 0 10px}
+.prose p,.prose li{color:var(--ink2);margin-bottom:10px}
+.prose ul{padding-left:20px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.fgrid b{display:block;color:#fff;margin-bottom:12px}
+.fgrid a{display:block;padding:4px 0;transition:color .2s}
+.fgrid a:hover{color:#fff}
+.fbottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @keyframes kb{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,20,34,.88) 0%,rgba(9,20,34,.62) 45%,rgba(9,20,34,.15) 100%)}
-.hero .wrap{position:relative;z-index:2;padding:150px 0 170px}
+.hero .wrap{position:relative;z-index:2;padding:130px 0 90px;display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center}
+.hero .form{color:var(--ink)}
+.hero .form h3{font-size:24px}
 .hero h1{font-size:clamp(40px,6vw,72px);max-width:760px;margin:18px 0 20px}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero .eyebrow{color:var(--gold)}
 .hero p{font-size:19px;color:rgba(255,255,255,.85);max-width:560px}
 .hero-btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.hero-proof{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.8)}
+.hero-proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:32px;margin-top:40px;font-size:14px;color:rgba(255,255,255,.8)}
 .hero-proof b{display:block;font-family:Fraunces,serif;font-size:28px;color:#fff;font-weight:600}
 .stars{color:var(--gold);letter-spacing:2px}
 
 /* wyszukiwarka */
-.search{position:relative;z-index:5;margin-top:-82px}
+.search{position:relative;z-index:5;margin-top:-36px}
 .search-box{background:#fff;border-radius:22px;box-shadow:var(--sh3);padding:10px}
 .tabs{display:flex;gap:4px;padding:6px 6px 12px}
 .tab{border:0;background:none;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer;transition:.25s}
@@ -96,7 +131,7 @@ header:not(.solid) .logo small{color:rgba(255,255,255,.7)}
 .f{background:#f5f6f9;border:1px solid transparent;border-radius:14px;padding:10px 16px;transition:.2s}
 .f:focus-within{background:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,75,.15)}
 .f label{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.f select,.f input{width:100%;border:0;background:none;outline:none;font-weight:600;padding:2px 0;appearance:none}
+.f select{width:100%;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a8699' stroke-width='2'/%3E%3C/svg%3E") no-repeat right center;outline:none;font-weight:600;padding:2px 18px 2px 0;-webkit-appearance:none;appearance:none;box-shadow:none;border-radius:0;height:auto;min-height:0}
 .search .btn{height:100%;min-height:62px;border-radius:14px}
 
 /* oferty */
@@ -154,13 +189,13 @@ header:not(.solid) .logo small{color:rgba(255,255,255,.7)}
 .opt svg{width:22px;height:22px;color:var(--gold2)}
 .opt:hover{border-color:#cfd5df;box-shadow:var(--sh1)}
 .opt.on{border-color:var(--gold);background:#fdf8f0;box-shadow:0 0 0 4px rgba(201,151,75,.14)}
-.in{position:relative;margin-bottom:12px}
-.in input,.in textarea,.in select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:22px 16px 8px;background:#fff;outline:none;transition:.2s;font-weight:500}
-.in textarea{min-height:96px;resize:vertical}
-.in label{position:absolute;left:17px;top:16px;color:var(--mute);font-size:15px;pointer-events:none;transition:.2s var(--ease)}
-.in input:focus,.in textarea:focus,.in select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,75,.15)}
-.in input:focus+label,.in input:not(:placeholder-shown)+label,.in textarea:focus+label,.in textarea:not(:placeholder-shown)+label,.in select+label{top:6px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.in.err input{border-color:#e0565b;animation:shake .35s}
+.fld{position:relative;margin-bottom:12px}
+.fld input,.fld textarea,.fld select{-webkit-appearance:none;appearance:none;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:22px 16px 8px;background:#fff;outline:none;transition:.2s;font-weight:500}
+.fld textarea{min-height:96px;resize:vertical}
+.fld label{position:absolute;left:17px;top:16px;color:var(--mute);font-size:15px;pointer-events:none;transition:.2s var(--ease)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,75,.15)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label,.fld select+label{top:6px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.fld.err input{border-color:#e0565b;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form .btn{width:100%;margin-top:6px}
@@ -275,6 +310,9 @@ footer .logo{color:#fff}
   .fields{grid-template-columns:1fr 1fr}
   .fields .btn{grid-column:1/-1}
   .grid,.team{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding:110px 0 70px}
+  .search{margin-top:24px}
   .why{grid-template-columns:1fr 1fr}
   .sell .wrap,.contact{grid-template-columns:1fr}
   .mbox{grid-template-columns:1fr}
@@ -282,10 +320,16 @@ footer .logo{color:#fff}
 }
 @media (max-width:640px){
   .sec{padding:68px 0}
-  .hero .wrap{padding:120px 0 140px}
+  .hero .wrap{padding:100px 0 56px}
+  .hero-proof{gap:16px;grid-template-columns:repeat(3,1fr)}
+  .hero-proof b{font-size:22px}
+  .hero-proof .stars{display:none}
+  .hero .form{padding:24px 20px}
+  .sec-head .chips{width:100%}
+  .search{margin-top:20px}
   .hero p{font-size:17px}
   .hero-btns .btn{flex:1}
-  .grid,.team,.why,.opts,.row2{grid-template-columns:1fr}
+  .grid,.team,.why,.row2,.fgrid{grid-template-columns:1fr}
   .tabs{overflow-x:auto}
   .form,.cinfo{padding:26px 22px}
   .mbar{display:grid}
@@ -322,42 +366,56 @@ footer .logo{color:#fff}
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#" class="logo"><i>L</i><span>Lumen<small>Nieruchomości</small></span></a>
+    <a href="biuro.html" class="logo"><i>L</i><span>Lumen<small>Nieruchomości</small></span></a>
     <nav class="menu">
-      <a href="#oferty">Oferty</a>
-      <a href="#sprzedaj">Sprzedaj z nami</a>
-      <a href="#zespol">Zespół</a>
-      <a href="#pytania">Pytania</a>
-      <a href="#kontakt">Kontakt</a>
+      <a href="biuro-oferty.html">Oferty</a>
+      <a href="biuro-sprzedaj.html#wycena">Sprzedaj z nami</a>
+      <a href="biuro-o-nas.html">Zespół</a>
+      <a href="biuro.html#pytania">Pytania</a>
+      <a href="biuro-kontakt.html">Kontakt</a>
     </nav>
     <div class="nav-cta">
       <a class="tel" href="tel:+48500100200"><svg><use href="#i-phone"/></svg>500 100 200</a>
-      <a class="btn btn-gold" href="#sprzedaj">Bezpłatna wycena</a>
+      <a class="btn btn-gold" href="biuro-sprzedaj.html#wycena">Bezpłatna wycena</a>
       <button class="burger" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 
 <section class="hero">
-  <div class="hero-bg"></div>
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=65&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=70&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=70&auto=format&fit=crop 2000w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
   <div class="wrap">
-    <span class="eyebrow rv">Biuro nieruchomości w Gdańsku</span>
-    <h1 class="rv d1">Sprzedamy Twoje mieszkanie <em>szybko i bez stresu</em></h1>
-    <p class="rv d2">Wycena, zdjęcia, ogłoszenia, prezentacje i formalności. Ty podpisujesz akt notarialny, resztą zajmujemy się my.</p>
-    <div class="hero-btns rv d3">
-      <a class="btn btn-gold" href="#sprzedaj">Wyceń mieszkanie <svg><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost" href="#oferty">Zobacz 48 ofert</a>
+   <div class="hero-txt">
+    <span class="eyebrow">Biuro nieruchomości w Gdańsku</span>
+    <h1>Sprzedamy Twoje mieszkanie <em>szybko i bez stresu</em></h1>
+    <p>Wycena, zdjęcia, ogłoszenia, prezentacje i formalności. Ty podpisujesz akt notarialny, resztą zajmujemy się my.</p>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="biuro-sprzedaj.html#wycena">Wyceń mieszkanie <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="biuro-oferty.html">Zobacz 48 ofert</a>
     </div>
-    <div class="hero-proof rv d3">
-      <div><b><span class="stars">★★★★★</span> 4,9</b>127 opinii w Google</div>
+    <div class="hero-proof">
+      <div><b><span class="stars">★</span> 4,9</b>127 opinii w Google</div>
       <div><b data-count="14">0</b>lat na rynku</div>
       <div><b data-count="320">0</b>sprzedanych mieszkań</div>
     </div>
+   </div>
+    <form class="form" id="hform" novalidate>
+      <h3>Zadzwonimy w 15 minut</h3>
+      <p class="sub">W godzinach pracy biura, bez zobowiązań</p>
+      <div class="pane on">
+        <div class="fld"><select id="h-s"><option>Chcę sprzedać</option><option>Chcę kupić</option><option>Chcę wynająć</option></select><label for="h-s">Czego szukasz</label></div>
+        <div class="fld"><input id="h-n" placeholder=" " autocomplete="given-name" required><label for="h-n">Imię</label></div>
+        <div class="fld"><input id="h-t" placeholder=" " type="tel" autocomplete="tel" required><label for="h-t">Telefon</label></div>
+        <label class="consent"><input type="checkbox" checked> Zgadzam się na kontakt telefoniczny.</label>
+        <button class="btn btn-gold">Poproś o telefon <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="pane"><div class="done"><div class="check"><svg><use href="#i-ok"/></svg></div><h3>Dziękujemy!</h3><p class="sub" style="margin-top:8px">Oddzwonimy wkrótce.<br>(W makiecie nic nie zostało wysłane.)</p></div></div>
+    </form>
   </div>
 </section>
 
 <div class="search wrap rv">
-  <form class="search-box" onsubmit="event.preventDefault();document.getElementById('oferty').scrollIntoView()">
+  <form class="search-box" action="biuro-oferty.html">
     <div class="tabs">
       <button type="button" class="tab on">Kup</button>
       <button type="button" class="tab">Wynajmij</button>
@@ -384,9 +442,9 @@ footer .logo{color:#fff}
         <button class="chip" data-f="wynajem">Wynajem</button>
       </div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid" data-limit="6"></div>
     <p class="empty" id="empty">Brak ofert w tej kategorii.</p>
-    <div class="more rv"><a class="btn btn-line" href="#oferty">Zobacz wszystkie 48 ofert <svg><use href="#i-arrow"/></svg></a></div>
+    <div class="more rv"><a class="btn btn-line" href="biuro-oferty.html">Zobacz wszystkie 48 ofert <svg><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -419,16 +477,16 @@ footer .logo{color:#fff}
         <button type="button" class="btn btn-gold" data-next style="margin-top:18px">Dalej <svg><use href="#i-arrow"/></svg></button>
       </div>
       <div class="pane" data-p="1">
-        <div class="in"><input id="w-adr" placeholder=" " required><label for="w-adr">Ulica i dzielnica</label></div>
+        <div class="fld"><input id="w-adr" placeholder=" " required><label for="w-adr">Ulica i dzielnica</label></div>
         <div class="row2">
-          <div class="in"><input id="w-m" placeholder=" " inputmode="numeric" required><label for="w-m">Metraż (m²)</label></div>
-          <div class="in"><select id="w-p"><option>1</option><option selected>2</option><option>3</option><option>4+</option></select><label for="w-p">Pokoje</label></div>
+          <div class="fld"><input id="w-m" placeholder=" " inputmode="numeric" required><label for="w-m">Metraż (m²)</label></div>
+          <div class="fld"><select id="w-p"><option>1</option><option selected>2</option><option>3</option><option>4+</option></select><label for="w-p">Pokoje</label></div>
         </div>
         <div class="fnav"><button type="button" class="btn btn-line" data-prev>Wstecz</button><button type="button" class="btn btn-gold" data-next style="flex:1">Dalej <svg><use href="#i-arrow"/></svg></button></div>
       </div>
       <div class="pane" data-p="2">
-        <div class="in"><input id="w-n" placeholder=" " required><label for="w-n">Imię</label></div>
-        <div class="in"><input id="w-t" placeholder=" " type="tel" required><label for="w-t">Telefon</label></div>
+        <div class="fld"><input id="w-n" placeholder=" " required><label for="w-n">Imię</label></div>
+        <div class="fld"><input id="w-t" placeholder=" " type="tel" required><label for="w-t">Telefon</label></div>
         <label class="consent"><input type="checkbox" checked> Zgadzam się na kontakt w sprawie wyceny. Dane przetwarzamy zgodnie z polityką prywatności.</label>
         <div class="fnav"><button type="button" class="btn btn-line" data-prev>Wstecz</button><button class="btn btn-gold" style="flex:1">Zamów wycenę</button></div>
       </div>
@@ -455,9 +513,9 @@ footer .logo{color:#fff}
   <div class="wrap">
     <div class="sec-head"><div class="rv"><span class="eyebrow">Zespół</span><h2>Ludzie, którzy <em class="hl">poprowadzą Cię</em> przez transakcję</h2></div></div>
     <div class="team">
-      <div class="agent rv"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&q=80" alt="Anna Kowalczyk"></div><div class="cbody"><span class="role">Właścicielka</span><h3>Anna Kowalczyk</h3><p class="loc">Licencja zawodowa, 14 lat w branży</p><div class="acts"><a href="tel:+48500100200"><svg><use href="#i-phone"/></svg>Zadzwoń</a><a href="#kontakt"><svg><use href="#i-mail"/></svg>Napisz</a></div></div></div>
-      <div class="agent rv d1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=80" alt="Marek Zieliński"></div><div class="cbody"><span class="role">Doradca</span><h3>Marek Zieliński</h3><p class="loc">Domy i działki, Oliwa i Osowa</p><div class="acts"><a href="tel:+48500100201"><svg><use href="#i-phone"/></svg>Zadzwoń</a><a href="#kontakt"><svg><use href="#i-mail"/></svg>Napisz</a></div></div></div>
-      <div class="agent rv d2"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=700&q=80" alt="Julia Wiśniewska"></div><div class="cbody"><span class="role">Doradczyni</span><h3>Julia Wiśniewska</h3><p class="loc">Mieszkania i wynajem, Wrzeszcz</p><div class="acts"><a href="tel:+48500100202"><svg><use href="#i-phone"/></svg>Zadzwoń</a><a href="#kontakt"><svg><use href="#i-mail"/></svg>Napisz</a></div></div></div>
+      <div class="agent rv"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=65&auto=format&fit=crop" width="500" height="500" alt="Anna Kowalczyk"></div><div class="cbody"><span class="role">Właścicielka</span><h3>Anna Kowalczyk</h3><p class="loc">Licencja zawodowa, 14 lat w branży</p><div class="acts"><a href="tel:+48500100200"><svg><use href="#i-phone"/></svg>Zadzwoń</a><a href="biuro-kontakt.html"><svg><use href="#i-mail"/></svg>Napisz</a></div></div></div>
+      <div class="agent rv d1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=65&auto=format&fit=crop" width="500" height="500" alt="Marek Zieliński"></div><div class="cbody"><span class="role">Doradca</span><h3>Marek Zieliński</h3><p class="loc">Domy i działki, Oliwa i Osowa</p><div class="acts"><a href="tel:+48500100201"><svg><use href="#i-phone"/></svg>Zadzwoń</a><a href="biuro-kontakt.html"><svg><use href="#i-mail"/></svg>Napisz</a></div></div></div>
+      <div class="agent rv d2"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=65&auto=format&fit=crop" width="500" height="500" alt="Julia Wiśniewska"></div><div class="cbody"><span class="role">Doradczyni</span><h3>Julia Wiśniewska</h3><p class="loc">Mieszkania i wynajem, Wrzeszcz</p><div class="acts"><a href="tel:+48500100202"><svg><use href="#i-phone"/></svg>Zadzwoń</a><a href="biuro-kontakt.html"><svg><use href="#i-mail"/></svg>Napisz</a></div></div></div>
     </div>
   </div>
 </section>
@@ -466,7 +524,7 @@ footer .logo{color:#fff}
   <div class="gbar">
     <div class="g"><span class="big">4,9</span><div><div class="stars">★★★★★</div><small>127 opinii w Mapach Google</small></div></div>
     <p style="color:var(--ink2);max-width:420px">Klienci najczęściej chwalą tempo sprzedaży i to, że zawsze ktoś odbiera telefon.</p>
-    <a class="btn btn-line" href="#">Zobacz opinie w Google <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-line" href="https://www.google.com/maps" target="_blank" rel="noopener">Zobacz opinie w Google <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -496,11 +554,11 @@ footer .logo{color:#fff}
       <p class="sub">Odpowiadamy tego samego dnia</p>
       <div class="pane on">
         <div class="row2">
-          <div class="in"><input id="k-n" placeholder=" " required><label for="k-n">Imię</label></div>
-          <div class="in"><input id="k-t" placeholder=" " type="tel" required><label for="k-t">Telefon</label></div>
+          <div class="fld"><input id="k-n" placeholder=" " required><label for="k-n">Imię</label></div>
+          <div class="fld"><input id="k-t" placeholder=" " type="tel" required><label for="k-t">Telefon</label></div>
         </div>
-        <div class="in"><select id="k-s"><option>Chcę sprzedać</option><option>Chcę kupić</option><option>Chcę wynająć</option><option>Inna sprawa</option></select><label for="k-s">Temat</label></div>
-        <div class="in"><textarea id="k-w" placeholder=" "></textarea><label for="k-w">Wiadomość</label></div>
+        <div class="fld"><select id="k-s"><option>Chcę sprzedać</option><option>Chcę kupić</option><option>Chcę wynająć</option><option>Inna sprawa</option></select><label for="k-s">Temat</label></div>
+        <div class="fld"><textarea id="k-w" placeholder=" "></textarea><label for="k-w">Wiadomość</label></div>
         <label class="consent"><input type="checkbox" checked> Zgadzam się na kontakt w sprawie mojej wiadomości.</label>
         <button class="btn btn-dark">Wyślij wiadomość <svg><use href="#i-arrow"/></svg></button>
       </div>
@@ -511,16 +569,33 @@ footer .logo{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#"><i>L</i><span>Lumen<small>Nieruchomości</small></span></a><p style="margin-top:14px;max-width:340px">Biuro nieruchomości w Gdańsku. Sprzedaż, zakup i wynajem mieszkań i domów w Trójmieście.</p></div>
-    <div><b style="color:#fff">Kontakt</b><p>ul. Grunwaldzka 100, Gdańsk<br>+48 500 100 200</p></div>
-    <div><b style="color:#fff">Strona</b><p>Polityka prywatności<br>Strona zrobiona przez flyilo</p></div>
+    <div class="fgrid">
+      <div><a class="logo" href="biuro.html"><i>L</i><span>Lumen<small>Nieruchomości</small></span></a><p style="margin-top:14px;max-width:320px">Biuro nieruchomości w Gdańsku. Sprzedaż, zakup i wynajem mieszkań i domów w Trójmieście.</p></div>
+      <div><b>Oferty</b><a href="biuro-oferty.html">Wszystkie oferty</a><a href="biuro-oferty.html?typ=mieszkanie">Mieszkania</a><a href="biuro-oferty.html?typ=dom">Domy</a><a href="biuro-oferty.html?typ=wynajem">Wynajem</a></div>
+      <div><b>Biuro</b><a href="biuro-sprzedaj.html">Sprzedaj z nami</a><a href="biuro-sprzedaj.html#wycena">Bezpłatna wycena</a><a href="biuro-o-nas.html">O nas i zespół</a><a href="biuro.html#pytania">Pytania</a></div>
+      <div><b>Kontakt</b><a href="tel:+48500100200">+48 500 100 200</a><a href="biuro-kontakt.html">ul. Grunwaldzka 100, Gdańsk</a><a href="biuro-kontakt.html">pon.-pt. 9-18, sob. 10-14</a></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Lumen Nieruchomości</span><span><a href="biuro-polityka.html">Polityka prywatności</a> · Strona zrobiona przez flyilo</span></div>
   </div>
 </footer>
 
+<div class="drawer" id="drawer">
+  <div class="shade" data-dclose></div>
+  <nav>
+    <button class="x" data-dclose aria-label="Zamknij menu">×</button>
+    <a href="biuro-oferty.html" data-dclose>Oferty</a>
+    <a href="biuro-sprzedaj.html#wycena" data-dclose>Sprzedaj z nami</a>
+    <a href="biuro-o-nas.html" data-dclose>Zespół</a>
+    <a href="biuro.html#pytania" data-dclose>Pytania</a>
+    <a href="biuro-kontakt.html" data-dclose>Kontakt</a>
+    <a class="btn btn-gold" href="tel:+48500100200"><svg><use href="#i-phone"/></svg>500 100 200</a>
+  </nav>
+</div>
+
 <nav class="mbar" id="mbar">
   <a href="tel:+48500100200"><svg><use href="#i-phone"/></svg>Zadzwoń</a>
-  <a href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-  <a href="#oferty"><svg><use href="#i-search"/></svg>Oferty</a>
+  <a href="https://wa.me/48500100200"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="biuro-oferty.html"><svg><use href="#i-search"/></svg>Oferty</a>
 </nav>
 
 <div class="modal" id="modal">
@@ -534,11 +609,11 @@ footer .logo{color:#fff}
       <p class="loc" style="margin-top:6px"><svg><use href="#i-pin"/></svg><span id="m-l"></span></p>
       <span class="price" id="m-p"></span>
       <div class="tbl" id="m-tbl"></div>
-      <div class="opiekun"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" alt=""><div><b>Julia Wiśniewska</b><small>Opiekun oferty, +48 500 100 202</small></div></div>
+      <div class="opiekun"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&q=65&auto=format&fit=crop" alt=""><div><b>Julia Wiśniewska</b><small>Opiekun oferty, +48 500 100 202</small></div></div>
       <form class="form" style="padding:0;box-shadow:none" id="mform" novalidate>
         <div class="pane on">
-          <div class="in"><input id="m-n" placeholder=" " required><label for="m-n">Imię</label></div>
-          <div class="in"><input id="m-ph" placeholder=" " type="tel" required><label for="m-ph">Telefon</label></div>
+          <div class="fld"><input id="m-n" placeholder=" " required><label for="m-n">Imię</label></div>
+          <div class="fld"><input id="m-ph" placeholder=" " type="tel" required><label for="m-ph">Telefon</label></div>
           <button class="btn btn-gold">Zapytaj o tę ofertę</button>
         </div>
         <div class="pane"><div class="done" style="padding:10px 0"><div class="check"><svg><use href="#i-ok"/></svg></div><b>Zapytanie przyjęte</b><p class="sub">(W makiecie nic nie zostało wysłane.)</p></div></div>
@@ -548,7 +623,7 @@ footer .logo{color:#fff}
 </div>
 
 <script>
-const U=id=>`https://images.unsplash.com/${id}?w=900&q=75`;
+const U=(id,w=640)=>`https://images.unsplash.com/${id}?w=${w}&q=65&auto=format&fit=crop`;
 const OFERTY=[
   {t:"Jasne 3 pokoje z balkonem",l:"Gdańsk, Wrzeszcz",p:"749 000 zł",m:62,r:3,f:"4/6",k:"mieszkanie",typ:"Mieszkanie na sprzedaż",b:"Nowość",img:["photo-1502672260266-1c1ef2d93688","photo-1560448204-e02f11c3d0e2","photo-1484154218962-a197022b5858"]},
   {t:"Dom z ogrodem przy lesie",l:"Gdańsk, Oliwa",p:"1 890 000 zł",m:184,r:5,f:"2 kondygnacje",k:"dom",typ:"Dom na sprzedaż",img:["photo-1600585154340-be6161a56a0c","photo-1600607687939-ce8a6c25118c","photo-1600596542815-ffad4c1539a9"]},
@@ -556,15 +631,22 @@ const OFERTY=[
   {t:"Nowoczesny bliźniak",l:"Gdańsk, Osowa",p:"1 290 000 zł",m:136,r:4,f:"2 kondygnacje",k:"dom",typ:"Dom na sprzedaż",b:"Nowość",img:["photo-1568605114967-8130f3a36994","photo-1600607687939-ce8a6c25118c","photo-1600585154340-be6161a56a0c"]},
   {t:"Kawalerka blisko SKM",l:"Gdańsk, Przymorze",p:"429 000 zł",m:29,r:1,f:"3/10",k:"mieszkanie",typ:"Mieszkanie na sprzedaż",img:["photo-1560448204-e02f11c3d0e2","photo-1502672260266-1c1ef2d93688","photo-1522708323590-d24dbb6b0267"]},
   {t:"Rodzinny dom z garażem",l:"Gdańsk, Jasień",p:"1 150 000 zł",m:158,r:5,f:"parter + poddasze",k:"dom",typ:"Dom na sprzedaż",img:["photo-1570129477492-45c003edd2be","photo-1512917774080-9991f1c4c750","photo-1600607687939-ce8a6c25118c"]},
+  {t:"Loft w dawnej fabryce",l:"Gdańsk, Dolne Miasto",p:"985 000 zł",m:78,r:2,f:"3/4",k:"mieszkanie",typ:"Mieszkanie na sprzedaż",img:["photo-1484154218962-a197022b5858","photo-1522708323590-d24dbb6b0267","photo-1502672260266-1c1ef2d93688"]},
+  {t:"Dom w zabudowie szeregowej",l:"Gdańsk, Kokoszki",p:"879 000 zł",m:112,r:4,f:"2 kondygnacje",k:"dom",typ:"Dom na sprzedaż",img:["photo-1512917774080-9991f1c4c750","photo-1570129477492-45c003edd2be","photo-1568605114967-8130f3a36994"]},
+  {t:"2 pokoje dla studenta",l:"Gdańsk, Wrzeszcz",p:"2 700 zł / mies.",m:38,r:2,f:"2/4",k:"wynajem",typ:"Mieszkanie na wynajem",b:"Wynajem",img:["photo-1560448204-e02f11c3d0e2","photo-1484154218962-a197022b5858","photo-1522708323590-d24dbb6b0267"]},
+  {t:"Willa z basenem",l:"Sopot, Dolny",p:"4 200 000 zł",m:290,r:6,f:"3 kondygnacje",k:"dom",typ:"Dom na sprzedaż",b:"Nowość",img:["photo-1600596542815-ffad4c1539a9","photo-1600585154340-be6161a56a0c","photo-1600607687939-ce8a6c25118c"]},
+  {t:"4 pokoje z ogródkiem",l:"Gdańsk, Ujeścisko",p:"812 000 zł",m:84,r:4,f:"0/3",k:"mieszkanie",typ:"Mieszkanie na sprzedaż",img:["photo-1502672260266-1c1ef2d93688","photo-1560448204-e02f11c3d0e2","photo-1484154218962-a197022b5858"]},
+  {t:"Dom do wynajęcia na lata",l:"Gdańsk, Osowa",p:"7 500 zł / mies.",m:150,r:5,f:"2 kondygnacje",k:"wynajem",typ:"Dom na wynajem",b:"Wynajem",img:["photo-1570129477492-45c003edd2be","photo-1600607687939-ce8a6c25118c","photo-1512917774080-9991f1c4c750"]},
 ];
 const grid=document.getElementById("grid");
-grid.innerHTML=OFERTY.map((o,i)=>`
+const LIMIT=+(grid?.dataset.limit||99);
+if(grid){grid.innerHTML=OFERTY.slice(0,LIMIT).map((o,i)=>`
 <article class="card rv ${["","d1","d2"][i%3]}" data-k="${o.k}" data-i="${i}">
   <div class="ph"><img loading="lazy" src="${U(o.img[0])}" alt="${o.t}">${o.b?`<span class="badge ${o.b==="Nowość"?"new":""}">${o.b}</span>`:""}
   <button class="fav" aria-label="Zapisz"><svg><use href="#i-heart"/></svg></button><span class="price">${o.p}</span></div>
   <div class="cbody"><h3>${o.t}</h3><p class="loc"><svg><use href="#i-pin"/></svg>${o.l}</p>
   <div class="specs"><span><svg><use href="#i-area"/></svg>${o.m} m²</span><span><svg><use href="#i-bed"/></svg>${o.r} ${o.r===1?"pokój":o.r<5?"pokoje":"pokoi"}</span><span><svg><use href="#i-floor"/></svg>${o.f}</span></div></div>
-</article>`).join("");
+</article>`).join("");}
 
 /* filtry */
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
@@ -572,28 +654,29 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
   let n=0;grid.querySelectorAll(".card").forEach(card=>{const ok=c.dataset.f==="all"||card.dataset.k===c.dataset.f;card.classList.toggle("hide",!ok);if(ok){n++;card.classList.remove("in");requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add("in")))}});
   document.getElementById("empty").style.display=n?"none":"block";
 });
+const typ=new URLSearchParams(location.search).get("typ");if(typ){document.querySelector(`.chip[data-f="${typ}"]`)?.click()}
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t)));
 
 /* ulubione i okno oferty */
 const modal=document.getElementById("modal"),gal=document.getElementById("gal");let gi=0,imgs=[];
 function showG(d){imgs[gi].classList.remove("on");gi=(gi+d+imgs.length)%imgs.length;imgs[gi].classList.add("on");document.getElementById("cnt").textContent=`${gi+1} / ${imgs.length}`}
-grid.addEventListener("click",e=>{
+grid&&grid.addEventListener("click",e=>{
   const fav=e.target.closest(".fav");if(fav){e.stopPropagation();fav.classList.toggle("on");return}
   const card=e.target.closest(".card");if(!card)return;const o=OFERTY[card.dataset.i];
   gal.querySelectorAll("img").forEach(x=>x.remove());
-  imgs=o.img.map((id,j)=>{const im=new Image();im.src=U(id).replace("w=900","w=1400");im.alt=o.t;if(!j)im.className="on";gal.prepend(im);return im});gi=0;
+  imgs=o.img.map((id,j)=>{const im=new Image();im.src=U(id,1200);im.alt=o.t;if(!j)im.className="on";gal.prepend(im);return im});gi=0;
   document.getElementById("cnt").textContent=`1 / ${imgs.length}`;
   document.getElementById("m-typ").textContent=o.typ;document.getElementById("m-t").textContent=o.t;document.getElementById("m-l").textContent=o.l;document.getElementById("m-p").textContent=o.p;
   document.getElementById("m-tbl").innerHTML=`<div>Powierzchnia<b>${o.m} m²</b></div><div>Pokoje<b>${o.r}</b></div><div>Piętro<b>${o.f}</b></div><div>Cena za m²<b>${/mies/.test(o.p)?"-":Math.round(parseInt(o.p.replace(/\D/g,""))/o.m).toLocaleString("pl-PL")+" zł"}</b></div>`;
   const mf=document.getElementById("mform");mf.querySelectorAll(".pane").forEach((p,j)=>p.classList.toggle("on",!j));
   modal.classList.add("open");document.body.style.overflow="hidden";
 });
-gal.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>showG(+b.dataset.g));
-modal.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{modal.classList.remove("open");document.body.style.overflow=""});
-document.addEventListener("keydown",e=>{if(!modal.classList.contains("open"))return;if(e.key==="Escape")modal.querySelector(".x").click();if(e.key==="ArrowRight")showG(1);if(e.key==="ArrowLeft")showG(-1)});
+gal&&gal.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>showG(+b.dataset.g));
+modal&&modal.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{modal.classList.remove("open");document.body.style.overflow=""});
+document.addEventListener("keydown",e=>{if(!modal||!modal.classList.contains("open"))return;if(e.key==="Escape")modal.querySelector(".x").click();if(e.key==="ArrowRight")showG(1);if(e.key==="ArrowLeft")showG(-1)});
 
 /* formularz wyceny krok po kroku */
-const wf=document.getElementById("wycena"),panes=wf.querySelectorAll(".pane"),bars=wf.querySelectorAll(".prog i");let step=0;
+const wf=document.getElementById("wycena")||document.createElement("form"),panes=wf.querySelectorAll(".pane"),bars=wf.querySelectorAll(".prog i");let step=0;
 function go(s){panes[step].classList.remove("on");step=s;panes[step].classList.add("on");bars.forEach((b,i)=>b.classList.toggle("on",i<=Math.min(step,2)))}
 function valid(p){let ok=true;p.querySelectorAll("input[required]").forEach(i=>{const bad=!i.value.trim();i.parentElement.classList.toggle("err",bad);if(bad)ok=false});return ok}
 wf.querySelectorAll(".opt").forEach(o=>o.onclick=()=>wf.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===o)));
@@ -601,17 +684,22 @@ wf.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>{if(valid(panes[step
 wf.querySelectorAll("[data-prev]").forEach(b=>b.onclick=()=>go(step-1));
 wf.onsubmit=e=>{e.preventDefault();if(valid(panes[step]))go(3)};
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>i.parentElement.classList.remove("err")));
-["kform","mform"].forEach(id=>{const f=document.getElementById(id);f.onsubmit=e=>{e.preventDefault();const p=f.querySelectorAll(".pane");if(valid(p[0])){p[0].classList.remove("on");p[1].classList.add("on")}}});
+["kform","mform","hform"].forEach(id=>{const f=document.getElementById(id);if(f)f.onsubmit=e=>{e.preventDefault();const p=f.querySelectorAll(".pane");if(valid(p[0])){p[0].classList.remove("on");p[1].classList.add("on")}}});
 
+/* menu na telefonie */
+const drawer=document.getElementById("drawer");
+document.querySelector(".burger").onclick=()=>{drawer.classList.add("open");document.body.style.overflow="hidden"};
+drawer.querySelectorAll("[data-dclose]").forEach(el=>el.addEventListener("click",()=>{drawer.classList.remove("open");document.body.style.overflow=""}));
 /* FAQ */
 document.querySelectorAll(".q button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
 
 /* nagłówek, pasek na telefonie, animacje wejścia, liczniki */
 const hdr=document.getElementById("hdr"),mbar=document.getElementById("mbar");
-const onScroll=()=>{hdr.classList.toggle("solid",scrollY>40);mbar.classList.toggle("show",scrollY>420)};addEventListener("scroll",onScroll,{passive:true});onScroll();
+const onScroll=()=>{hdr.classList.toggle("solid",scrollY>40);mbar.classList.toggle("show",scrollY>((document.querySelector(".hero,.phero")?.offsetHeight||500)-100))};addEventListener("scroll",onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 document.querySelectorAll("[data-count]").forEach(el=>{const end=+el.dataset.count,t0=performance.now()+500;const tick=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1400));el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
 </script>
+
 </body>
 </html>
