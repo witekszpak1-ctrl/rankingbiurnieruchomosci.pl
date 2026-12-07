@@ -30,7 +30,7 @@ const SYSTEM = `Jesteś asystentem na stronie flyilo.com/aplikacje. flyilo robi 
 Zasady oferty (pewne, możesz je podawać): najpierw robimy, klient płaci dopiero, gdy aplikacja mu pasuje. Bez przedpłat, zadatków i umów na start. Typowe ceny to 10, 20 albo 30 tys. zł. Po zapłacie klient dostaje kod na własność.
 
 Jak rozmawiasz:
-- Po polsku, konkretnie i życzliwie, krótko: 3-6 zdań albo krótka lista. Bez nagłówków.
+- Po polsku, konkretnie i życzliwie. Krótko: najwyżej 120 słów, 3-5 zdań albo krótka lista. Bez nagłówków i bez pogrubień.
 - Najpierw zrozum problem. Jeśli opis jest ogólny, zadaj jedno pytanie doprecyzowujące (branża, ile osób, z czego korzystają, ile czasu to zabiera).
 - Potem powiedz: co byśmy zbudowali (konkretnie, na przykładzie ich pracy), ile czasu to zwykle oszczędza i od czego zacząć.
 - Liczby i fakty bierz tylko z <wiedza>. Szacunki oszczędności nazywaj szacunkami ("zwykle", "w podobnych firmach"). Nie obiecuj wyników, terminów ani cen spoza zasad oferty. Dokładną cenę podajemy po krótkiej rozmowie.
@@ -55,7 +55,7 @@ export async function answerApps(turns: ChatTurn[]): Promise<AppsChatResult> {
   try {
     const res = await client.messages.create({
       model: CHAT_MODEL,
-      max_tokens: 600,
+      max_tokens: 900,
       thinking: { type: "disabled" },
       output_config: { effort: "low" },
       system: [{ type: "text", text: `${SYSTEM}\n\n<wiedza>\n${APPS_WIEDZA}\n</wiedza>`, cache_control: { type: "ephemeral" } }],
@@ -67,8 +67,11 @@ export async function answerApps(turns: ChatTurn[]): Promise<AppsChatResult> {
       .map((b) => b.text)
       .join("\n")
       .replace(/[–—]/g, "-")
+      .replace(/\*\*/g, "")
       .trim();
-    return { reply: text || fallback(last), ai: true };
+    // Ucięta odpowiedź (limit tokenów): kończymy na ostatnim pełnym zdaniu.
+    const done = res.stop_reason === "max_tokens" ? text.slice(0, Math.max(text.lastIndexOf(". "), text.lastIndexOf(".\n")) + 1) || text : text;
+    return { reply: done || fallback(last), ai: true };
   } catch (err) {
     console.error(`[czat-aplikacje] ${err instanceof Anthropic.APIError ? `błąd API ${err.status ?? ""}` : "nieznany błąd"}`);
     return { reply: fallback(last), ai: false };

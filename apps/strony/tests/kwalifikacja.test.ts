@@ -16,3 +16,15 @@ describe("qualifyText", () => {
     expect(t).not.toContain("Budżet");
   });
 });
+
+import { wiedzaChunks } from "../lib/aplikacje-czat";
+import { APPS_WIEDZA } from "../lib/aplikacje-wiedza";
+
+describe("baza wiedzy czatu", () => {
+  it("ma sekcję z zasadami oferty, bez miejsc do uzupełnienia i długich myślników", () => {
+    expect(APPS_WIEDZA).toContain("## Oferta flyilo");
+    expect(APPS_WIEDZA).not.toContain("DO UZUPEŁNIENIA");
+    expect(APPS_WIEDZA).not.toMatch(/[–—]/);
+    expect(wiedzaChunks().length).toBeGreaterThan(4);
+  });
+});
