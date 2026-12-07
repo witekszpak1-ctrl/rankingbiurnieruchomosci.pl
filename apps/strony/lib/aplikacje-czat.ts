@@ -12,10 +12,10 @@ import { APPS_WIEDZA } from "./aplikacje-wiedza";
  * Cała baza idzie w prompcie systemowym z cache, więc kolejne pytania są tanie. Bez klucza: najlepszy fragment bazy.
  */
 
-/** Baza wiedzy podzielona na fragmenty po nagłówkach "## " (do trybu bez AI i do testów). */
+/** Baza wiedzy podzielona na fragmenty po nagłówkach "## " i "### " (jeden problem = jeden fragment; do trybu bez AI i testów). */
 export function wiedzaChunks(md = APPS_WIEDZA): Chunk[] {
   const out: Chunk[] = [];
-  const parts = md.split(/^## /m).slice(1);
+  const parts = md.split(/^#{2,3} /m).slice(1);
   parts.forEach((p, i) => {
     const nl = p.indexOf("\n");
     const title = (nl < 0 ? p : p.slice(0, nl)).trim();
@@ -41,10 +41,24 @@ Jak rozmawiasz:
 
 export type AppsChatResult = { reply: string; ai: boolean };
 
+/** Pole problemu z bazy wiedzy, np. "- **Rozwiązanie:** ..." (bez linków Markdown). */
+function pole(text: string, label: string): string {
+  const m = text.match(new RegExp(`^- \\*\\*${label}:\\*\\*\\s*(.+)$`, "m"));
+  return m ? m[1].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim() : "";
+}
+
 function fallback(question: string): string {
-  const hit = search(wiedzaChunks(), question, 1)[0]?.chunk;
+  // Słowa pasujące do wszystkiego ("robimy", "mamy") psują wyszukiwanie, więc je pomijamy.
+  const q = question.replace(/(^|\s)(robimy|robię|robie|mamy|mam|nasz\S*|firm\S*)(?=\s|$)/gi, " ");
+  const hits = search(wiedzaChunks(), q, 3).map((r) => r.chunk);
+  const hit = hits.find((h) => pole(h.text, "Rozwiązanie")) ?? hits[0];
   const tail = "Opisz problem w formularzu niżej, odezwiemy się z pomysłem i ceną.";
-  return hit ? `${clip(hit.text, 420)}\n\n${tail}` : `Chętnie pomożemy. ${tail}`;
+  if (!hit) return `Chętnie pomożemy. ${tail}`;
+  const sol = pole(hit.text, "Rozwiązanie");
+  if (!sol) return `${clip(hit.text, 420)}\n\n${tail}`;
+  const win = pole(hit.text, "Oszczędność");
+  const title = hit.title.replace(/^[A-Z]\d+\.\s*/, "");
+  return `${title}\n\nJak to rozwiązujemy: ${clip(sol, 380)}${win ? `\n\nCo to daje: ${clip(win, 300)}` : ""}\n\n${tail}`;
 }
 
 export async function answerApps(turns: ChatTurn[]): Promise<AppsChatResult> {
