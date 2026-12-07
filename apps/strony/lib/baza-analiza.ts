@@ -52,7 +52,8 @@ export function summarize(r: Report): QuickAnalysis {
 }
 
 export async function loadQueue(): Promise<Queue> {
-  return (await db.get<Queue>("prospect", QID))?.data ?? { active: false, startedAt: 0, done: 0, failed: 0, stoppedAt: null };
+  // Bez zapisanego stanu analiza rusza sama (Witek 7.12: analizy mają być przy firmach bez klikania).
+  return (await db.get<Queue>("prospect", QID))?.data ?? { active: true, startedAt: Date.now(), done: 0, failed: 0, stoppedAt: null };
 }
 
 async function saveQueue(q: Queue) {
