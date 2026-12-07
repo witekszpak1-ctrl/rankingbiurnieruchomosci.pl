@@ -17,14 +17,14 @@ const STATUSES: { id: ProspectStatus | "wszystkie"; label: string }[] = [
   { id: "wszystkie", label: "Wszystkie" },
   { id: "nowa", label: "Nowe" },
   { id: "analiza", label: "Po analizie" },
-  { id: "strona", label: "Ze stroną" },
+  { id: "strona", label: "Z nową stroną" },
   { id: "pominieta", label: "Pominięte" },
 ];
 
 const SITES: { id: SiteKind | ""; label: string }[] = [
   { id: "", label: "Każda strona" },
-  { id: "potwierdzona", label: "Ze stroną" },
-  { id: "niepewna", label: "Strona niepewna" },
+  { id: "potwierdzona", label: "Strona potwierdzona" },
+  { id: "niepewna", label: "Strona do sprawdzenia" },
   { id: "brak", label: "Bez strony" },
 ];
 
