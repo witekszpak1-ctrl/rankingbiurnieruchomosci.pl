@@ -35,7 +35,7 @@ export function parseDesign(text: string): DesignAi | null {
     const score = Math.round(Number(j.score));
     if (!(score >= 1 && score <= 5)) return null;
     const reasons = (Array.isArray(j.reasons) ? j.reasons : [])
-      .map((r) => String(r).replace(/[—–]/g, "-").trim().slice(0, 120))
+      .map((r) => String(r).replace(/[—–]/g, "-").trim().replace(/[.\s]+$/, "").slice(0, 120))
       .filter(Boolean)
       .slice(0, 4);
     return { score: score as DesignAi["score"], reasons, checkedAt: Date.now() };

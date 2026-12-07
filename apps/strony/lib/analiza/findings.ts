@@ -113,7 +113,8 @@ export function buildFindings(r: Omit<Report, "findings">): Finding[] {
 
   // Wygląd i wiek strony (to, co klient widzi od razu)
   if (r.design) {
-    const d = r.design;
+    const d = { ...r.design, reasons: r.design.reasons.map((x) => x.replace(/[.\s]+$/, "")) };
+    if (p.age?.template || p.age?.shopLeftovers) d.score = Math.min(d.score, 2) as typeof d.score;
     const word = ["", "fatalny", "przestarzały", "przeciętny", "dobry", "bardzo dobry"][d.score];
     f.push({
       area: "tresc",
