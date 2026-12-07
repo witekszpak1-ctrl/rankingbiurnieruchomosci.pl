@@ -282,8 +282,8 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                           <>
                             {statusPill(a.status)}
                             <div className="ui-small" style={{ marginTop: 4 }}>
-                              <a href={`/analiza/${a.id}`} target="_blank" rel="noopener">
-                                raport
+                              <a href={`/analiza/${a.id}`} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+                                Otwórz analizę
                               </a>
                               {a.report && ` · telefon ${a.report.speed.mobile?.performance ?? "-"}/100`}
                             </div>
@@ -300,7 +300,18 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                             })()}
                           </>
                         ) : p.quick ? (
-                          <QuickCell q={p.quick} />
+                          <>
+                            <QuickCell q={p.quick} />
+                            {p.url && (
+                              <button className="ui-link ui-small" type="submit" name="action" value={`analizuj:${p.brandId}`}>
+                                pełna analiza z raportem
+                              </button>
+                            )}
+                          </>
+                        ) : p.url ? (
+                          <button className="ui-btn-o" type="submit" name="action" value={`analizuj:${p.brandId}`}>
+                            Analizuj
+                          </button>
                         ) : (
                           <span className="ui-muted">-</span>
                         )}
