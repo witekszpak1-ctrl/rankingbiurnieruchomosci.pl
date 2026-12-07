@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { designVars } from "./styl-strony";
 import type { Theme } from "./types";
 
 /**
@@ -163,7 +164,7 @@ export function themeVars(t: Theme): CSSProperties {
       "--hero-muted": "rgba(255,255,255,0.84)",
     };
   }
-  return { ...base, ...look } as CSSProperties;
+  return { ...base, ...look, ...designVars(t) } as CSSProperties;
 }
 
 /** Kolory i fonty, które musi znać miniatura strony na landingu. */

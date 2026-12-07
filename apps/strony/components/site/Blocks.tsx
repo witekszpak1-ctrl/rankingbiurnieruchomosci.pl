@@ -56,7 +56,11 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       return (
         <section className="hero" id="start">
           <div className="wrap">
-            <div className={`hero-panel hero-${b.variant}`}>
+            <div className={`hero-panel hero-${b.variant}${b.photo ? " hero-has-photo" : ""}`}>
+              {b.variant === "foto" && b.photo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="hero-bg" src={b.photo} alt="" fetchPriority="high" decoding="async" />
+              )}
               <div className="hero-deco" aria-hidden="true" />
               <div className="hero-copy">
                 <div className="hero-tags">
@@ -96,6 +100,12 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
                 <LeadForm site={site} back={back} source="hero" state={state} button={b.formTitle} messageLabel="Czego dotyczy sprawa? (opcjonalnie)" policy={`${base}/polityka-prywatnosci`} />
               </div>
             </div>
+            {b.variant === "redakcja" && b.photo && (
+              <figure className="hero-band">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={b.photo} alt={c.name} loading="lazy" decoding="async" />
+              </figure>
+            )}
             {site.highlights.length > 0 && (
               <ul className="hl">
                 {site.highlights.map((h) => (

@@ -53,3 +53,10 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
   obwódką, pola z cieniem wewnętrznym r=14px, przyciski-pigułki z wewnętrznym światłem.
 - Bez etykiet nad nagłówkami (eyebrow), bez siatek identycznych kart z ikoną, bez wiersza "duża liczba + podpis".
 - Źródło makiety: `scripts/makieta-biuro/build.py` + `style.css` + `app.js`; strony ofert generowane z danych.
+
+## 5. Unikalność w generatorze (lib/styl-strony.ts, decyzja Witka 7.12.2026)
+
+- Każda strona dostaje zestaw cech (`theme.design`): para fontów (8), kształt, cienie, tło, układ nagłówka (split, centered, foto, redakcja), nagłówki sekcji, kolejność sekcji, wariant usług.
+- Dobór: charakter biura od AI (`theme.character`: premium, rodzinne, nowoczesne, inwestycje), jasność koloru marki (ciemne tło tylko przy ciemnej marce), zdjęcie firmy (układ foto tylko gdy jest), stałe ziarno z domeny.
+- W jednym mieście nie powtarzamy podpisu fonty/nagłówek/tło/kształt (`designSignature`).
+- Kolory, logo i zdjęcia zawsze od klienta. Nie wracamy do jednego wyglądu dla wszystkich (np. stylu rankingu).
