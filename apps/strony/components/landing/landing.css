@@ -1202,21 +1202,57 @@
   --tc: 37 99 235;
 }
 .t-sun {
-  --tc: 245 158 11;
+  --tc: 234 88 12;
 }
 .t-lilac {
-  --tc: 6 182 212;
+  --tc: 124 58 237;
 }
 .t-mint {
-  --tc: 16 185 129;
+  --tc: 22 163 74;
+}
+/* Wyraźne kolory kart: pasek u góry, mocniejszy róg, kolorowa ramka, pełna ikona i kolorowe ptaszki. */
+.lp-card.t-blue,
+.lp-card.t-sun,
+.lp-card.t-lilac,
+.lp-card.t-mint {
+  border-color: rgb(var(--tc) / 0.28);
+  box-shadow: 0 1px 2px rgb(var(--tc) / 0.08), 0 22px 40px -30px rgb(var(--tc) / 0.55);
+}
+.lp-card.t-blue:hover,
+.lp-card.t-sun:hover,
+.lp-card.t-lilac:hover,
+.lp-card.t-mint:hover {
+  border-color: rgb(var(--tc) / 0.6);
+  box-shadow: 0 30px 56px -26px rgb(var(--tc) / 0.55);
 }
 .t-blue::before,
 .t-sun::before,
 .t-lilac::before,
 .t-mint::before {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgb(var(--tc) / 0.22) 0%, rgb(var(--tc) / 0.08) 38%, transparent 66%);
+    linear-gradient(90deg, rgb(var(--tc)), rgb(var(--tc) / 0.55)) top / 100% 5px no-repeat,
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--tc) / 0.3) 0%, rgb(var(--tc) / 0.12) 40%, transparent 70%);
   transition: opacity 0.3s var(--ease);
+}
+.t-blue h3,
+.t-sun h3,
+.t-lilac h3,
+.t-mint h3 {
+  color: color-mix(in srgb, rgb(var(--tc)) 30%, var(--ink));
+}
+.t-blue .lp-tile-ic,
+.t-sun .lp-tile-ic,
+.t-lilac .lp-tile-ic,
+.t-mint .lp-tile-ic {
+  background: linear-gradient(145deg, rgb(var(--tc)), color-mix(in srgb, rgb(var(--tc)) 70%, #000));
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgb(var(--tc) / 0.7);
+}
+.t-blue li svg,
+.t-sun li svg,
+.t-lilac li svg,
+.t-mint li svg {
+  color: rgb(var(--tc)) !important;
 }
 .lp-pain {
   display: flex;
@@ -3297,4 +3333,23 @@
   .lp-ap-mods {
     grid-template-columns: 1fr;
   }
+}
+
+/* Pasek „Masz inny pomysł?”: wyraźny, w kolorze marki zamiast szarego. */
+.lp-ap-more {
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgb(37 99 235), rgb(124 58 237));
+  color: #fff;
+  box-shadow: 0 24px 44px -26px rgb(37 99 235 / 0.8);
+}
+.lp-ap-more small {
+  color: rgb(255 255 255 / 0.85);
+}
+.lp-ap-more .lp-btn {
+  background: #fff;
+  color: #111;
+}
+.lp-ap-more:hover {
+  background: linear-gradient(120deg, rgb(29 78 216), rgb(109 40 217));
 }
