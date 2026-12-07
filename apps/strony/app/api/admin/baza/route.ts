@@ -42,9 +42,10 @@ export async function POST(req: Request) {
 
   if (action === "analizuj") {
     const all = (await loadBaza()).items;
-    const pick = all.filter((p) => ids.includes(p.brandId) && !p.analysisId).slice(0, MAX_BATCH);
+    const pick = all.filter((p) => ids.includes(p.brandId) && !p.analysisId && p.url && p.host).slice(0, MAX_BATCH);
     const jobs: { id: string; url: string; domain: string; brandId: string }[] = [];
     for (const p of pick) {
+      if (!p.url || !p.host) continue;
       const a = await createAnalysis({ url: p.url, domain: p.host, branza: "biura-nieruchomosci" });
       jobs.push({ id: a.id, url: p.url, domain: p.host, brandId: p.brandId });
     }
