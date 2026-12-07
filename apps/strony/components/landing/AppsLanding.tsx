@@ -8,6 +8,7 @@ import { Emph } from "../site/Emph";
 import { Head, ShotFrame, SiteHeader } from "./Landing";
 import { AppsChat, ChatCarry } from "./AppsChat";
 import { CrmShow } from "./CrmShow";
+import { QSelect } from "./QSelect";
 import { ProductTabs, type ProductTab } from "./ProductTabs";
 import "./wiedza.css";
 import "./landing.css";
@@ -99,17 +100,7 @@ function AskForm({ state }: { state: AppsState }) {
         </label>
       </div>
       {QUALIFY.map((q) => (
-        <fieldset className="lp-ask-full lp-q" key={q.name}>
-          <legend>{q.label}</legend>
-          <div className="lp-q-opts">
-            {q.options.map((o) => (
-              <label className="lp-q-opt" key={o}>
-                <input type={q.multi ? "checkbox" : "radio"} name={q.name} value={o} />
-                <span>{o}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <QSelect q={q} key={q.name} />
       ))}
       <label className="lp-ask-full">
         <span>
