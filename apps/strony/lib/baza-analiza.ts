@@ -29,7 +29,7 @@ export type QuickAnalysis = {
 
 type Queue = { active: boolean; startedAt: number; done: number; failed: number; stoppedAt: number | null };
 const QID = "kolejka";
-const CONCURRENCY = 8;
+const CONCURRENCY = 4;
 
 export function summarize(r: Report): QuickAnalysis {
   const m = r.speed.mobile;
@@ -92,7 +92,9 @@ export function ensureBulkRunning(): void {
       const taken = new Set<string>();
       const next = async () => {
         const items = (await loadBaza()).items;
-        const open = (x: (typeof items)[number]) => !!x.url && !!x.host && !x.quick && x.status !== "pominieta" && !taken.has(x.brandId);
+        // Bez pomiaru szybkości (np. limit Google) analizę powtarzamy, raz na przebieg.
+        const redo = (x: (typeof items)[number]) => !x.quick || (x.quick.mobile == null && x.quick.desktop == null && !x.quick.error);
+        const open = (x: (typeof items)[number]) => !!x.url && !!x.host && redo(x) && x.status !== "pominieta" && !taken.has(x.brandId);
         // Najpierw firmy z mailem (tylko do nich wyślemy ofertę), potem reszta: przy analizie szukamy maila na ich stronie.
         const p = items.find((x) => open(x) && x.email) ?? items.find(open);
         if (p) taken.add(p.brandId);
