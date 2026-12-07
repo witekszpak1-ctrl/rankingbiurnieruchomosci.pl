@@ -112,13 +112,16 @@ export function buildFindings(r: Omit<Report, "findings">): Finding[] {
   if (!p) return f;
 
   // Wygląd i wiek strony (to, co klient widzi od razu)
-  if (r.design && r.design.score <= 2)
+  if (r.design) {
+    const d = r.design;
+    const word = ["", "fatalny", "przestarzały", "przeciętny", "dobry", "bardzo dobry"][d.score];
     f.push({
       area: "tresc",
-      level: "zle",
-      title: r.design.score === 1 ? "Strona wygląda bardzo przestarzale" : "Strona wygląda przestarzale",
-      text: `${r.design.reasons.join(". ")}${r.design.reasons.length ? ". " : ""}Klient ocenia firmę po stronie w kilka sekund.`,
+      level: d.score <= 2 ? "zle" : d.score === 3 ? "uwaga" : "ok",
+      title: `Wygląd strony: ${d.score}/5 (${word})`,
+      text: `${d.reasons.join(". ")}${d.reasons.length ? ". " : ""}${d.score <= 3 ? "Klient ocenia firmę po stronie w kilka sekund." : ""}`.trim(),
     });
+  }
   if (p.age?.template)
     f.push({
       area: "tresc",

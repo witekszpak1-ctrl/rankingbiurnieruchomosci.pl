@@ -14,7 +14,7 @@ export type Scores = Partial<Record<Criterion, number | null>> & {
 };
 
 /** Próg Witka 7.12: słaby wynik PageSpeed na telefonie sam w sobie oznacza stronę do przeróbki. */
-export const MOBILE_REDO_BELOW = 50;
+export const MOBILE_REDO_BELOW = 70;
 
 export const CRITERION_LABEL: Record<Criterion, string> = {
   wyglad: "Wygląd",

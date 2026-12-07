@@ -17,7 +17,7 @@ describe("oceny 1-5", () => {
     expect(scoreSite({ viewport: true }).szybkosc).toBeNull();
   });
   it("słaby wynik na telefonie wystarczy do przeróbki", () => {
-    const s = scoreSite({ design: 5, mobile: 42, desktop: 95, seo: 100, viewport: true });
+    const s = scoreSite({ design: 5, mobile: 62, desktop: 95, seo: 100, viewport: true });
     expect(s.redo[0]).toContain("telefonie");
   });
 });
