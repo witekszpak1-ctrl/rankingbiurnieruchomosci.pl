@@ -32,7 +32,7 @@ const SITES: { id: SiteKind | ""; label: string }[] = [
 
 const LOOKS = [
   { id: "", label: "Każdy wygląd" },
-  { id: "przerobka", label: "Do przeróbki (wygląd 1-2 albo telefon poniżej 50)" },
+  { id: "przerobka", label: "Do przeróbki (wygląd 1-2 albo telefon poniżej 70)" },
   { id: "ocenione", label: "Ocenione" },
   { id: "nieocenione", label: "Bez oceny wyglądu" },
 ] as const;

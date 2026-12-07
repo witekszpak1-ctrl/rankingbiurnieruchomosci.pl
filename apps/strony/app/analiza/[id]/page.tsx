@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CRITERIA, CRITERION_LABEL, SCORE_HEX, SCORE_WORD, scoreReport } from "@/lib/analiza/oceny";
 import { OPERATOR } from "@/lib/operator";
 import { notFound } from "next/navigation";
 import { Arrow, Check, Doc, Gauge, Globe, Mail, Phone, Spark } from "@/components/Icons";
@@ -542,6 +543,28 @@ export default async function AnalizaPage({ params, searchParams }: { params: Pr
               <span>W porządku</span>
             </div>
           </div>
+          {(() => {
+            const sc = scoreReport(r);
+            if (sc.ogolna == null) return null;
+            return (
+              <div style={{ margin: "14px 0 4px" }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: SCORE_HEX[sc.ogolna] }}>
+                  Ocena strony: {sc.ogolna}/5 <span style={{ fontWeight: 600 }}>({SCORE_WORD[sc.ogolna]})</span>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+                  {CRITERIA.map((c) => {
+                    const v = sc[c];
+                    if (v == null) return null;
+                    return (
+                      <span key={c} style={{ padding: "3px 10px", borderRadius: 99, fontSize: 13.5, fontWeight: 600, background: `${SCORE_HEX[v]}14`, color: SCORE_HEX[v] }}>
+                        {CRITERION_LABEL[c]} {v}/5
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
           {r.findings.length > 0 && (
             <div className="ui-rep-bar" aria-hidden>
               {bad > 0 && <i className="is-zle" style={{ flexGrow: bad }} />}
