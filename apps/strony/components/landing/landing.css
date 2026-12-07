@@ -3899,3 +3899,8 @@
   color: var(--ink);
   font-weight: 700;
 }
+
+/* Sekcja problemów na ciemnym tle: czat odcięty jaśniejszą ramką. */
+.lp-dark .lp-chat {
+  box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.14);
+}

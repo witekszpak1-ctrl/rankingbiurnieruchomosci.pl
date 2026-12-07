@@ -253,9 +253,9 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </div>
         </section>
 
-        <section className="lp-sec lp-sec-tint" id="pomoc">
+        <section className="lp-sec lp-dark" id="pomoc">
           <div className="lp-wrap">
-            <Head eyebrow={APPS_PROBLEMS_HEAD.eyebrow} title={APPS_PROBLEMS_HEAD.title} text={APPS_PROBLEMS_HEAD.text} center />
+            <Head eyebrow={APPS_PROBLEMS_HEAD.eyebrow} title={APPS_PROBLEMS_HEAD.title} text={APPS_PROBLEMS_HEAD.text} center light />
             <div className="lp-help">
               <ol className="lp-probs">
                 {APPS_PROBLEMS.map((p, i) => (
