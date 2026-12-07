@@ -29,6 +29,22 @@ export const APP_IDEAS: AppIdea[] = [
   { key: "marketing", tint: "t-lilac", title: "Automatyzacja marketingu", text: "Posty, newslettery i opisy produktów pisane przez AI w Twoim stylu, do akceptacji jednym kliknięciem." },
 ];
 
+/** "Zamiast" i "teraz" dla każdej aplikacji z APP_IDEAS (sekcja Co robimy). Bez wymyślonych liczb. */
+export const APP_BEFORE_AFTER: Record<string, { before: string; after: string }> = {
+  asystent: { before: "Te same pytania klientów i pracowników, w kółko, także wieczorem", after: "AI odpowiada z Twoich dokumentów i cenników, o każdej porze" },
+  crm: { before: "Klienci w Excelu, notatkach i głowach handlowców", after: "Każdy klient, etap i zadanie w jednym miejscu, z przypomnieniami" },
+  oferty: { before: "Godzina w Wordzie nad każdą ofertą", after: "Oferta w PDF z logo i cennikiem po kilku kliknięciach" },
+  zapytania: { before: "Zapytania giną między mailem, telefonem i WhatsAppem", after: "Wszystko w jednej skrzynce, AI sortuje i szykuje odpowiedź" },
+  dokumenty: { before: "Ręczne przepisywanie faktur i umów", after: "AI czyta dokument, dane same trafiają do systemu" },
+  portal: { before: "Telefony klientów: na jakim etapie jest moja sprawa?", after: "Klient sam sprawdza status i dokumenty w portalu" },
+  rezerwacje: { before: "Terminy w zeszycie i nieodebrane telefony", after: "Rezerwacja online z przypomnieniem i płatnością" },
+  raporty: { before: "Wyniki zbierane co miesiąc z kilku programów", after: "Jeden pulpit, aktualny każdego dnia" },
+  kalkulatory: { before: "Każda wycena to telefon i czekanie klienta", after: "Klient sam liczy cenę, Ty dostajesz gotowe zapytanie" },
+  integracje: { before: "Te same dane wpisywane w trzech programach", after: "Programy wymieniają dane same" },
+  teren: { before: "Papierowe protokoły i zdjęcia na prywatnych telefonach", after: "Zlecenie, zdjęcia i podpis klienta w aplikacji" },
+  marketing: { before: "Posty i newslettery pisane po godzinach", after: "AI pisze w Twoim stylu, Ty akceptujesz jednym kliknięciem" },
+};
+
 /** Porównanie: tak to zwykle wyglądało i tak jest u nas. */
 export const APPS_VS = {
   before: {
