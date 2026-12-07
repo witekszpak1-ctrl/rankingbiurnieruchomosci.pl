@@ -129,6 +129,36 @@ export function ShotFrame({ src, alt, url }: { src: string; alt: string; url: st
   );
 }
 
+/** Wspólne menu strony głównej i podstron (np. /aplikacje). Linki z "/" działają z każdej podstrony. */
+export function SiteHeader({ active }: { active?: "aplikacje" }) {
+  return (
+    <header className="lp-h">
+      <div className="lp-wrap lp-h-in">
+        <a className="lp-logo" href="/" aria-label={`${BRAND.name}, strona główna`}>
+          <Logo height={30} />
+        </a>
+        <nav className="lp-nav" aria-label="Menu">
+          <a href="/#jak">Jak to działa</a>
+          <a href="/#co-dostajesz">Co dostajesz</a>
+          <a href="/#przyklady">Przykłady</a>
+          <a href="/#cena">Cena</a>
+          <a href="/#faq">Pytania</a>
+          <a href="/aplikacje" aria-current={active === "aplikacje" ? "page" : undefined}>
+            Aplikacje na zamówienie
+          </a>
+        </nav>
+        <a className="lp-h-login" href="/logowanie">
+          Zaloguj się
+        </a>
+        <a className="lp-btn lp-btn-sm" href="/#start">
+          Sprawdź stronę
+          <Arrow />
+        </a>
+      </div>
+    </header>
+  );
+}
+
 export function Landing({ industry, examples, state, back }: { industry: Industry | null; examples: Site[]; state: LandingState; back: string }) {
   const branza = industry?.slug ?? "ogolny";
   const faq = [...(industry?.faq ?? []), ...COMMON_FAQ];
@@ -150,28 +180,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
 
   return (
     <div className="lp">
-      <header className="lp-h">
-        <div className="lp-wrap lp-h-in">
-          <a className="lp-logo" href="/" aria-label={`${BRAND.name}, strona główna`}>
-            <Logo height={30} />
-          </a>
-          <nav className="lp-nav" aria-label="Menu">
-            <a href="#jak">Jak to działa</a>
-            <a href="#co-dostajesz">Co dostajesz</a>
-            <a href="#przyklady">Przykłady</a>
-            <a href="#cena">Cena</a>
-            <a href="#faq">Pytania</a>
-            <a href="/aplikacje">Aplikacje na zamówienie</a>
-          </nav>
-          <a className="lp-h-login" href="/logowanie">
-            Zaloguj się
-          </a>
-          <a className="lp-btn lp-btn-sm" href="#start">
-            Sprawdź stronę
-            <Arrow />
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="lp-hero" id="start">
