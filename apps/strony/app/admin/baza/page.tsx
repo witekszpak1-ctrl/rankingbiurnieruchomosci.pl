@@ -66,8 +66,9 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const info = one(sp.info);
   const look = (LOOKS.find((x) => x.id === one(sp.wyglad))?.id ?? "") as (typeof LOOKS)[number]["id"];
   const ratings = await loadRatings();
-  const queue = await loadQueue();
-  if (queue.active) ensureBulkRunning();
+  const queue0 = await loadQueue();
+  const queue = { ...queue0, active: queue0.active && !!queue0.manual };
+  if (queue0.active) ensureBulkRunning();
   const sort = one(sp.sort) === "najgorsze" ? "najgorsze" : "";
   const rating = (p: { host: string | null }) => (p.host ? ratings[p.host.toLowerCase()] : undefined);
 
