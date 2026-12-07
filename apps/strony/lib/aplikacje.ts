@@ -94,6 +94,18 @@ export const APPS_CRM_TABS: AppShot[] = [
   { key: "raporty", title: "Raporty", text: "lejek i konwersja", img: "crm-raporty", url: "/raporty", alt: "CRM: raporty z lejkiem konwersji i trendem miesięcznym" },
 ];
 
+/** Ciemna prezentacja CRM (slajdy z opisem, zrzuty w trybie ciemnym: public/landing/app-crm-<img>-dark.webp). */
+export const APPS_CRM_SLIDES: { key: string; title: string; text: string; points: string[]; img: string; url: string; alt: string }[] = [
+  { key: "pulpit", title: "Pulpit dnia", text: "Rano otwierasz jeden ekran i wiesz, czym się zająć: nowe leady, zadania na dziś, spotkania i wiadomości.", points: ["Zadania i zaległości zespołu", "Ostatnie leady z każdego źródła", "Kalendarz na dziś"], img: "pulpit", url: "/", alt: "CRM w trybie ciemnym: pulpit z leadami, zadaniami i kalendarzem" },
+  { key: "leady", title: "Leady i lejek sprzedaży", text: "Każde zapytanie z reklam, formularzy i WhatsAppa trafia od razu na tablicę. Przeciągasz klienta do kolejnego etapu.", points: ["Gorące, ciepłe i zimne leady", "Źródło leada przy każdej karcie", "Filtr: moje, oczekujące, bez odpowiedzi"], img: "leady", url: "/leady", alt: "CRM w trybie ciemnym: tablica leadów z etapami sprzedaży" },
+  { key: "asystent", title: "Asystent AI", text: "Zna oferty, cenniki i dokumenty firmy. Odpowiada handlowcom i klientom w kilka sekund, o każdej porze.", points: ["Odpowiedzi z aktualnych ofert", "Tryb dla zespołu i dla klienta", "Wybór modelu AI"], img: "asystent", url: "/asystent", alt: "CRM w trybie ciemnym: asystent AI z przykładowymi pytaniami o oferty" },
+  { key: "content", title: "Content Studio", text: "Filmy i posty od pomysłu, przez scenariusz i nagranie, do publikacji. Cały zespół widzi, co jest na jakim etapie.", points: ["Tablica od pomysłu do publikacji", "Shorts, Reels, YouTube", "Kalendarz publikacji"], img: "content", url: "/content-studio", alt: "CRM w trybie ciemnym: Content Studio z tablicą filmów" },
+  { key: "reklamy", title: "Reklamy Meta", text: "Wydatki, leady i koszt leada dzień po dniu. Widać, które reklamy dają dobrych klientów, a które tylko kliknięcia.", points: ["Wydatki i leady na jednym wykresie", "Koszt dobrego leada", "Najlepsze i najsłabsze reklamy"], img: "reklamy", url: "/reklamy", alt: "CRM w trybie ciemnym: pulpit reklam Meta z wykresem wydatków i leadów" },
+  { key: "raporty", title: "Raporty", text: "Lejek konwersji, utracone leady i trend miesięczny. Bez Excela i bez sklejania danych z kilku miejsc.", points: ["Wskaźnik konwersji i utraty", "Lejek od leada do sprzedaży", "Trend z 12 miesięcy"], img: "raporty", url: "/raporty", alt: "CRM w trybie ciemnym: raporty z lejkiem konwersji" },
+  { key: "deale", title: "Transakcje", text: "Każda sprzedaż z kwotą, etapem i prowizją handlowca. Wiesz, ile pieniędzy jest w drodze.", points: ["Etapy transakcji", "Prowizje zespołu", "Historia klienta"], img: "deale", url: "/deale", alt: "CRM w trybie ciemnym: lista transakcji" },
+  { key: "mailing", title: "Mailing i automatyzacje", text: "Kampanie e-mail, listy i automatyczne ścieżki: powitanie, przypomnienie, ponowny kontakt.", points: ["Listy i segmenty", "Szablony wiadomości", "Automatyczne ścieżki"], img: "mailing", url: "/mailing", alt: "CRM w trybie ciemnym: mailing i automatyzacje" },
+];
+
 export const APPS_OFFER = {
   eyebrow: "Realizacja: generator ofert",
   title: "Oferta, którą *klient klika, a nie czyta*",
