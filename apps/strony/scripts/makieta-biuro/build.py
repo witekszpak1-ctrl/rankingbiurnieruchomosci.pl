@@ -52,10 +52,10 @@ S = {
 
 PAGES = [
     ("biuro.html", "Biuro nieruchomości w Gdańsku", None),
-    ("biuro-oferty.html", "Oferty nieruchomości", ("Oferty", "Mieszkania, domy i wynajem w Trójmieście", "Wszystkie oferty biura w jednym miejscu. Filtruj i zapytaj o tę, która Cię interesuje.")),
-    ("biuro-sprzedaj.html", "Sprzedaj mieszkanie z nami", ("Sprzedaj z nami", "Sprzedaj mieszkanie bez stresu", "Wycena, zdjęcia, ogłoszenia, prezentacje i formalności. Płacisz dopiero po sprzedaży.")),
-    ("biuro-o-nas.html", "O nas i zespół", ("O nas", "Biuro, które odbiera telefon", "Od 14 lat pomagamy sprzedawać i kupować mieszkania w Trójmieście. Poznaj ludzi, którzy się Tobą zajmą.")),
-    ("biuro-kontakt.html", "Kontakt", ("Kontakt", "Zadzwoń, napisz albo wpadnij", "Biuro przy Grunwaldzkiej we Wrzeszczu, kilka minut od SKM Gdańsk Wrzeszcz.")),
+    ("biuro-oferty.html", "Oferty nieruchomości", ("Oferty", "Mieszkania, domy i wynajem w Trójmieście", "Mieszkania i domy na sprzedaż i wynajem w Gdańsku, Sopocie i okolicy - 12 aktualnych ofert biura Lumen. Filtruj i zapytaj o tę, która Cię interesuje.")),
+    ("biuro-sprzedaj.html", "Sprzedaj mieszkanie z nami", ("Sprzedaj z nami", "Sprzedaj mieszkanie bez stresu", "Sprzedaż mieszkania w Gdańsku z biurem Lumen: wycena, zdjęcia, ogłoszenia, prezentacje i formalności. Prowizję płacisz dopiero po sprzedaży.")),
+    ("biuro-o-nas.html", "O nas i zespół", ("O nas", "Biuro, które odbiera telefon", "Lumen to biuro nieruchomości w Gdańsku działające od 14 lat. Trzech licencjonowanych doradców pomaga sprzedawać, kupować i wynajmować mieszkania i domy w Trójmieście.")),
+    ("biuro-kontakt.html", "Kontakt", ("Kontakt", "Zadzwoń, napisz albo wpadnij", "Biuro nieruchomości Lumen: ul. Grunwaldzka 100, Gdańsk Wrzeszcz, tel. +48 500 100 200, pon.-pt. 9-18, sob. 10-14.")),
     ("biuro-polityka.html", "Polityka prywatności", ("Polityka prywatności", "Polityka prywatności", "Jak przetwarzamy dane osób, które kontaktują się z biurem.")),
 ]
 
@@ -117,7 +117,7 @@ for name, title, ph in PAGES:
         parts.append(POLITYKA)
     doc = "\n\n".join(
         [
-            head + f"<title>{title} - Lumen Nieruchomości (makieta flyilo)</title>\n" + style + "\n</head>\n<body>",
+            head + f"<title>{title} - Lumen Nieruchomości (makieta flyilo)</title>\n<meta name=\"description\" content=\"{(ph[2] if ph else 'Lumen to biuro nieruchomości w Gdańsku. Sprzedaż i wynajem mieszkań i domów w Trójmieście, bezpłatna wycena.')}\">\n" + style + "\n</head>\n<body>",
             sprite,
             demo,
             header,

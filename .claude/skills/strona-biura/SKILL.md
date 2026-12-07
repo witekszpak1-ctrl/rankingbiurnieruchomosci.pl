@@ -18,6 +18,10 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
 - Stopka z linkami do podstron. Każda podstrona istnieje i działa (oferty, sprzedaj, o nas, kontakt, polityka).
 - Szybka: PageSpeed na telefonie min. 90. Zdjęcia WebP/AVIF w rozmiarze ekranu (srcset), poza pierwszym ekranem
   `loading="lazy"`, fonty bez blokowania, tekst pierwszego ekranu bez ukrywania (opacity 0 opóźnia LCP).
+- Odpowiedź na główną frazę na górze strony (pod AI i Google, jak ramka "W skrócie" we wpisach rankingu - `docs/blog.md`):
+  pierwsze zdanie pod nagłówkiem każdej strony i podstrony to bezpośrednia odpowiedź z frazą, np. "X to biuro
+  nieruchomości w <mieście>, które...", na podstronie ofert "Mieszkania i domy na sprzedaż w <mieście>...",
+  na kontakcie pełny adres, telefon i godziny. Fraza też w `<title>` i opisie. Nie chowaj tego niżej niż pierwszy ekran.
 - Nie używaj klasy `in` do niczego poza animacją wejścia (`.rv.in`) - kolizja klas rozjechała formularze w 1. makiecie.
 
 ## 2. Makieta
