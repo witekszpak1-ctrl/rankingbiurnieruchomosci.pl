@@ -5,7 +5,8 @@ import { katalogReady, type SiteKind } from "@/lib/katalog";
 import { one, type SearchParams } from "@/lib/page";
 import { requireOperator } from "@/lib/panel";
 import { getAnalysis } from "@/lib/store";
-import { siteVerdict, VERDICT_LABEL } from "@/lib/analiza/findings";
+import { siteVerdict } from "@/lib/analiza/findings";
+import { CRITERIA, CRITERION_LABEL, SCORE_HEX, SCORE_WORD, scoreReport, scoreSite, type Scores } from "@/lib/analiza/oceny";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
 import { DESIGN_LABEL, loadRatings, toRedo } from "@/lib/wyglad";
@@ -91,7 +92,8 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
     const r = rating(p);
     const qa = p.quick;
     if (!r && !qa) return -1;
-    return (r ? (6 - r.score) * 3 : 0) + (qa?.verdict?.points ?? 0) * 2 + (qa?.mobile != null ? (100 - qa.mobile) / 20 : 0) + (qa?.bad.length ?? 0);
+    const o = scoreSite({ design: r?.score, mobile: qa?.mobile, desktop: qa?.desktop, seo: qa?.seo, viewport: qa?.viewport, https: qa?.https, verdict: qa?.verdict }).ogolna;
+    return o == null ? -1 : 6 - o;
   };
   if (sort === "najgorsze") filtered.sort((a, b) => badness(b) - badness(a));
   const withMail = baza.items.filter((p) => p.email).length;
@@ -287,21 +289,16 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                               </a>
                               {a.report && ` · telefon ${a.report.speed.mobile?.performance ?? "-"}/100`}
                             </div>
-                            {(() => {
-                              const v = a.report ? siteVerdict(a.report) : null;
-                              if (!v) return null;
-                              const color = v.level === "stara" ? "#b42318" : v.level === "do-odswiezenia" ? "#b54708" : "#067647";
-                              return (
-                                <div className="ui-small" style={{ marginTop: 2, color }} title={v.reasons.join("; ") || "bez uwag"}>
-                                  strona: {VERDICT_LABEL[v.level]}
-                                  {v.reasons.length > 0 && <span className="ui-muted"> ({v.reasons.join("; ")})</span>}
-                                </div>
-                              );
-                            })()}
+                            {a.status === "blad" && (
+                              <button className="ui-link ui-small" type="submit" name="action" value={`analizuj:${p.brandId}`}>
+                                analizuj ponownie
+                              </button>
+                            )}
+                            {a.report && <ScoresCell s={scoreReport(a.report, rating(p)?.score)} reasons={siteVerdict(a.report)?.reasons ?? []} />}
                           </>
                         ) : p.quick ? (
                           <>
-                            <QuickCell q={p.quick} />
+                            <QuickCell q={p.quick} design={rating(p)?.score} />
                             {p.url && (
                               <button className="ui-link ui-small" type="submit" name="action" value={`analizuj:${p.brandId}`}>
                                 pełna analiza z raportem
@@ -372,10 +369,9 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
 const scoreColor = (v: number | null) => (v == null ? "#667085" : v < 50 ? "#b42318" : v < 90 ? "#b54708" : "#067647");
 
 /** Skrót analizy hurtowej w tabeli bazy. */
-function QuickCell({ q }: { q: QuickAnalysis }) {
+function QuickCell({ q, design }: { q: QuickAnalysis; design?: number }) {
   if (q.error && q.mobile == null) return <span className="ui-small" style={{ color: "#b42318" }}>nie otwiera się: {q.error}</span>;
   const v = q.verdict;
-  const vColor = v?.level === "stara" ? "#b42318" : v?.level === "do-odswiezenia" ? "#b54708" : "#067647";
   return (
     <div className="ui-small" style={{ minWidth: 200 }}>
       <div>
@@ -383,13 +379,33 @@ function QuickCell({ q }: { q: QuickAnalysis }) {
         <b style={{ color: scoreColor(q.seo) }}>{q.seo ?? "-"}</b>
       </div>
       {q.lcpMs != null && <div className="ui-muted">ładowanie na telefonie: {(q.lcpMs / 1000).toFixed(1)} s</div>}
-      {v && (
-        <div style={{ color: vColor }} title={v.reasons.join("; ")}>
-          strona: {VERDICT_LABEL[v.level]}
-          {v.reasons.length > 0 && <span className="ui-muted"> ({v.reasons.join("; ")})</span>}
+      <ScoresCell s={scoreSite({ design, mobile: q.mobile, desktop: q.desktop, seo: q.seo, viewport: q.viewport, https: q.https, verdict: v })} reasons={v?.reasons ?? []} />
+      {q.bad.length > 0 && <div style={{ color: "#b42318" }}>{q.bad.slice(0, 4).join(" · ")}</div>}
+    </div>
+  );
+}
+
+/** Oceny 1-5: ogólna duża, pod nią każde kryterium. Kryteria bez danych pomijamy. */
+function ScoresCell({ s, reasons }: { s: Scores; reasons: string[] }) {
+  return (
+    <div className="ui-small" style={{ marginTop: 4 }}>
+      {s.ogolna != null && (
+        <div style={{ fontSize: 15, fontWeight: 700, color: SCORE_HEX[s.ogolna] }}>
+          Ocena {s.ogolna}/5 <span style={{ fontWeight: 500 }}>· {SCORE_WORD[s.ogolna]}</span>
         </div>
       )}
-      {q.bad.length > 0 && <div style={{ color: "#b42318" }}>{q.bad.slice(0, 4).join(" · ")}</div>}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 3 }}>
+        {CRITERIA.map((c) => {
+          const v = s[c];
+          if (v == null) return c === "wyglad" ? <span key={c} className="ui-muted">Wygląd: bez oceny</span> : null;
+          return (
+            <span key={c} style={{ padding: "1px 7px", borderRadius: 99, background: `${SCORE_HEX[v]}14`, color: SCORE_HEX[v], fontWeight: 600 }}>
+              {CRITERION_LABEL[c]} {v}
+            </span>
+          );
+        })}
+      </div>
+      {reasons.length > 0 && <div className="ui-muted" style={{ marginTop: 3 }}>{reasons.join("; ")}</div>}
     </div>
   );
 }

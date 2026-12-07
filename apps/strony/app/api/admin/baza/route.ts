@@ -5,7 +5,7 @@ import { safeBack, sameOrigin, seeOther, withQuery } from "@/lib/http";
 import { generateForProspect, startAnalysesInRow } from "@/lib/jobs";
 import { startBulk, stopBulk } from "@/lib/baza-analiza";
 import { fetchRankingFirms, katalogReady } from "@/lib/katalog";
-import { createAnalysis } from "@/lib/store";
+import { createAnalysis, getAnalysis } from "@/lib/store";
 import { field } from "@/lib/text";
 
 const MAX_BATCH = 25;
@@ -52,7 +52,13 @@ export async function POST(req: Request) {
 
   if (action === "analizuj") {
     const all = (await loadBaza()).items;
-    const pick = all.filter((p) => ids.includes(p.brandId) && !p.analysisId && p.url && p.host).slice(0, MAX_BATCH);
+    // Ponowna analiza, gdy poprzedniej nie ma w bazie albo się nie udała (wcześniej przycisk nic wtedy nie robił).
+    const pick: typeof all = [];
+    for (const p of all) {
+      if (pick.length >= MAX_BATCH || !ids.includes(p.brandId) || !p.url || !p.host) continue;
+      const prev = p.analysisId ? await getAnalysis(p.analysisId) : null;
+      if (!prev || prev.status === "blad") pick.push(p);
+    }
     const jobs: { id: string; url: string; domain: string; brandId: string }[] = [];
     for (const p of pick) {
       if (!p.url || !p.host) continue;
