@@ -3353,3 +3353,60 @@
 .lp-ap-more:hover {
   background: linear-gradient(120deg, rgb(29 78 216), rgb(109 40 217));
 }
+
+/* /aplikacje: realizacja CRM jako ciemna prezentacja (autoodtwarzanie zakładek). */
+.lp-sec-dark {
+  position: relative;
+  background:
+    radial-gradient(70% 55% at 15% 0%, rgb(37 99 235 / 0.35), transparent 70%),
+    radial-gradient(60% 50% at 90% 10%, rgb(124 58 237 / 0.3), transparent 70%),
+    #070b16;
+  color: #e7ebf3;
+}
+.lp-sec-dark + .lp-sec { border-top: 0; }
+.lp-sec-dark h2,
+.lp-sec-dark .lp-h2 { color: #fff; }
+.lp-sec-dark .lp-sec-text,
+.lp-sec-dark p { color: #aab3c5; }
+.lp-sec-dark .lp-pt {
+  background: rgb(15 20 34 / 0.9);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: 0 60px 120px -40px rgb(37 99 235 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+.lp-sec-dark .lp-pt-tabs { border-bottom-color: rgb(255 255 255 / 0.08); }
+.lp-sec-dark .lp-pt-tab { border-left-color: rgb(255 255 255 / 0.08); }
+.lp-sec-dark .lp-pt-tab:hover { background: rgb(255 255 255 / 0.04); }
+.lp-sec-dark .lp-pt-tab svg { color: #8ea2c9; }
+.lp-sec-dark .lp-pt-tab b { color: #c8d0df; }
+.lp-sec-dark .lp-pt-tab span { color: #7d879b; }
+.lp-sec-dark .lp-pt-tab.on { background: rgb(255 255 255 / 0.05); }
+.lp-sec-dark .lp-pt-tab.on b { color: #fff; }
+.lp-sec-dark .lp-pt-tab.on svg { color: #60a5fa; }
+.lp-sec-dark .lp-pt-stage { background: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0)); }
+.lp-sec-dark .lp-chip-demo { background: rgb(245 158 11 / 0.14); border-color: rgb(245 158 11 / 0.4); color: #fbbf24; }
+.lp-sec-dark .sp-win { background: #0b0f1a; border-color: rgb(255 255 255 / 0.1); box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8); }
+.lp-sec-dark .lp-shot img { background: #0b0f1a; filter: invert(0.92) hue-rotate(180deg) saturate(1.15); }
+
+/* Pasek postępu prezentacji na aktywnej zakładce. */
+.lp-pt-bar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 100%;
+  z-index: 1;
+  transform-origin: left;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  animation: lp-pt-bar var(--pt-dur, 6000ms) linear forwards;
+}
+.lp-pt-paused .lp-pt-bar {
+  animation-play-state: paused;
+}
+.lp-pt-play .lp-pt-tab.on::after {
+  opacity: 0.25;
+}
+@keyframes lp-pt-bar {
+  from {
+    transform: scaleX(0);
+  }
+}

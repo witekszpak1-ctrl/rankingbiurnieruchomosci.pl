@@ -285,11 +285,11 @@ export function AppsLanding({ state }: { state: AppsState }) {
           </div>
         </section>
 
-        <section className="lp-sec lp-sec-tint" id="crm">
+        <section className="lp-sec lp-sec-dark" id="crm">
           <div className="lp-wrap">
             <Head eyebrow={APPS_CRM.eyebrow} title={APPS_CRM.title} text={APPS_CRM.text} center />
             <div className="lp-product lp-ap-show">
-              <ProductTabs tabs={toTabs(APPS_CRM_TABS, APPS_CRM.chip, APPS_CRM.host)} />
+              <ProductTabs tabs={toTabs(APPS_CRM_TABS, APPS_CRM.chip, APPS_CRM.host)} autoplay={6000} />
             </div>
           </div>
         </section>
