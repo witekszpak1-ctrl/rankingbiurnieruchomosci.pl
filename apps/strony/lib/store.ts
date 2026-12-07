@@ -1,3 +1,4 @@
+import type { SiteInventory } from "./analiza/crawl";
 import type { Report } from "./analiza/types";
 import { db } from "./db";
 import type { Billing, PlanId } from "./landing";
@@ -104,6 +105,8 @@ export type Analysis = {
   step: string; // co właśnie robimy (do paska postępu)
   error: string | null;
   report: Report | null;
+  /** Pełny przegląd starej strony (wszystkie podstrony, oferty, formularze, zdjęcia), robiony przy zleceniu nowej strony. */
+  inventory?: SiteInventory | null;
   contact: {
     name: string;
     email: string;
@@ -133,12 +136,16 @@ export type Analysis = {
 };
 
 /** Strona wygenerowana dla klienta (strony demo są w kodzie, lib/demo). */
+export type Completeness = { checkedAt: number; ok: boolean; items: { label: string; before: number; after: number; ok: boolean; missing: string[] }[] };
+
 export type StoredSite = {
   site: Site;
   ownerEmail: string;
   analysisId: string | null;
   source: "ai" | "szablon";
   notes: string; // uwagi generatora dla nas (czego brakowało w materiałach)
+  /** Kontrola kompletności: co było na starej stronie i czy jest na nowej (oferty, formularze, zdjęcia, podstrony). */
+  completeness?: Completeness | null;
   paidAt: number | null;
   createdAt: number;
   /** Kupiony pakiet i sposób płatności (po pierwszej udanej płatności). */

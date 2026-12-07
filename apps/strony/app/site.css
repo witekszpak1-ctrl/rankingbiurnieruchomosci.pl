@@ -871,6 +871,99 @@
   font-size: 19px;
 }
 
+/* oferty ze zdjęciem (przeniesione ze starej strony) */
+.sf .offer-img-photo {
+  background: var(--line);
+}
+.sf .offer-img-photo::before {
+  display: none;
+}
+.sf .offer-img-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sf .offer-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--c-primary);
+  text-decoration: none;
+}
+.sf .offer-ask svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* galeria */
+.sf .gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.sf .gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+.sf .gallery img:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* formularz przeniesiony ze starej strony */
+.sf .form-wrap {
+  max-width: 760px;
+}
+.sf .lf-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sf .field select {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+.sf .field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.sf .field-check input {
+  width: auto;
+}
+.sf .offers-more {
+  margin-top: 18px;
+}
+.sf .offers-more > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--c-primary);
+  margin-bottom: 18px;
+}
+
+@media (max-width: 760px) {
+  .sf .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sf .lf-extra {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* jak działamy */
 .sf .steps {
   list-style: none;

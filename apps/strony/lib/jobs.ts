@@ -2,7 +2,10 @@ import { after } from "next/server";
 import { runAnalysis } from "./analiza/run";
 import { isOperator } from "./auth";
 import { dailyGenerationLimit, siteUrl } from "./config";
+import { crawlSite, type SiteInventory } from "./analiza/crawl";
 import { assembleSite, generateContent, type ShotInput } from "./generator";
+import { checkCompleteness } from "./kompletnosc";
+import { localizePhotos } from "./zdjecia";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
 import { countStoredSites, getAnalysis, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents } from "./store";
@@ -73,15 +76,37 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
   try {
     const a = await patchAnalysis(id, (x) => {
       x.gen.status = "trwa";
-      x.gen.step = "Piszemy treść strony";
+      x.gen.step = "Przeglądamy wszystkie podstrony obecnej strony";
     });
     if (!a?.report || !a.contact) return failGen(id, "Brak wyników analizy.");
     const shots = (await getUploads(a.contact.shots)).map((u) => ({ type: u.type as ShotInput["type"], data: u.data }));
-    const result = await generateContent(a.report, a.contact.wishes, shots);
+    // Pełny przegląd starej strony: wszystkie podstrony, oferty, formularze i zdjęcia. Błąd nie zatrzymuje robienia strony.
+    let inv: SiteInventory | null = null;
+    try {
+      inv = await crawlSite(a.report.page?.finalUrl ?? a.url, async (done, total) => {
+        await patchAnalysis(id, (x) => {
+          x.gen.step = `Przeglądamy podstrony obecnej strony (${done} z ${total})`;
+        });
+      });
+      await patchAnalysis(id, (x) => {
+        x.inventory = inv;
+        x.gen.step = "Piszemy treść strony";
+      });
+    } catch (err) {
+      console.error(`[generowanie] przegląd ${a.domain}: ${(err as Error).message}`);
+    }
+    const result = await generateContent(a.report, a.contact.wishes, shots, inv);
     await patchAnalysis(id, (x) => {
       x.gen.step = "Składamy stronę i panel";
     });
-    const site = await assembleSite(result.content, a.report);
+    const site = await assembleSite(result.content, a.report, inv);
+    if (inv) {
+      await patchAnalysis(id, (x) => {
+        x.gen.step = "Kopiujemy zdjęcia ofert i firmy";
+      });
+      await localizePhotos(site).catch((e) => console.error(`[generowanie] zdjęcia ${a.domain}: ${(e as Error).message}`));
+    }
+    const completeness = inv ? checkCompleteness(inv, site) : null;
     await saveStoredSite({
       site,
       ownerEmail: a.contact.email,
@@ -90,6 +115,7 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
       notes: [typeof result.content.notes === "string" ? result.content.notes : "", result.error ?? ""].filter(Boolean).join(" "),
       paidAt: null,
       createdAt: Date.now(),
+      completeness,
     });
     await patchAnalysis(id, (x) => {
       x.gen = { ...x.gen, status: "gotowa", step: "Gotowe", slug: site.slug, ai: result.ai, usage: result.usage, finishedAt: Date.now(), error: null };

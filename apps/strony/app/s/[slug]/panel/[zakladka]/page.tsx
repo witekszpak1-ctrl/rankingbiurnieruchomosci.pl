@@ -9,6 +9,8 @@ const BLOCK_LABEL: Record<Block["type"], string> = {
   hero: "Nagłówek z formularzem",
   uslugi: "Usługi",
   oferty: "Oferty",
+  galeria: "Galeria zdjęć",
+  formularz: "Formularz",
   proces: "Jak działamy",
   onas: "O nas",
   faq: "Pytania i odpowiedzi",
