@@ -63,14 +63,37 @@ export function speedTips(lh: Lh["lighthouseResult"], max = 6): SpeedTip[] {
 const pct = (v: number | null | undefined) => (typeof v === "number" ? Math.round(v * 100) : null);
 const num = (v: number | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
+// Najwyżej 4 pomiary naraz w całym procesie (analiza hurtowa i pojedyncze analizy dzielą ten sam limit Google).
+const SLOTS = 4;
+const gs = globalThis as unknown as { __psiSlots?: { busy: number; wait: (() => void)[] } };
+async function withSlot<T>(fn: () => Promise<T>): Promise<T> {
+  const s = (gs.__psiSlots ??= { busy: 0, wait: [] });
+  if (s.busy >= SLOTS) await new Promise<void>((r) => s.wait.push(r));
+  else s.busy++;
+  try {
+    return await fn();
+  } finally {
+    const nextWaiter = s.wait.shift();
+    if (nextWaiter) nextWaiter();
+    else s.busy--;
+  }
+}
+
 export async function pagespeed(url: string, strategy: "mobile" | "desktop"): Promise<SpeedResult> {
   const q = new URLSearchParams({ url, strategy, locale: "pl" });
   for (const c of ["PERFORMANCE", "SEO", "ACCESSIBILITY", "BEST_PRACTICES"]) q.append("category", c);
   await loadSettings();
   const key = pagespeedKey();
   if (key) q.set("key", key);
-  const res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`, { signal: AbortSignal.timeout(110_000) });
-  const data = (await res.json().catch(() => ({}))) as Lh;
+  // Google liczy limit zapytań na minutę: przy 429 czekamy i próbujemy ponownie, zamiast zapisać pustą analizę.
+  let res!: Response;
+  let data: Lh = {};
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 30_000 * attempt + Math.random() * 10_000));
+    res = await withSlot(() => fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`, { signal: AbortSignal.timeout(110_000) }));
+    data = (await res.json().catch(() => ({}))) as Lh;
+    if (res.status !== 429) break;
+  }
   if (!res.ok || !data.lighthouseResult) {
     const msg = data.error?.message ?? `HTTP ${res.status}`;
     // Szczegóły techniczne tylko w logach serwera, klient widzi prosty komunikat.
