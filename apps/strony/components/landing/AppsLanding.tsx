@@ -163,7 +163,7 @@ export function AppsLanding({ state }: { state: AppsState }) {
         </div>
       </header>
 
-      <main>
+      <main className="lp-ap-main">
         <section className="lp-hero lp-ap-hero" id="start">
           <div className="lp-hero-bg" />
           <div className="lp-wrap lp-hero-in">
@@ -264,8 +264,8 @@ export function AppsLanding({ state }: { state: AppsState }) {
               center
             />
             <div className="lp-ap-ideas">
-              {APP_IDEAS.map((i) => (
-                <article className={`lp-card lp-ap-idea ${i.tint}`} key={i.key}>
+              {APP_IDEAS.map((i, n) => (
+                <article className={`lp-card lp-ap-idea ${i.tint} v-${(n % 6) + 1}`} key={i.key}>
                   <span className="lp-tile-ic">{IDEA_ICON[i.key]}</span>
                   <h3>{i.title}</h3>
                   <p>{i.text}</p>
@@ -313,7 +313,7 @@ export function AppsLanding({ state }: { state: AppsState }) {
             />
             <div className="lp-ap-mods">
               {APPS_MODULES.map((m, i) => (
-                <article className={`lp-card lp-ap-mod ${MODULE_TINT[i % MODULE_TINT.length]}`} key={m.title}>
+                <article className={`lp-card lp-ap-mod ${MODULE_TINT[i % MODULE_TINT.length]} v-${(i % 6) + 1}`} key={m.title}>
                   <h3>{m.title}</h3>
                   <ul>
                     {m.items.map((it) => (
