@@ -27,7 +27,8 @@ export type QuickAnalysis = {
   error: string | null;
 };
 
-type Queue = { active: boolean; startedAt: number; done: number; failed: number; stoppedAt: number | null };
+/** manual: kolejkę włączył człowiek przyciskiem w panelu. Bez tego analiza nie rusza (decyzja Witka 7.12). */
+type Queue = { active: boolean; manual?: boolean; startedAt: number; done: number; failed: number; stoppedAt: number | null };
 const QID = "kolejka";
 const CONCURRENCY = 4;
 
@@ -61,8 +62,8 @@ export function pickEmail(emails: string[], host: string): string | null {
 }
 
 export async function loadQueue(): Promise<Queue> {
-  // Bez zapisanego stanu analiza rusza sama (Witek 7.12: analizy mają być przy firmach bez klikania).
-  return (await db.get<Queue>("prospect", QID))?.data ?? { active: true, startedAt: Date.now(), done: 0, failed: 0, stoppedAt: null };
+  // Bez zapisanego stanu nic nie rusza: analiza tylko z przycisku w panelu.
+  return (await db.get<Queue>("prospect", QID))?.data ?? { active: false, startedAt: 0, done: 0, failed: 0, stoppedAt: null };
 }
 
 async function saveQueue(q: Queue) {
@@ -73,7 +74,7 @@ const g = globalThis as unknown as { __bazaBulk?: boolean };
 
 export async function startBulk(): Promise<void> {
   const q = await loadQueue();
-  if (!q.active) await saveQueue({ active: true, startedAt: Date.now(), done: 0, failed: 0, stoppedAt: null });
+  if (!q.active || !q.manual) await saveQueue({ active: true, manual: true, startedAt: Date.now(), done: 0, failed: 0, stoppedAt: null });
   ensureBulkRunning();
 }
 
@@ -88,7 +89,13 @@ export function ensureBulkRunning(): void {
   g.__bazaBulk = true;
   void (async () => {
     try {
-      if (!(await loadQueue()).active) return;
+      const q0 = await loadQueue();
+      if (q0.active && !q0.manual) {
+        // Kolejka włączona automatycznie (stara wersja) - wyłączamy, czeka na przycisk.
+        await saveQueue({ ...q0, active: false, stoppedAt: Date.now() });
+        return;
+      }
+      if (!q0.active) return;
       const taken = new Set<string>();
       const next = async () => {
         const items = (await loadBaza()).items;
