@@ -1,4 +1,5 @@
 import { APP_IDEAS, APPS_CRM, APPS_CRM_SLIDES, APPS_FAQ, APPS_HERO, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PRICES, APPS_STEPS, APPS_VS, APPS_PROBLEMS, APPS_PROBLEMS_HEAD, APPS_CHAT_SUGG, QUALIFY, type AppShot } from "@/lib/aplikacje";
+import { allProblems } from "@/lib/aplikacje-wiedza";
 import { BRAND, REALIZATIONS } from "@/lib/landing";
 import { OPERATOR } from "@/lib/operator";
 import { Logo } from "../Logo";
@@ -8,6 +9,7 @@ import { Head, ShotFrame } from "./Landing";
 import { AppsChat, ChatCarry } from "./AppsChat";
 import { CrmShow } from "./CrmShow";
 import { ProductTabs, type ProductTab } from "./ProductTabs";
+import "./wiedza.css";
 import "./landing.css";
 
 const IDEA_ICON: Record<string, React.ReactNode> = {
@@ -168,6 +170,7 @@ export function AppsLanding({ state }: { state: AppsState }) {
             <a href="#funkcje">Funkcje</a>
             <a href="#cena">Cena</a>
             <a href="#faq">Pytania</a>
+            <a href="/aplikacje/problemy">Problemy firm</a>
           </nav>
           <a className="lp-h-login" href="/">
             Strony WWW
@@ -285,6 +288,12 @@ export function AppsLanding({ state }: { state: AppsState }) {
                 ))}
               </ol>
               <AppsChat suggestions={APPS_CHAT_SUGG} />
+            </div>
+            <div className="lp-probs-more">
+              <a className="lp-btn lp-btn-ghost" href="/aplikacje/problemy">
+                Zobacz {allProblems().length} problemów firm z rozwiązaniami i źródłami
+                <Arrow />
+              </a>
             </div>
           </div>
         </section>
@@ -514,6 +523,9 @@ export function AppsLanding({ state }: { state: AppsState }) {
             <ul>
               <li>
                 <a href="/aplikacje">Aplikacje na zamówienie</a>
+              </li>
+              <li>
+                <a href="/aplikacje/problemy">Problemy, które rozwiązujemy</a>
               </li>
               <li>
                 <a href="/">Nowa strona z panelem</a>
