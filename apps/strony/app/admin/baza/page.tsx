@@ -9,7 +9,7 @@ import { siteVerdict, VERDICT_LABEL } from "@/lib/analiza/findings";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
 import { DESIGN_LABEL, loadRatings, toRedo } from "@/lib/wyglad";
-import { ensureBulkRunning, loadQueue, type QuickAnalysis } from "@/lib/baza-analiza";
+import { ensureBulkRunning, loadQueue, wanted, type QuickAnalysis } from "@/lib/baza-analiza";
 
 export const dynamic = "force-dynamic";
 
@@ -90,8 +90,13 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
     return (r ? (6 - r.score) * 3 : 0) + (qa?.verdict?.points ?? 0) * 2 + (qa?.mobile != null ? (100 - qa.mobile) / 20 : 0) + (qa?.bad.length ?? 0);
   };
   if (sort === "najgorsze") filtered.sort((a, b) => badness(b) - badness(a));
-  const withSite = baza.items.filter((p) => p.url && p.host && p.status !== "pominieta").length;
-  const analysed = baza.items.filter((p) => p.quick).length;
+  // Tylko firmy z mailem (decyzja Witka 7.12): bez maila nie wyślemy oferty. Bez maila szukamy go na stronie.
+  const withMail = baza.items.filter((p) => p.url && p.host && p.status !== "pominieta" && p.email).length;
+  const noMail = baza.items.filter((p) => p.url && p.host && p.status !== "pominieta" && !p.email);
+  const mailLeft = noMail.filter((p) => !p.mailCheckedAt).length;
+  const mailFound = baza.items.filter((p) => p.emailSource === "strona").length;
+  const analysed = baza.items.filter((p) => p.quick && p.email).length;
+  const todo = baza.items.filter(wanted).filter((p) => !p.quick).length;
   const redoCount = baza.items.filter((p) => toRedo(rating(p))).length;
   const ratedCount = baza.items.filter((p) => rating(p)).length;
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
@@ -167,8 +172,8 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
         <div style={{ flex: "1 1 320px" }}>
           <b>Analiza wszystkich stron</b>
           <div className="ui-small">
-            Przeanalizowane: {analysed} z {withSite} stron
-            {queue.active ? ` · trwa (w tej rundzie ${queue.done}, nieudane ${queue.failed})` : ""}. Szybkość (telefon i komputer), SEO, dostępność, wiek strony i główne problemy. Bez płatnych zapytań do Google.
+            Przeanalizowane: {analysed} z {withMail} firm z mailem
+            {queue.active ? ` · trwa (w tej rundzie ${queue.done}, nieudane ${queue.failed})` : ""}. Bez maila: {noMail.length} (maila na stronie jeszcze nie szukano u {mailLeft}, znaleziono {mailFound}). Firm bez maila nie analizujemy, bo nie wyślemy im oferty. Szybkość (telefon i komputer), SEO, dostępność, wiek strony i główne problemy. Bez płatnych zapytań do Google.
           </div>
         </div>
         {queue.active ? (
@@ -176,7 +181,7 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
             Zatrzymaj
           </button>
         ) : (
-          <button className="ui-btn" type="submit" name="action" value="wszystkie" disabled={analysed >= withSite}>
+          <button className="ui-btn" type="submit" name="action" value="wszystkie" disabled={todo === 0}>
             {analysed ? "Analizuj pozostałe" : "Analizuj wszystkie"}
           </button>
         )}

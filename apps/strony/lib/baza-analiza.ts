@@ -1,7 +1,8 @@
+import { findEmail } from "./znajdz-mail";
 import { buildReport } from "./analiza/run";
 import { siteVerdict } from "./analiza/findings";
 import type { Report, SiteVerdict } from "./analiza/types";
-import { loadBaza, patchProspects } from "./baza";
+import { loadBaza, patchProspects, type Prospect } from "./baza";
 import { db } from "./db";
 
 /**
@@ -60,6 +61,14 @@ async function saveQueue(q: Queue) {
 
 const g = globalThis as unknown as { __bazaBulk?: boolean };
 
+/**
+ * Firmy do analizy hurtowej (decyzja Witka 7.12.2026): tylko z adresem e-mail, bo bez maila nie wyślemy oferty.
+ * Firmy bez maila wchodzą raz, żeby poszukać maila na ich stronie.
+ */
+export function wanted(p: Prospect): boolean {
+  return Boolean(p.url && p.host && p.status !== "pominieta" && (p.email || !p.mailCheckedAt));
+}
+
 export async function startBulk(): Promise<void> {
   const q = await loadQueue();
   if (!q.active) await saveQueue({ active: true, startedAt: Date.now(), done: 0, failed: 0, stoppedAt: null });
@@ -81,7 +90,7 @@ export function ensureBulkRunning(): void {
       const taken = new Set<string>();
       const next = async () => {
         const items = (await loadBaza()).items;
-        const p = items.find((x) => x.url && x.host && !x.quick && x.status !== "pominieta" && !taken.has(x.brandId));
+        const p = items.find((x) => wanted(x) && !x.quick && !taken.has(x.brandId));
         if (p) taken.add(p.brandId);
         return p;
       };
@@ -90,6 +99,18 @@ export function ensureBulkRunning(): void {
           if (!(await loadQueue()).active) return;
           const p = await next();
           if (!p?.url || !p.host) return;
+          // Bez maila nie wyślemy oferty: najpierw szukamy maila na stronie, a bez niego nie analizujemy.
+          if (!p.email) {
+            const email = await findEmail(p.url, p.host).catch(() => null);
+            await patchProspects([p.brandId], (x) => {
+              x.mailCheckedAt = Date.now();
+              if (email && !x.email) {
+                x.email = email;
+                x.emailSource = "strona";
+              }
+            });
+            if (!email) continue;
+          }
           let quick: QuickAnalysis;
           try {
             quick = summarize(await buildReport(p.url, p.host, { google: false }));
