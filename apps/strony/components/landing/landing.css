@@ -4062,3 +4062,334 @@
   font-size: 12.5px;
   font-weight: 700;
 }
+
+/* ===== Co robimy: wersja A (bento) i B (zamiast -> teraz) ===== */
+.ix-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+.ix-ic svg {
+  width: 22px;
+  height: 22px;
+}
+.ix-ic.sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex: none;
+}
+.ix-ic.sm svg {
+  width: 18px;
+  height: 18px;
+}
+.ix-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(250px, auto);
+  gap: 16px;
+}
+.ix-feat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 26px;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  transition: transform 0.3s var(--ease, ease);
+}
+.ix-feat:hover {
+  transform: translateY(-4px);
+}
+.ix-feat::after {
+  content: "";
+  position: absolute;
+  inset: auto -30% -50% auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  z-index: -1;
+}
+.ix-feat h3 {
+  margin: 16px 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.ix-feat p {
+  margin: 0;
+  max-width: 420px;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.ix-f1 {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(145deg, #2563eb, #1e3a8a);
+}
+.ix-f2 {
+  grid-column: span 2;
+  background: linear-gradient(145deg, #7c3aed, #4c1d95);
+}
+.ix-f3 {
+  background: linear-gradient(145deg, #f97316, #c2410c);
+}
+.ix-f4 {
+  background: linear-gradient(145deg, #10b981, #047857);
+}
+.ix-f2,
+.ix-f2 .ix-feat-txt {
+  flex-direction: row;
+}
+.ix-f2 {
+  align-items: center;
+}
+.ix-f2 .ix-feat-txt {
+  display: block;
+  flex: 1;
+}
+.ix-f2 .ix-mock {
+  flex: 1;
+}
+.ix-f3 h3,
+.ix-f4 h3 {
+  font-size: 21px;
+}
+.ix-f3 p,
+.ix-f4 p {
+  font-size: 14px;
+}
+.ix-mock {
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  padding: 14px;
+}
+.ix-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+.ix-chat span {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: ix-pop 0.5s forwards;
+}
+.ix-chat .me {
+  align-self: flex-end;
+  background: #fff;
+  color: #1e3a8a;
+  border-bottom-right-radius: 4px;
+}
+.ix-chat .ai {
+  align-self: flex-start;
+  background: rgb(255 255 255 / 0.2);
+  border-bottom-left-radius: 4px;
+}
+.ix-chat span:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.ix-chat span:nth-child(3) {
+  animation-delay: 1.2s;
+}
+.ix-chat span:nth-child(4) {
+  animation-delay: 1.8s;
+}
+.ix-chat .typing {
+  display: flex;
+  gap: 4px;
+}
+.ix-chat .typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: ix-dot 1.2s infinite;
+}
+.ix-chat .typing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.ix-chat .typing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes ix-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ix-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.ix-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ix-kanban div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ix-kanban b {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.75);
+}
+.ix-kanban span {
+  height: 26px;
+  border-radius: 7px;
+  background: #fff;
+  opacity: 0.9;
+  animation: ix-pop 0.5s backwards;
+}
+.ix-doc {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ix-doc .pdf {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 70%;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #c2410c;
+  box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.4);
+  transform: rotate(-4deg);
+}
+.ix-doc .pdf b {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.ix-doc .pdf span {
+  height: 6px;
+  border-radius: 3px;
+  background: #fed7aa;
+}
+.ix-doc .pdf span.s {
+  width: 60%;
+}
+.ix-doc .pdf em {
+  align-self: flex-end;
+  font-style: normal;
+  font-weight: 800;
+}
+.ix-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 90px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ix-bars span {
+  flex: 1;
+  border-radius: 5px 5px 2px 2px;
+  background: #fff;
+  opacity: 0.85;
+  transform-origin: bottom;
+  animation: ix-grow 0.8s backwards;
+}
+@keyframes ix-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.ix-rest {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  border-radius: 22px;
+  background: #0f172a;
+}
+.ix-pill {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  transition: background 0.2s;
+}
+.ix-pill:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.ix-pill b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.ix-pill small {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.ix-pill .ix-ic {
+  background: linear-gradient(145deg, #3b82f6, #8b5cf6);
+}
+@media (max-width: 960px) {
+  .ix-bento,
+  .ix-rest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ix-f1,
+  .ix-f2 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 600px) {
+  .ix-bento,
+  .ix-rest {
+    grid-template-columns: 1fr;
+  }
+  .ix-f2 {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ix-chat span,
+  .ix-kanban span,
+  .ix-bars span {
+    animation: none;
+    opacity: 1;
+  }
+}
