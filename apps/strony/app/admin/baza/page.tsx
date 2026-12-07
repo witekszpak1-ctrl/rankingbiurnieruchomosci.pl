@@ -70,7 +70,6 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const rating = (p: { host: string | null }) => (p.host ? ratings[p.host.toLowerCase()] : undefined);
 
   const baza = await loadBaza();
-  const siteCounts = Object.fromEntries(SITES.map((x) => [x.id, x.id ? baza.items.filter((p) => p.site === x.id).length : baza.items.length]));
   const counts = Object.fromEntries(STATUSES.map((s) => [s.id, s.id === "wszystkie" ? baza.items.length : baza.items.filter((p) => p.status === s.id).length]));
   const cities = [...new Set(baza.items.map((p) => p.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pl"));
   const filtered = baza.items.filter(
@@ -141,13 +140,6 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
             {cities.map((c) => (
               <option key={c} value={c}>
                 {c}
-              </option>
-            ))}
-          </select>
-          <select name="strona" defaultValue={siteF}>
-            {SITES.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.label} ({siteCounts[x.id]})
               </option>
             ))}
           </select>
@@ -248,7 +240,6 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                             <a href={p.url} target="_blank" rel="noopener nofollow">
                               {p.host}
                             </a>
-                            {p.site === "niepewna" && <div className="ui-small ui-muted">niepotwierdzona</div>}
                           </>
                         ) : (
                           <span className="ui-muted">bez strony</span>
