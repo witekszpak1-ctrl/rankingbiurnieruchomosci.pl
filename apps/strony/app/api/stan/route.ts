@@ -17,6 +17,9 @@ const TEMATY: Record<string, string> = {
   sypialnia: "Bright cozy bedroom in a renovated apartment, white bedding, light wood, a coral accent wall, morning sun",
   uzdrowisko: "Sunny spa park in a small Polish health-resort town: a long wooden brine graduation tower, a classical white colonnaded spa pavilion, flower beds and mature trees, people strolling, clear deep blue sky, summer, wide angle",
   ponidzie: "Rolling green hills of the Ponidzie region in southern Poland with golden fields, a modern detached family house with a red roof on a plot at the edge of a village, warm late afternoon sun, deep blue sky",
+  beskidy: "Elegant modern family house with large glass windows and a warm wooden facade on a green hillside, the Beskid mountains with a forested ridge behind it, soft golden evening light, calm luxury atmosphere, editorial architecture photography",
+  kamienica: "Bright elegant apartment in a renovated 19th-century tenement in a Polish city: high ceilings with stucco, tall windows, herringbone oak floor, cream walls, a deep red velvet armchair, soft morning light, editorial interior photography",
+  miasto_gory: "Old town of Bielsko-Biala style Central European city with Art Nouveau tenement houses and a castle, green Beskid mountains in the background, warm golden hour light, elegant travel photography",
   dom_nowy: "Modern single-storey family house with a dark gable roof, white plaster and wooden cladding, big terrace windows, fresh lawn, warm sunset light, Polish countryside around",
 };
 
