@@ -41,6 +41,6 @@ export async function GET(req: Request) {
 /** Dopchnięcie stron z bazy, które utknęły po analizie (strona nie ruszyła). Ten sam dostęp co GET. */
 export async function POST(req: Request) {
   if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
-  const started = await resumeStuckProspects(originFrom(req));
-  return Response.json({ ruszyly: started.length });
+  const r = await resumeStuckProspects(originFrom(req));
+  return Response.json({ ruszyly: r.started.length, odmowy: r.refused.length, powody: r.refused.map((x) => x.replace(/^.*?: /, "")) });
 }

@@ -185,7 +185,7 @@ export async function prepareProspect(id: string, company: string, email: string
 }
 
 /** Firmy z bazy zlecone do zrobienia strony, których analiza jest gotowa, a strona nie ruszyła: robimy je po kolei. */
-export async function resumeStuckProspects(origin: string): Promise<string[]> {
+export async function resumeStuckProspects(origin: string): Promise<{ started: string[]; refused: string[] }> {
   const { loadBaza } = await import("./baza");
   const todo: { id: string; name: string; email: string }[] = [];
   for (const p of (await loadBaza()).items) {
@@ -194,11 +194,16 @@ export async function resumeStuckProspects(origin: string): Promise<string[]> {
     if (a?.status === "gotowa" && a.gen.status === "brak") todo.push({ id: a.id, name: p.name, email: p.email });
   }
   const started: string[] = [];
-  for (const t of todo) if (!(await prepareProspect(t.id, t.name, t.email))) started.push(t.id);
+  const refused: string[] = [];
+  for (const t of todo) {
+    const why = await prepareProspect(t.id, t.name, t.email);
+    if (why) refused.push(`${t.name}: ${why}`);
+    else started.push(t.id);
+  }
   if (started.length) after(async () => {
     for (const id of started) await runGeneration(id, origin).catch((e) => console.error(`[baza] strona ${id}: ${(e as Error).message}`));
   });
-  return started;
+  return { started, refused };
 }
 
 /** Oferty ze starej strony jako oferty w panelu (każda z podstroną). Pobieramy je naszym pobieraniem, po 20 naraz. */

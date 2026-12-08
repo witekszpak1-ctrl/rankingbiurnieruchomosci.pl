@@ -59,7 +59,9 @@ export const domain = () => env("STRONY_DOMENA").toLowerCase();
 
 /** Ile nowych stron dziennie może zrobić AI (ochrona kredytów API). Domyślnie 30. */
 export function dailyGenerationLimit(): number {
-  const n = Number(env("STRONY_LIMIT_DZIENNY"));
+  // Pusta albo brakująca zmienna = domyślnie 30 (Number("") to 0 i blokowało wszystkie strony).
+  const raw = (env("STRONY_LIMIT_DZIENNY") ?? "").trim();
+  const n = raw ? Number(raw) : NaN;
   return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 30;
 }
 
