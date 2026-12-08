@@ -13,6 +13,10 @@ on:
         description: "stan albo dopchnij (rusza strony z bazy, które utknęły po analizie)"
         required: false
         default: "stan"
+      ponow:
+        description: "Identyfikatory analiz (po przecinku) do ponownego zrobienia strony"
+        required: false
+        default: ""
       dni:
         description: "Z ilu dni"
         required: false
@@ -32,10 +36,13 @@ jobs:
           KLUCZ: ${{ inputs.klucz }}
           DNI: ${{ inputs.dni }}
           AKCJA: ${{ inputs.akcja }}
+          PONOW: ${{ inputs.ponow }}
         run: |
           set -euo pipefail
           TOKEN=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=flyilo" | jq -r .value)
           echo "::add-mask::$TOKEN"
+          PONOW_OK=$(printf '%s' "$PONOW" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)
+          if [ -n "$PONOW_OK" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?ponow=$PONOW_OK"; echo; sleep 5; fi
           if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
           curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?dni=${DNI_OK:-7}" -o stan.json
