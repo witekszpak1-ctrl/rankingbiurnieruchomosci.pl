@@ -103,7 +103,12 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
           <div className="foot-grid">
             <div>
               <div className="logo logo-light">
-                <span className="logo-mark">{c.logoText}</span>
+                {c.logoUrl && site.theme.design?.chrome === "ciemny" ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="logo-img" src={c.logoUrl} alt="" referrerPolicy="no-referrer" loading="lazy" />
+                ) : (
+                  <span className="logo-mark">{c.logoText}</span>
+                )}
                 <span className="logo-name">{c.name}</span>
               </div>
               <p className="foot-about">{site.seo.description}</p>

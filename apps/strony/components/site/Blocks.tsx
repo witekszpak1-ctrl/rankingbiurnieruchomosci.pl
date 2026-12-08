@@ -86,7 +86,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
                     </a>
                   )}
                   {c.phone && (
-                    <a className="sbtn sbtn-glass" href={telHref(c.phone)}>
+                    <a className="sbtn sbtn-glass sbtn-chip sbtn-chip-start" href={telHref(c.phone)}>
                       <Phone />
                       {c.phone}
                     </a>
@@ -158,8 +158,9 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
               <OfferCards listings={ctx.listings.slice(0, 6)} base={base} />
               {ctx.listings.length > 6 && (
                 <p style={{ textAlign: "center", marginTop: 28 }}>
-                  <a className="btn-o" href={`${base}/oferty`}>
+                  <a className="sbtn sbtn-line" href={`${base}/oferty`}>
                     Wszystkie oferty ({ctx.listings.length})
+                    <Arrow />
                   </a>
                 </p>
               )}
@@ -348,7 +349,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           <div className="wrap">
             <div className="sec-row">
               <Head kicker="Poradnik" title={b.title} lead={b.lead} />
-              <a className="sbtn sbtn-ghost" href={`${base}/blog`}>
+              <a className="sbtn sbtn-link" href={`${base}/blog`}>
                 Wszystkie artykuły
                 <Arrow />
               </a>

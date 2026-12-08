@@ -67,7 +67,7 @@ describe("oferty: import", () => {
 
 describe("oferty: strony z programów biur", () => {
   it("zdjęcia z galerii i tytuł bez 'Szczegóły -'", () => {
-    const html = `<html><head><title>Szczegóły - Lokal Wynajem, Świdnica</title></head><body>
+    const html = `<html><head><title>Szczegóły - Lokal Wynajem, Świdnica, Numer oferty: 65509</title></head><body>
       <img src="/img/logo.jpg"><img data-src="/foto/oferta/1.jpg" src="data:image/gif;base64,x"><img src="https://biuro.pl/foto/oferta/2.webp?v=1"><img src="/ikony/tel.png"></body></html>`;
     const l = parseListingHtml(html, "https://biuro.pl/oferta/65509");
     expect(l.title).toBe("Lokal Wynajem, Świdnica");

@@ -1,4 +1,5 @@
 import type { FormBlock, Site } from "@/lib/types";
+import { Arrow } from "../Icons";
 
 export type FormState = { ok: string | null; error: string | null; errorFor: string | null };
 
@@ -131,8 +132,9 @@ export function LeadForm(props: {
         <span>{messageLabel ?? "Wiadomość (opcjonalnie)"}</span>
         <textarea id={id("message")} name="message" maxLength={2000} rows={3} placeholder="Napisz kilka słów o swojej sprawie" />
       </label>
-      <button className="sbtn sbtn-main sbtn-block" type="submit">
+      <button className="sbtn sbtn-main sbtn-block sbtn-3d" type="submit">
         {button}
+        <Arrow />
       </button>
       <Consent site={site} policy={policy} />
     </form>
@@ -151,8 +153,9 @@ export function PhoneForm({ site, back, source, state, button, policy }: { site:
           Numer telefonu
         </label>
         <input id={`${source}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Twój numer telefonu" required maxLength={40} />
-        <button className="sbtn sbtn-main" type="submit">
+        <button className="sbtn sbtn-main sbtn-chip" type="submit">
           {button}
+          <Arrow />
         </button>
       </form>
       <Consent site={site} policy={policy} />
