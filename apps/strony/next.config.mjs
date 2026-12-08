@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Dema dla firm: dawniej /makiety, teraz /demo (Witek 9.12.2026).
+  async redirects() {
+    return [{ source: "/makiety/:path*", destination: "/demo/:path*", permanent: true }];
+  },
   async headers() {
     return [
       // Podgląd strony klienta i jego panel: poza wyszukiwarką, panel nigdy w publicznej pamięci podręcznej.

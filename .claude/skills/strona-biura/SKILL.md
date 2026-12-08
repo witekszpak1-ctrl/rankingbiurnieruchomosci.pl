@@ -1,12 +1,15 @@
 ---
 name: strona-biura
-description: Robienie i poprawianie stron dla biur (flyilo, apps/strony) - makiety i generator. Zasady wyglądu, unikalność z modułów i OBOWIĄZKOWA samokontrola na koniec (3 szerokości, menu, linki, podstrony, formularze, PageSpeed telefon 90+) zanim pokażesz Witkowi. Użyj przy każdej zmianie wyglądu strony biura.
+description: Robienie i poprawianie stron dla biur (flyilo, apps/strony) - dema dla firm i generator. Zasady wyglądu, unikalność z modułów i OBOWIĄZKOWA samokontrola na koniec (3 szerokości, menu, linki, podstrony, formularze, PageSpeed telefon 90+) zanim pokażesz Witkowi. Użyj przy każdej zmianie wyglądu strony biura.
 ---
 
 # Strona biura - jak robimy i jak sprawdzamy
 
 Wzór: jak w katalogu (`standard-portalu`) - strona trafia do Witka albo do biura dopiero kompletna, po bramce kontroli.
 Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w pamięci projektu).
+
+
+**Nazewnictwo (Witek 9.12): to są DEMA dla firm, nie "makiety".** Adresy https://flyilo.com/demo/<firma>.html (stare /makiety/ przekierowują), pliki w public/demo, źródła w scripts/demo-<firma>/. Słowa "makieta" nie używamy ani na stronie, ani w rozmowie z Witkiem.
 
 ## 1. Zasady (decyzje Witka 7.12.2026)
 
@@ -31,33 +34,33 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
 
 ## 2. Makieta
 
-- Źródło: `apps/strony/scripts/makieta-biuro/szablon.html`, budowanie: `python3 scripts/makieta-biuro/build.py`
-  (z `apps/strony`) -> `public/makiety/biuro*.html`. Nagłówek, style, stopka i skrypt są wspólne dla podstron.
-- Adres: https://flyilo.com/makiety/biuro.html (wdrożenie = scalenie PR na main, ok. 5 min).
+- Źródło: `apps/strony/scripts/demo-biuro/szablon.html`, budowanie: `python3 scripts/demo-biuro/build.py`
+  (z `apps/strony`) -> `public/demo/biuro*.html`. Nagłówek, style, stopka i skrypt są wspólne dla podstron.
+- Adres: https://flyilo.com/demo/biuro.html (wdrożenie = scalenie PR na main, ok. 5 min).
 
 ## 3. Samokontrola - OBOWIĄZKOWA przed pokazaniem
 
 1. Lokalnie: `cd apps/strony/public && python3 -m http.server 8765 &`, potem
-   `ZDJECIA_ZASTEPCZE=1 node scripts/kontrola-strony.mjs http://localhost:8765/makiety/biuro.html /tmp/kontrola`
+   `ZDJECIA_ZASTEPCZE=1 node scripts/kontrola-strony.mjs http://localhost:8765/demo/biuro.html /tmp/kontrola`
    (z `apps/strony`). Sprawdza: szerokości 375 / 768 / 1366, nic nie wystaje, etykiety w polach, błędy JS, wszystkie
    linki i kotwice z menu i stopki, menu na telefonie, formularze (pusty = błąd, wypełniony = potwierdzenie).
    Kod wyjścia musi być 0.
 2. Obejrzyj zrzuty z `/tmp/kontrola` (co najmniej strona główna telefon i komputer, menu, jedna podstrona).
    Automat nie widzi brzydoty: nakładające się elementy, puste miejsca, za mały kontrast.
-3. Po wdrożeniu: ta sama kontrola na https://flyilo.com/makiety/biuro.html (bez ZDJECIA_ZASTEPCZE, jeśli sieć
+3. Po wdrożeniu: ta sama kontrola na https://flyilo.com/demo/biuro.html (bez ZDJECIA_ZASTEPCZE, jeśli sieć
    przepuszcza zdjęcia; w chmurze nie przepuszcza - wtedy zdjęcia sprawdź w przeglądarce na Macu).
 4. PageSpeed telefon: `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=<adres>&strategy=mobile`
    (z przeglądarki na Macu albo przez serwer z kluczem). Wynik min. 90, inaczej popraw i zmierz jeszcze raz.
 5. Dopiero potem link do Witka, z wynikami: kontrola OK, PageSpeed telefon X.
 
-## 4. Wzory wyglądu (Witek 7.12, po 3 odrzuconych makietach)
+## 4. Wzory wyglądu (Witek 7.12, po 3 odrzuconych wersjach)
 
 - Układ, typografia i szybkość jak rankingbiurnieruchomosci.pl: jasny papier #f2f1ed, czarny tekst, Archivo 800 w tytułach,
   ramka "W skrócie" (żółta) z odpowiedzią na frazę pod H1, ciemne sekcje, fonty z własnego serwera (bez Google Fonts).
 - Boksy, cienie, pola i przyciski jak witekwtajlandii.pl: białe boksy r=22px z warstwowym ciepłym cieniem i cienką
   obwódką, pola z cieniem wewnętrznym r=14px, przyciski-pigułki z wewnętrznym światłem.
 - Bez etykiet nad nagłówkami (eyebrow), bez siatek identycznych kart z ikoną, bez wiersza "duża liczba + podpis".
-- Źródło makiety: `scripts/makieta-biuro/build.py` + `style.css` + `app.js`; strony ofert generowane z danych.
+- Źródło dema Lumen: `scripts/demo-biuro/build.py` + `style.css` + `app.js`; strony ofert generowane z danych.
 
 ## 5. Unikalność w generatorze (lib/styl-strony.ts, decyzja Witka 7.12.2026)
 
@@ -68,7 +71,7 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
 
 ## 6. Poziom zaakceptowany przez Witka (8.12.2026, "Fajne") - TEN STYL ROBIMY
 
-Wzór: https://flyilo.com/makiety/alfa.html (`scripts/makieta-alfa/`), druga firma w tym poziomie: `scripts/makieta-realnet/`.
+Wzór: https://flyilo.com/demo/alfa.html (`scripts/demo-alfa/`), druga firma w tym poziomie: `scripts/demo-realnet/`.
 Wzory zewnętrzne (flyilo.com, witekwtajlandii.pl) to tylko POZIOM jakości - nie kopiujemy układu, fontów ani kart
 ("zerżnąłeś" = porażka). Każda firma: własna para fontów, własny układ nagłówka, kolory z JEJ logo.
 
@@ -81,17 +84,17 @@ Wzory zewnętrzne (flyilo.com, witekwtajlandii.pl) to tylko POZIOM jakości - ni
 - Formularz w pierwszym ekranie, dolny pasek 2 przycisków na telefonie, oferty na telefonie jako karuzela (nie 12 kart pod sobą).
 - Siatki: zawsze `grid-template-columns:minmax(0,1fr)` na telefonie (obrazek z width=1536 rozpycha kolumnę auto).
 - Bez CSS scroll-behavior:smooth (psuje zrzuty) - przewijanie kotwic w JS.
-- Kontrola: zrzut z produkcji `scripts/flyilo-zrzuty.sh "https://flyilo.com/makiety/<plik>.html"` (telefon i komputer) przed pokazaniem.
+- Kontrola: zrzut z produkcji `scripts/flyilo-zrzuty.sh "https://flyilo.com/demo/<plik>.html"` (telefon i komputer) przed pokazaniem.
 
 ## 7. Biblioteka stylów i plan 10 stron (Witek 8.12.2026)
 
 Plan Witka: razem robimy kolejne 10 stron biur, każda w INNYM stylu, dopracowujemy po kolei. Każda jego poprawka trafia tutaj (styl, układ, elementy), żeby następne strony były lepsze od razu. Nie każda strona ma wszystkie sekcje - zestaw elementów wynika z tego, co firma ma na swojej stronie (brak ofert = brak sekcji ofert, brak zespołu = brak kart zespołu itd.).
 
-Style (każdy = osobny katalog scripts/makieta-<firma>/ z szablon.html + build.py, do żonglowania między firmami):
-1. **Plakat / grotesk** - Alfa (scripts/makieta-alfa). Bricolage Grotesque + Manrope, mocny kolor marki na czerni, wiersze usług ze strzałką, oś kroków. Dla biur z mocnym, ciemnym logo.
-2. **Nowoczesne pigułki** - REALNET (scripts/makieta-realnet). Sora + DM Sans, białe menu z logo, zakładki filtrów ofert, karuzela na telefonie. Dla biur z dużą liczbą ofert.
-3. **Elegancki szeryf** - Konkret (scripts/makieta-konkret), inspiracja harmonylife (Witek kazał, łącznie z fontami). Playfair Display (kursywa w kolorze marki w nagłówkach) + Inter, kremowe tło, napisy nad nagłówkiem z rozstrzeloną kapitalikami i kreską, zaokrąglone karty r=28 z ikoną w kółku i dużą liczbą szeryfową, chipy-pigułki, karta liczby na zdjęciu, ciemny pasek na dole z przyciskiem i X, lista "Praktycznie". Dla biur premium/rodzinnych.
-3a. **Konkret w barwach firmy** - ADMA Będzin (scripts/makieta-adma, Witek 9.12: "weź kolejne biuro, podmień kolorystykę, idź w Konkret"). Ten sam układ, kolory z logo (żółte światło latarni #f2d23c na przyciskach z ciemnym tekstem, ciemny brąz #231a12, akcent tekstu #a87a00 dla kontrastu), sekcje dobrane do treści firmy (zamiast zespołu: licencja, wyłączność, umowy; FAQ z ich strony o dokumentach). Kopiuj katalog makiety, podmień zmienne kolorów i treści, dane ofert konwertuj do formatu oferty-pelne.
+Style (każdy = osobny katalog scripts/demo-<firma>/ z szablon.html + build.py, do żonglowania między firmami):
+1. **Plakat / grotesk** - Alfa (scripts/demo-alfa). Bricolage Grotesque + Manrope, mocny kolor marki na czerni, wiersze usług ze strzałką, oś kroków. Dla biur z mocnym, ciemnym logo.
+2. **Nowoczesne pigułki** - REALNET (scripts/demo-realnet). Sora + DM Sans, białe menu z logo, zakładki filtrów ofert, karuzela na telefonie. Dla biur z dużą liczbą ofert.
+3. **Elegancki szeryf** - Konkret (scripts/demo-konkret), inspiracja harmonylife (Witek kazał, łącznie z fontami). Playfair Display (kursywa w kolorze marki w nagłówkach) + Inter, kremowe tło, napisy nad nagłówkiem z rozstrzeloną kapitalikami i kreską, zaokrąglone karty r=28 z ikoną w kółku i dużą liczbą szeryfową, chipy-pigułki, karta liczby na zdjęciu, ciemny pasek na dole z przyciskiem i X, lista "Praktycznie". Dla biur premium/rodzinnych.
+3a. **Konkret w barwach firmy** - ADMA Będzin (scripts/demo-adma, Witek 9.12: "weź kolejne biuro, podmień kolorystykę, idź w Konkret"). Ten sam układ, kolory z logo (żółte światło latarni #f2d23c na przyciskach z ciemnym tekstem, ciemny brąz #231a12, akcent tekstu #a87a00 dla kontrastu), sekcje dobrane do treści firmy (zamiast zespołu: licencja, wyłączność, umowy; FAQ z ich strony o dokumentach). Kopiuj katalog makiety, podmień zmienne kolorów i treści, dane ofert konwertuj do formatu oferty-pelne.
 Następne style wymyślaj nowe (np. redakcyjny magazyn, skandynawski minimal, ciemny luksus, miejski brutalizm), nie powtarzaj układu z 1-3. Inspiracja od Witka = jakość i charakter; fonty bierz z inspiracji tylko gdy Witek każe.
 
 Animacje (Witek: "lekkie, bez przesady"):
@@ -106,5 +109,5 @@ Brief do nowej strony (ulepszony prompt): 1) zbierz z ich strony logo (kolor tł
 
 - ŻADNYCH linków do innych stron (strona biura, portale, Google Maps). Wszystko jest wewnątrz naszej strony. Wyjątki: tel:, mailto:. Adres = zwykły tekst. Zdjęcia mogą się ładować z ich serwera (referrerpolicy="no-referrer"), ale klik nigdy nie wyprowadza na zewnątrz.
 - KAŻDY projekt ma: listę ofert (/oferty, filtr Sprzedaż/Wynajem) i podstronę każdej oferty: ścieżka, nagłówek, galeria z powiększeniem (strzałki, przesunięcie palcem, Esc), kafelki metraż/pokoje/działka/rok, pełny opis z ich strony (nagłówki, listy), tabela szczegółów, przyklejony boks z ceną, symbolem i formularzem "Umów oglądanie" (wiadomość z symbolem oferty), telefon agenta, "Podobne oferty".
-- Dane ofert: pobierz strony ofert przez flyilo-zrzuty.sh (zapisuje .html), wyciągnij opis, szczegóły, cenę i wszystkie zdjęcia do oferty-pelne.json w katalogu makiety. Cena "1 zł" = "Cena na zapytanie". Tytuły krótkie, ludzkie (z pierwszego zdania opisu), nie wielkimi literami.
-- Wzór: scripts/makieta-konkret/build.py (sekcja "Podstrony") - build kończy się asercją, że nie ma linków zewnętrznych. Kopiuj ten mechanizm do każdej nowej makiety.
+- Dane ofert: pobierz strony ofert przez flyilo-zrzuty.sh (zapisuje .html), wyciągnij opis, szczegóły, cenę i wszystkie zdjęcia do oferty-pelne.json w katalogu dema. Cena "1 zł" = "Cena na zapytanie". Tytuły krótkie, ludzkie (z pierwszego zdania opisu), nie wielkimi literami.
+- Wzór: scripts/demo-konkret/build.py (sekcja "Podstrony") - build kończy się asercją, że nie ma linków zewnętrznych. Kopiuj ten mechanizm do każdej nowej makiety.

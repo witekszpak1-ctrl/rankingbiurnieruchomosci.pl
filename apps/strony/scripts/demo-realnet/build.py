@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buduje ręcznie dopracowaną stronę REALNET (public/makiety/realnet.html) z szablonu.
+"""Buduje ręcznie dopracowaną stronę REALNET (public/demo/realnet.html) z szablonu.
 
 Użycie: python3 build.py obrazy.json oferty.json
   obrazy.json - adresy zdjęć GPT (uzdrowisko, ponidzie) z flyilo-stan.sh "obrazy:<slug>:..."
@@ -8,7 +8,7 @@ Użycie: python3 build.py obrazy.json oferty.json
 import json, sys, pathlib, html, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT.parents[1] / "public/makiety/realnet.html"
+OUT = ROOT.parents[1] / "public/demo/realnet.html"
 img = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
 img = img.get("obrazy", img)
 OF = json.loads(pathlib.Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else json.loads((ROOT / "oferty.json").read_text())

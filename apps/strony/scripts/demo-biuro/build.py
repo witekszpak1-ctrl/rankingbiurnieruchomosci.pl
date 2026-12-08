@@ -4,12 +4,12 @@ Wzory: rankingbiurnieruchomosci.pl (papier, czarny tekst, Archivo 800, ramka "W 
 i witekwtajlandii.pl (białe boksy z warstwowym ciepłym cieniem i cienką obwódką, pola z cieniem wewnętrznym, przyciski-pigułki).
 Dane biura, oferty i ludzie są zmyślone (makieta).
 
-Uruchom z apps/strony: python3 scripts/makieta-biuro/build.py  ->  public/makiety/biuro*.html
+Uruchom z apps/strony: python3 scripts/demo-biuro/build.py  ->  public/demo/biuro*.html
 """
 from html import escape as e
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent.parent / "public" / "makiety"
+OUT = Path(__file__).resolve().parent.parent.parent / "public" / "demo"
 
 IMG = "https://images.unsplash.com/{id}?w={w}&q={q}&auto=format&fit=crop"
 
@@ -94,7 +94,7 @@ MENU = [("biuro-oferty.html", "Oferty"), ("biuro-sprzedaj.html", "Sprzedaj z nam
 def header(cur: str) -> str:
     links = "".join(f'<a href="{h}"' + (' aria-current="page"' if h == cur else "") + f">{t}</a>" for h, t in MENU)
     dlinks = "".join(f'<a href="{h}" data-dclose>{t}</a>' for h, t in MENU)
-    return f"""<div class="demo">Makieta <b>flyilo</b> - przykładowe biuro, dane i oferty są zmyślone</div>
+    return f"""<div class="demo">Demo <b>flyilo</b> - przykładowe biuro, dane i oferty są zmyślone</div>
 <header id="hdr"><div class="wrap nav">
   <a class="logo" href="biuro.html" aria-label="Lumen Nieruchomości, strona główna">{LOGO}<span>Lumen<small>Nieruchomości · Gdańsk</small></span></a>
   <nav class="menu" aria-label="Menu główne">{links}</nav>
@@ -354,33 +354,33 @@ POLITYKA = """<section class="sec" style="padding-top:0"><div class="wrap prose"
 for old in OUT.glob("biuro*.html"):
     old.unlink()
 
-page("biuro.html", "Biuro nieruchomości Gdańsk - Lumen Nieruchomości (makieta flyilo)",
+page("biuro.html", "Biuro nieruchomości Gdańsk - Lumen Nieruchomości (demo flyilo)",
      "Lumen to biuro nieruchomości w Gdańsku. Sprzedaż i wynajem mieszkań i domów w Trójmieście, bezpłatna wycena w 24 godziny.",
      hero() + katalog(OFERTY[:6], "Aktualne oferty w Gdańsku i Sopocie", "Mieszkania i domy, które prowadzimy teraz. Ceny i metraże jak w umowach z właścicielami.") + sell() + districts(top=True) + proof() + people() + faq() + contact())
 
-page("biuro-oferty.html", "Mieszkania i domy na sprzedaż Gdańsk - oferty Lumen (makieta flyilo)",
+page("biuro-oferty.html", "Mieszkania i domy na sprzedaż Gdańsk - oferty Lumen (demo flyilo)",
      f"Mieszkania i domy na sprzedaż i wynajem w Gdańsku i Sopocie: {len(OFERTY)} aktualnych ofert biura Lumen Nieruchomości.",
      phead("Oferty", "Mieszkania i domy w Gdańsku", f"<strong>Mieszkania i domy na sprzedaż i wynajem w Gdańsku i Sopocie</strong>: {len(OFERTY)} aktualnych ofert biura Lumen. Filtruj według rodzaju albo dzielnicy i zapytaj o tę, która Cię interesuje.")
      + katalog(OFERTY, "Wszystkie oferty", "Kliknij ofertę, żeby zobaczyć zdjęcia, opis i opiekuna.", more=False) + districts(top=True), "biuro-oferty.html")
 
-page("biuro-sprzedaj.html", "Sprzedaż mieszkania Gdańsk - z biurem Lumen (makieta flyilo)",
+page("biuro-sprzedaj.html", "Sprzedaż mieszkania Gdańsk - z biurem Lumen (demo flyilo)",
      "Sprzedaż mieszkania w Gdańsku z biurem Lumen: wycena w 24 godziny, zdjęcia, ogłoszenia, prezentacje i notariusz. Prowizja po sprzedaży.",
      phead("Sprzedaj z nami", "Sprzedaż mieszkania w Gdańsku", "<strong>Sprzedaż mieszkania w Gdańsku z biurem Lumen</strong> to wycena w 24 godziny, zdjęcia, ogłoszenia, prezentacje, negocjacje i notariusz. Prowizję płacisz dopiero po sprzedaży.")
      + sell(with_form=True) + proof() + faq(), "biuro-sprzedaj.html")
 
-page("biuro-o-nas.html", "O nas - biuro nieruchomości Lumen Gdańsk (makieta flyilo)",
+page("biuro-o-nas.html", "O nas - biuro nieruchomości Lumen Gdańsk (demo flyilo)",
      "Lumen to biuro nieruchomości w Gdańsku od 14 lat. Trzech licencjonowanych doradców: sprzedaż, zakup i wynajem w Trójmieście.",
      phead("O nas", "Biuro, w którym odbiera człowiek", "<strong>Lumen to biuro nieruchomości w Gdańsku działające od 14 lat.</strong> Trzech licencjonowanych doradców pomaga sprzedawać, kupować i wynajmować mieszkania i domy w Trójmieście.")
      + people(full=True) + proof() + districts(top=True), "biuro-o-nas.html")
 
-page("biuro-kontakt.html", "Kontakt - biuro nieruchomości Lumen Gdańsk (makieta flyilo)",
+page("biuro-kontakt.html", "Kontakt - biuro nieruchomości Lumen Gdańsk (demo flyilo)",
      "Biuro nieruchomości Lumen: ul. Grunwaldzka 100, Gdańsk Wrzeszcz, tel. +48 500 100 200, pon.-pt. 9-18, sob. 10-14.",
      phead("Kontakt", "Kontakt z biurem", "<strong>Biuro nieruchomości Lumen</strong>: ul. Grunwaldzka 100, 80-244 Gdańsk Wrzeszcz, tel. +48 500 100 200, pon.-pt. 9-18, sob. 10-14.")
      + contact(), "biuro-kontakt.html")
 
-page("biuro-polityka.html", "Polityka prywatności - Lumen Nieruchomości (makieta flyilo)",
+page("biuro-polityka.html", "Polityka prywatności - Lumen Nieruchomości (demo flyilo)",
      "Polityka prywatności biura nieruchomości Lumen w Gdańsku.",
      phead("Polityka prywatności", "Polityka prywatności", "<strong>Jak przetwarzamy dane</strong> osób, które kontaktują się z biurem Lumen przez stronę, telefon albo e-mail.") + POLITYKA)
 
 for o in OFERTY:
-    page(o["slug"], f"{o['t']} - {o['d']}, Gdańsk (makieta flyilo)", f"{o['t']}: {o['m']} m², {pokoje(o["r"])}, {cena(o).rstrip(".")}. {o["opis"]}", offer_page(o), "biuro-oferty.html")
+    page(o["slug"], f"{o['t']} - {o['d']}, Gdańsk (demo flyilo)", f"{o['t']}: {o['m']} m², {pokoje(o["r"])}, {cena(o).rstrip(".")}. {o["opis"]}", offer_page(o), "biuro-oferty.html")
