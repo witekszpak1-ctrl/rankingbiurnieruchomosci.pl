@@ -9,7 +9,7 @@ on:
         description: "Klucz publiczny RSA (PEM w base64)"
         required: true
       adresy:
-        description: "Ścieżki na flyilo.com po przecinku, np. /s/adma,/s/adma/oferty"
+        description: "Ścieżki na flyilo.com albo adresy https po przecinku, np. /s/adma,https://adma.pl"
         required: true
 
 permissions:
@@ -32,15 +32,19 @@ jobs:
           const { chromium } = require('playwright');
           (async () => {
             const b = await chromium.launch();
-            const list = process.env.ADRESY.split(',').map(s => s.trim()).filter(p => /^\/[\w\-\/]*$/.test(p)).slice(0, 30);
+            // Ścieżki na flyilo.com albo pełne adresy https (np. obecna strona biura, do porównania i kolorów marki).
+            const list = process.env.ADRESY.split(',').map(s => s.trim()).filter(p => /^\/[\w\-\/]*$/.test(p) || /^https:\/\/[\w.\-]+(\/[\w\-\/.?=&%]*)?$/.test(p)).slice(0, 30);
+            const fs = require('fs');
             for (const path of list) {
-              const name = path.replace(/^\//, '').replace(/\//g, '_') || 'glowna';
+              const url = path.startsWith('https://') ? path : 'https://flyilo.com' + path;
+              const name = path.replace(/^https:\/\//, 'www_').replace(/^\//, '').replace(/[^\w\-]+/g, '_').slice(0, 80) || 'glowna';
               for (const [tag, vp] of [['pc', { width: 1366, height: 900 }], ['tel', { width: 390, height: 844 }]]) {
                 const p = await b.newPage({ viewport: vp, deviceScaleFactor: 1 });
                 try {
-                  await p.goto('https://flyilo.com' + path, { waitUntil: 'networkidle', timeout: 45000 });
+                  await p.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
                   await p.waitForTimeout(800);
                   const ov = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+                  if (tag === 'pc') fs.writeFileSync(`out/${name}.html`, await p.content());
                   await p.screenshot({ path: `out/${name}-${tag}.jpg`, type: 'jpeg', quality: 60 });
                   await p.screenshot({ path: `out/${name}-${tag}-cala.jpg`, type: 'jpeg', quality: 50, fullPage: true });
                   console.log(path, tag, 'ok', ov ? 'POZIOMY_SCROLL' : '');
