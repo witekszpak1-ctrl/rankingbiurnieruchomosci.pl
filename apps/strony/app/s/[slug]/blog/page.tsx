@@ -30,7 +30,7 @@ export default async function BlogIndex({ params }: Props) {
             </h1>
             <p>Wskazówki dla sprzedających i kupujących, napisane prostym językiem.</p>
           </div>
-          <PostGrid posts={posts} base={base} />
+          <PostGrid posts={posts} base={base} site={site} />
         </div>
       </section>
     </SiteFrame>
