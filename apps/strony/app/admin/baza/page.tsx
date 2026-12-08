@@ -46,6 +46,7 @@ const INFO: Record<string, (sp: Record<string, string | null>) => string> = {
   strona: () => "Robimy nową stronę. Firma nie dostaje maila, link do strony pojawi się w tabeli.",
   odmowa: (sp) => sp.powod ?? "Nie da się teraz zrobić strony.",
   "bez-analizy": () => "Najpierw zrób analizę strony tej firmy.",
+  "analiza-strona": () => "Robimy pełną analizę, a zaraz po niej nową stronę. Odśwież listę za kilka minut.",
   "bez-maila": () => "Ta firma nie ma adresu e-mail w rankingu.",
   zapisano: () => "Zapisano.",
   wszystkie: () => "Ruszyła analiza wszystkich stron (szybkość, SEO, wiek strony). Idzie w tle, wyniki dochodzą w tabeli.",
@@ -330,8 +331,8 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                               </button>
                             )}
                           </>
-                        ) : a?.status === "gotowa" ? (
-                          <button className="ui-btn-o" type="submit" name="action" value={`strona:${p.brandId}`} disabled={!p.email}>
+                        ) : a?.status === "gotowa" || ((!a || a.status === "blad") && p.url) ? (
+                          <button className="ui-btn-o" type="submit" name="action" value={`strona:${p.brandId}`} disabled={!p.email} title={a?.status === "gotowa" ? undefined : "Najpierw zrobimy pełną analizę, potem od razu stronę (kilka minut)"}>
                             Zrób stronę
                           </button>
                         ) : (

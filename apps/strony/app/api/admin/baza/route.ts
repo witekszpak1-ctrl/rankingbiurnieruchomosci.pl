@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { runAnalysis } from "@/lib/analiza/run";
 import { isOperator, sessionEmail } from "@/lib/auth";
 import { loadBaza, mergeRanking, patchProspects } from "@/lib/baza";
 import { originFrom } from "@/lib/config";
@@ -76,8 +78,30 @@ export async function POST(req: Request) {
 
   if (action === "strona") {
     const p = (await loadBaza()).items.find((x) => x.brandId === ids[0]);
-    if (!p?.analysisId) return seeOther(withQuery(back, { info: "bez-analizy" }));
+    if (!p) return seeOther(withQuery(back, { info: "nic" }));
     if (!p.email) return seeOther(withQuery(back, { info: "bez-maila" }));
+    // Bez pełnej analizy (np. tylko szybka ocena): robimy analizę i zaraz po niej stronę, jednym kliknięciem.
+    const prev = p.analysisId ? await getAnalysis(p.analysisId) : null;
+    if ((!prev || prev.status === "blad") && p.url && p.host) {
+      const a = await createAnalysis({ url: p.url, domain: p.host, branza: "biura-nieruchomosci" });
+      await patchProspects([p.brandId], (x) => {
+        x.analysisId = a.id;
+        x.status = "strona";
+      });
+      const origin = originFrom(req);
+      const { url, host, name, email } = p;
+      after(async () => {
+        try {
+          await runAnalysis(a.id, url, host);
+          const why = await generateForProspect(a.id, name, email, origin);
+          if (why) console.error(`[baza] strona ${host}: ${why}`);
+        } catch (e) {
+          console.error(`[baza] analiza i strona ${host}: ${(e as Error).message}`);
+        }
+      });
+      return seeOther(withQuery(back, { info: "analiza-strona" }));
+    }
+    if (!p.analysisId) return seeOther(withQuery(back, { info: "bez-analizy" }));
     const why = await generateForProspect(p.analysisId, p.name, p.email, originFrom(req));
     if (why) return seeOther(withQuery(back, { info: "odmowa", powod: why }));
     await patchProspects([p.brandId], (x) => {
