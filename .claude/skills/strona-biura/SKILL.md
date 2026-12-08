@@ -111,3 +111,27 @@ Brief do nowej strony (ulepszony prompt): 1) zbierz z ich strony logo (kolor tł
 - KAŻDY projekt ma: listę ofert (/oferty, filtr Sprzedaż/Wynajem) i podstronę każdej oferty: ścieżka, nagłówek, galeria z powiększeniem (strzałki, przesunięcie palcem, Esc), kafelki metraż/pokoje/działka/rok, pełny opis z ich strony (nagłówki, listy), tabela szczegółów, przyklejony boks z ceną, symbolem i formularzem "Umów oglądanie" (wiadomość z symbolem oferty), telefon agenta, "Podobne oferty".
 - Dane ofert: pobierz strony ofert przez flyilo-zrzuty.sh (zapisuje .html), wyciągnij opis, szczegóły, cenę i wszystkie zdjęcia do oferty-pelne.json w katalogu dema. Cena "1 zł" = "Cena na zapytanie". Tytuły krótkie, ludzkie (z pierwszego zdania opisu), nie wielkimi literami.
 - Wzór: scripts/demo-konkret/build.py (sekcja "Podstrony") - build kończy się asercją, że nie ma linków zewnętrznych. Kopiuj ten mechanizm do każdej nowej makiety.
+
+## 9. Nagłówek ze szkłem - zaakceptowany (Witek 9.12.2026, PR 121)
+
+Sam tekst na zdjęciu = "słabe". Nagłówek robimy jak na witekwtajlandii:
+- nagłówek jako zaokrąglona karta (margines 10-22 px, dolne rogi 34-44 px, duży miękki cień), gradient na zdjęciu ciemniejszy na dole;
+- pod krótkim leadem (max 2 zdania) pigułki-etykiety na rozmytym tle (backdrop-filter blur 12px, obwódka rgb(255 255 255/.38), wersaliki z rozstrzeleniem), pierwsza w kolorze akcentu;
+- szklany boks z 2 liczbami o firmie (np. "od 2009", "8 ofert"), dzielony pionową kreską, liczby fontem nagłówków, kursywa w akcencie - liczby tylko prawdziwe;
+- dwa przyciski-pigułki: główny (kolor marki) i szklany ciemny "Zobacz oferty"; na telefonie obok siebie (2 kolumny);
+- formularz w nagłówku na półprzezroczystym kremowym tle z blur.
+Wzór: scripts/demo-konkret i scripts/demo-adma (blok CSS "Witek 9.12: nagłówek jak witekwtajlandii").
+
+## 10. Styl 4 "Szukaj i działaj" (9.12.2026, czeka na ocenę Witka)
+
+Witek: "zrób nowy styl na bazie Konkret, zmień coś wg dobrych praktyk UI/UX". Pierwsza firma: REALNET Busko-Zdrój, https://flyilo.com/demo/realnet.html (scripts/demo-realnet4: parse.py robi oferty-pelne.json z pobranych stron ofert, build.py buduje główną, listę i 40 podstron; stary styl 2 REALNET został w historii git, PR 113).
+Wygląd: Fraunces (szeryf, kursywa w akcencie) + Inter, jasne ciepłe tło, białe karty z miękkim cieniem, szklany nagłówek z sekcji 9, akcent z logo.
+Zmiany UX względem Konkret (każda do ponownego użycia):
+- wyszukiwarka w nagłówku zamiast samych przycisków: Kupno/Wynajem (przełącznik), rodzaj, cena do, przycisk z liczbą pasujących ofert na żywo ("Pokaż 12 ofert"), prowadzi do listy z parametrami ?tr=&typ=&max=;
+- kafle rodzajów z liczbą ofert (Domy 16, Działki 19...) - jeden klik do przefiltrowanej listy;
+- karta oferty: cena NA POCZĄTKU (największa), krótki tytuł "rodzaj, miejsce" bez powtarzania liczb, fakty z ikonami (metraż, działka, pokoje, miejscowość);
+- lista: przyklejone filtry-chipy z liczbami, sortowanie (najnowsze/najtańsze/najdroższe), licznik wyników, adres zapamiętuje filtry, pusty stan z przyciskiem "Pokaż wszystkie";
+- podstrona oferty: cena i "Umów oglądanie" od razu pod tytułem na telefonie, potem galeria, 4 kafle liczb, opis, szczegóły w grupach (podstawowe / szczegółowe / w pobliżu);
+- pasek akcji na telefonie (Zadzwoń + akcja strony), chowa się przy przewijaniu w dół, wraca w górę;
+- sekcja "Sprzedaj" z listą korzyści i krótkim formularzem (rodzaj nieruchomości + imię + telefon), osobny boks "Szukasz czegoś, czego nie ma na liście?";
+- dostępność: :focus-visible, etykiety pól, aria-pressed na przełącznikach, aria-live przy liczniku, prefers-reduced-motion.
