@@ -10,7 +10,7 @@ import { photoDir } from "./zdjecia";
  * Zapis jako WebP w /data/zdjecia/<slug>/, adres /api/zdjecia/<slug>/<plik>. Limit na stronę, żeby nie przepalić kosztów.
  */
 export const aiPhotosReady = () => Boolean(key("OPENAI_API_KEY"));
-const MODELS = ["gpt-image-2", "gpt-image-1"];
+const MODELS = ["gpt-image-2.6-sunburst", "gpt-image-2", "gpt-image-1"];
 const PER_SITE = 14;
 const used = new Map<string, number>();
 
