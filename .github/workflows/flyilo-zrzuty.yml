@@ -41,8 +41,8 @@ jobs:
                   await p.goto('https://flyilo.com' + path, { waitUntil: 'networkidle', timeout: 45000 });
                   await p.waitForTimeout(800);
                   const ov = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-                  await p.screenshot({ path: `out/${name}-${tag}.png` });
-                  await p.screenshot({ path: `out/${name}-${tag}-cala.png`, fullPage: true });
+                  await p.screenshot({ path: `out/${name}-${tag}.jpg`, type: 'jpeg', quality: 60 });
+                  await p.screenshot({ path: `out/${name}-${tag}-cala.jpg`, type: 'jpeg', quality: 50, fullPage: true });
                   console.log(path, tag, 'ok', ov ? 'POZIOMY_SCROLL' : '');
                 } catch (e) { console.log(path, tag, 'blad', e.message.slice(0, 100)); }
                 await p.close();
@@ -63,10 +63,10 @@ jobs:
           tar czf - out | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.txt -out zrzuty.enc
           openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
           rm -rf out k.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: zrzuty
-          path: |
-            z/zrzuty.enc
-            z/k.enc
-          retention-days: 1
+      - name: Wynik (zaszyfrowany)
+        working-directory: z
+        run: |
+          echo "KLUCZ_SZYFR=$(base64 -w0 k.enc)"
+          echo DANE_START
+          base64 -w 30000 zrzuty.enc
+          echo DANE_KONIEC
