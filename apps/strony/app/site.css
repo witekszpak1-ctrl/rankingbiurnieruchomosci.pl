@@ -2909,3 +2909,327 @@
   border: 1.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
 }
+
+/* =====================================================================
+   Jakość jak witekwtajlandii.pl (Witek 8.12: "zasugeruj się stylem, jakością, nie kolorem").
+   Wspólne dla wszystkich układów: dużo powietrza, szeryf z kursywą, nagłówki sekcji z rozstrzelonym podpisem,
+   karty ofert z dużym zdjęciem i parametrami w siatce, cena dużym krojem.
+   ===================================================================== */
+.site[data-uklad] .sf .sec {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.site[data-uklad] .sf .sec-head h2,
+.site[data-uklad] .sf .sec h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+.site[data-uklad] .sf h2 em,
+.site[data-uklad] .sf h1 em {
+  font-family: var(--f-em);
+  font-style: italic;
+}
+.site[data-uklad] .sf .kicker,
+.site[data-uklad] .sf .form-kicker {
+  letter-spacing: 0.28em;
+  font-size: 12px;
+  font-weight: 600;
+}
+.site[data-uklad] .sf .hero h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-size: clamp(44px, 6.2vw, 92px);
+  line-height: 1;
+  max-width: 14ch;
+}
+.site[data-uklad] .sf .hero-lead {
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+/* Karty ofert: duże zdjęcie od krawędzi, parametry w siatce z podpisami wersalikami, cena krojem nagłówków. */
+.site[data-uklad] .sf .offer {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--d-r-xl, 24px);
+}
+.site[data-uklad] .sf .offer-img {
+  border-radius: 0;
+  aspect-ratio: 16 / 11;
+}
+.site[data-uklad] .sf .offer-img img {
+  transition: transform 0.6s ease;
+}
+.site[data-uklad] .sf .offer:hover .offer-img img {
+  transform: scale(1.04);
+}
+.site[data-uklad] .sf .offer-tags span {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-accent) 88%, #fff);
+  color: #111;
+}
+.site[data-uklad] .sf .offer-body {
+  padding: 22px 24px 26px;
+}
+.site[data-uklad] .sf .offer-body h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.site[data-uklad] .sf .offer-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  padding: 16px 0;
+  margin: 14px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.site[data-uklad] .sf .offer-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+}
+.site[data-uklad] .sf .offer-price span {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--muted);
+}
+.site[data-uklad] .sf .offer-price b {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.sf .offer-ai {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+/* Pasek liczb: duże wartości krojem nagłówków, podpisy rozstrzelone. */
+.site[data-uklad] .sf .hl {
+  border-radius: var(--d-r-xl, 28px);
+}
+.site[data-uklad] .sf .hl li {
+  padding: 22px 28px;
+}
+.site[data-uklad] .sf .hl-l {
+  letter-spacing: 0.26em;
+  font-size: 11px;
+}
+.site[data-uklad] .sf .hl-v {
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+/* Dolny pasek na telefonie: dwa duże przyciski w pigułce. */
+.site[data-uklad] .sf .mab a {
+  min-height: 56px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  padding-inline: 14px;
+}
+
+/* ----- Układ "pigulka": pływające menu nad zdjęciem na cały ekran ----- */
+.site[data-uklad="pigulka"] .sf .nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 12px;
+  margin: 0;
+  padding: 0 clamp(10px, 2vw, 20px);
+  background: none;
+  border: 0;
+}
+.site[data-uklad="pigulka"] .sf .nav-in {
+  max-width: 1240px;
+  border-radius: 999px;
+  padding: 8px 8px 8px 18px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 14px 40px -18px rgb(0 0 0 / 0.5);
+}
+.site[data-uklad="pigulka"][data-chrome="ciemny"] .sf .nav-in {
+  background: color-mix(in srgb, var(--nav) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+.site[data-uklad="pigulka"][data-chrome="jasny"] .sf .nav-in {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid rgb(0 0 0 / 0.06);
+}
+.site[data-uklad="pigulka"][data-chrome="jasny"] .sf .nav {
+  border-top: 0;
+  box-shadow: none;
+}
+.site[data-uklad="pigulka"] .sf .hero {
+  padding-top: 0;
+}
+.site[data-uklad="pigulka"] .sf .hero > .wrap {
+  max-width: none;
+  padding: 0;
+}
+.site[data-uklad="pigulka"] .sf .hero-panel.hero-foto {
+  border-radius: 0;
+  min-height: min(100svh, 920px);
+  align-items: end;
+  padding: 140px max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2)) clamp(96px, 9vw, 130px);
+}
+.site[data-uklad="pigulka"] .sf .hero-foto .hero-deco {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0) 26%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.38) 50%, rgb(0 0 0 / 0.05) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 45%);
+}
+.site[data-uklad="pigulka"] .sf .hl {
+  margin: -58px auto 0;
+  max-width: 1000px;
+  width: calc(100% - 2 * clamp(20px, 4vw, 48px));
+}
+
+/* ----- Układ "rama": pełne menu, zdjęcie w zaokrąglonej ramie, pierwsza oferta szeroka ----- */
+.site[data-uklad="rama"] .sf .hero {
+  padding: clamp(14px, 2vw, 24px) 0 0;
+}
+.site[data-uklad="rama"] .sf .hero > .wrap {
+  max-width: none;
+  padding: 0 clamp(12px, 2vw, 24px);
+}
+.site[data-uklad="rama"] .sf .hero-panel,
+.site[data-uklad="rama"][data-chrome] .sf .hero-panel {
+  border-radius: clamp(24px, 3vw, 40px);
+  min-height: min(86svh, 820px);
+  padding-inline: max(clamp(24px, 4vw, 56px), calc((100% - 1180px) / 2));
+}
+.site[data-uklad="rama"] .sf .hero-foto .hero-deco {
+  background: linear-gradient(105deg, rgb(0 0 0 / 0.74) 0%, rgb(0 0 0 / 0.5) 45%, rgb(0 0 0 / 0.08) 100%);
+}
+.site[data-uklad="rama"] .sf .hl {
+  margin: 28px auto 0;
+  max-width: 1180px;
+  box-shadow: none;
+}
+@media (min-width: 961px) {
+  .site[data-uklad="rama"] .sf .offers > .offer:first-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .site[data-uklad="rama"] .sf .offers > .offer:first-child .offer-img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 340px;
+  }
+  .site[data-uklad="rama"] .sf .offers > .offer:first-child .offer-body {
+    padding: 34px;
+    align-self: center;
+  }
+  .site[data-uklad="rama"] .sf .offers > .offer:first-child h3 {
+    font-size: 34px;
+  }
+}
+
+/* ----- Układ "kolumny": tekst na pełnym kolorze z lewej, zdjęcie do prawej krawędzi, oferty jako wiersze ----- */
+.site[data-uklad="kolumny"] .sf .hero {
+  padding-top: 0;
+}
+.site[data-uklad="kolumny"] .sf .hero > .wrap {
+  max-width: none;
+  padding: 0;
+}
+.site[data-uklad="kolumny"] .sf .hero-panel.hero-foto {
+  border-radius: 0;
+  min-height: min(88svh, 860px);
+  padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2));
+  background: var(--hero-dark, var(--hero-to));
+}
+@media (min-width: 961px) {
+  .site[data-uklad="kolumny"] .sf .hero-foto .hero-bg {
+    left: auto;
+    right: 0;
+    width: 50%;
+  }
+  .site[data-uklad="kolumny"] .sf .hero-foto .hero-deco {
+    background: linear-gradient(90deg, var(--hero-dark, var(--hero-to)) 0%, var(--hero-dark, var(--hero-to)) 49%, transparent 64%);
+  }
+  .site[data-uklad="kolumny"] .sf .hero-form {
+    align-self: end;
+    margin-bottom: -20px;
+  }
+  .site[data-uklad="kolumny"] .sf .offers {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .site[data-uklad="kolumny"] .sf .offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .site[data-uklad="kolumny"] .sf .offer:nth-child(even) .offer-img {
+    order: 2;
+  }
+  .site[data-uklad="kolumny"] .sf .offer-img {
+    aspect-ratio: auto;
+    min-height: 300px;
+    height: 100%;
+  }
+  .site[data-uklad="kolumny"] .sf .offer-body {
+    padding: 32px 36px;
+    align-self: center;
+  }
+  .site[data-uklad="kolumny"] .sf .offer-body h3 {
+    font-size: 30px;
+  }
+}
+.site[data-uklad="kolumny"] .sf .hl {
+  margin: 0;
+  max-width: none;
+  border-radius: 0;
+  border-inline: 0;
+  box-shadow: none;
+  padding-inline: max(0px, calc((100% - 1200px) / 2));
+}
+@media (max-width: 960px) {
+  .site[data-uklad] .sf .hero-panel.hero-foto {
+    min-height: 0;
+    align-items: start;
+    padding-top: 116px;
+  }
+  .site[data-uklad="pigulka"] .sf .hl,
+  .site[data-uklad="rama"] .sf .hl {
+    margin-top: 18px;
+  }
+  .site[data-uklad] .sf .offer-meta {
+    grid-template-columns: 1fr;
+  }
+}
+.site[data-chrome="jasny"] .sf #jak-dzialamy .step-n {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  background: none;
+}
+@media (min-width: 961px) {
+  .site[data-uklad="kolumny"] .sf .hero-copy {
+    max-width: calc(50vw - max(clamp(20px, 4vw, 48px), (100vw - 1200px) / 2) - 32px);
+  }
+  .site[data-uklad="kolumny"] .sf .hero h1 {
+    font-size: clamp(40px, 4.4vw, 72px);
+  }
+}
