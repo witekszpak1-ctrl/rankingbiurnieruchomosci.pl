@@ -409,6 +409,13 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
     design = { ...design, chrome: "jasny", surface: "bialy" };
   }
 
+  // Układ i para fontów z szeryfem z kursywą (jakość jak witekwtajlandii.pl); stałe dla domeny, różne dla sąsiednich biur.
+  const seed = [...report.domain].reduce((h, ch) => (Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0), 2166136261);
+  const UKLADY = ["pigulka", "rama", "kolumny"] as const;
+  const SERIFS = ["fraunces", "playfair", "marcellus", "dmserif"] as const;
+  const uklad = UKLADY[(seed >>> 3) % 3];
+  design = { ...design, uklad, fonts: SERIFS[(seed >>> 6) % 4], heads: "zwykle", hero: "foto", services: uklad === "rama" ? "list" : "cards", order: uklad === "pigulka" ? 0 : uklad === "rama" ? 1 : 2 };
+
   const blocks: Block[] = [
     {
       type: "hero",

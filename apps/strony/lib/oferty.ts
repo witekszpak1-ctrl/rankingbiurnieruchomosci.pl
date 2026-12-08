@@ -284,8 +284,12 @@ export function parseListingHtml(html: string, url: string): ListingInput {
   const item = ld.find((x) => /Offer|Product|Residence|Apartment|House|SingleFamilyResidence|Accommodation|RealEstateListing/i.test(str(x["@type"]))) ?? null;
   const offer = (item?.offers ?? (item && /Offer/i.test(str(item["@type"])) ? item : null)) as Record<string, unknown> | null;
   const offerObj = Array.isArray(offer) ? (offer[0] as Record<string, unknown>) : offer;
-  const title = fromOtodom?.title || str(item?.name) || meta(html, "og:title") || decode(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? "").trim();
+  const rawTitle = fromOtodom?.title || str(item?.name) || meta(html, "og:title") || decode(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? "").trim();
+  // Ogólny tytuł strony ("Strona szczegółów oferty | Biuro") nic nie mówi: bierzemy pierwszy niepusty nagłówek H1.
+  const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => decode(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").replace(/\s*[-–|]\s*$/, "").trim()).find((x) => x.length >= 6) ?? "";
+  const title = /szczeg|strona oferty|^oferta\b|^details/i.test(rawTitle) && h1 ? h1 : rawTitle;
   const description = fromOtodom?.description || str(item?.description) || meta(html, "og:description") || meta(html, "description");
+  const pageText = decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").slice(0, 20000);
   const text = `${title} ${description}`;
   const photos = [
     ...(fromOtodom?.photos ?? []),
@@ -304,7 +308,7 @@ export function parseListingHtml(html: string, url: string): ListingInput {
     })
     .filter((p) => /^https:\/\//.test(p));
   const priceMeta = meta(html, "product:price:amount") || meta(html, "og:price:amount");
-  const area = fromOtodom?.area ?? parseArea(str((item?.floorSize as Record<string, unknown> | undefined)?.value)) ?? parseArea(text.match(/(\d+(?:[.,]\d+)?)\s*(?:m2|m²|mkw)/i)?.[0] ?? null);
+  const area = fromOtodom?.area ?? parseArea(str((item?.floorSize as Record<string, unknown> | undefined)?.value)) ?? parseArea(text.match(/(\d+(?:[.,]\d+)?)\s*(?:m2|m²|mkw)/i)?.[0] ?? null) ?? parseArea(pageText.match(/(?:powierzchni[aą]?\W{0,12})?(\d+(?:[.,]\d+)?)\s*(?:m2|m²|mkw)(?!\w)/i)?.[0] ?? null);
   const roomsTxt = text.match(/(\d+)\s*-?\s*pok/i)?.[1];
   return {
     title: title
@@ -313,7 +317,7 @@ export function parseListingHtml(html: string, url: string): ListingInput {
       .replace(/,?\s*(Numer|Nr\.?) oferty:?\s*[\w/-]+\s*$/i, "")
       .slice(0, 140),
     description: description.slice(0, 6000),
-    price: fromOtodom?.price ?? parsePrice(offerObj?.price) ?? parsePrice(priceMeta) ?? parsePrice(text.match(/\d[\d\s.,]*\s*(?:zł|zl|pln)/i)?.[0] ?? null),
+    price: fromOtodom?.price ?? parsePrice(offerObj?.price) ?? parsePrice(priceMeta) ?? parsePrice(text.match(/\d[\d\s.,]*\s*(?:zł|zl|pln)/i)?.[0] ?? null) ?? parsePrice(pageText.match(/cena\W{0,3}(\d[\d\s.,]*\s*(?:zł|zl|pln))/i)?.[1] ?? null),
     area,
     rooms: fromOtodom?.rooms ?? (item?.numberOfRooms != null ? parsePrice(item.numberOfRooms) : roomsTxt ? Number(roomsTxt) : null),
     place: fromOtodom?.place || str((item?.address as Record<string, unknown> | undefined)?.addressLocality) || "",
@@ -322,6 +326,18 @@ export function parseListingHtml(html: string, url: string): ListingInput {
     deal: fromOtodom?.deal ?? guessDeal(text),
     sourceUrl: url,
   };
+}
+
+/** Galerie z miniaturami (".../thumb_x.jpg", "..._thumb.jpg"): gdy pełna wersja istnieje, podmieniamy wszystkie zdjęcia na pełne. */
+async function fullSizePhotos(photos: string[]): Promise<string[]> {
+  const big = (u: string) => u.replace(/\/thumbs?[_-]/i, "/").replace(/\/thumbs?\//i, "/").replace(/[_-](thumb|small|min)(\.\w+)$/i, "$2");
+  const first = photos.find((p) => big(p) !== p);
+  if (!first) return photos;
+  try {
+    const r = await safeFetch(big(first), { maxBytes: 8_000_000, timeoutMs: 12_000, accept: "image/*", raw: true });
+    if (r.status < 400 && /^image\//i.test(r.contentType) && (r.raw?.length ?? 0) > 8000) return photos.map(big);
+  } catch {}
+  return photos;
 }
 
 export type ImportResult = { ok: Listing[]; failed: { url: string; why: string }[] };
@@ -335,6 +351,7 @@ export async function importFromUrls(slug: string, urls: string[], source: Listi
       const r = await safeFetch(url, { maxBytes: 3_000_000, timeoutMs: 15_000, accept: "text/html,*/*" });
       if (r.status >= 400) throw new Error(r.status === 403 ? "portal zablokował pobieranie" : `błąd ${r.status}`);
       const data = parseListingHtml(r.body, r.url);
+      data.photos = await fullSizePhotos(data.photos ?? []);
       if (!data.title) throw new Error("nie znaleźliśmy tytułu ogłoszenia");
       const prev = existing.find((l) => l.sourceUrl === url || l.sourceUrl === r.url);
       res.ok.push(await saveListing(slug, prev?.id ?? null, { ...data, source, status: prev?.status ?? "aktywna" }));

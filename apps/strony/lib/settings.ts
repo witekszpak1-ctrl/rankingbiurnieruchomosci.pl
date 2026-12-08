@@ -16,6 +16,7 @@ export type KeyName =
   | "LITESCRAPE_API_KEY"
   | "SERPER_API_KEY"
   | "ANTHROPIC_API_KEY"
+  | "OPENAI_API_KEY"
   | "SMTP_HOST"
   | "SMTP_PORT"
   | "SMTP_USER"
@@ -87,6 +88,16 @@ export const KEY_GROUPS: { title: string; keys: KeyDef[] }[] = [
         placeholder: "sk-ant-...",
         how: { text: "Claude Console: Settings, API keys", href: "https://console.anthropic.com/settings/keys" },
         testable: true,
+      },
+      {
+        name: "OPENAI_API_KEY",
+        label: "OpenAI (GPT Image)",
+        what: "Zdjęcia nieruchomości, gdy biuro nie ma własnych (nagłówek, oferty bez zdjęć, poradnik). Ten sam klucz co w CRM.",
+        secret: true,
+        prefixes: ["sk-"],
+        placeholder: "sk-...",
+        how: { text: "OpenAI: API keys", href: "https://platform.openai.com/api-keys" },
+        testable: false,
       },
     ],
   },

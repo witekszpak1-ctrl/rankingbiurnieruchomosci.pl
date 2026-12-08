@@ -7,6 +7,9 @@ import { assembleSite, generateContent, type ShotInput } from "./generator";
 import { checkCompleteness } from "./kompletnosc";
 import { localizePhotos } from "./zdjecia";
 import { withSharpHero } from "./hero-foto";
+import { aiPhoto, aiPhotosReady, offerSubject } from "./obrazy-ai";
+import { sitePhotos } from "./knowledge";
+import type { Site } from "./types";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
 import { countStoredSites, getAnalysis, getStoredSite, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents, type StoredSite } from "./store";
@@ -229,7 +232,57 @@ export async function setSharpHero(slug: string): Promise<void> {
   if (!stored) return;
   const listings = [...(await listListings(slug))].sort((a, b) => b.photos.length - a.photos.length);
   const fromOffers = listings.flatMap((l) => l.photos.slice(0, 2));
-  await saveStoredSite({ ...stored, site: await withSharpHero(stored.site, fromOffers) });
+  let site = await withSharpHero(stored.site, fromOffers);
+  site = await withAiPhotos(site);
+  await saveStoredSite({ ...stored, site });
+}
+
+/**
+ * Żadnych zaślepek (Witek 8.12: "brak zdjęć"): nagłówek bez ostrego zdjęcia, oferty bez zdjęcia i poradnik bez zdjęć biura
+ * dostają zdjęcia z GPT Image (oferty z podpisem "zdjęcie poglądowe"). Bez klucza OpenAI nic się nie zmienia.
+ */
+async function withAiPhotos(site: Site): Promise<Site> {
+  if (!aiPhotosReady()) return site;
+  const city = site.company.city || "";
+  const blocks = [...site.blocks];
+  const hi = blocks.findIndex((b) => b.type === "hero");
+  const hero = blocks[hi];
+  let theme = site.theme;
+  if (hero?.type === "hero" && !hero.photo) {
+    const photo = await aiPhoto(site.slug, `Elegant, bright living room of a premium apartment with large windows overlooking a calm residential area${city ? ` of ${city}, Poland` : " in Poland"}, warm evening light, wide composition with empty space on the left for text`, { quality: "high" });
+    if (photo) {
+      blocks[hi] = { ...hero, variant: "foto", photo };
+      if (theme.design) theme = { ...theme, design: { ...theme.design, hero: "foto" } };
+    }
+  }
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.type !== "oferty" || b.sample) continue;
+    const items = [];
+    for (const o of b.items) {
+      if (o.photo) items.push(o);
+      else {
+        const photo = await aiPhoto(site.slug, offerSubject(o.title, o.place));
+        items.push(photo ? { ...o, photo, aiPhoto: true } : o);
+      }
+    }
+    blocks[i] = { ...b, items };
+  }
+  let extraPhotos = site.extraPhotos;
+  const own = sitePhotos({ ...site, blocks, extraPhotos: [] }).length;
+  if (own < 4 && !extraPhotos?.length) {
+    extraPhotos = [];
+    for (const subject of [
+      "Real estate agent handing house keys to a happy couple in front of a modern Polish house, hands and keys in focus, faces not visible",
+      "Cozy modern kitchen with dining table in a renovated Polish apartment, morning light",
+      `Aerial view of a calm residential neighborhood with single-family houses and green trees${city ? ` near ${city}` : ""}, Poland, sunny day`,
+      "Bright bedroom in a modern apartment with neutral colors and a large window",
+    ]) {
+      const p = await aiPhoto(site.slug, subject);
+      if (p) extraPhotos.push(p);
+    }
+  }
+  return { ...site, blocks, theme, ...(extraPhotos?.length ? { extraPhotos } : {}) };
 }
 
 const offerCatchUp = new Set<string>();

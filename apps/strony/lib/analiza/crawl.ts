@@ -70,7 +70,7 @@ const LISTING_TITLE = /^(oferty|nasze oferty|aktualne|nieruchomości|wyniki|list
 const looksLikeOfferUrl = (url: string) => {
   const path = new URL(url).pathname;
   const last = path.split("/").filter(Boolean).pop() ?? "";
-  return /\d{3,}/.test(path) || last.length >= 30;
+  return /\d{3,}/.test(path) || /oferta[,_\-/]?\d+/i.test(path) || last.length >= 30;
 };
 const ROOMS = /(\d{1,2})\s*(?:pokoje|pokoi|pokój|pok\.)/i;
 
@@ -90,7 +90,9 @@ function kindOf(url: string, title: string, text: string, isHome: boolean, offer
 /** Oferta z jej podstrony: tytuł z H1, cena, metraż, liczba pokoi, miejsce i zdjęcia. Null, gdy to nie wygląda na ofertę. */
 export function offerFrom(html: string, url: string): OfferInfo | null {
   const p = parsePage(html, url);
-  const title = p.h1[0] || p.title.split(/\s[|\-–—]\s/)[0] || "";
+  const h1 = p.h1.map((x) => x.replace(/\s*[-–|]\s*$/, "").trim()).find((x) => x.length >= 6);
+  const title = h1 || p.title.split(/\s[|\-–—]\s/)[0] || "";
+  if (/szczeg|strona oferty/i.test(title)) return null;
   if (!title || LISTING_TITLE.test(title) || !looksLikeOfferUrl(url)) return null;
   // Cena i metraż muszą być w tytule strony albo blisko nagłówka oferty (na liście ofert każda karta ma swoją cenę, ale tytuł jest ogólny).
   const text = htmlText(html, 30000);

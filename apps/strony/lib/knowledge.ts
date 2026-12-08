@@ -22,6 +22,7 @@ export function sitePhotos(site: Site): string[] {
     if (b.type === "galeria") out.push(...b.photos.map((p) => p.src));
     if (b.type === "hero" && b.photo) out.push(b.photo);
   }
+  out.push(...(site.extraPhotos ?? []));
   return [...new Set(out.filter(Boolean))];
 }
 

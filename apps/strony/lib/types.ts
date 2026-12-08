@@ -21,6 +21,13 @@ export type Design = {
   services: "cards" | "list";
   /** Menu i nagłówek w barwach logo: "ciemny" = logo na ciemnym tle (pełne ciemne menu, mocny kontrast), "jasny" = logo na białym. */
   chrome?: "ciemny" | "jasny";
+  /**
+   * Układ strony (Witek 8.12: jakość jak witekwtajlandii.pl, strony mają się różnić układem, nie kolorem):
+   * "pigulka" = pływające menu w pigułce, zdjęcie na cały ekran, tekst na zdjęciu, pasek liczb na krawędzi;
+   * "rama" = pełne menu, zdjęcie w zaokrąglonej ramie, pierwsza oferta duża na dwie kolumny;
+   * "kolumny" = tekst na pełnym kolorze z lewej, zdjęcie z prawej do krawędzi, oferty jako wiersze (zdjęcie obok opisu).
+   */
+  uklad?: "pigulka" | "rama" | "kolumny";
 };
 
 export type Theme = {
@@ -61,7 +68,7 @@ export type OffersBlock = {
   title: string;
   lead: string;
   sample: boolean; // przykładowe oferty w demo, oznaczone na stronie
-  items: { title: string; place: string; area: string; price: string; tag: string; photo?: string; url?: string; rooms?: string }[];
+  items: { title: string; place: string; area: string; price: string; tag: string; photo?: string; url?: string; rooms?: string; aiPhoto?: boolean }[];
 };
 /** Zdjęcia przeniesione ze starej strony firmy. */
 export type GalleryBlock = { type: "galeria"; title: string; photos: { src: string; alt: string }[] };
@@ -94,6 +101,8 @@ export type Site = {
   highlights: { label: string; value: string }[];
   seo: { title: string; description: string };
   blocks: Block[];
+  // Zdjęcia wygenerowane (GPT Image), gdy biuro ma za mało własnych: okładki poradnika.
+  extraPhotos?: string[];
 };
 
 export type BlogPost = {

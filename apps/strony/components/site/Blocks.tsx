@@ -156,7 +156,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           <section className={secClass} id="oferty">
             <div className="wrap">
               <Head kicker="Oferty" title={b.title} lead={b.lead} />
-              <OfferCards listings={ctx.listings.slice(0, 6)} base={base} />
+              <OfferCards listings={[...ctx.listings].sort((x, y) => Number(!x.photos[0]) - Number(!y.photos[0])).slice(0, 6)} base={base} />
               {ctx.listings.length > 6 && (
                 <p style={{ textAlign: "center", marginTop: 28 }}>
                   <a className="sbtn sbtn-line" href={`${base}/oferty`}>
@@ -181,6 +181,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
                 <span>{o.tag}</span>
                 {b.sample && <span className="offer-sample">Przykładowa oferta</span>}
               </div>
+              {o.aiPhoto && <span className="offer-ai">Zdjęcie poglądowe</span>}
             </div>
             <div className="offer-body">
               <h3>{o.title}</h3>
