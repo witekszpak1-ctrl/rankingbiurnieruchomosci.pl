@@ -9,6 +9,10 @@ on:
       klucz:
         description: "Klucz publiczny RSA (PEM w base64, jedna linia) do zaszyfrowania wyniku"
         required: true
+      akcja:
+        description: "stan albo dopchnij (rusza strony z bazy, które utknęły po analizie)"
+        required: false
+        default: "stan"
       dni:
         description: "Z ilu dni"
         required: false
@@ -27,10 +31,12 @@ jobs:
         env:
           KLUCZ: ${{ inputs.klucz }}
           DNI: ${{ inputs.dni }}
+          AKCJA: ${{ inputs.akcja }}
         run: |
           set -euo pipefail
           TOKEN=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=flyilo" | jq -r .value)
           echo "::add-mask::$TOKEN"
+          if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
           curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?dni=${DNI_OK:-7}" -o stan.json
           echo "Rozmiar: $(wc -c < stan.json) B, w produkcji: $(jq '[.produkcja[] | select(.stage=="analiza" or .stage=="strona")] | length' stan.json), stron: $(jq '.strony | length' stan.json)"

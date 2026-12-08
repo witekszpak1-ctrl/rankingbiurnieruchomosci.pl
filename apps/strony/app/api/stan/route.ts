@@ -1,4 +1,5 @@
-import { siteUrl } from "@/lib/config";
+import { originFrom, siteUrl } from "@/lib/config";
+import { resumeStuckProspects } from "@/lib/jobs";
 import { fromOurWorkflow } from "@/lib/github-oidc";
 import { listListings } from "@/lib/oferty";
 import { productionList } from "@/lib/produkcja";
@@ -35,4 +36,11 @@ export async function GET(req: Request) {
       })),
     ),
   });
+}
+
+/** Dopchnięcie stron z bazy, które utknęły po analizie (strona nie ruszyła). Ten sam dostęp co GET. */
+export async function POST(req: Request) {
+  if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
+  const started = await resumeStuckProspects(originFrom(req));
+  return Response.json({ ruszyly: started.length });
 }
