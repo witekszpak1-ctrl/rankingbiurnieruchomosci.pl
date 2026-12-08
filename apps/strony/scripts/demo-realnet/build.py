@@ -8,7 +8,7 @@ Użycie: python3 build.py obrazy.json oferty.json
 import json, sys, pathlib, html, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT.parents[1] / "public/demo/realnet.html"
+OUT = ROOT / "podglad-styl2.html"  # styl 2 (PR 113) tylko do biblioteki; strona realnet.html = demo-realnet4
 img = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
 img = img.get("obrazy", img)
 OF = json.loads(pathlib.Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else json.loads((ROOT / "oferty.json").read_text())
