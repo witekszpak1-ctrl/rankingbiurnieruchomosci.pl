@@ -82,3 +82,20 @@ Wzory zewnętrzne (flyilo.com, witekwtajlandii.pl) to tylko POZIOM jakości - ni
 - Siatki: zawsze `grid-template-columns:minmax(0,1fr)` na telefonie (obrazek z width=1536 rozpycha kolumnę auto).
 - Bez CSS scroll-behavior:smooth (psuje zrzuty) - przewijanie kotwic w JS.
 - Kontrola: zrzut z produkcji `scripts/flyilo-zrzuty.sh "https://flyilo.com/makiety/<plik>.html"` (telefon i komputer) przed pokazaniem.
+
+## 7. Biblioteka stylów i plan 10 stron (Witek 8.12.2026)
+
+Plan Witka: razem robimy kolejne 10 stron biur, każda w INNYM stylu, dopracowujemy po kolei. Każda jego poprawka trafia tutaj (styl, układ, elementy), żeby następne strony były lepsze od razu. Nie każda strona ma wszystkie sekcje - zestaw elementów wynika z tego, co firma ma na swojej stronie (brak ofert = brak sekcji ofert, brak zespołu = brak kart zespołu itd.).
+
+Style (każdy = osobny katalog scripts/makieta-<firma>/ z szablon.html + build.py, do żonglowania między firmami):
+1. **Plakat / grotesk** - Alfa (scripts/makieta-alfa). Bricolage Grotesque + Manrope, mocny kolor marki na czerni, wiersze usług ze strzałką, oś kroków. Dla biur z mocnym, ciemnym logo.
+2. **Nowoczesne pigułki** - REALNET (scripts/makieta-realnet). Sora + DM Sans, białe menu z logo, zakładki filtrów ofert, karuzela na telefonie. Dla biur z dużą liczbą ofert.
+3. **Elegancki szeryf** - Konkret (scripts/makieta-konkret), inspiracja harmonylife (Witek kazał, łącznie z fontami). Playfair Display (kursywa w kolorze marki w nagłówkach) + Inter, kremowe tło, napisy nad nagłówkiem z rozstrzeloną kapitalikami i kreską, zaokrąglone karty r=28 z ikoną w kółku i dużą liczbą szeryfową, chipy-pigułki, karta liczby na zdjęciu, ciemny pasek na dole z przyciskiem i X, lista "Praktycznie". Dla biur premium/rodzinnych.
+Następne style wymyślaj nowe (np. redakcyjny magazyn, skandynawski minimal, ciemny luksus, miejski brutalizm), nie powtarzaj układu z 1-3. Inspiracja od Witka = jakość i charakter; fonty bierz z inspiracji tylko gdy Witek każe.
+
+Animacje (Witek: "lekkie, bez przesady"):
+- hero: linie nagłówka wjeżdżają od dołu (.ln>span, ok. 0.9 s, opóźnienia 0.1 s), reszta fade;
+- sekcje: .rv przesunięcie max 14-22 px + opacity, nagłówki dodatkowo blur 3px -> 0; nigdy większe przesunięcie (nachodzi na tekst pod spodem przed końcem animacji);
+- prefers-reduced-motion wyłącza wszystko; hover i dotyk (:active w @media(hover:none)) delikatnie podnoszą boksy.
+
+Brief do nowej strony (ulepszony prompt): 1) zbierz z ich strony logo (kolor tła i marki), oferty z prawdziwymi zdjęciami, zespół, usługi, kontakt, region; 2) wybierz styl spoza ostatnio użytych; 3) sekcje tylko te, na które firma ma treść; 4) GPT tylko hero i 1-2 zdjęcia klimatu (tematy w app/api/stan/route.ts), z etykietą "zdjęcie poglądowe"; 5) samokontrola z sekcji 3 i zrzuty z produkcji przed pokazaniem.
