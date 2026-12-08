@@ -8,7 +8,6 @@ import { checkCompleteness } from "./kompletnosc";
 import { localizePhotos } from "./zdjecia";
 import { withSharpHero } from "./hero-foto";
 import { aiPhoto, aiPhotosReady, offerSubject } from "./obrazy-ai";
-import { sitePhotos } from "./knowledge";
 import type { Site } from "./types";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
@@ -269,8 +268,8 @@ async function withAiPhotos(site: Site): Promise<Site> {
     blocks[i] = { ...b, items };
   }
   let extraPhotos = site.extraPhotos;
-  const own = sitePhotos({ ...site, blocks, extraPhotos: [] }).length;
-  if (own < 4 && !extraPhotos?.length) {
+  // Zdjęcia ze starych stron bywają małe (rozmyte na okładkach poradnika): poradnik zawsze dostaje ostre zdjęcia GPT.
+  if (!extraPhotos?.length) {
     extraPhotos = [];
     for (const subject of [
       "Real estate agent handing house keys to a happy couple in front of a modern Polish house, hands and keys in focus, faces not visible",

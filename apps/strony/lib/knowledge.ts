@@ -33,7 +33,8 @@ export function sitePhotos(site: Site): string[] {
 export function postPhoto(site: Site, slug: string): string | null {
   const hero = site.blocks.find((b) => b.type === "hero");
   const heroPhoto = hero?.type === "hero" ? hero.photo : undefined;
-  const pool = sitePhotos(site).sort((a, b) => Number(a === heroPhoto) - Number(b === heroPhoto));
+  // Najpierw ostre zdjęcia wygenerowane do poradnika, potem zdjęcia biura (bywają małe i rozmyte na okładce).
+  const pool = site.extraPhotos?.length ? site.extraPhotos : sitePhotos(site).sort((a, b) => Number(a === heroPhoto) - Number(b === heroPhoto));
   if (!pool.length) return null;
   const i = Math.max(0, postsFor(site).findIndex((p) => p.slug === slug));
   return pool[i % pool.length];
