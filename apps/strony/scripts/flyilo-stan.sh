@@ -12,7 +12,7 @@ PUB=$(base64 -w0 $D/pub.pem)
 START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 gh api -X POST repos/$R/actions/workflows/flyilo-stan.yml/dispatches -f ref=main -f "inputs[klucz]=$PUB" -f "inputs[dni]=$DNI" -f "inputs[akcja]=$AKCJA" -f "inputs[ponow]=$PONOW"
 sleep 8
-for i in $(seq 1 40); do
+for i in $(seq 1 100); do
   RUN=$(gh api "repos/$R/actions/workflows/flyilo-stan.yml/runs?per_page=5&created=>=$START" --jq '.workflow_runs[0] | "\(.id) \(.status) \(.conclusion)"')
   set -- $RUN
   [ "${2:-}" = "completed" ] && break
