@@ -334,6 +334,13 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                               </button>
                             )}
                           </>
+                        ) : p.status === "strona" && a && (a.status === "czeka" || a.status === "trwa") ? (
+                          <>
+                            <span className="ui-pill ui-pill-info">w produkcji: analiza</span>
+                            <div className="ui-small" style={{ marginTop: 4 }}>
+                              <a href="/admin/produkcja">status</a>
+                            </div>
+                          </>
                         ) : a?.status === "gotowa" || ((!a || a.status === "blad") && p.url) ? (
                           <button className="ui-btn-o" type="submit" name="action" value={`strona:${p.brandId}`} disabled={!p.email} title={a?.status === "gotowa" ? undefined : "Najpierw zrobimy pełną analizę, potem od razu stronę (kilka minut)"}>
                             Zrób stronę

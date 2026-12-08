@@ -1,0 +1,46 @@
+name: flyilo-stan
+
+# Podgląd stanu flyilo dla Claude (strony w produkcji, zrobione strony) bez logowania i bez wspólnego hasła.
+# Serwer wpuszcza tylko token OIDC z tej akcji na gałęzi main (lib/github-oidc.ts). Repozytorium jest publiczne,
+# więc wynik idzie do logu zaszyfrowany kluczem publicznym podanym przy uruchomieniu (odszyfruje go tylko ten, kto ma klucz prywatny).
+on:
+  workflow_dispatch:
+    inputs:
+      klucz:
+        description: "Klucz publiczny RSA (PEM w base64, jedna linia) do zaszyfrowania wyniku"
+        required: true
+      dni:
+        description: "Z ilu dni"
+        required: false
+        default: "7"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  stan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pobierz stan z flyilo
+        env:
+          KLUCZ: ${{ inputs.klucz }}
+          DNI: ${{ inputs.dni }}
+        run: |
+          set -euo pipefail
+          TOKEN=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=flyilo" | jq -r .value)
+          echo "::add-mask::$TOKEN"
+          DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
+          curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?dni=${DNI_OK:-7}" -o stan.json
+          echo "Rozmiar: $(wc -c < stan.json) B, w produkcji: $(jq '[.produkcja[] | select(.stage=="analiza" or .stage=="strona")] | length' stan.json), stron: $(jq '.strony | length' stan.json)"
+          printf '%s' "$KLUCZ" | base64 -d > pub.pem
+          openssl rand -hex 32 > k.bin
+          gzip -9 -c stan.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.bin -out stan.enc
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k.bin -out k.enc
+          echo "KLUCZ_SZYFR=$(base64 -w0 k.enc)"
+          echo "DANE_START"
+          base64 -w 0 stan.enc | fold -w 4000
+          echo
+          echo "DANE_KONIEC"
+          rm -f stan.json k.bin
