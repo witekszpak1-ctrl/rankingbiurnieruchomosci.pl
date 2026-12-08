@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buduje stronę Biura Konkret (public/makiety/konkret.html) z szablonu.
+"""Buduje stronę Biura Konkret (public/demo/konkret.html) z szablonu.
 
 Użycie: python3 build.py obrazy.json oferty.json
   obrazy.json - zdjęcia GPT (beskidy, kamienica) z flyilo-stan.sh "obrazy:domy-2:beskidy,kamienica"
@@ -8,7 +8,7 @@ Użycie: python3 build.py obrazy.json oferty.json
 import json, sys, pathlib, html, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT.parents[1] / "public/makiety/konkret.html"
+OUT = ROOT.parents[1] / "public/demo/konkret.html"
 img = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
 img = img.get("obrazy", img)
 OF = {o["id"]: o for o in json.loads(pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "oferty.json").read_text())}

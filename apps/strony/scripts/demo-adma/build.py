@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buduje stronę ADMA Będzin (public/makiety/adma.html + adma/oferty.html + adma/oferta-<id>.html).
+"""Buduje stronę ADMA Będzin (public/demo/adma.html + adma/oferty.html + adma/oferta-<id>.html).
 Styl 3 (Konkret) w barwach logo ADMA: żółte światło latarni, ciemny brąz.
 
 Użycie: python3 build.py [obrazy.json]
@@ -9,7 +9,7 @@ Użycie: python3 build.py [obrazy.json]
 import json, sys, pathlib, html, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT.parents[1] / "public/makiety/adma.html"
+OUT = ROOT.parents[1] / "public/demo/adma.html"
 img = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
 img = img.get("obrazy", img)
 OF = {}

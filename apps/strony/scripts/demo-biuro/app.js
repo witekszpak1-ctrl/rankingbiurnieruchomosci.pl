@@ -19,7 +19,7 @@ const apply=(f,dz)=>{if(!cat)return;let n=0;
  const em=$("#empty");if(em)em.style.display=n?"none":"block"};
 chips.forEach(c=>c.addEventListener("click",()=>apply(c.dataset.f)));
 const q=new URLSearchParams(location.search);if(q.get("typ")||q.get("dz"))apply(q.get("typ")||"all",q.get("dz"));
-/* formularze: walidacja i potwierdzenie (makieta niczego nie wysyła) */
+/* formularze: walidacja i potwierdzenie (demo niczego nie wysyła) */
 $$("form[id]").forEach(f=>f.addEventListener("submit",ev=>{ev.preventDefault();const p=$(".pane.on",f);if(!p)return;let first=null;
  $$("input[required]",p).forEach(i=>{const v=i.value.trim(),bad=!v||(i.type==="tel"&&v.replace(/\D/g,"").length<9);
   const fl=i.closest(".fld");fl.classList.toggle("err",bad);const m=$(".msg",fl);if(m)m.textContent=!v?"Uzupełnij to pole":"Podaj pełny numer telefonu";if(bad&&!first)first=i});

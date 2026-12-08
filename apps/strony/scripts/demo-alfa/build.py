@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Buduje ręcznie dopracowaną stronę Alfy (public/makiety/alfa/index.html) z szablonu.
+"""Buduje ręcznie dopracowaną stronę Alfy (public/demo/alfa/index.html) z szablonu.
 
 Użycie: python3 build.py obrazy.json  (JSON z adresami zdjęć GPT: rynek, salon, dom, lokal, dzialka, kuchnia)
 """
 import json, sys, pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT.parents[1] / "public/makiety/alfa.html"
+OUT = ROOT.parents[1] / "public/demo/alfa.html"
 img = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
 img = img.get("obrazy", img)
 P = "/api/zdjecia/myszewska/"
