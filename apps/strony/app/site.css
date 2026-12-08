@@ -2346,6 +2346,14 @@
 }
 .site .sf .logo {
   min-width: 0;
+  flex-shrink: 1;
+}
+.site .sf .logo-name {
+  min-width: 0;
+  overflow: hidden;
+}
+.site .sf .nav-cta {
+  flex-shrink: 0;
 }
 @media (max-width: 1360px) {
   .site .sf .nav[data-dluga-nazwa] .nav-links {
@@ -2353,5 +2361,15 @@
   }
   .site .sf .nav[data-dluga-nazwa] .nav-burger {
     display: block;
+  }
+}
+@media (max-width: 700px) {
+  .site .sf .nav[data-dluga-nazwa] .logo-name {
+    max-width: 100%;
+    font-size: 14.5px;
+  }
+  .site .sf .logo-img {
+    max-width: 96px;
+    height: 34px;
   }
 }
