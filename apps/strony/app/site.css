@@ -2459,8 +2459,9 @@
   --btn: var(--brand-strong);
   --on-btn: #ffffff;
   --field-bg: #f4f4f5;
-  --hero-from: #121213;
-  --hero-to: #050505;
+  --hero-dark: color-mix(in srgb, var(--nav) 78%, #000);
+  --hero-from: color-mix(in srgb, var(--nav) 93%, #fff);
+  --hero-to: var(--hero-dark);
   --hero-ink: #ffffff;
   --hero-muted: #c9c9ce;
   --hero-em: var(--nav-em);
@@ -2686,14 +2687,14 @@
   --muted: #c9c9ce;
   --em: var(--nav-em);
   --eyebrow: var(--nav-em);
-  --card: #151516;
-  --line: #2a2a2d;
+  --card: color-mix(in srgb, var(--nav) 92%, #fff);
+  --line: color-mix(in srgb, var(--nav) 82%, #fff);
   background: var(--nav);
   color: #fff;
 }
 .site[data-chrome="ciemny"] .sf #jak-dzialamy .step {
-  background: #151516;
-  border: 1px solid #2a2a2d;
+  background: color-mix(in srgb, var(--nav) 92%, #fff);
+  border: 1px solid color-mix(in srgb, var(--nav) 82%, #fff);
   box-shadow: none;
   color: #fff;
 }
@@ -2727,10 +2728,10 @@
 /* Logo na ciemnym tle + zdjęcie oferty w nagłówku: mocniejsza ciemna warstwa z lewej, wyróżnienia w kolorze marki. */
 .site[data-chrome="ciemny"] .sf .hero-panel.hero-foto {
   --hero-em: var(--nav-em);
-  background: #050505;
+  background: var(--hero-dark);
 }
 .site[data-chrome="ciemny"] .sf .hero-foto .hero-deco {
-  background: linear-gradient(100deg, rgb(5 5 5 / 0.9) 0%, rgb(5 5 5 / 0.72) 48%, rgb(5 5 5 / 0.25) 100%);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--hero-dark) 90%, transparent) 0%, color-mix(in srgb, var(--hero-dark) 72%, transparent) 48%, color-mix(in srgb, var(--hero-dark) 25%, transparent) 100%);
 }
 
 /* Poradnik: zawsze zdjęcie biura na okładce (Witek 8.12: "nie może być bez zdjęć"). */
@@ -2779,6 +2780,132 @@
     background: linear-gradient(180deg, rgb(5 5 5 / 0.35) 0, rgb(5 5 5 / 0.6) 220px, var(--hero-to) 420px);
   }
   .site[data-chrome="ciemny"] .sf .hero-foto .hero-deco {
-    background: linear-gradient(180deg, rgb(5 5 5 / 0.3) 0, rgb(5 5 5 / 0.62) 220px, #050505 420px);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--hero-dark) 30%, transparent) 0, color-mix(in srgb, var(--hero-dark) 62%, transparent) 220px, var(--hero-dark) 420px);
   }
+}
+
+/* =====================================================================
+   Logo na jasnym albo przezroczystym tle (data-chrome="jasny"): białe menu z paskiem marki na górze,
+   ciemny nagłówek ze zdjęciem i wyróżnieniami w kolorze marki, pas "Jak działamy" w pełnym kolorze marki, grafitowa stopka.
+   ===================================================================== */
+.site[data-chrome="jasny"] .sf {
+  --bg: #ffffff;
+  --bg-2: #f5f5f4;
+  --card: #ffffff;
+  --ink: #111113;
+  --muted: #4a4a50;
+  --line: #e5e5e4;
+  --em: var(--brand-strong);
+  --eyebrow: var(--brand-strong);
+  --btn: var(--brand-strong);
+  --on-btn: #ffffff;
+  --hero-dark: #0e0e10;
+  --hero-from: #1d1d20;
+  --hero-to: #0e0e10;
+  --hero-ink: #ffffff;
+  --hero-muted: #cfcfd3;
+  --hero-em: var(--nav-em);
+}
+.site[data-chrome="jasny"] .sf .nav {
+  border-top: 4px solid var(--c-primary);
+  box-shadow: 0 6px 20px -16px rgb(0 0 0 / 0.4);
+}
+.site[data-chrome="jasny"] .sf .nav-links a {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+.site[data-chrome="jasny"] .sf .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--brand-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.site[data-chrome="jasny"] .sf .nav-links a:hover::after {
+  transform: scaleX(1);
+}
+.site[data-chrome="jasny"] .sf .nav-phone {
+  background: #fff;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.site[data-chrome="jasny"] .sf .nav-phone:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.site[data-chrome="jasny"] .sf .hero {
+  padding-top: 0;
+}
+.site[data-chrome="jasny"] .sf .hero > .wrap {
+  max-width: none;
+  padding: 0;
+}
+.site[data-chrome="jasny"] .sf .hero-panel {
+  border-radius: 0;
+  padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2));
+  background: linear-gradient(160deg, var(--hero-from), var(--hero-to));
+}
+.site[data-chrome="jasny"] .sf .hero-panel.hero-foto {
+  --hero-em: var(--nav-em);
+  background: var(--hero-dark);
+}
+.site[data-chrome="jasny"] .sf .hero-foto .hero-deco {
+  background: linear-gradient(100deg, rgb(14 14 16 / 0.88) 0%, rgb(14 14 16 / 0.66) 50%, rgb(14 14 16 / 0.2) 100%);
+}
+.site[data-chrome="jasny"] .sf .hero-tags span {
+  background: var(--c-primary);
+  color: #fff;
+  border: 0;
+}
+.site[data-chrome="jasny"] .sf .hero-form {
+  border-bottom: 5px solid var(--c-primary);
+}
+.site[data-chrome="jasny"] .sf #jak-dzialamy {
+  --ink: #ffffff;
+  --muted: rgb(255 255 255 / 0.86);
+  --em: #ffffff;
+  --eyebrow: #ffffff;
+  --line: rgb(255 255 255 / 0.25);
+  background: var(--brand-strong);
+  color: #fff;
+}
+.site[data-chrome="jasny"] .sf #jak-dzialamy .step {
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow: none;
+  color: #fff;
+}
+.site[data-chrome="jasny"] .sf #jak-dzialamy .step p {
+  color: rgb(255 255 255 / 0.88);
+}
+.site[data-chrome="jasny"] .sf .svc-ic {
+  background: color-mix(in srgb, var(--c-primary) 12%, #fff);
+  color: var(--brand-strong);
+}
+.site[data-chrome="jasny"] .sf .foot {
+  background: #141416;
+  color: #e7e7ea;
+  border-top: 4px solid var(--c-primary);
+}
+@media (max-width: 960px) {
+  .site[data-chrome="jasny"] .sf .hero-foto .hero-deco {
+    background: linear-gradient(180deg, rgb(14 14 16 / 0.3) 0, rgb(14 14 16 / 0.62) 220px, #0e0e10 420px);
+  }
+}
+.site[data-chrome="jasny"] .sf .mab-call {
+  background: #fff;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }

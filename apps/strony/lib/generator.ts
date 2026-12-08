@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { SiteInventory } from "./analiza/crawl";
 import type { Report } from "./analiza/types";
-import { contrast } from "./color";
+import { contrast, mix } from "./color";
 import { STANDARD } from "./kompletnosc";
 import { logoColors } from "./logo-kolory";
 import { aiReady, key } from "./config";
@@ -400,8 +400,13 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
     nav = lc.bg;
     // Logo na ciemnym tle: czarny nagłówek bez zdjęcia (zdjęcie ze starej strony rozmywało kontrast).
     design = { ...design, chrome: "ciemny", surface: "bialy", hero: design.hero === "foto" || design.hero === "redakcja" ? "split" : design.hero };
-  } else if (lc?.bg && contrast(lc.bg, "#ffffff") <= 1.15) {
-    design = { ...design, chrome: "jasny" };
+  } else if (contrast(primary, "#ffffff") >= 5.5) {
+    // Ciemny kolor marki (np. brąz, granat), logo bez ciemnego tła: menu i ciemne pasy w kolorze marki, wyróżnienia w akcencie.
+    nav = mix(primary, "#000000", 0.3);
+    design = { ...design, chrome: "ciemny", surface: "bialy" };
+  } else {
+    // Logo na jasnym albo przezroczystym tle i jasny, mocny kolor marki: białe menu z paskiem marki, pas procesu w kolorze marki.
+    design = { ...design, chrome: "jasny", surface: "bialy" };
   }
 
   const blocks: Block[] = [
