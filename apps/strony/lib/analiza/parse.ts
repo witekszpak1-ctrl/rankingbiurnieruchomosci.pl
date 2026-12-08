@@ -268,7 +268,20 @@ export function shopLeftovers(html: string): boolean {
   return cart && products < 3;
 }
 
-export function parsePage(html: string, finalUrl: string, extraCss: string[] = []): Omit<PageFacts, "url" | "status" | "ms" | "bytes"> {
+/** Adres, względem którego liczymy linki i zdjęcia: znacznik <base href> (np. "https://biuro.pl/" na podstronie /oferty/x.html) albo adres strony. */
+export function docBase(html: string, url: string): string {
+  const href = /<base\b[^>]*href=["']([^"']+)["']/i.exec(html.slice(0, 20000))?.[1];
+  if (!href) return url;
+  try {
+    const b = new URL(href, url);
+    return /^https?:$/.test(b.protocol) ? b.toString() : url;
+  } catch {
+    return url;
+  }
+}
+
+export function parsePage(html: string, pageUrl: string, extraCss: string[] = []): Omit<PageFacts, "url" | "status" | "ms" | "bytes"> {
+  const finalUrl = docBase(html, pageUrl);
   const head = /<head[^>]*>([\s\S]*?)<\/head>/i.exec(html)?.[1] ?? html.slice(0, 20000);
   const metas: Record<string, string> = {};
   for (const m of head.matchAll(/<meta\b[^>]*>/gi)) {
