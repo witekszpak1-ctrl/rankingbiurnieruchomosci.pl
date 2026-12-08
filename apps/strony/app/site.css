@@ -2333,3 +2333,25 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Długa nazwa biura w menu: nazwa w dwóch liniach, linki menu chowają się wcześniej (bez przewijania w bok). */
+.site .sf .nav[data-dluga-nazwa] .logo-name {
+  white-space: normal;
+  max-width: 240px;
+  font-size: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.site .sf .logo {
+  min-width: 0;
+}
+@media (max-width: 1360px) {
+  .site .sf .nav[data-dluga-nazwa] .nav-links {
+    display: none;
+  }
+  .site .sf .nav[data-dluga-nazwa] .nav-burger {
+    display: block;
+  }
+}

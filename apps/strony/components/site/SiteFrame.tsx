@@ -39,7 +39,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
   return (
     <div className="sf">
       {showBar && <DemoBar base={base} active="strona" demo={demo} paid={site.status === "kupiona"} />}
-      <header className="nav">
+      <header className="nav" data-dluga-nazwa={c.name.length > 26 ? "" : undefined}>
         <div className="nav-in">
           <a className="logo" href={`${base}/`}>
             {c.logoUrl ? (
