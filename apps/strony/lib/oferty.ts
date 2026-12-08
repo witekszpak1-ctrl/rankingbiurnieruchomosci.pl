@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { safeFetch } from "./analiza/fetch";
+import { docBase } from "./analiza/parse";
 import { dataDir, db } from "./db";
 import { slugify } from "./text";
 
@@ -270,7 +271,7 @@ function galleryImgs(html: string): string[] {
     const tag = m[0];
     const src = tag.match(/\b(?:data-src|data-lazy-src|data-original|data-lazy|src)\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
     if (!/\.(jpe?g|webp)(\?|$)/i.test(src)) continue;
-    if (/logo|icon|ikon|banner|baner|sprite|flag|avatar|agent|pracownik|herb|certyfikat|partner/i.test(src + " " + tag)) continue;
+    if (/logo|icon|ikon|banner|baner|sprite|flag|avatar|agent|pracownik|herb|certyfikat|partner|mapa\.|\/gfx\//i.test(src + " " + tag)) continue;
     out.push(decode(src));
     if (out.length >= 12) break;
   }
@@ -298,10 +299,11 @@ export function parseListingHtml(html: string, url: string): ListingInput {
   ];
   // Strony z programów biur (Asari, Galactica itp.) często nie mają og:image - bierzemy zdjęcia z galerii.
   if (photos.length < 2) photos.push(...galleryImgs(html));
+  const base = docBase(html, url);
   const photoUrls = photos
     .map((p) => {
       try {
-        return new URL(p, url).toString();
+        return new URL(p, base).toString();
       } catch {
         return "";
       }

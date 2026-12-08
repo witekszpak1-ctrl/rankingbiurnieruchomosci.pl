@@ -1,5 +1,5 @@
 import { safeFetch } from "./fetch";
-import { attr, decode, htmlText, internalLinks, links, parsePage } from "./parse";
+import { docBase, attr, decode, htmlText, internalLinks, links, parsePage } from "./parse";
 
 /**
  * Pełny przegląd starej strony przy zleceniu nowej (nie przy darmowej analizie): wszystkie podstrony z mapy strony
@@ -171,12 +171,13 @@ function uniqueForms(forms: FormInfo[]): FormInfo[] {
 }
 
 /** Zdjęcia, których parsePage nie widzi: <picture><source srcset> i tła w CSS (sekcje hero, kafelki). */
-export function extraPhotos(html: string, url: string): string[] {
+export function extraPhotos(html: string, pageUrl: string): string[] {
+  const url = docBase(html, pageUrl);
   const out: string[] = [];
   const add = (raw: string) => {
     try {
       const u = new URL(decode(raw.trim()), url).toString();
-      if (/\.(jpe?g|webp|avif|png)(\?|$)/i.test(u) && !/logo|icon|sprite|favicon|placeholder|pixel|flag/i.test(u)) out.push(u);
+      if (/\.(jpe?g|webp|avif|png)(\?|$)/i.test(u) && !/logo|icon|sprite|favicon|placeholder|pixel|flag|mapa\./i.test(u)) out.push(u);
     } catch {}
   };
   for (const m of html.matchAll(/<source\b[^>]*srcset=["']([^"']+)["']/gi)) add(m[1].split(",").pop()!.trim().split(/\s+/)[0]);
@@ -220,7 +221,7 @@ export async function crawlSite(startUrl: string, onProgress?: (done: number, to
 
   const take = (html: string, url: string, isHome: boolean) => {
     const p = parsePage(html, url);
-    const all = links(html, url);
+    const all = links(html, docBase(html, url));
     const internal = internalLinks(all, url);
     for (const l of internal) push(l.href);
     const text = htmlText(html, 12000);
