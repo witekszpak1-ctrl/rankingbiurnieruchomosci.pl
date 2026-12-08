@@ -19,6 +19,8 @@ export type Design = {
   heads: "zwykle" | "wersaliki";
   order: 0 | 1 | 2;
   services: "cards" | "list";
+  /** Menu i nagłówek w barwach logo: "ciemny" = logo na ciemnym tle (pełne ciemne menu, mocny kontrast), "jasny" = logo na białym. */
+  chrome?: "ciemny" | "jasny";
 };
 
 export type Theme = {
@@ -27,6 +29,8 @@ export type Theme = {
   ink: string; // kolor tekstu na jasnym tle
   look: Look;
   design?: Design;
+  /** Kolor tła logo (z pikseli obrazka), z niego kolor menu. */
+  nav?: string;
 };
 
 export type Company = {

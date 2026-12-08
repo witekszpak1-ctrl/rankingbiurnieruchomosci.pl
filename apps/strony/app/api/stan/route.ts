@@ -13,6 +13,13 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
+  const slug = new URL(req.url).searchParams.get("strona");
+  if (slug && /^[\w-]{1,80}$/.test(slug)) {
+    // Cała strona (bloki, kolory, wygląd) i próbka ofert - do sprawdzenia i odtworzenia lokalnie.
+    const s = (await listStoredSites(300)).find((x) => x.site.slug === slug);
+    const offers = await listListings(slug);
+    return Response.json({ strona: s?.site ?? null, oferty: offers.slice(0, 5).map((l) => ({ tytul: l.title, zdjecia: l.photos, zrodlo: l.sourceUrl })) });
+  }
   const days = Math.min(60, Math.max(1, Number(new URL(req.url).searchParams.get("dni")) || 7));
   const since = Date.now() - days * 24 * 3600_000;
   const sites = (await listStoredSites(300)).filter((s) => s.createdAt >= since);

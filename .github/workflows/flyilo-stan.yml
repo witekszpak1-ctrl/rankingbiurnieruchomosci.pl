@@ -10,7 +10,7 @@ on:
         description: "Klucz publiczny RSA (PEM w base64, jedna linia) do zaszyfrowania wyniku"
         required: true
       akcja:
-        description: "stan albo dopchnij (rusza strony z bazy, które utknęły po analizie)"
+        description: "stan, dopchnij (rusza strony z bazy, które utknęły po analizie) albo strona:<slug> (cała strona i próbka ofert)"
         required: false
         default: "stan"
       ponow:
@@ -45,8 +45,13 @@ jobs:
           if [ -n "$PONOW_OK" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?ponow=$PONOW_OK"; echo; sleep 5; fi
           if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
+          SLUG=$(printf '%s' "${AKCJA#strona:}" | tr -cd 'A-Za-z0-9_-' | cut -c1-80)
+          if [ "${AKCJA#strona:}" != "$AKCJA" ] && [ -n "$SLUG" ]; then
+            curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?strona=$SLUG" -o stan.json
+          else
           curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?dni=${DNI_OK:-7}" -o stan.json
           echo "Rozmiar: $(wc -c < stan.json) B, w produkcji: $(jq '[.produkcja[] | select(.stage=="analiza" or .stage=="strona")] | length' stan.json), stron: $(jq '.strony | length' stan.json)"
+          fi
           printf '%s' "$KLUCZ" | base64 -d > pub.pem
           openssl rand -hex 32 > k.bin
           gzip -9 -c stan.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.bin -out stan.enc
