@@ -2599,3 +2599,128 @@
   height: 46px;
   max-width: 240px;
 }
+
+/* =====================================================================
+   Przyciski różne w różnych miejscach (prośba Witka 8.12):
+   formularz = przycisk "wciskany" z twardym cieniem, krótki formularz i telefon = ikona w kółku,
+   lista ofert = prostokąt z obwódką, poradnik = link ze strzałką, menu = prostokąt z ostrym rogiem.
+   ===================================================================== */
+.site .sf .sbtn.sbtn-3d {
+  border-radius: 10px;
+  padding: 18px 24px;
+  font-size: 16px;
+  justify-content: space-between;
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--btn) 62%, #000),
+    0 16px 26px -14px color-mix(in srgb, var(--btn) 80%, transparent);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    background-color 0.15s ease;
+}
+.site .sf .sbtn.sbtn-3d:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 color-mix(in srgb, var(--btn) 62%, #000),
+    0 20px 30px -14px color-mix(in srgb, var(--btn) 80%, transparent);
+}
+.site .sf .sbtn.sbtn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--btn) 62%, #000);
+}
+.site .sf .sbtn.sbtn-chip {
+  border-radius: 999px;
+  padding: 6px 6px 6px 22px;
+  gap: 14px;
+}
+.site .sf .sbtn.sbtn-chip svg {
+  width: 38px;
+  height: 38px;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+}
+.site .sf .sbtn.sbtn-chip.sbtn-chip-start {
+  padding: 6px 22px 6px 6px;
+}
+.site .sf .sbtn.sbtn-chip.sbtn-chip-start svg {
+  background: var(--hero-em);
+  color: var(--hero-to);
+}
+.site .sf .sbtn.sbtn-chip:hover svg {
+  transform: rotate(-8deg);
+}
+.site .sf .sbtn.sbtn-line {
+  border-radius: 6px;
+  padding: 15px 22px;
+  background: transparent;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--em);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.site .sf .sbtn.sbtn-line:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--em);
+}
+.site .sf .sbtn.sbtn-link {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--em);
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+.site .sf .nav-wa.nav-wa-alt {
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.15) inset;
+}
+.site[data-chrome="ciemny"] .sf .hero-pills svg {
+  color: #fff;
+}
+/* Logo na ciemnym tle: "Jak działamy" jako ciemny pas w kolorze menu (rytm jasne / ciemne), ikony usług na ciemnym polu. */
+.site[data-chrome="ciemny"] .sf #jak-dzialamy {
+  --ink: #ffffff;
+  --muted: #c9c9ce;
+  --em: var(--nav-em);
+  --eyebrow: var(--nav-em);
+  --card: #151516;
+  --line: #2a2a2d;
+  background: var(--nav);
+  color: #fff;
+}
+.site[data-chrome="ciemny"] .sf #jak-dzialamy .step {
+  background: #151516;
+  border: 1px solid #2a2a2d;
+  box-shadow: none;
+  color: #fff;
+}
+.site[data-chrome="ciemny"] .sf #jak-dzialamy .step p {
+  color: #c9c9ce;
+}
+.site[data-chrome="ciemny"] .sf .svc-ic {
+  background: var(--nav);
+  color: var(--nav-em);
+}
+.site[data-chrome="ciemny"] .sf .foot .logo-img {
+  height: 44px;
+}
+.site[data-chrome="ciemny"] .sf .nav .logo-img {
+  height: auto;
+  max-height: 48px;
+  max-width: min(280px, calc(100vw - 150px));
+  object-fit: contain;
+}
+/* Pasek na dole telefonu: dwa różne przyciski (ciemny z obwódką i pełny w kolorze marki). */
+.site[data-chrome="ciemny"] .sf .mab-call {
+  background: var(--nav);
+  color: #fff;
+  border: 1.5px solid rgb(255 255 255 / 0.35);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+}
+.site[data-chrome="ciemny"] .sf .mab-go {
+  border-radius: 10px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--btn) 62%, #000);
+}

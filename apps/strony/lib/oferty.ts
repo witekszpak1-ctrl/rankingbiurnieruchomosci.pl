@@ -310,6 +310,7 @@ export function parseListingHtml(html: string, url: string): ListingInput {
     title: title
       .replace(/\s*[|\-–]\s*(Otodom|OLX|Morizon|Gratka|Nieruchomości-online).*$/i, "")
       .replace(/^\s*(Szczegóły( oferty)?|Oferta|Details)\s*[-–:|]\s*/i, "")
+      .replace(/,?\s*(Numer|Nr\.?) oferty:?\s*[\w/-]+\s*$/i, "")
       .slice(0, 140),
     description: description.slice(0, 6000),
     price: fromOtodom?.price ?? parsePrice(offerObj?.price) ?? parsePrice(priceMeta) ?? parsePrice(text.match(/\d[\d\s.,]*\s*(?:zł|zl|pln)/i)?.[0] ?? null),
