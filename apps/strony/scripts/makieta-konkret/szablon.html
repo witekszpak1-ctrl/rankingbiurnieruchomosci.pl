@@ -24,6 +24,8 @@
   --fd:"PF","Playfair Display",Georgia,serif;--fb:"IN","Inter",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
   --sh1:0 1px 2px rgb(60 45 30/.04),0 10px 24px -10px rgb(60 45 30/.10),0 30px 60px -36px rgb(60 45 30/.22);
+  --sh-in:inset 0 3px 10px rgb(60 45 30/.13),inset 0 -1px 0 rgb(255 255 255/.7),0 2px 6px -2px rgb(60 45 30/.14);
+  --g-dark:radial-gradient(120% 90% at 100% 0%,rgb(224 27 34/.28),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgb(160 110 60/.22),transparent 60%),linear-gradient(150deg,#2e2724,#1b1715 60%,#14110f);
   --sh2:0 2px 4px rgb(60 45 30/.05),0 18px 36px -14px rgb(60 45 30/.16),0 44px 80px -40px rgb(60 45 30/.34);
   --r:28px;
 }
@@ -278,6 +280,22 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   .qa .faq{margin-top:0}
   .dock{display:none}
   footer{padding-bottom:70px}
+}
+
+/* Witek 9.12: po najechaniu boks lekko się wciska; gradienty na ciemnych tłach */
+.talk .box,footer{background:var(--g-dark)}
+.dock{background:linear-gradient(120deg,rgb(46 39 36/.96),rgb(27 23 21/.96) 60%,rgb(90 20 24/.94))}
+.b-ink{background:linear-gradient(135deg,#3a312c,#1b1715)}
+.b-red{background:linear-gradient(135deg,#ef3a3f,var(--red) 45%,var(--red-d))}
+@media (hover:hover){
+  .chip:hover,.offer:hover,.card:hover,.faq details:hover{transform:translateY(2px) scale(.992);box-shadow:var(--sh-in)}
+  .offer:hover .ph img{transform:scale(1.04)}
+  .b:hover{transform:translateY(1px) scale(.985)}
+  .b-red:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.25),0 6px 14px -8px rgb(224 27 34/.6)}
+  .b-ink:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.35),0 6px 14px -8px rgb(0 0 0/.5)}
+}
+@media (hover:none){
+  .chip:active,.offer:active,.card:active,.faq details:active{transform:translateY(2px) scale(.985);box-shadow:var(--sh-in)}
 }
 </style>
 </head>
