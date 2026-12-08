@@ -387,7 +387,7 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   const city = t(c.company?.city, 40);
   // Zdjęcie do nagłówka: najpierw zdjęcia firmy, potem pierwsza oferta. Bez zdjęcia nie wybieramy układu "foto".
   // Najpierw zdjęcia ofert z galerią (pojedyncze zdjęcie bywa logo biura), potem reszta; zdjęcia ze strony bywają logo albo szyldem.
-  const heroPhoto = [...[...(inv?.offers ?? [])].filter((o) => o.photos.length >= 3).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.photos ?? []).filter((x) => !/logo|szyld|baner|banner|favicon|icon/i.test(x))].find((x) => /^https:\/\//.test(x));
+  const heroPhoto = [...[...(inv?.offers ?? [])].filter((o) => o.photos.length >= 3).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.photos ?? []).filter((x) => !/logo|szyld|baner|banner|favicon|icon|zglos|zgłoś|kalkulator|poszukujemy|button|btn|przycisk|\.(png|gif|svg)(\?|$)/i.test(x))].find((x) => /^https:\/\//.test(x));
   let design = await designFor(c.theme?.character, primary, report.domain, Boolean(heroPhoto), city);
   // Kolory z samego logo są pewniejsze niż odczyt AI: mocny kolor marki idzie na wyróżnienia, tło logo na menu.
   const lc = await logoColors(logo);
@@ -398,7 +398,8 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   let nav: string | undefined;
   if (lc?.bg && contrast(lc.bg, "#ffffff") >= 10) {
     nav = lc.bg;
-    design = { ...design, chrome: "ciemny", surface: "bialy" };
+    // Logo na ciemnym tle: czarny nagłówek bez zdjęcia (zdjęcie ze starej strony rozmywało kontrast).
+    design = { ...design, chrome: "ciemny", surface: "bialy", hero: design.hero === "foto" || design.hero === "redakcja" ? "split" : design.hero };
   } else if (lc?.bg && contrast(lc.bg, "#ffffff") <= 1.15) {
     design = { ...design, chrome: "jasny" };
   }
