@@ -17,7 +17,7 @@ for i in $(seq 1 90); do
 done
 [ "${3:-}" = "success" ] || { echo "akcja: $RUN"; exit 1; }
 JOB=$(gh api repos/$R/actions/runs/$1/jobs --jq '.jobs[0].id')
-gh api repos/$R/actions/jobs/$JOB/logs | grep -v '\[36;1m' | sed -E 's/^[0-9TZ:.-]+ //' > $D/log.txt
+gh api repos/$R/actions/jobs/$JOB/logs | grep -v '\[36;1m' | cut -d' ' -f2- > $D/log.txt
 grep -m1 '^KLUCZ_SZYFR=' $D/log.txt | cut -d= -f2- | base64 -d > $D/k.enc
 sed -n '/^DANE_START/,/^DANE_KONIEC/p' $D/log.txt | grep -v '^DANE_' | tr -d '\r\n' | base64 -d > $D/zrzuty.enc
 openssl pkeyutl -decrypt -inkey $D/priv.pem -pkeyopt rsa_padding_mode:oaep -in $D/k.enc -out $D/k.txt

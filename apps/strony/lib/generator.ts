@@ -350,12 +350,17 @@ async function uniqueSlug(base: string): Promise<string> {
 
 const MAX_OFFERS = 200;
 
+const FOREIGN = /\b(schreib|nachricht|senden|anfrage|ihre?|uns|vorname|send|message|your|write|submit|surname|first name)\b/i;
+
 /** Formularze ze starej strony, które mają coś więcej niż kontakt (np. wycena, zgłoszenie nieruchomości), najwyżej 3. */
 function formBlocks(inv?: SiteInventory | null): FormBlock[] {
   const out: FormBlock[] = [];
   for (const f of inv?.forms ?? []) {
     const extra = f.fields.filter((x) => !STANDARD.test(x.label));
     if (!extra.length) continue;
+    // Bez formularzy "poleć znajomemu", newslettera i obcojęzycznych wersji strony.
+    const all = [f.title, f.button, ...f.fields.map((x) => x.label)].join(" ");
+    if (/znajom|polec|newsletter|subskryb/i.test(all) || FOREIGN.test(all)) continue;
     out.push({
       type: "formularz",
       title: t(f.title, 80) || "Formularz",
@@ -379,7 +384,8 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   const accent = HEX.test(c.theme?.accent ?? "") ? c.theme.accent.toLowerCase() : "#d08c2b";
   const city = t(c.company?.city, 40);
   // Zdjęcie do nagłówka: najpierw zdjęcia firmy, potem pierwsza oferta. Bez zdjęcia nie wybieramy układu "foto".
-  const heroPhoto = [...(inv?.photos ?? []), ...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1))].find((x) => /^https:\/\//.test(x));
+  // Najpierw zdjęcia ofert (prawdziwe nieruchomości), zdjęcia ze strony bywają logo albo szyldem.
+  const heroPhoto = [...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.photos ?? []).filter((x) => !/logo|szyld|baner|banner|favicon|icon/i.test(x))].find((x) => /^https:\/\//.test(x));
   const design = await designFor(c.theme?.character, primary, report.domain, Boolean(heroPhoto), city);
 
   const blocks: Block[] = [
