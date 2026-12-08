@@ -22,6 +22,9 @@ export async function POST(req: Request) {
   const form = await req.formData().catch(() => null);
   if (!form) return new Response("Błędny formularz", { status: 400 });
   const back = safeBack(form.get("back"), "/admin/baza");
+  // Przyciski w wierszach tabeli wysyłają formularz w tle (BazaWTle) i chcą odpowiedzi bez przekierowania, żeby nie gubić filtrów.
+  const quiet = req.headers.get("x-w-tle") === "1";
+  const go = (q: Record<string, string>) => (quiet ? Response.json(q) : seeOther(withQuery(back, q)));
   // Przycisk w wierszu tabeli niesie akcję i firmę naraz ("strona:<id>"), reszta przycisków działa na zaznaczonych.
   const [action, one] = field(form.get("action"), 100).split(":");
   const ids = one ? [one] : form
@@ -31,26 +34,26 @@ export async function POST(req: Request) {
     .slice(0, 500);
 
   if (action === "import") {
-    if (!katalogReady()) return seeOther(withQuery(back, { info: "brak-bazy" }));
+    if (!katalogReady()) return go({ info: "brak-bazy" });
     try {
       const r = await mergeRanking(await fetchRankingFirms(field(form.get("branza"), 40) || "nieruchomosci"));
-      return seeOther(withQuery(back, { info: "import", nowe: String(r.added), razem: String(r.total) }));
+      return go({ info: "import", nowe: String(r.added), razem: String(r.total) });
     } catch (err) {
       console.error(`[baza] import: ${(err as Error).message}`);
-      return seeOther(withQuery(back, { info: "blad-importu" }));
+      return go({ info: "blad-importu" });
     }
   }
 
   if (action === "wszystkie") {
     await startBulk();
-    return seeOther(withQuery(back, { info: "wszystkie" }));
+    return go({ info: "wszystkie" });
   }
   if (action === "zatrzymaj") {
     await stopBulk();
-    return seeOther(withQuery(back, { info: "zatrzymano" }));
+    return go({ info: "zatrzymano" });
   }
 
-  if (!ids.length) return seeOther(withQuery(back, { info: "nic" }));
+  if (!ids.length) return go({ info: "nic" });
 
   if (action === "analizuj") {
     const all = (await loadBaza()).items;
@@ -73,13 +76,13 @@ export async function POST(req: Request) {
       p.status = "analiza";
     });
     startAnalysesInRow(jobs);
-    return seeOther(withQuery(back, { info: "analizy", ile: String(jobs.length) }));
+    return go({ info: "analizy", ile: String(jobs.length) });
   }
 
   if (action === "strona") {
     const p = (await loadBaza()).items.find((x) => x.brandId === ids[0]);
-    if (!p) return seeOther(withQuery(back, { info: "nic" }));
-    if (!p.email) return seeOther(withQuery(back, { info: "bez-maila" }));
+    if (!p) return go({ info: "nic" });
+    if (!p.email) return go({ info: "bez-maila" });
     // Bez pełnej analizy (np. tylko szybka ocena): robimy analizę i zaraz po niej stronę, jednym kliknięciem.
     const prev = p.analysisId ? await getAnalysis(p.analysisId) : null;
     if ((!prev || prev.status === "blad") && p.url && p.host) {
@@ -99,22 +102,22 @@ export async function POST(req: Request) {
           console.error(`[baza] analiza i strona ${host}: ${(e as Error).message}`);
         }
       });
-      return seeOther(withQuery(back, { info: "analiza-strona" }));
+      return go({ info: "analiza-strona" });
     }
-    if (!p.analysisId) return seeOther(withQuery(back, { info: "bez-analizy" }));
+    if (!p.analysisId) return go({ info: "bez-analizy" });
     const why = await generateForProspect(p.analysisId, p.name, p.email, originFrom(req));
-    if (why) return seeOther(withQuery(back, { info: "odmowa", powod: why }));
+    if (why) return go({ info: "odmowa", powod: why });
     await patchProspects([p.brandId], (x) => {
       x.status = "strona";
     });
-    return seeOther(withQuery(back, { info: "strona" }));
+    return go({ info: "strona" });
   }
 
   if (action === "pomin" || action === "przywroc") {
     await patchProspects(ids, (p) => {
       p.status = action === "pomin" ? "pominieta" : p.analysisId ? "analiza" : "nowa";
     });
-    return seeOther(withQuery(back, { info: "zapisano" }));
+    return go({ info: "zapisano" });
   }
 
   return seeOther(back);

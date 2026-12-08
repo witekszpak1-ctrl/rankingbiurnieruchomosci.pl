@@ -152,6 +152,8 @@ export type StoredSite = {
   plan?: SitePlan | null;
   /** Kody śledzące i weryfikacja wyszukiwarek z panelu klienta (Integracje i piksele). */
   tracking?: Tracking | null;
+  /** Kiedy przenieśliśmy oferty ze starej strony do panelu (podstrony /oferty/...). Brak = jeszcze nie. */
+  offersScannedAt?: number | null;
 };
 
 export type SitePlan = {
