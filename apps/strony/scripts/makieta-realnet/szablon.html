@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biuro nieruchomości Busko-Zdrój - REALNET Marek Ciszewski</title>
+<meta name="description" content="Sprzedaż, kupno i wynajem domów, mieszkań, działek i lokali w Busku-Zdroju i na Ponidziu. Na rynku od 1995 roku, prowizja tylko po transakcji. Zadzwoń: 600 785 785.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{HERO}}" fetchpriority="high">
+<style>
+@font-face{font-family:"SO";src:url(fonts/sora-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"SO";src:url(fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DS";src:url(fonts/dm-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DS";src:url(fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  /* Kolory z logo i strony REALNET: grafit (napis), pomarańcz (telefon, przyciski), czerwień tylko w dachu logo */
+  --or:#f26a0a;--or-d:#d35400;--or-l:#fff3ea;--roof:#d7262e;
+  --ink:#1c1e22;--ink-2:#454952;--muted:#737783;--line:#e6e7eb;--bg2:#f6f6f4;
+  --fd:"SO","Sora",system-ui,sans-serif;--fb:"DS","DM Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh1:0 1px 2px rgb(28 30 34/.05),0 6px 16px -6px rgb(28 30 34/.10),0 18px 40px -22px rgb(28 30 34/.22);
+  --sh2:0 2px 4px rgb(28 30 34/.06),0 14px 28px -10px rgb(28 30 34/.16),0 34px 64px -28px rgb(28 30 34/.38);
+  --sh-or:0 10px 24px -10px rgb(242 106 10/.65);--bd:1px solid rgb(28 30 34/.08);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:450 17px/1.62 var(--fb);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:700;text-wrap:balance}
+p{margin:0}
+[id]{scroll-margin-top:80px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.eb{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--or-d)}
+.eb::before{content:"";width:22px;height:2px;background:var(--or);border-radius:2px}
+.h2{margin-top:16px;font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.h2 em{font-style:normal;color:var(--or)}
+.lead{margin-top:16px;max-width:620px;font-size:18px;color:var(--ink-2)}
+
+/* Przyciski: pigułki z kółkiem ikony, miękki pomarańczowy cień */
+.b{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px 6px 24px;border-radius:999px;border:0;cursor:pointer;font:700 16px/1 var(--fb);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.b i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-style:normal;transition:transform .3s var(--ease)}
+.b svg{width:19px;height:19px}
+.b-or{background:var(--or);color:#fff;box-shadow:var(--sh-or)}.b-or i{background:rgb(255 255 255/.2)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgb(28 30 34/.7)}.b-ink i{background:var(--or)}
+.b-white{background:#fff;color:var(--ink);box-shadow:var(--sh1)}.b-white i{background:var(--or);color:#fff}
+.b-glass{background:rgb(255 255 255/.14);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.b-glass i{background:#fff;color:var(--ink)}
+.b-full{width:100%;justify-content:space-between}
+@media (hover:hover){
+  .b:hover{transform:translateY(-3px)}
+  .b-or:hover{box-shadow:0 18px 34px -12px rgb(242 106 10/.75);background:var(--or-d)}
+  .b-ink:hover,.b-white:hover{box-shadow:var(--sh2)}
+  .b-glass:hover{background:rgb(255 255 255/.24)}
+  .b:hover i{transform:translateX(3px) rotate(-8deg)}
+}
+.b:active{transform:none}
+
+/* Logo: dach z logo REALNET + napis */
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink);margin-right:auto}
+.logo svg{width:112px;height:16px;color:var(--roof);margin-bottom:-1px}
+.logo-img img{height:56px;width:auto}
+.logo b{font:800 25px/1 var(--fd);letter-spacing:-.02em}
+.logo small{margin-top:4px;font:600 9.5px/1 var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2)}
+
+/* Menu: białe jak tło logo, pływające po przewinięciu */
+.nav{position:sticky;top:0;z-index:50;background:rgb(255 255 255/.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .3s}
+.nav.sh{box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgb(28 30 34/.35)}
+.nav .w{display:flex;align-items:center;gap:10px;height:76px}
+.nav ul{display:none;list-style:none;margin:0 12px 0 0;padding:4px;gap:2px;background:var(--bg2);border-radius:999px}
+.nav ul a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink-2);transition:background .2s,color .2s,box-shadow .2s}
+.nav ul a:hover{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer}
+.ic svg{width:21px;height:21px}
+.ic-or{background:var(--or);color:#fff;box-shadow:var(--sh-or)}
+.ic-soft{background:var(--bg2);color:var(--ink)}
+.nav .b{display:none}
+.menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#fff;padding:18px 20px 24px;opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu nav{margin-top:28px;display:grid;gap:8px}
+.menu nav a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:16px;background:var(--bg2);font:700 22px/1.1 var(--fd);letter-spacing:-.02em}
+.menu nav a span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--or);box-shadow:var(--sh1)}
+.menu nav a span svg{width:16px;height:16px}
+.menu .bottom{margin-top:auto;display:grid;gap:10px}
+
+/* Nagłówek: duże zdjęcie z tekstem, szklany pas faktów */
+.hero{position:relative;padding:0;color:#fff;background:var(--ink)}
+.hero-ph{position:absolute;inset:0;overflow:hidden}
+.hero-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:zoom 1.8s var(--ease) forwards}
+@keyframes zoom{to{transform:none}}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(18 19 22/.25) 0%,rgb(18 19 22/.15) 35%,rgb(18 19 22/.82) 100%),linear-gradient(90deg,rgb(18 19 22/.55),transparent 70%)}
+.lbl{position:absolute;right:12px;top:12px;z-index:2;padding:5px 10px;border-radius:999px;background:rgb(18 19 22/.55);color:#fff;font-size:11.5px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .w{position:relative;z-index:1;display:grid;gap:30px;padding-top:150px;padding-bottom:30px}
+.chip{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:8px 14px 8px 8px;border-radius:999px;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 1px rgb(255 255 255/.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;font-size:14px}
+.chip b{display:grid;place-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--or);font-size:12.5px}
+.hero h1{margin-top:20px;font-size:clamp(40px,9.6vw,80px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.hero h1 em{font-style:normal;color:#ffb27a}
+.hero .lead{color:rgb(255 255 255/.9);margin-top:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border-radius:var(--r);background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+.facts div{padding:18px 14px}
+.facts div+div{border-left:1px solid rgb(255 255 255/.2)}
+.facts b{display:block;font:700 clamp(20px,4.6vw,30px)/1.1 var(--fd);letter-spacing:-.03em}
+.facts small{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:rgb(255 255 255/.78)}
+
+/* Formularz */
+.card{background:#fff;color:var(--ink);border-radius:var(--r);border:var(--bd);box-shadow:var(--sh2)}
+.fbox{padding:26px}
+.fbox h3{font-size:25px;letter-spacing:-.03em;line-height:1.15}
+.fbox .sub{margin-top:6px;color:var(--muted);font-size:15px}
+.f{display:grid;gap:12px;margin-top:18px}
+.f label{display:block;font:600 13.5px/1 var(--fb);margin-bottom:7px;color:var(--ink-2)}
+.f input,.f textarea{width:100%;min-height:54px;padding:14px 18px;border-radius:14px;border:1px solid #dcdee3;background:var(--bg2);font:500 16.5px/1.3 var(--fb);color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:0;background:#fff;border-color:var(--or);box-shadow:0 0 0 4px rgb(242 106 10/.14)}
+.f .hp{position:absolute;left:-9999px}
+.rodo{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.rodo a{text-decoration:underline}
+.mform{padding:28px 0 0}
+
+/* Usługi: karty z ikoną w kółku */
+.svc{display:grid;gap:14px;margin-top:40px}
+.svc li{list-style:none;position:relative;padding:26px;border-radius:var(--r);background:#fff;border:var(--bd);box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.svc ul{margin:0;padding:0}
+.svc .ico{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--or-l);color:var(--or-d);transition:background .3s,color .3s,transform .4s var(--ease)}
+.svc .ico svg{width:26px;height:26px}
+.svc h3{margin-top:20px;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.svc p{margin-top:8px;color:var(--ink-2);font-size:16px}
+@media (hover:hover){
+  .svc li:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+  .svc li:hover .ico{background:var(--or);color:#fff;transform:rotate(-6deg) scale(1.05)}
+}
+
+/* Oferty: filtr typu + karty */
+.offers{background:var(--bg2)}
+.ohead{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.tabs{display:flex;gap:8px;margin-top:30px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:var(--bd);background:#fff;font:600 15px/1 var(--fb);color:var(--ink-2);cursor:pointer;box-shadow:var(--sh1);transition:background .2s,color .2s,transform .2s var(--ease)}
+.tabs button span{font-size:12.5px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button[aria-pressed="true"] span{color:#ffb27a}
+@media (hover:hover){.tabs button:hover{transform:translateY(-2px)}}
+.olist{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;margin:14px -20px 0;padding:6px 20px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.olist::-webkit-scrollbar{display:none}
+.offer{scroll-snap-align:start}
+.offer{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;border:var(--bd);box-shadow:var(--sh1);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.offer[hidden]{display:none}
+.offer .ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:#dfe0e3}
+.offer .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.offer .tag{position:absolute;left:12px;top:12px;padding:7px 12px;border-radius:999px;background:rgb(255 255 255/.92);font:700 12.5px/1 var(--fb);color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.offer .price{position:absolute;right:12px;bottom:12px;padding:9px 14px;border-radius:12px;background:var(--or);color:#fff;font:700 17px/1 var(--fd);letter-spacing:-.02em;box-shadow:var(--sh-or)}
+.offer .bd{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.offer h3{font-size:18.5px;line-height:1.3;letter-spacing:-.015em;font-weight:600}
+.offer .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.offer .meta span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--bg2);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.offer .meta svg{width:15px;height:15px;color:var(--or)}
+.offer .go{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--or-d)}
+.offer .go i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--or-l);transition:background .3s,color .3s,transform .3s var(--ease)}
+.offer .go svg{width:17px;height:17px}
+@media (hover:hover){
+  .offer:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+  .offer:hover .ph img{transform:scale(1.06)}
+  .offer:hover .go i{background:var(--or);color:#fff;transform:translateX(3px)}
+}
+.more{margin-top:30px;display:flex;justify-content:center}
+
+/* Kroki */
+.steps{display:grid;gap:14px;margin-top:40px;counter-reset:k}
+.step{position:relative;padding:28px 24px 26px;border-radius:var(--r);background:#fff;border:var(--bd);box-shadow:var(--sh1);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.step .k{font:700 52px/1 var(--fd);letter-spacing:-.05em;color:transparent;background:linear-gradient(135deg,var(--or),#ffb27a);-webkit-background-clip:text;background-clip:text}
+.step h3{margin-top:14px;font-size:21px;letter-spacing:-.02em}
+.step p{margin-top:8px;color:var(--ink-2);font-size:16px}
+@media (hover:hover){.step:hover{transform:translateY(-6px);box-shadow:var(--sh2)}.step:hover::after{transform:none}}
+
+/* O nas: ciemna sekcja z dużą liczbą lat */
+.about{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.about .w,.area,.qa,.talk .box,.hero .w,.contact .grid{grid-template-columns:minmax(0,1fr)}
+.about .w{display:grid;gap:44px;align-items:center}
+.about .eb{color:#ffb27a}
+.about .h2 em{color:#ffb27a}
+.about p.t{margin-top:16px;color:rgb(255 255 255/.8)}
+.ph-wrap{position:relative}
+.ph-wrap img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 40px 80px -40px rgb(0 0 0/.9)}
+.ph-wrap .lbl{top:auto;bottom:12px}
+.years{position:absolute;left:-6px;bottom:-26px;padding:18px 22px;border-radius:20px;background:var(--or);color:#fff;box-shadow:0 24px 44px -18px rgb(242 106 10/.8)}
+.years b{display:block;font:700 46px/1 var(--fd);letter-spacing:-.05em}
+.years small{display:block;margin-top:4px;font-weight:600;font-size:14px}
+.pts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.pts li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1);font-weight:600;transition:background .3s,transform .3s var(--ease)}
+.pts i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff}
+.pts svg{width:16px;height:16px}
+@media (hover:hover){.pts li:hover{background:rgb(255 255 255/.1);transform:translateX(4px)}}
+
+/* Obszar */
+.area{display:grid;gap:30px}
+.zones{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.zones span{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#fff;border:var(--bd);box-shadow:var(--sh1);font-weight:600;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.zones span svg{width:16px;height:16px;color:var(--or)}
+.zones span.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (hover:hover){.zones span:hover{transform:translateY(-3px);box-shadow:var(--sh2)}}
+.portals{margin-top:26px;padding:22px;border-radius:var(--r);background:var(--or-l);color:var(--ink-2);font-size:15.5px}
+.portals b{display:block;margin-bottom:6px;color:var(--ink);font:700 17px/1.3 var(--fd)}
+
+/* Pas rozmowy */
+.talk{padding:0 0 88px}
+.talk .box{display:grid;gap:26px;padding:34px 24px;border-radius:28px;background:linear-gradient(135deg,var(--or) 0%,#ff8a3d 100%);color:#fff;box-shadow:0 40px 80px -40px rgb(242 106 10/.85);position:relative;overflow:hidden}
+.talk .box::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgb(255 255 255/.12)}
+.talk h2{position:relative;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.035em;line-height:1.08}
+.talk p{position:relative;margin-top:12px;font-size:18px;color:rgb(255 255 255/.92)}
+.talk .f{position:relative;margin:0}
+.talk .f label{color:#fff}
+.talk .f input{background:#fff;border-color:transparent}
+.talk .f input:focus{box-shadow:0 0 0 4px rgb(255 255 255/.35)}
+.talk .rodo{color:rgb(255 255 255/.85)}
+
+/* Pytania */
+.qa{display:grid;gap:30px}
+.faq{display:grid;gap:10px}
+.faq details{border-radius:16px;background:#fff;border:var(--bd);box-shadow:var(--sh1);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.faq details[open]{box-shadow:var(--sh2)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;font:600 17.5px/1.35 var(--fd);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or-l);color:var(--or-d);font-style:normal;font-size:20px;line-height:1;transition:transform .3s var(--ease),background .3s,color .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--or);color:#fff}
+.faq details p{padding:0 20px 20px;color:var(--ink-2)}
+@media (hover:hover){.faq details:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+
+/* Kontakt */
+.contact{background:var(--bg2)}
+.contact .grid{display:grid;gap:22px;margin-top:40px}
+.cl{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.cl a,.cl div{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;background:#fff;border:var(--bd);box-shadow:var(--sh1);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.cl i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--or-l);color:var(--or-d)}
+.cl i svg{width:21px;height:21px}
+.cl small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.cl b{display:block;margin-top:2px;font:600 17.5px/1.3 var(--fd);letter-spacing:-.01em}
+@media (hover:hover){.cl a:hover{transform:translateY(-3px);box-shadow:var(--sh2)}}
+
+/* Stopka */
+footer{background:var(--ink);color:rgb(255 255 255/.8);padding:60px 0 130px}
+footer .logo{align-items:flex-start;color:#fff}
+footer .logo small{color:rgb(255 255 255/.6)}
+footer .cols{display:grid;gap:26px;margin-top:36px;padding-top:28px;border-top:1px solid rgb(255 255 255/.12)}
+footer h4{margin:0 0 12px;font:600 13px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#ffb27a}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .copy{margin-top:34px;font-size:13.5px;opacity:.7;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+/* Dolny pasek na telefonie */
+.dock{position:fixed;z-index:40;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:999px;background:rgb(255 255 255/.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--sh2);transform:translateY(140%);transition:transform .45s var(--ease)}
+.dock.on{transform:none}
+.dock .b{min-height:50px;justify-content:center;padding:0 14px;font-size:15.5px}
+.dock .b svg{width:18px;height:18px}
+
+/* Wejścia */
+.rv{opacity:0;translate:0 24px;transition:opacity .7s var(--ease),translate .7s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
+.rv.in{opacity:1;translate:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}.hero-ph img{animation:none;transform:none}}
+
+@media (min-width:720px){
+  .w{padding:0 32px}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .olist{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:14px 0 0;padding:6px 0 0;gap:18px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .cols{grid-template-columns:repeat(3,1fr)}
+  .facts div{padding:22px 26px}
+  .talk .box{padding:48px}
+}
+@media (min-width:1024px){
+  section{padding:120px 0}
+  .nav ul{display:flex}
+  .nav .b{display:inline-flex}
+  .nav .ic{display:none}
+  .hero{min-height:calc(100svh - 76px)}
+  .hero .w{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:56px;padding-top:120px;padding-bottom:56px;min-height:calc(100svh - 76px)}
+  .hero .fbox{align-self:end}
+  .hero h1{font-size:clamp(56px,5.6vw,84px)}
+  .mform{display:none}
+  .svc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .olist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .about .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px}
+  .area{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:70px;align-items:start}
+  .talk .box{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:56px;padding:64px}
+  .qa{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px}
+  .qa .side{position:sticky;top:110px;align-self:start}
+  .dock{display:none}
+  footer{padding-bottom:60px}
+}
+@media (max-width:1023px){.hero .fbox{display:none}}
+@media (max-width:400px){.facts small{font-size:11.5px}.facts div{padding:14px 10px}.b{padding-left:18px}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="w">
+    <a class="logo logo-img" href="#top" aria-label="REALNET Nieruchomości Marek Ciszewski - na górę strony"><img src="https://nieruchomoscirealnet.pl/themes/nieruchomosci/img/logo.png" alt="REALNET Nieruchomości Marek Ciszewski" referrerpolicy="no-referrer" height="56"></a>
+    <ul>
+      <li><a href="#oferty">Oferty</a></li>
+      <li><a href="#uslugi">Usługi</a></li>
+      <li><a href="#o-nas">O biurze</a></li>
+      <li><a href="#obszar">Obszar</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="b b-or" href="tel:+48600785785">600 785 785<i>{{I_PHONE}}</i></a>
+    <a class="ic ic-or" href="tel:+48600785785" aria-label="Zadzwoń: 600 785 785">{{I_PHONE}}</a>
+    <button class="ic ic-soft" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu">{{I_MENU}}</button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <div class="top"><span class="logo">{{ROOF}}<b>REALNET</b><small>Nieruchomości</small></span><button class="ic ic-soft" id="close" aria-label="Zamknij menu">{{I_X}}</button></div>
+  <nav>
+    <a href="#oferty">Oferty <span>{{I_ARROW}}</span></a>
+    <a href="#uslugi">Usługi <span>{{I_ARROW}}</span></a>
+    <a href="#wspolpraca">Współpraca <span>{{I_ARROW}}</span></a>
+    <a href="#o-nas">O biurze <span>{{I_ARROW}}</span></a>
+    <a href="#pytania">Pytania <span>{{I_ARROW}}</span></a>
+    <a href="#kontakt">Kontakt <span>{{I_ARROW}}</span></a>
+  </nav>
+  <div class="bottom">
+    <a class="b b-or b-full" href="tel:+48600785785">Zadzwoń: 600 785 785<i>{{I_PHONE}}</i></a>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero" aria-label="REALNET Busko-Zdrój">
+  <div class="hero-ph"><img src="{{HERO}}" alt="Park zdrojowy z tężnią w uzdrowisku" fetchpriority="high" width="1536" height="1024"></div>
+  <span class="lbl">zdjęcie poglądowe</span>
+  <div class="w">
+    <div>
+      <span class="chip"><b>od 1995</b>Biuro nieruchomości w Busku-Zdroju</span>
+      <h1>Sprzedaj albo kup nieruchomość <em>na Ponidziu.</em></h1>
+      <p class="lead">Domy, mieszkania, działki i lokale w Busku-Zdroju i okolicy. Pośrednik z licencją, a prowizję płacisz dopiero wtedy, gdy transakcja dojdzie do skutku.</p>
+      <div class="cta">
+        <a class="b b-or" href="#oferty">Zobacz {{N}} ofert<i>{{I_ARROW}}</i></a>
+        <a class="b b-glass" href="tel:+48600785785">600 785 785<i>{{I_PHONE}}</i></a>
+      </div>
+      <div class="facts" style="margin-top:34px">
+        <div><b>30+ lat</b><small>na rynku, od 1995 roku</small></div>
+        <div><b>nr 22057</b><small>licencja pośrednika</small></div>
+        <div><b>0 zł</b><small>z góry, prowizja po transakcji</small></div>
+      </div>
+    </div>
+    <div class="card fbox" id="f-hero">
+      <h3>Zostaw numer, oddzwonimy</h3>
+      <p class="sub">Pracujemy codziennie, godziny dopasujemy do Ciebie.</p>
+      {{FORM_HERO}}
+    </div>
+  </div>
+</section>
+
+<div class="mform">
+  <div class="w">
+    <div class="card fbox rv" id="f-mobile">
+      <h3>Zostaw numer, oddzwonimy</h3>
+      <p class="sub">Pracujemy codziennie, godziny dopasujemy do Ciebie.</p>
+      {{FORM_MOBILE}}
+    </div>
+  </div>
+</div>
+
+<section class="offers" id="oferty">
+  <div class="w">
+    <div class="ohead">
+      <div>
+        <span class="eb rv">Aktualne oferty</span>
+        <h2 class="h2 rv">{{N}} nieruchomości <em>w Busku i okolicy</em></h2>
+      </div>
+    </div>
+    <div class="tabs" role="group" aria-label="Rodzaj nieruchomości">{{TABS}}</div>
+    <div class="olist" id="olist">
+      {{OFERTY}}
+    </div>
+    <div class="more rv"><a class="b b-ink" href="https://nieruchomoscirealnet.pl/nieruchomosci_-wojewodztwo-swietokrzyskie,,,0,0,,0.html" target="_blank" rel="noopener">Wszystkie oferty<i>{{I_ARROW}}</i></a></div>
+  </div>
+</section>
+
+<section id="uslugi">
+  <div class="w">
+    <span class="eb rv">Usługi</span>
+    <h2 class="h2 rv">W czym <em>możemy pomóc</em></h2>
+    <p class="lead rv">Pośrednictwo w obrocie nieruchomościami w województwie świętokrzyskim, przede wszystkim w Busku-Zdroju i na Ponidziu.</p>
+    <ul class="svc">
+      {{USLUGI}}
+    </ul>
+  </div>
+</section>
+
+<section id="wspolpraca" style="padding-top:0">
+  <div class="w">
+    <span class="eb rv">Współpraca</span>
+    <h2 class="h2 rv">Cztery kroki <em>do umowy u notariusza</em></h2>
+    <ol class="steps" style="padding:0">
+      {{KROKI}}
+    </ol>
+  </div>
+</section>
+
+<section class="about" id="o-nas">
+  <div class="w">
+    <div class="ph-wrap rv">
+      <img src="{{ONAS}}" alt="Dom jednorodzinny na Ponidziu" loading="lazy" width="1536" height="1024">
+      <span class="lbl">zdjęcie poglądowe</span>
+      <div class="years"><b>1995</b><small>od tego roku na rynku</small></div>
+    </div>
+    <div>
+      <span class="eb rv">O biurze</span>
+      <h2 class="h2 rv">Lokalne biuro <em>z Buska-Zdroju</em></h2>
+      <p class="t rv">Biuro prowadzi Marek Ciszewski, licencjonowany pośrednik (licencja nr 22057). Od 1995 roku działamy w Busku-Zdroju, na Ponidziu oraz w powiatach pińczowskim, jędrzejowskim, staszowskim i kazimierskim.</p>
+      <p class="t rv">Pracujemy codziennie i dopasowujemy godziny do klientów. Mamy ubezpieczenie OC pośrednika. Zapraszamy do biura przy ul. Batorego 4, naprzeciwko Banku Spółdzielczego.</p>
+      <ul class="pts">
+        <li class="rv"><i>{{I_CHECK}}</i>Licencja pośrednika nr 22057</li>
+        <li class="rv"><i>{{I_CHECK}}</i>Ubezpieczenie OC pośrednika</li>
+        <li class="rv"><i>{{I_CHECK}}</i>Własne portale regionalne i Ponidzie.TV</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="obszar">
+  <div class="w area">
+    <div>
+      <span class="eb rv">Obszar działania</span>
+      <h2 class="h2 rv">Znamy Ponidzie <em>od podszewki</em></h2>
+      <p class="lead rv">Najwięcej ofert mamy w Busku-Zdroju i w powiecie buskim, ale pomagamy też w sąsiednich powiatach.</p>
+      <div class="portals rv"><b>Twoja oferta trafi tam, gdzie szukają kupujący</b>Otodom, Gratka, Allegro, Morizon, Adresowo i nieruchomosci-online.pl, a do tego regionalne portale: busko.com.pl, pinczow24.pl, kazimierza24.pl, jedrzejow.info, staszow24.pl i Ponidzie.TV.</div>
+    </div>
+    <div class="zones">{{ZONES}}</div>
+  </div>
+</section>
+
+<section class="talk" aria-label="Bezpłatna rozmowa">
+  <div class="w">
+    <div class="box rv">
+      <div>
+        <h2>Chcesz sprzedać albo kupić nieruchomość?</h2>
+        <p>Zostaw numer. Oddzwonimy, porozmawiamy o Twojej sprawie i powiemy, jak możemy pomóc. Bez opłat z góry.</p>
+      </div>
+      {{FORM_TALK}}
+    </div>
+  </div>
+</section>
+
+<section id="pytania" style="padding-top:0">
+  <div class="w qa">
+    <div class="side">
+      <span class="eb rv">Pytania</span>
+      <h2 class="h2 rv">Najczęstsze <em>pytania klientów</em></h2>
+      <p class="lead rv">Nie ma tu Twojego pytania? Zadzwoń pod 600 785 785.</p>
+    </div>
+    <div class="faq">
+      {{FAQ}}
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="w">
+    <span class="eb rv">Kontakt</span>
+    <h2 class="h2 rv">Zadzwoń albo <em>odwiedź biuro</em></h2>
+    <div class="grid">
+      <ul class="cl">
+        <li class="rv"><a href="tel:+48600785785"><i>{{I_PHONE}}</i><span><small>Telefon</small><b>600 785 785</b></span></a></li>
+        <li class="rv"><a href="mailto:biuro@realnet.pl"><i>{{I_MAIL}}</i><span><small>E-mail</small><b>biuro@realnet.pl</b></span></a></li>
+        <li class="rv"><a href="https://www.google.com/maps/search/?api=1&amp;query=Batorego+4+Busko-Zdr%C3%B3j" target="_blank" rel="noopener"><i>{{I_PIN}}</i><span><small>Adres</small><b>ul. Batorego 4, 28-100 Busko-Zdrój</b></span></a></li>
+        <li class="rv"><div><i>{{I_CLOCK}}</i><span><small>Godziny</small><b>Codziennie, wizytę umów telefonicznie</b></span></div></li>
+      </ul>
+      <div class="card fbox rv">
+        <h3>Napisz do nas</h3>
+        <p class="sub">Odpowiemy e-mailem albo oddzwonimy, jak wolisz.</p>
+        {{FORM_KONTAKT}}
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <span class="logo">{{ROOF}}<b>REALNET</b><small>Nieruchomości</small></span>
+    <div class="cols">
+      <div><h4>Na stronie</h4><ul><li><a href="#oferty">Oferty</a></li><li><a href="#uslugi">Usługi</a></li><li><a href="#obszar">Obszar działania</a></li><li><a href="#pytania">Pytania</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+48600785785">600 785 785</a></li><li><a href="mailto:biuro@realnet.pl">biuro@realnet.pl</a></li><li>ul. Batorego 4, Busko-Zdrój</li></ul></div>
+      <div><h4>Informacje</h4><ul><li><a href="/s/biuro-nieruchomosci-realnet-marek-ciszew/polityka-prywatnosci">Polityka prywatności</a></li><li>Licencja nr 22057</li><li>Na rynku od 1995 roku</li></ul></div>
+    </div>
+    <div class="copy"><span>© Biuro Nieruchomości REALNET Marek Ciszewski</span><span>Strona: flyilo</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="b b-or" href="tel:+48600785785">{{I_PHONE}}Zadzwoń</a>
+  <a class="b b-ink" href="#f-mobile">Zostaw numer</a>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),dock=document.getElementById('dock'),b=document.getElementById('burger'),c=document.getElementById('close'),m=document.getElementById('menu');
+  var rest=[];
+  function show(t){t.classList.add('in');setTimeout(function(){t.style.transitionDelay=''},1100)}
+  function sc(){var y=scrollY;nav.classList.toggle('sh',y>20);dock.classList.toggle('on',y>innerHeight*.7);
+    rest=rest.filter(function(t){if(t.classList.contains('in'))return false;if(t.getBoundingClientRect().top<innerHeight*1.05){show(t);return false}return true})}
+  addEventListener('scroll',sc,{passive:true});
+  function menu(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  b.addEventListener('click',function(){menu(true)});c.addEventListener('click',function(){menu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv,.svc li,.offer,.step,.faq details').forEach(function(el,i){if(!el.classList.contains('rv'))el.classList.add('rv');el.style.transitionDelay=(i%3)*80+'ms';rest.push(el);io&&io.observe(el)});
+  sc();
+  /* filtr ofert */
+  var tabs=document.querySelectorAll('.tabs button'),offs=document.querySelectorAll('#olist .offer');
+  tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.k;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)});
+    offs.forEach(function(o){var on=k==='all'||o.dataset.k===k;o.hidden=!on;if(on)show(o)})})});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();menu(false);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))});
+})();
+</script>
+</body>
+</html>

@@ -65,3 +65,20 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
 - Dobór: charakter biura od AI (`theme.character`: premium, rodzinne, nowoczesne, inwestycje), jasność koloru marki (ciemne tło tylko przy ciemnej marce), zdjęcie firmy (układ foto tylko gdy jest), stałe ziarno z domeny.
 - W jednym mieście nie powtarzamy podpisu fonty/nagłówek/tło/kształt (`designSignature`).
 - Kolory, logo i zdjęcia zawsze od klienta. Nie wracamy do jednego wyglądu dla wszystkich (np. stylu rankingu).
+
+## 6. Poziom zaakceptowany przez Witka (8.12.2026, "Fajne") - TEN STYL ROBIMY
+
+Wzór: https://flyilo.com/makiety/alfa.html (`scripts/makieta-alfa/`), druga firma w tym poziomie: `scripts/makieta-realnet/`.
+Wzory zewnętrzne (flyilo.com, witekwtajlandii.pl) to tylko POZIOM jakości - nie kopiujemy układu, fontów ani kart
+("zerżnąłeś" = porażka). Każda firma: własna para fontów, własny układ nagłówka, kolory z JEJ logo.
+
+- Kolory: tylko z logo firmy + max 1 akcent. Zero tęczy kart w 6 kolorach ("za dużo kolorów").
+- Menu w kolorze tła logo co do piksela (logo jpg na czarnym = menu #000, logo na białym = białe menu).
+- Obwódki delikatne: 1px rgba(ink,.08), nigdy 2px czarne. Boksy z miękkim, warstwowym cieniem
+  (`--sh1` spoczynek, `--sh2` po najechaniu), hover unosi boks (translateY -4..6px). Twarde cienie offsetowe = "toporne".
+- Przyciski z kółkiem/kostką ikony, kolorowy cień w kolorze marki; pola formularza r=14px, focus = obwódka w kolorze marki + poświata.
+- Duże ostre zdjęcie w nagłówku (GPT z tematów w app/api/stan/route.ts, etykieta "zdjęcie poglądowe"), oferty z ich PRAWDZIWYMI zdjęciami i cenami.
+- Formularz w pierwszym ekranie, dolny pasek 2 przycisków na telefonie, oferty na telefonie jako karuzela (nie 12 kart pod sobą).
+- Siatki: zawsze `grid-template-columns:minmax(0,1fr)` na telefonie (obrazek z width=1536 rozpycha kolumnę auto).
+- Bez CSS scroll-behavior:smooth (psuje zrzuty) - przewijanie kotwic w JS.
+- Kontrola: zrzut z produkcji `scripts/flyilo-zrzuty.sh "https://flyilo.com/makiety/<plik>.html"` (telefon i komputer) przed pokazaniem.
