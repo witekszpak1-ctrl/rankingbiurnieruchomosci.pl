@@ -263,6 +263,20 @@ function otodom(html: string): ListingInput | null {
   }
 }
 
+/** Zdjęcia z tagów <img> (src, data-src, data-lazy), bez logo, ikon i banerów. */
+function galleryImgs(html: string): string[] {
+  const out: string[] = [];
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    const src = tag.match(/\b(?:data-src|data-lazy-src|data-original|data-lazy|src)\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
+    if (!/\.(jpe?g|webp)(\?|$)/i.test(src)) continue;
+    if (/logo|icon|ikon|banner|baner|sprite|flag|avatar|agent|pracownik|herb|certyfikat|partner/i.test(src + " " + tag)) continue;
+    out.push(decode(src));
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+
 /** Wspólny odczyt: JSON-LD (Offer, Product, Residence, Accommodation), potem znaczniki og:, potem tekst strony. */
 export function parseListingHtml(html: string, url: string): ListingInput {
   const fromOtodom = /otodom\.pl/i.test(url) ? otodom(html) : null;
@@ -277,7 +291,10 @@ export function parseListingHtml(html: string, url: string): ListingInput {
     ...(fromOtodom?.photos ?? []),
     ...imgs(item?.image),
     ...allMeta(html, "og:image"),
-  ]
+  ];
+  // Strony z programów biur (Asari, Galactica itp.) często nie mają og:image - bierzemy zdjęcia z galerii.
+  if (photos.length < 2) photos.push(...galleryImgs(html));
+  const photoUrls = photos
     .map((p) => {
       try {
         return new URL(p, url).toString();
@@ -290,13 +307,16 @@ export function parseListingHtml(html: string, url: string): ListingInput {
   const area = fromOtodom?.area ?? parseArea(str((item?.floorSize as Record<string, unknown> | undefined)?.value)) ?? parseArea(text.match(/(\d+(?:[.,]\d+)?)\s*(?:m2|m²|mkw)/i)?.[0] ?? null);
   const roomsTxt = text.match(/(\d+)\s*-?\s*pok/i)?.[1];
   return {
-    title: title.replace(/\s*[|\-–]\s*(Otodom|OLX|Morizon|Gratka|Nieruchomości-online).*$/i, "").slice(0, 140),
+    title: title
+      .replace(/\s*[|\-–]\s*(Otodom|OLX|Morizon|Gratka|Nieruchomości-online).*$/i, "")
+      .replace(/^\s*(Szczegóły( oferty)?|Oferta|Details)\s*[-–:|]\s*/i, "")
+      .slice(0, 140),
     description: description.slice(0, 6000),
     price: fromOtodom?.price ?? parsePrice(offerObj?.price) ?? parsePrice(priceMeta) ?? parsePrice(text.match(/\d[\d\s.,]*\s*(?:zł|zl|pln)/i)?.[0] ?? null),
     area,
     rooms: fromOtodom?.rooms ?? (item?.numberOfRooms != null ? parsePrice(item.numberOfRooms) : roomsTxt ? Number(roomsTxt) : null),
     place: fromOtodom?.place || str((item?.address as Record<string, unknown> | undefined)?.addressLocality) || "",
-    photos: [...new Set(photos)].slice(0, MAX_PHOTOS),
+    photos: [...new Set(photoUrls)].slice(0, MAX_PHOTOS),
     kind: guessKind(text),
     deal: fromOtodom?.deal ?? guessDeal(text),
     sourceUrl: url,
