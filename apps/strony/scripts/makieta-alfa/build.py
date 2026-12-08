@@ -66,15 +66,15 @@ kroki = "".join(
 
 # Oferty biura (prawdziwe, z ich strony). Zdjęcie z oferty; gdy słabe, zostawiamy prawdziwe - nie udajemy innej nieruchomości.
 OFERTY = [
-    ("rent", "Wynajem", "Lokal biurowy w centrum", "Świdnica, centrum", "Biuro", "do uzgodnienia", P + "ee9852ca438cc6875db4.jpg", "/s/myszewska/oferty/3a865499-4ac-lokal-wynajem-swidnicki-swidnica", "Cena"),
-    ("sale", "Sprzedaż", "Dom z nowoczesną kuchnią", "Świdnica", "80 m²", "do uzgodnienia", P + "31ae766450a3bb362333.jpg", "/s/myszewska/oferty/926c6d0f-a62-dom-sprzedaz-swidnicki-swidnica", "Cena"),
-    ("rent", "Wynajem", "Lokal usługowy z witryną", "Świdnica", "67 m²", "do uzgodnienia", P + "eb0d18de983978ff95f1.jpg", "/s/myszewska/oferty/d9f63e26-2ca-lokal-wynajem-swidnicki-swidnica", "Cena"),
-    ("rent", "Wynajem", "Jasny lokal z dużymi oknami", "Świdnica", "60 m²", "do uzgodnienia", P + "aac1d997cadba9be8ede.jpg", "/s/myszewska/oferty/8abd0734-473-lokal-wynajem-swidnicki-swidnica", "Cena"),
-    ("rent", "Wynajem", "Duży lokal pod magazyn lub warsztat", "Świdnica", "248 m²", "do uzgodnienia", P + "514534625b5b7caa4e87.jpg", "/s/myszewska/oferty/47615c0b-82d-lokal-wynajem-swidnicki-swidnica", "Cena"),
-    ("sale", "Sprzedaż", "Działka budowlana", "Żarów", "2600 m²", "do uzgodnienia", img.get("dzialka") or P + "7148f19fed9760f6fa05.jpg", "/s/myszewska/oferty/e5d984ec-3aa-dzialka-sprzedaz-swidnicki-zarow", "Cena"),
+    ("rent", "Wynajem", "Lokal biurowy w centrum", "Świdnica, centrum", "Biuro", "do uzgodnienia", "https://www.alfaswidnica.pl/_photos/LocalsRent/65522/alfaswidnica_lw_65522_1.jpg", "/s/myszewska/oferty/3a865499-4ac-lokal-wynajem-swidnicki-swidnica", "Cena"),
+    ("sale", "Sprzedaż", "Dom na sprzedaż", "Świdnica", "80 m²", "do uzgodnienia", "https://www.alfaswidnica.pl/_photos/HousesSell/66492/alfaswidnica_ds_66492_1.jpg", "/s/myszewska/oferty/926c6d0f-a62-dom-sprzedaz-swidnicki-swidnica", "Cena"),
+    ("rent", "Wynajem", "Lokal usługowy z witryną", "Świdnica", "67 m²", "do uzgodnienia", "https://www.alfaswidnica.pl/_photos/LocalsRent/65517/alfaswidnica_lw_65517_1.jpg", "/s/myszewska/oferty/d9f63e26-2ca-lokal-wynajem-swidnicki-swidnica", "Cena"),
+    ("rent", "Wynajem", "Jasny lokal z dużymi oknami", "Świdnica", "60 m²", "do uzgodnienia", "https://www.alfaswidnica.pl/_photos/LocalsRent/78369/min_alfaswidnica_lw_78369_1.jpg", "/s/myszewska/oferty/8abd0734-473-lokal-wynajem-swidnicki-swidnica", "Cena"),
+    ("rent", "Wynajem", "Duży lokal pod magazyn lub warsztat", "Świdnica", "248 m²", "do uzgodnienia", "https://www.alfaswidnica.pl/_photos/LocalsRent/65509/alfaswidnica_lw_65509_1.jpg", "/s/myszewska/oferty/47615c0b-82d-lokal-wynajem-swidnicki-swidnica", "Cena"),
+    ("sale", "Sprzedaż", "Działka budowlana", "Żarów", "2600 m²", "do uzgodnienia", "https://www.alfaswidnica.pl/_photos/PlotsSell/64290/alfaswidnica_zs_64290_1.jpg", "/s/myszewska/oferty/e5d984ec-3aa-dzialka-sprzedaz-swidnicki-zarow", "Cena"),
 ]
 oferty = "".join(
-    f'<a class="offer" href="{u}"><div class="ph"><img src="{ph}" alt="{esc(t)}" loading="lazy" width="800" height="600"><span class="tag {k}">{tag}</span></div>'
+    f'<a class="offer" href="{u}"><div class="ph"><img src="{ph}" alt="{esc(t)}" loading="lazy" referrerpolicy="no-referrer" width="800" height="600"><span class="tag {k}">{tag}</span></div>'
     f'<div class="bd"><h3>{esc(t)}</h3><p class="loc">{esc(loc)}</p>'
     f'<div class="params"><div><small>{"Powierzchnia" if "m²" in area else "Rodzaj"}</small><b>{esc(area)}</b></div><div><small>{pl}</small><b>{esc(price)}</b></div></div>'
     f'<span class="btn btn-ink">Zobacz ofertę {I["ARROW"]}</span></div></a>'
