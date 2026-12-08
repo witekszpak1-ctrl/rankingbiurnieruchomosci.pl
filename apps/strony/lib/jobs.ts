@@ -8,7 +8,8 @@ import { checkCompleteness } from "./kompletnosc";
 import { localizePhotos } from "./zdjecia";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
-import { countStoredSites, getAnalysis, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents } from "./store";
+import { countStoredSites, getAnalysis, getStoredSite, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents } from "./store";
+import { importFromUrls, MAX_LISTINGS } from "./oferty";
 
 /**
  * Zadania w tle: analiza strony i robienie nowej strony. Startują po odpowiedzi na formularz (next/server `after`),
@@ -117,6 +118,13 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
       createdAt: Date.now(),
       completeness,
     });
+    // Katalog ofert ze starej strony: każda oferta dostaje własną podstronę (/oferty/...), ze zdjęciami i opisem.
+    if (inv?.offers.length) {
+      await patchAnalysis(id, (x) => {
+        x.gen.step = `Przenosimy oferty na podstrony (${inv.offers.length})`;
+      });
+      await importSiteOffers(site.slug, inv).catch((e) => console.error(`[generowanie] oferty ${a.domain}: ${(e as Error).message}`));
+    }
     await patchAnalysis(id, (x) => {
       x.gen = { ...x.gen, status: "gotowa", step: "Gotowe", slug: site.slug, ai: result.ai, usage: result.usage, finishedAt: Date.now(), error: null };
     });
@@ -165,4 +173,33 @@ export async function generateForProspect(id: string, company: string, email: st
   });
   after(() => runGeneration(id, origin));
   return null;
+}
+
+/** Oferty ze starej strony jako oferty w panelu (każda z podstroną). Pobieramy je naszym pobieraniem, po 20 naraz. */
+export async function importSiteOffers(slug: string, inv: SiteInventory): Promise<number> {
+  const urls = [...new Set(inv.offers.map((o) => o.url).filter((u) => /^https?:\/\//.test(u)))].slice(0, MAX_LISTINGS);
+  let ok = 0;
+  for (let i = 0; i < urls.length; i += 20) ok += (await importFromUrls(slug, urls.slice(i, i + 20), "skan")).ok.length;
+  const stored = await getStoredSite(slug);
+  if (stored) await saveStoredSite({ ...stored, offersScannedAt: Date.now() });
+  return ok;
+}
+
+const offerCatchUp = new Set<string>();
+
+/**
+ * Strony zrobione, zanim generator przenosił oferty na podstrony: przy pierwszym wejściu przenosimy je raz, w tle.
+ */
+export async function catchUpOffers(slug: string): Promise<void> {
+  if (offerCatchUp.has(slug)) return;
+  const stored = await getStoredSite(slug);
+  if (!stored || stored.offersScannedAt || !stored.analysisId) return;
+  const a = await getAnalysis(stored.analysisId);
+  const inv = a?.inventory;
+  offerCatchUp.add(slug);
+  if (!inv?.offers.length) {
+    await saveStoredSite({ ...stored, offersScannedAt: Date.now() });
+    return;
+  }
+  after(() => importSiteOffers(slug, inv).catch((e) => console.error(`[oferty] ${slug}: ${(e as Error).message}`)));
 }
