@@ -4,7 +4,7 @@ import { isOperator, sessionEmail } from "@/lib/auth";
 import { loadBaza, mergeRanking, patchProspects } from "@/lib/baza";
 import { originFrom } from "@/lib/config";
 import { safeBack, sameOrigin, seeOther, withQuery } from "@/lib/http";
-import { generateForProspect, startAnalysesInRow } from "@/lib/jobs";
+import { generateForProspect, prepareProspect, runGeneration, startAnalysesInRow } from "@/lib/jobs";
 import { startBulk, stopBulk } from "@/lib/baza-analiza";
 import { fetchRankingFirms, katalogReady } from "@/lib/katalog";
 import { createAnalysis, getAnalysis } from "@/lib/store";
@@ -96,8 +96,9 @@ export async function POST(req: Request) {
       after(async () => {
         try {
           await runAnalysis(a.id, url, host);
-          const why = await generateForProspect(a.id, name, email, origin);
+          const why = await prepareProspect(a.id, name, email);
           if (why) console.error(`[baza] strona ${host}: ${why}`);
+          else await runGeneration(a.id, origin);
         } catch (e) {
           console.error(`[baza] analiza i strona ${host}: ${(e as Error).message}`);
         }

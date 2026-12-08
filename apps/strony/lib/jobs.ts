@@ -162,6 +162,16 @@ export function startAnalysesInRow(jobs: { id: string; url: string; domain: stri
  * Zwraca powód odmowy albo null, gdy robienie strony ruszyło.
  */
 export async function generateForProspect(id: string, company: string, email: string, origin: string): Promise<string | null> {
+  const why = await prepareProspect(id, company, email);
+  if (!why) after(() => runGeneration(id, origin));
+  return why;
+}
+
+/**
+ * Sprawdza, czy można robić stronę dla firmy z bazy, i ustawia kontakt (bez maila do firmy). Bez uruchamiania:
+ * wewnątrz after() nie wolno wołać kolejnego after(), więc tam uruchamiamy runGeneration bezpośrednio.
+ */
+export async function prepareProspect(id: string, company: string, email: string): Promise<string | null> {
   const a = await getAnalysis(id);
   if (!a?.report || a.status !== "gotowa") return "Analiza nie jest jeszcze gotowa.";
   const running = a.gen.status === "czeka" || a.gen.status === "trwa";
@@ -171,8 +181,24 @@ export async function generateForProspect(id: string, company: string, email: st
     x.contact = { name: company, email, wishes: "", shots: [], confirmedAt: Date.now(), source: "ranking" };
     x.gen = { status: "czeka", step: "Zaczynamy", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null };
   });
-  after(() => runGeneration(id, origin));
   return null;
+}
+
+/** Firmy z bazy zlecone do zrobienia strony, których analiza jest gotowa, a strona nie ruszyła: robimy je po kolei. */
+export async function resumeStuckProspects(origin: string): Promise<string[]> {
+  const { loadBaza } = await import("./baza");
+  const todo: { id: string; name: string; email: string }[] = [];
+  for (const p of (await loadBaza()).items) {
+    if (p.status !== "strona" || !p.analysisId || !p.email) continue;
+    const a = await getAnalysis(p.analysisId);
+    if (a?.status === "gotowa" && a.gen.status === "brak") todo.push({ id: a.id, name: p.name, email: p.email });
+  }
+  const started: string[] = [];
+  for (const t of todo) if (!(await prepareProspect(t.id, t.name, t.email))) started.push(t.id);
+  if (started.length) after(async () => {
+    for (const id of started) await runGeneration(id, origin).catch((e) => console.error(`[baza] strona ${id}: ${(e as Error).message}`));
+  });
+  return started;
 }
 
 /** Oferty ze starej strony jako oferty w panelu (każda z podstroną). Pobieramy je naszym pobieraniem, po 20 naraz. */
