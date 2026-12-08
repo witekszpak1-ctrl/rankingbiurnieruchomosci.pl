@@ -96,6 +96,7 @@ Następne style wymyślaj nowe (np. redakcyjny magazyn, skandynawski minimal, ci
 Animacje (Witek: "lekkie, bez przesady"):
 - hero: linie nagłówka wjeżdżają od dołu (.ln>span, ok. 0.9 s, opóźnienia 0.1 s), reszta fade;
 - sekcje: .rv przesunięcie max 14-22 px + opacity, nagłówki dodatkowo blur 3px -> 0; nigdy większe przesunięcie (nachodzi na tekst pod spodem przed końcem animacji);
+- Witek 9.12 o Konkret: po najechaniu boks ma się lekko WCISKAĆ (translateY 2px, scale .99, cień wewnętrzny inset), nie tylko unosić; ciemne tła (pasek, box kontaktu, stopka) z gradientem (radialny kolor marki w rogu + ciepły ciemny), nie płaski kolor. Kolejne style mogą wariantować ten sam styl: inne kolory i gradienty.
 - prefers-reduced-motion wyłącza wszystko; hover i dotyk (:active w @media(hover:none)) delikatnie podnoszą boksy.
 
 Brief do nowej strony (ulepszony prompt): 1) zbierz z ich strony logo (kolor tła i marki), oferty z prawdziwymi zdjęciami, zespół, usługi, kontakt, region; 2) wybierz styl spoza ostatnio użytych; 3) sekcje tylko te, na które firma ma treść; 4) GPT tylko hero i 1-2 zdjęcia klimatu (tematy w app/api/stan/route.ts), z etykietą "zdjęcie poglądowe"; 5) samokontrola z sekcji 3 i zrzuty z produkcji przed pokazaniem.
