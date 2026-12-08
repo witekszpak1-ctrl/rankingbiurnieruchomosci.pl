@@ -8,8 +8,8 @@ import { checkCompleteness } from "./kompletnosc";
 import { localizePhotos } from "./zdjecia";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
-import { countStoredSites, getAnalysis, getStoredSite, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents } from "./store";
-import { importFromUrls, MAX_LISTINGS } from "./oferty";
+import { countStoredSites, getAnalysis, getStoredSite, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents, type StoredSite } from "./store";
+import { importFromUrls, listListings, MAX_LISTINGS, type Listing } from "./oferty";
 
 /**
  * Zadania w tle: analiza strony i robienie nowej strony. Startują po odpowiedzi na formularz (next/server `after`),
@@ -214,8 +214,22 @@ export async function importSiteOffers(slug: string, inv: SiteInventory): Promis
   let ok = 0;
   for (let i = 0; i < urls.length; i += 20) ok += (await importFromUrls(slug, urls.slice(i, i + 20), "skan")).ok.length;
   const stored = await getStoredSite(slug);
-  if (stored) await saveStoredSite({ ...stored, offersScannedAt: Date.now() });
+  if (stored) await saveStoredSite({ ...withOfferHeroPhoto(stored, await listListings(slug)), offersScannedAt: Date.now() });
   return ok;
+}
+
+/**
+ * Nagłówek bez zdjęcia dostaje ostre zdjęcie nieruchomości z ofert biura (oferta z największą galerią, pierwsze zdjęcie).
+ * Zdjęcia ze starej strony (banery, przyciski) bywały rozmyte, oferty mają prawdziwe zdjęcia w dobrej rozdzielczości.
+ */
+function withOfferHeroPhoto(stored: StoredSite, listings: Listing[]): StoredSite {
+  const hero = stored.site.blocks.find((b) => b.type === "hero");
+  if (!hero || hero.type !== "hero" || hero.photo) return stored;
+  const best = [...listings].filter((l) => l.photos.length >= 3).sort((a, b) => b.photos.length - a.photos.length)[0];
+  const photo = best?.photos[0];
+  if (!photo) return stored;
+  const blocks = stored.site.blocks.map((b) => (b === hero ? { ...hero, variant: "foto" as const, photo } : b));
+  return { ...stored, site: { ...stored.site, blocks, theme: stored.site.theme.design ? { ...stored.site.theme, design: { ...stored.site.theme.design, hero: "foto" } } : stored.site.theme } };
 }
 
 const offerCatchUp = new Set<string>();
