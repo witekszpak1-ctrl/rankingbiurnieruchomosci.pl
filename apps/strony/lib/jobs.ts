@@ -6,10 +6,11 @@ import { crawlSite, type SiteInventory } from "./analiza/crawl";
 import { assembleSite, generateContent, type ShotInput } from "./generator";
 import { checkCompleteness } from "./kompletnosc";
 import { localizePhotos } from "./zdjecia";
+import { withSharpHero } from "./hero-foto";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
 import { countStoredSites, getAnalysis, getStoredSite, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents, type StoredSite } from "./store";
-import { importFromUrls, listListings, MAX_LISTINGS, type Listing } from "./oferty";
+import { importFromUrls, listListings, MAX_LISTINGS } from "./oferty";
 
 /**
  * Zadania w tle: analiza strony i robienie nowej strony. Startują po odpowiedzi na formularz (next/server `after`),
@@ -127,6 +128,7 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
       });
       await importSiteOffers(site.slug, inv).catch((e) => console.error(`[generowanie] oferty ${a.domain}: ${(e as Error).message}`));
     }
+    await setSharpHero(site.slug).catch((e) => console.error(`[generowanie] zdjęcie nagłówka ${a.domain}: ${(e as Error).message}`));
     await patchAnalysis(id, (x) => {
       x.gen = { ...x.gen, status: "gotowa", step: "Gotowe", slug: site.slug, ai: result.ai, usage: result.usage, finishedAt: Date.now(), error: null };
     });
@@ -214,22 +216,20 @@ export async function importSiteOffers(slug: string, inv: SiteInventory): Promis
   let ok = 0;
   for (let i = 0; i < urls.length; i += 20) ok += (await importFromUrls(slug, urls.slice(i, i + 20), "skan")).ok.length;
   const stored = await getStoredSite(slug);
-  if (stored) await saveStoredSite({ ...withOfferHeroPhoto(stored, await listListings(slug)), offersScannedAt: Date.now() });
+  if (stored) await saveStoredSite({ ...stored, offersScannedAt: Date.now() });
   return ok;
 }
 
 /**
- * Nagłówek bez zdjęcia dostaje ostre zdjęcie nieruchomości z ofert biura (oferta z największą galerią, pierwsze zdjęcie).
- * Zdjęcia ze starej strony (banery, przyciski) bywały rozmyte, oferty mają prawdziwe zdjęcia w dobrej rozdzielczości.
+ * Nagłówek zawsze z ostrym zdjęciem nieruchomości: zdjęcia ofert (najpierw z największą galerią), potem galeria strony,
+ * a gdy żadne nie ma dość pikseli, zdjęcie zapasowe. Wybór po prawdziwej szerokości pliku (lib/hero-foto.ts).
  */
-function withOfferHeroPhoto(stored: StoredSite, listings: Listing[]): StoredSite {
-  const hero = stored.site.blocks.find((b) => b.type === "hero");
-  if (!hero || hero.type !== "hero" || hero.photo) return stored;
-  const best = [...listings].filter((l) => l.photos.length >= 3).sort((a, b) => b.photos.length - a.photos.length)[0];
-  const photo = best?.photos[0];
-  if (!photo) return stored;
-  const blocks = stored.site.blocks.map((b) => (b === hero ? { ...hero, variant: "foto" as const, photo } : b));
-  return { ...stored, site: { ...stored.site, blocks, theme: stored.site.theme.design ? { ...stored.site.theme, design: { ...stored.site.theme.design, hero: "foto" } } : stored.site.theme } };
+export async function setSharpHero(slug: string): Promise<void> {
+  const stored = await getStoredSite(slug);
+  if (!stored) return;
+  const listings = [...(await listListings(slug))].sort((a, b) => b.photos.length - a.photos.length);
+  const fromOffers = listings.flatMap((l) => l.photos.slice(0, 2));
+  await saveStoredSite({ ...stored, site: await withSharpHero(stored.site, fromOffers) });
 }
 
 const offerCatchUp = new Set<string>();

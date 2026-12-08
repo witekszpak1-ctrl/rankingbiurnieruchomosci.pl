@@ -29,7 +29,7 @@ export function photoType(b: Uint8Array): string | null {
 export const photoDir = (slug: string) => path.join(dataDir(), "zdjecia", slug);
 export const SAFE_FILE = /^[0-9a-f]{20}\.(jpg|png|webp|avif)$/;
 
-async function copyOne(slug: string, url: string): Promise<string | null> {
+export async function copyOne(slug: string, url: string): Promise<string | null> {
   try {
     const r = await safeFetch(url, { maxBytes: MAX_BYTES + 1, timeoutMs: 20_000, accept: "image/avif,image/webp,image/*;q=0.8", raw: true });
     const buf = r.raw;

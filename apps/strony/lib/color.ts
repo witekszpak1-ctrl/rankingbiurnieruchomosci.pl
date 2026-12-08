@@ -97,7 +97,7 @@ export function themeVars(t: Theme): CSSProperties {
     "--form-em": ensureContrast(mix(t.accent, t.ink, 0.25), "#ffffff", 3),
     // menu w kolorze tła logo (tryb "ciemny"); wyróżnienia na nim w kolorze marki, czytelne na tym tle
     "--nav": t.nav ?? "#0c0c0c",
-    "--nav-em": ensureContrast(t.primary, t.nav ?? "#0c0c0c", 3),
+    "--nav-em": contrast(t.accent, t.nav ?? "#0c0c0c") >= 3 && t.accent !== t.primary ? t.accent : ensureContrast(t.primary, t.nav ?? "#0c0c0c", 3),
     "--brand-strong": ensureContrast(t.primary, "#ffffff", 4.5),
   };
 
