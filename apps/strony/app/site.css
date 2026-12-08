@@ -2724,3 +2724,11 @@
   border-radius: 10px;
   box-shadow: 0 3px 0 color-mix(in srgb, var(--btn) 62%, #000);
 }
+/* Logo na ciemnym tle + zdjęcie oferty w nagłówku: mocniejsza ciemna warstwa z lewej, wyróżnienia w kolorze marki. */
+.site[data-chrome="ciemny"] .sf .hero-panel.hero-foto {
+  --hero-em: var(--nav-em);
+  background: #050505;
+}
+.site[data-chrome="ciemny"] .sf .hero-foto .hero-deco {
+  background: linear-gradient(100deg, rgb(5 5 5 / 0.9) 0%, rgb(5 5 5 / 0.72) 48%, rgb(5 5 5 / 0.25) 100%);
+}
