@@ -4544,3 +4544,19 @@
     0 14px 24px -10px rgb(var(--p-sh, 15 23 42) / 0.22),
     0 38px 64px -28px rgb(var(--p-sh, 15 23 42) / 0.55);
 }
+/* Witek 8.12: na telefonie box lekko reaguje na dotknięcie */
+@media (hover: none) {
+  .lp .lp-card:active,
+  .lp .lp-step:active,
+  .lp .lp-prob:active,
+  .lp .lp-ap-side:active,
+  .lp .lp-faq details:active,
+  .lp .lp-b:active,
+  .lp .lp-tiles li:active,
+  .lp .lp-plan:active,
+  .lp .ix-feat:active,
+  .lp .ix-pill:active {
+    transform: scale(0.985);
+    transition-duration: 0.12s;
+  }
+}
