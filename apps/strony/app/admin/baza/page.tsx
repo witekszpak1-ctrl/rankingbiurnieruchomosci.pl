@@ -1,3 +1,4 @@
+import BazaWTle from "@/components/admin/BazaWTle";
 import { OpHead } from "@/components/admin/parts";
 import { loadBaza, type ProspectStatus } from "@/lib/baza";
 import { siteUrl } from "@/lib/config";
@@ -112,8 +113,10 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const back = qs(page > 1 ? { s: String(page) } : {});
   const spInfo = Object.fromEntries(["nowe", "razem", "ile", "powod"].map((k) => [k, one(sp[k])]));
 
+  const infoTexts = Object.fromEntries(Object.entries(INFO).map(([k, f]) => [k, f({})]));
   return (
     <>
+      <BazaWTle messages={infoTexts} />
       <OpHead
         title={`Baza firm z rankingu (${baza.items.length})`}
         desc={`Biura nieruchomości z rankingbiurnieruchomosci.pl (jedna pozycja na firmę), ze stroną albo bez, z adresem e-mail. Zaznacz firmy ze stroną i zrób analizę, potem nową stronę. Nic stąd nie wysyła maili do firm.${baza.importedAt ? ` Ostatni import: ${formatDate(new Date(baza.importedAt))}.` : ""}`}
