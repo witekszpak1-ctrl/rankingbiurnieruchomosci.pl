@@ -1,0 +1,72 @@
+name: flyilo-zrzuty
+
+# Zrzuty stron flyilo (strony biur w podglądzie) dla Claude: telefon i komputer, pierwszy ekran i cała strona.
+# Repo jest publiczne, więc paczka ze zrzutami idzie jako artefakt zaszyfrowany kluczem publicznym z uruchomienia.
+on:
+  workflow_dispatch:
+    inputs:
+      klucz:
+        description: "Klucz publiczny RSA (PEM w base64)"
+        required: true
+      adresy:
+        description: "Ścieżki na flyilo.com po przecinku, np. /s/adma,/s/adma/oferty"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  zrzuty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Playwright
+        run: |
+          mkdir z && cd z && npm init -y >/dev/null && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - name: Zrzuty
+        env:
+          ADRESY: ${{ inputs.adresy }}
+        working-directory: z
+        run: |
+          cat > shot.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const list = process.env.ADRESY.split(',').map(s => s.trim()).filter(p => /^\/[\w\-\/]*$/.test(p)).slice(0, 30);
+            for (const path of list) {
+              const name = path.replace(/^\//, '').replace(/\//g, '_') || 'glowna';
+              for (const [tag, vp] of [['pc', { width: 1366, height: 900 }], ['tel', { width: 390, height: 844 }]]) {
+                const p = await b.newPage({ viewport: vp, deviceScaleFactor: 1 });
+                try {
+                  await p.goto('https://flyilo.com' + path, { waitUntil: 'networkidle', timeout: 45000 });
+                  await p.waitForTimeout(800);
+                  const ov = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+                  await p.screenshot({ path: `out/${name}-${tag}.png` });
+                  await p.screenshot({ path: `out/${name}-${tag}-cala.png`, fullPage: true });
+                  console.log(path, tag, 'ok', ov ? 'POZIOMY_SCROLL' : '');
+                } catch (e) { console.log(path, tag, 'blad', e.message.slice(0, 100)); }
+                await p.close();
+              }
+            }
+            await b.close();
+          })();
+          JS
+          mkdir out && node shot.js
+      - name: Szyfrowanie
+        env:
+          KLUCZ: ${{ inputs.klucz }}
+        working-directory: z
+        run: |
+          set -euo pipefail
+          printf '%s' "$KLUCZ" | base64 -d > pub.pem
+          openssl rand -hex 32 > k.txt
+          tar czf - out | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.txt -out zrzuty.enc
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          rm -rf out k.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zrzuty
+          path: |
+            z/zrzuty.enc
+            z/k.enc
+          retention-days: 1
