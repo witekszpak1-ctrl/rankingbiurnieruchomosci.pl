@@ -100,3 +100,10 @@ Animacje (Witek: "lekkie, bez przesady"):
 - prefers-reduced-motion wyłącza wszystko; hover i dotyk (:active w @media(hover:none)) delikatnie podnoszą boksy.
 
 Brief do nowej strony (ulepszony prompt): 1) zbierz z ich strony logo (kolor tła i marki), oferty z prawdziwymi zdjęciami, zespół, usługi, kontakt, region; 2) wybierz styl spoza ostatnio użytych; 3) sekcje tylko te, na które firma ma treść; 4) GPT tylko hero i 1-2 zdjęcia klimatu (tematy w app/api/stan/route.ts), z etykietą "zdjęcie poglądowe"; 5) samokontrola z sekcji 3 i zrzuty z produkcji przed pokazaniem.
+
+## 8. Zero linków zewnętrznych, każda strona ma podstrony ofert (Witek 9.12.2026)
+
+- ŻADNYCH linków do innych stron (strona biura, portale, Google Maps). Wszystko jest wewnątrz naszej strony. Wyjątki: tel:, mailto:. Adres = zwykły tekst. Zdjęcia mogą się ładować z ich serwera (referrerpolicy="no-referrer"), ale klik nigdy nie wyprowadza na zewnątrz.
+- KAŻDY projekt ma: listę ofert (/oferty, filtr Sprzedaż/Wynajem) i podstronę każdej oferty: ścieżka, nagłówek, galeria z powiększeniem (strzałki, przesunięcie palcem, Esc), kafelki metraż/pokoje/działka/rok, pełny opis z ich strony (nagłówki, listy), tabela szczegółów, przyklejony boks z ceną, symbolem i formularzem "Umów oglądanie" (wiadomość z symbolem oferty), telefon agenta, "Podobne oferty".
+- Dane ofert: pobierz strony ofert przez flyilo-zrzuty.sh (zapisuje .html), wyciągnij opis, szczegóły, cenę i wszystkie zdjęcia do oferty-pelne.json w katalogu makiety. Cena "1 zł" = "Cena na zapytanie". Tytuły krótkie, ludzkie (z pierwszego zdania opisu), nie wielkimi literami.
+- Wzór: scripts/makieta-konkret/build.py (sekcja "Podstrony") - build kończy się asercją, że nie ma linków zewnętrznych. Kopiuj ten mechanizm do każdej nowej makiety.

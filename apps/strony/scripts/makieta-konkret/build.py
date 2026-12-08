@@ -95,27 +95,65 @@ def zl(v):
     return f"{round(v):,}".replace(",", " ") + " zł"
 
 
-oferty = ""
-for oid, tyt, status, typ, _ in WYB:
-    o = OF.get(oid)
-    if not o:
-        continue
-    p = o["props"]
-    pw, cm = liczba(p.get("Powierzchnia")), liczba(p.get("Cena za m2"))
-    cena = zl(round(pw * cm / 100) * 100 if typ == "Sprzedaż" and pw * cm > 1000 else pw * cm) if pw * cm > 100 else "zapytaj"
-    if typ == "Wynajem" and pw * cm > 100:
-        cena = zl(round(pw * cm / 50) * 50) + "/mc"
-    big = o["img"].replace("_411_290_0_1_1", "_880_450_1_1_1")
-    pok = (p.get("Pokoje") or "").replace(" pokoje", "").replace(" pokoi", "").replace(" pokój", "")
-    oferty += (
-        f'<a class="offer" href="{esc(o["u"])}" target="_blank" rel="noopener"><div class="ph">'
-        f'<img src="{esc(big)}" data-alt="{esc(o["img"])}" onerror="this.onerror=null;this.src=this.dataset.alt" alt="{esc(tyt)}" loading="lazy" referrerpolicy="no-referrer" width="880" height="605">'
+PELNE = json.loads((ROOT / "oferty-pelne.json").read_text())
+SUB = OUT.parent / "konkret"
+
+
+TYTULY = {  # krótkie tytuły z pierwszych zdań ich opisów
+    "1109543": "5 pokoi z balkonem i ogrodem, ul. Pułaskiego",
+    "1136535": "Komfortowy dom w Lipowej",
+    "1023570": "2 pokoje z tarasem i ogródkiem, os. Cztery Pory Roku",
+    "1118472": "Gospodarstwo w Bielowicku",
+    "1147031": "3 pokoje w odnowionej kamienicy przy Sukienniczej 7",
+    "1108005": "Dom z klimatem na dużej działce",
+    "1119102": "Dom w rejonie Błoni, ul. Jemiołowa",
+    "1116109": "Nowy bliźniak w Straconce",
+    "1137378": "Dom z ogrodem w Kozach",
+}
+STATUSY = {"1119102": "Rezerwacja"}
+
+
+def tytul(o):
+    if o["id"] in TYTULY:
+        return TYTULY[o["id"]]
+    """Tytuł oferty: pierwszy pogrubiony nagłówek z ich opisu, a gdy go nie ma - rodzaj i miejsce."""
+    m = re.search(r"<strong>([^<]{12,90})</strong>", o["opis"])
+    return (m.group(1).strip(" .") if m else f'{o["typ"]}, {o["loc"]}')
+
+
+def cena_txt(o):
+    c = (o["cena"] or "").replace("\xa0", " ").strip()
+    if not c or liczba(c) < 10:
+        return "Cena na zapytanie"
+    return c + ("/mc" if "wynajem" in o["typ"] else "")
+
+
+def foto(base, r="_880_450_1_1_1"):
+    return f"{base}{r}.jpg"
+
+
+def karta(oid, tyt=None, status=None, pref=""):
+    o = PELNE[oid]
+    d = o["szczegoly"]
+    typ = "Wynajem" if "wynajem" in o["typ"] else "Sprzedaż"
+    lista = OF.get(oid, {})
+    status = status or STATUSY.get(oid) or (lista.get("flag") or "").capitalize() or None
+    tyt = tyt or tytul(o)
+    pok = d.get("Liczba pokoi") or "-"
+    ph = o["zdjecia"][0] if o["zdjecia"] else ""
+    c = cena_txt(o)
+    return (
+        f'<a class="offer" data-typ="{typ}" href="{pref}oferta-{oid}.html"><div class="ph">'
+        f'<img src="{esc(foto(ph))}" data-alt="{esc(foto(ph, "_411_290_0_1_1"))}" alt="{esc(tyt)}" loading="lazy" referrerpolicy="no-referrer" width="880" height="605">'
         + (f'<span class="pill">{esc(status)}</span>' if status else "") +
-        f'<span class="typ">{typ}</span></div><div class="bd"><h3>{esc(tyt)}</h3><p class="loc">{esc(o["loc"] or "Bielsko-Biała")}</p>'
-        f'<div class="spec"><div><small>Metraż</small><b>{esc(p.get("Powierzchnia", "").replace(chr(160), " ").replace("m2", "m²"))}</b></div>'
-        f'<div><small>Pokoje</small><b>{esc(pok or "-")}</b></div><div class="pr"><small>Cena</small><b>{esc(cena)}</b></div></div>'
-        f'<div class="ft"><span class="lnk">Zobacz szczegóły {I["CHEV"]}</span><span>{esc((o["loc"] or "").split(",")[0])}</span></div></div></a>'
+        f'<span class="typ">{typ}</span></div><div class="bd"><h3>{esc(tyt)}</h3><p class="loc">{esc(o["loc"])}</p>'
+        f'<div class="spec"><div><small>Metraż</small><b>{esc(d.get("Powierzchnia", "-"))}</b></div>'
+        f'<div><small>Pokoje</small><b>{esc(pok)}</b></div><div class="pr"><small>Cena</small><b>{esc(c if len(c) < 16 else "zapytaj")}</b></div></div>'
+        f'<div class="ft"><span class="lnk">Zobacz szczegóły {I["CHEV"]}</span><span>{esc(o["loc"].split(",")[0])}</span></div></div></a>'
     )
+
+
+oferty = "".join(karta(oid, tyt, status, "konkret/") for oid, tyt, status, typ, _ in WYB if oid in PELNE)
 
 FAQ = [
     ("Ile kosztuje usługa pośrednictwa?", "Wynagrodzenie zależy od rodzaju nieruchomości i zakresu współpracy. Szczegóły podamy w rozmowie, zanim podpiszesz umowę."),
@@ -153,3 +191,104 @@ for k, v in rep.items():
 assert "{{" not in s, s[s.find("{{"):s.find("{{") + 40]
 OUT.write_text(s)
 print(OUT, len(s), "ofert:", oferty.count('class="offer"'))
+
+
+# ---------- Podstrony: lista ofert i strona każdej oferty (bez linków zewnętrznych) ----------
+glowa, reszta = s.split('<main id="top">', 1)
+stopka = reszta.split("</main>", 1)[1]
+
+
+def powloka(x):
+    x = re.sub(r'href="#(?!formularz)([\w-]*)"', lambda m: f'href="../konkret.html#{m.group(1) or "top"}"', x)
+    return x
+
+
+glowa_s, stopka_s = powloka(glowa), powloka(stopka)
+glowa_s = glowa_s.replace('href="konkret/', 'href="').replace("url(fonts/", "url(../fonts/")
+glowa_s = glowa_s.replace('href="fonts/', 'href="../fonts/')
+glowa_s = re.sub(r'<link rel="preload" as="image"[^>]*>', "", glowa_s)
+
+
+def strona(tytul_strony, opis, tresc, plik):
+    h = re.sub(r"<title>.*?</title>", f"<title>{esc(tytul_strony)}</title>", glowa_s, count=1, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(opis)}"', h, count=1)
+    (SUB / plik).write_text(h + '<main id="top">' + tresc + "</main>" + stopka_s)
+
+
+def opis_html(raw):
+    raw = raw.replace("<strong><br>", "<br><strong>").replace("<br></strong>", "</strong><br>")
+    out = []
+    for kaw in re.split(r"<br>", raw):
+        k = kaw.strip()
+        if not k or k in ("<strong></strong>",):
+            continue
+        if re.fullmatch(r"<strong>[^<]{3,120}</strong>:?", k):
+            out.append(f"<h3>{k[8:].split('</strong>')[0].strip(' :')}</h3>")
+        elif k.startswith(("<ul", "<ol", "<p", "<h3")):
+            out.append(k)
+        else:
+            out.append(f"<p>{k}</p>")
+    return "".join(out)
+
+
+SUB.mkdir(exist_ok=True)
+POMIN = {"Symbol oferty", "Standard", "Pomieszczenia"}
+kolejnosc = [oid for oid, *_ in WYB if oid in PELNE] + [k for k in PELNE if k not in {w[0] for w in WYB}]
+for oid in kolejnosc:
+    o = PELNE[oid]
+    d = o["szczegoly"]
+    tyt = next((t for i, t, *_ in WYB if i == oid), None) or tytul(o)
+    words = tyt.split()
+    h1 = " ".join(words[:-2]) + (" <em>" + " ".join(words[-2:]) + "</em>" if len(words) > 3 else "")
+    zd = o["zdjecia"]
+    gal = "".join(
+        f'<button class="{"t" if i else ""}" data-i="{i}" aria-label="Powiększ zdjęcie {i + 1}"><img src="{esc(foto(z))}" data-alt="{esc(foto(z, "_411_290_0_1_1"))}" alt="{esc(tyt)} - zdjęcie {i + 1}" referrerpolicy="no-referrer"{"" if i == 0 else " loading=\"lazy\""} width="880" height="550">'
+        + (f'<span class="all">Wszystkie zdjęcia ({len(zd)})</span>' if i == 0 and len(zd) > 1 else "") + "</button>"
+        for i, z in enumerate(zd[:5])
+    )
+    kv = [("Metraż", d.get("Powierzchnia")), ("Pokoje", d.get("Liczba pokoi")),
+          ("Działka", d.get("Powierzchnia działki")) if d.get("Powierzchnia działki") else ("Piętro", d.get("Piętro")),
+          ("Rok budowy", d.get("Rok budowy"))]
+    kv_h = "".join(f'<div><small>{k}</small><b>{esc(v)}</b></div>' for k, v in kv if v)
+    det = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in d.items() if v and k not in POMIN and len(v) < 60)
+    c = cena_txt(o)
+    m2 = (d.get("Cena za m2") or "")
+    sym = d.get("Symbol oferty", "")
+    inne = [k for k in kolejnosc if k != oid and ("wynajem" in PELNE[k]["typ"]) == ("wynajem" in o["typ"])][:3]
+    formularz = form(f"oferta-{oid}", label="Umów oglądanie", cel=False).replace(
+        '<input type="hidden" name="source"', f'<input type="hidden" name="message" value="Pytanie o ofertę {esc(sym)}: {esc(tyt)}"><input type="hidden" name="source"', 1)
+    tresc = (
+        f'<section class="op-head"><div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="../konkret.html">Strona główna</a><span>/</span><a href="oferty.html">Oferty</a><span>/</span><span>{esc(tyt)}</span></nav>'
+        f'<span class="eb">{esc(o["typ"])} · {esc(o["loc"])}</span><h1>{h1}</h1></div></section>'
+        f'<section style="padding:0"><div class="w"><div class="gal">{gal}</div></div></section>'
+        f'<section style="padding-top:0"><div class="w op-grid"><div class="op-main"><div class="kv">{kv_h}</div>'
+        f'<h2 class="h2">Opis <em>oferty</em></h2><div class="opis">{opis_html(o["opis"])}</div>'
+        f'<h2 class="h2">Szczegóły</h2><dl class="det">{det}</dl></div>'
+        f'<aside class="side" id="formularz"><div class="cena">{esc(c)}</div>' + (f'<div class="m2">{esc(m2)} za m²</div>' if m2 and liczba(c) > 10 else "") +
+        f'<div class="sym">Symbol oferty: {esc(sym)}</div><h3 style="font-size:26px;margin-bottom:16px">Chcesz <em style="color:var(--red)">zobaczyć?</em></h3>{formularz}'
+        f'<div class="ag">{I["PHONE"]}<span>Agnieszka Kowalska<br><a href="tel:+48501120170">501 120 170</a></span></div></aside></div></section>'
+        + (f'<section class="offers"><div class="w"><span class="eb">Zobacz też</span><h2 class="h2">Podobne <em>oferty</em></h2><div class="olist">{"".join(karta(k) for k in inne)}</div></div></section>' if inne else "")
+        + '<div class="lb" id="lb" role="dialog" aria-label="Zdjęcia oferty"><button class="lx" aria-label="Zamknij">&times;</button><button class="lp" aria-label="Poprzednie">&lsaquo;</button><img alt=""><button class="ln" aria-label="Następne">&rsaquo;</button><div class="lc"></div></div>'
+        + '<script>(function(){var Z=' + json.dumps([foto(z, "_2000_2000_1_0_0") for z in zd]) + ',i=0,lb=document.getElementById("lb"),im=lb.querySelector("img"),lc=lb.querySelector(".lc");'
+        'function sh(n){i=(n+Z.length)%Z.length;im.src=Z[i];im.referrerPolicy="no-referrer";lc.textContent=(i+1)+" / "+Z.length}'
+        'document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){sh(+b.dataset.i);lb.classList.add("open");document.body.style.overflow="hidden"})});'
+        'function cl(){lb.classList.remove("open");document.body.style.overflow=""}'
+        'lb.querySelector(".lx").onclick=cl;lb.querySelector(".lp").onclick=function(){sh(i-1)};lb.querySelector(".ln").onclick=function(){sh(i+1)};'
+        'lb.addEventListener("click",function(e){if(e.target===lb)cl()});addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")cl();if(e.key==="ArrowLeft")sh(i-1);if(e.key==="ArrowRight")sh(i+1)});'
+        'var x0;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sh(i+(dx<0?1:-1))})})();</script>'
+    )
+    strona(f"{tyt} - {o['loc']} | Biuro Konkret", f"{o['typ']}, {o['loc']}. {c}. Zobacz zdjęcia i opis, umów oglądanie z Biurem Konkret.", tresc, f"oferta-{oid}.html")
+
+wszystkie = "".join(karta(k) for k in kolejnosc)
+lista = (
+    '<section class="op-head offers" style="padding-bottom:96px"><div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="../konkret.html">Strona główna</a><span>/</span><span>Oferty</span></nav>'
+    f'<span class="eb">Oferty biura</span><h1>Wszystkie <em>aktualne oferty</em></h1><p class="lead">Mieszkania, domy i lokale w Bielsku-Białej i okolicy. {len(kolejnosc)} ofert na sprzedaż i wynajem.</p>'
+    '<div class="tabs" role="group" aria-label="Filtr ofert"><button aria-pressed="true" data-f="">Wszystkie</button><button aria-pressed="false" data-f="Sprzedaż">Sprzedaż</button><button aria-pressed="false" data-f="Wynajem">Wynajem</button></div>'
+    f'<div class="olist all">{wszystkie}</div></div></section>'
+    '<script>document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
+    'document.querySelectorAll(".olist.all .offer").forEach(function(o){o.hidden=!!b.dataset.f&&o.dataset.typ!==b.dataset.f})})})</script>'
+)
+strona("Oferty - Biuro Konkret Bielsko-Biała", "Aktualne oferty Biura Konkret: mieszkania i domy na sprzedaż i wynajem w Bielsku-Białej i okolicy.", lista, "oferty.html")
+print("podstrony:", len(list(SUB.glob("*.html"))))
+zew = [m for f in SUB.glob("*.html") for m in re.findall(r'<a [^>]*href="(https?://[^"]+)"', f.read_text())] + re.findall(r'<a [^>]*href="(https?://[^"]+)"', s)
+assert not zew, f"linki zewnętrzne: {zew[:5]}"
