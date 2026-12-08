@@ -4484,3 +4484,63 @@
     transform: none;
   }
 }
+
+/* Witek 8.12: wypukłość - po najechaniu box wychodzi do przodu jak przycisk (światło u góry, cień pod spodem) */
+.lp .lp-card:hover,
+.lp .lp-step:hover,
+.lp .lp-prob:hover,
+.lp .lp-ap-side:hover,
+.lp .lp-faq details:hover,
+.lp .lp-b:hover,
+.lp .lp-tiles li:hover,
+.lp .lp-plan:not(.lp-plan-pro):hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -3px 0 rgb(var(--tc, var(--p-sh, 15 23 42)) / 0.1),
+    0 2px 4px rgb(var(--p-sh, 15 23 42) / 0.06),
+    0 14px 24px -10px rgb(var(--tc, var(--p-sh, 15 23 42)) / 0.22),
+    0 38px 64px -28px rgb(var(--tc, var(--p-sh, 15 23 42)) / 0.55);
+}
+.lp .ix-feat:hover,
+.lp .ix-pill:hover,
+.lp .lp-dark .lp-card:hover,
+.lp .lp-dark .lp-step:hover,
+.lp .lp-dark .lp-prob:hover,
+.lp .lp-dark .lp-faq details:hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -3px 0 rgb(0 0 0 / 0.25),
+    0 2px 4px rgb(0 0 0 / 0.3),
+    0 16px 28px -12px rgb(0 0 0 / 0.5),
+    0 40px 70px -30px rgb(var(--tc, 0 0 0) / 0.6);
+}
+@media (hover: none) {
+  .lp .lp-card:hover,
+  .lp .lp-step:hover,
+  .lp .lp-prob:hover,
+  .lp .lp-ap-side:hover,
+  .lp .lp-faq details:hover,
+  .lp .lp-b:hover,
+  .lp .lp-tiles li:hover,
+  .lp .lp-plan:hover,
+  .lp .ix-feat:hover,
+  .lp .ix-pill:hover {
+    transform: none;
+  }
+}
+.lp .lp-ap-main .lp-ap-side-us:hover {
+  box-shadow:
+    0 0 0 2px rgb(37 99 235),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 14px 24px -10px rgb(37 99 235 / 0.25),
+    0 40px 70px -30px rgb(37 99 235 / 0.6);
+}
+.lp .lp-plan:not(.lp-plan-pro):hover {
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 14px 24px -10px rgb(var(--p-sh, 15 23 42) / 0.22),
+    0 38px 64px -28px rgb(var(--p-sh, 15 23 42) / 0.55);
+}
