@@ -2732,3 +2732,53 @@
 .site[data-chrome="ciemny"] .sf .hero-foto .hero-deco {
   background: linear-gradient(100deg, rgb(5 5 5 / 0.9) 0%, rgb(5 5 5 / 0.72) 48%, rgb(5 5 5 / 0.25) 100%);
 }
+
+/* Poradnik: zawsze zdjęcie biura na okładce (Witek 8.12: "nie może być bez zdjęć"). */
+.sf .post-top.post-photo {
+  height: 190px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.sf .post-top.post-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.sf .post:hover .post-top.post-photo img {
+  transform: scale(1.04);
+}
+.sf .post-top.post-photo .post-mins {
+  position: relative;
+}
+.sf .article-cover {
+  margin: 0 auto 32px;
+  max-width: 900px;
+  padding: 0 clamp(16px, 3vw, 28px);
+}
+.sf .article-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+
+/* Nagłówek ze zdjęciem na telefonie: zdjęcie tylko w górnej części (w naturalnej proporcji, ostre),
+   niżej przechodzi w jednolite tło. Wcześniej zdjęcie 1350 px rozciągało się na całą wysokość nagłówka z formularzem. */
+@media (max-width: 960px) {
+  .site[data-design] .sf .hero-foto .hero-bg {
+    bottom: auto;
+    height: min(420px, 75vw + 120px);
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+  .site[data-design] .sf .hero-foto .hero-deco {
+    background: linear-gradient(180deg, rgb(5 5 5 / 0.35) 0, rgb(5 5 5 / 0.6) 220px, var(--hero-to) 420px);
+  }
+  .site[data-chrome="ciemny"] .sf .hero-foto .hero-deco {
+    background: linear-gradient(180deg, rgb(5 5 5 / 0.3) 0, rgb(5 5 5 / 0.62) 220px, #050505 420px);
+  }
+}

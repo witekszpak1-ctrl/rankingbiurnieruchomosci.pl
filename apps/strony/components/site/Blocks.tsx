@@ -2,6 +2,7 @@ import { telHref, waHref } from "@/lib/sites";
 import { areaText, listingPath, priceText, type Listing } from "@/lib/oferty";
 import type { Block, BlogPost, FormBlock, OffersBlock, Site } from "@/lib/types";
 import { Arrow, Camera, Chart, Check, Clock, Doc, Eye, House, Key2, Mail, Phone, Pin, Plus, Ruler, Shield, Whatsapp } from "../Icons";
+import { postPhoto } from "@/lib/knowledge";
 import { Emph } from "./Emph";
 import { LeadForm, PhoneForm, type FormState } from "./LeadForm";
 
@@ -354,7 +355,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
                 <Arrow />
               </a>
             </div>
-            <PostGrid posts={posts.slice(0, 3)} base={base} />
+            <PostGrid posts={posts.slice(0, 3)} base={base} site={site} />
           </div>
         </section>
       );
@@ -440,12 +441,18 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
 }
 
 /** Karty artykułów: na stronie głównej i na liście poradnika. */
-export function PostGrid({ posts, base }: { posts: BlogPost[]; base: string }) {
+export function PostGrid({ posts, base, site }: { posts: BlogPost[]; base: string; site: Site }) {
   return (
     <div className="posts">
-      {posts.map((p, i) => (
+      {posts.map((p, i) => {
+        const photo = postPhoto(site, p.slug);
+        return (
         <a className="post" href={`${base}/blog/${p.slug}`} key={p.slug}>
-          <div className={`post-top post-top-${(i % 3) + 1}`} aria-hidden="true">
+          <div className={`post-top post-top-${(i % 3) + 1}${photo ? " post-photo" : ""}`} aria-hidden="true">
+            {photo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photo} alt="" loading="lazy" decoding="async" />
+            )}
             <span className="post-mins">{p.minutes} min czytania</span>
           </div>
           <div className="post-body">
@@ -457,7 +464,8 @@ export function PostGrid({ posts, base }: { posts: BlogPost[]; base: string }) {
             </span>
           </div>
         </a>
-      ))}
+        );
+      })}
     </div>
   );
 }

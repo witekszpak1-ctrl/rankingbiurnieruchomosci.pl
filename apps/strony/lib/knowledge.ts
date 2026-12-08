@@ -15,6 +15,29 @@ export function postsFor(site: Site): BlogPost[] {
   return site.industry === "nieruchomosci" ? POSTS : [];
 }
 
+/** Zdjęcia biura ze strony (galeria, nagłówek), bez powtórek - do okładek poradnika. */
+export function sitePhotos(site: Site): string[] {
+  const out: string[] = [];
+  for (const b of site.blocks) {
+    if (b.type === "galeria") out.push(...b.photos.map((p) => p.src));
+    if (b.type === "hero" && b.photo) out.push(b.photo);
+  }
+  return [...new Set(out.filter(Boolean))];
+}
+
+/**
+ * Okładka artykułu: każde zdjęcie z innej pozycji puli (kolejność artykułów), zdjęcie z nagłówka na końcu,
+ * żeby nie powtarzać tego, co widać na górze strony. Null tylko, gdy biuro nie ma żadnych zdjęć.
+ */
+export function postPhoto(site: Site, slug: string): string | null {
+  const hero = site.blocks.find((b) => b.type === "hero");
+  const heroPhoto = hero?.type === "hero" ? hero.photo : undefined;
+  const pool = sitePhotos(site).sort((a, b) => Number(a === heroPhoto) - Number(b === heroPhoto));
+  if (!pool.length) return null;
+  const i = Math.max(0, postsFor(site).findIndex((p) => p.slug === slug));
+  return pool[i % pool.length];
+}
+
 const plain = (s: string) => s.replaceAll("*", "");
 
 function blockChunks(b: Block, i: number, base: string): Chunk[] {

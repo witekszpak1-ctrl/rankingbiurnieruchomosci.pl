@@ -4,7 +4,7 @@ import { PostGrid } from "@/components/site/Blocks";
 import { PhoneForm } from "@/components/site/LeadForm";
 import { Prose } from "@/components/site/Prose";
 import { SiteFrame } from "@/components/site/SiteFrame";
-import { postsFor } from "@/lib/knowledge";
+import { postPhoto, postsFor } from "@/lib/knowledge";
 import { formState, type SearchParams } from "@/lib/page";
 import { getSite, siteBase } from "@/lib/sites";
 
@@ -28,6 +28,7 @@ export default async function BlogPostPage({ params, searchParams }: Props & { s
   const back = `${base}/blog/${p.slug}`;
   const state = formState(await searchParams);
   const others = posts.filter((x) => x.slug !== p.slug);
+  const cover = postPhoto(site, p.slug);
   return (
     <SiteFrame site={site} base={base} back={back}>
       <article className="article">
@@ -42,6 +43,12 @@ export default async function BlogPostPage({ params, searchParams }: Props & { s
           <p className="lead">{p.lead}</p>
           <span className="article-meta">{p.minutes} min czytania</span>
         </div>
+        {cover && (
+          <figure className="article-cover">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cover} alt="" decoding="async" />
+          </figure>
+        )}
         <div className="article-body">
           <Prose body={p.body} />
         </div>
@@ -65,7 +72,7 @@ export default async function BlogPostPage({ params, searchParams }: Props & { s
                 Przeczytaj <em>też</em>
               </h2>
             </div>
-            <PostGrid posts={others} base={base} />
+            <PostGrid posts={others} base={base} site={site} />
           </div>
         </section>
       )}

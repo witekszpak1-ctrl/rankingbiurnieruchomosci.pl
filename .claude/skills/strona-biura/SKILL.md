@@ -22,6 +22,11 @@ Plan i decyzje: Claude Doc "flyilo - plan stron dla biur nieruchomości" (link w
   pierwsze zdanie pod nagłówkiem każdej strony i podstrony to bezpośrednia odpowiedź z frazą, np. "X to biuro
   nieruchomości w <mieście>, które...", na podstronie ofert "Mieszkania i domy na sprzedaż w <mieście>...",
   na kontakcie pełny adres, telefon i godziny. Fraza też w `<title>` i opisie. Nie chowaj tego niżej niż pierwszy ekran.
+- Witek 8.12: menu w kolorze tła logo (logo na czarnym = czarne menu), kolory z logo z mocnym kontrastem
+  (lib/logo-kolory.ts), przyciski różne w różnych miejscach (cienie, ikony: sbtn-3d, sbtn-chip, sbtn-line, sbtn-link).
+- Witek 8.12: w nagłówku OSTRE zdjęcie nieruchomości (ich z ofert albo wygenerowane), sprawdzaj NA TELEFONIE
+  (zrzut w deviceScaleFactor 2-3) - zdjęcie nie może się rozciągać na cały wysoki nagłówek z formularzem.
+- Witek 8.12: poradnik ZAWSZE ze zdjęciami (okładki z ich zdjęć, lib/knowledge.ts postPhoto), nigdy same gradienty.
 - Nie używaj klasy `in` do niczego poza animacją wejścia (`.rv.in`) - kolizja klas rozjechała formularze w 1. makiecie.
 
 ## 2. Makieta

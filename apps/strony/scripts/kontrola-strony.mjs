@@ -58,6 +58,9 @@ for (const url of pages) {
     const res = await pg.goto(url, { waitUntil: "load" }).catch((e) => err(`${url} nie otwiera się: ${e.message}`));
     if (!res) continue;
     if (res.status() >= 400) err(`${url} status ${res.status()}`);
+    // Witek 8.12: karty poradnika zawsze ze zdjęciem.
+    const bezZdjec = await pg.$$eval(".post-top", (els) => els.filter((e) => !e.querySelector("img")).length).catch(() => 0);
+    if (bezZdjec) err(`${url} [${label}] poradnik: ${bezZdjec} kart bez zdjęcia`);
     await pg.evaluate(() => document.querySelectorAll(".rv").forEach((e) => e.classList.add("in")));
     await pg.waitForTimeout(400);
     // Przewijanie w bok i elementy poza ekranem.
