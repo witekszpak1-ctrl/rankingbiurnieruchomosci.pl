@@ -384,8 +384,8 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   const accent = HEX.test(c.theme?.accent ?? "") ? c.theme.accent.toLowerCase() : "#d08c2b";
   const city = t(c.company?.city, 40);
   // Zdjęcie do nagłówka: najpierw zdjęcia firmy, potem pierwsza oferta. Bez zdjęcia nie wybieramy układu "foto".
-  // Najpierw zdjęcia ofert (prawdziwe nieruchomości), zdjęcia ze strony bywają logo albo szyldem.
-  const heroPhoto = [...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.photos ?? []).filter((x) => !/logo|szyld|baner|banner|favicon|icon/i.test(x))].find((x) => /^https:\/\//.test(x));
+  // Najpierw zdjęcia ofert z galerią (pojedyncze zdjęcie bywa logo biura), potem reszta; zdjęcia ze strony bywają logo albo szyldem.
+  const heroPhoto = [...[...(inv?.offers ?? [])].filter((o) => o.photos.length >= 3).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.photos ?? []).filter((x) => !/logo|szyld|baner|banner|favicon|icon/i.test(x))].find((x) => /^https:\/\//.test(x));
   const design = await designFor(c.theme?.character, primary, report.domain, Boolean(heroPhoto), city);
 
   const blocks: Block[] = [
