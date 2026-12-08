@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Użycie: stan.sh [dni] [stan|dopchnij] - uruchamia akcję flyilo-stan i wypisuje odszyfrowany JSON do /tmp/flyilo-stan.json
+# Użycie: stan.sh [dni] [stan|dopchnij] [id_analiz_do_ponowienia,po,przecinku] - uruchamia akcję flyilo-stan i wypisuje odszyfrowany JSON do /tmp/flyilo-stan.json
 set -euo pipefail
 DNI=${1:-7}
 AKCJA=${2:-stan}
+PONOW=${3:-}
 R=witekszpak1-ctrl/rankingbiurnieruchomosci.pl
 D=$(mktemp -d)
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out $D/priv.pem 2>/dev/null
 openssl pkey -in $D/priv.pem -pubout -out $D/pub.pem
 PUB=$(base64 -w0 $D/pub.pem)
 START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-gh api -X POST repos/$R/actions/workflows/flyilo-stan.yml/dispatches -f ref=main -f "inputs[klucz]=$PUB" -f "inputs[dni]=$DNI" -f "inputs[akcja]=$AKCJA"
+gh api -X POST repos/$R/actions/workflows/flyilo-stan.yml/dispatches -f ref=main -f "inputs[klucz]=$PUB" -f "inputs[dni]=$DNI" -f "inputs[akcja]=$AKCJA" -f "inputs[ponow]=$PONOW"
 sleep 8
 for i in $(seq 1 40); do
   RUN=$(gh api "repos/$R/actions/workflows/flyilo-stan.yml/runs?per_page=5&created=>=$START" --jq '.workflow_runs[0] | "\(.id) \(.status) \(.conclusion)"')

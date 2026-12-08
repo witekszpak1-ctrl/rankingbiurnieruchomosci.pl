@@ -1,5 +1,5 @@
 import { originFrom, siteUrl } from "@/lib/config";
-import { resumeStuckProspects } from "@/lib/jobs";
+import { redoGeneration, resumeStuckProspects } from "@/lib/jobs";
 import { fromOurWorkflow } from "@/lib/github-oidc";
 import { listListings } from "@/lib/oferty";
 import { productionList } from "@/lib/produkcja";
@@ -41,6 +41,8 @@ export async function GET(req: Request) {
 /** Dopchnięcie stron z bazy, które utknęły po analizie (strona nie ruszyła). Ten sam dostęp co GET. */
 export async function POST(req: Request) {
   if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
+  const ponow = (new URL(req.url).searchParams.get("ponow") ?? "").split(",").filter((x) => /^[\w-]{6,64}$/.test(x));
+  if (ponow.length) return Response.json({ ponowione: (await redoGeneration(ponow, originFrom(req))).length });
   const r = await resumeStuckProspects(originFrom(req));
   return Response.json({ ruszyly: r.started.length, odmowy: r.refused.length, powody: r.refused.map((x) => x.replace(/^.*?: /, "")) });
 }

@@ -234,3 +234,24 @@ export async function catchUpOffers(slug: string): Promise<void> {
   }
   after(() => importSiteOffers(slug, inv).catch((e) => console.error(`[oferty] ${slug}: ${(e as Error).message}`)));
 }
+
+/**
+ * Ponowne zrobienie stron (np. gdy AI było niedostępne i wyszedł szablon): ta sama analiza, nowa treść i wygląd.
+ * Stara strona zostaje pod swoim adresem, nowa dostaje nowy adres. Tylko dla stron zleconych z bazy firm.
+ */
+export async function redoGeneration(ids: string[], origin: string): Promise<string[]> {
+  const ok: string[] = [];
+  for (const id of ids.slice(0, 10)) {
+    const a = await getAnalysis(id);
+    if (!a?.report || a.status !== "gotowa" || a.contact?.source !== "ranking") continue;
+    if (a.gen.status === "czeka" || a.gen.status === "trwa") continue;
+    await patchAnalysis(id, (x) => {
+      x.gen = { status: "czeka", step: "Zaczynamy (ponownie)", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null };
+    });
+    ok.push(id);
+  }
+  if (ok.length) after(async () => {
+    for (const id of ok) await runGeneration(id, origin).catch((e) => console.error(`[ponow] ${id}: ${(e as Error).message}`));
+  });
+  return ok;
+}

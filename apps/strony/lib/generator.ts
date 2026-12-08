@@ -198,7 +198,12 @@ function errorText(err: unknown): string {
   if (err instanceof Anthropic.AuthenticationError) return "zły klucz API";
   if (err instanceof Anthropic.PermissionDeniedError) return "klucz bez dostępu do modelu";
   if (err instanceof Anthropic.RateLimitError) return "limit zapytań API";
-  if (err instanceof Anthropic.APIError) return `błąd API ${err.status ?? ""}`.trim();
+  if (err instanceof Anthropic.APIError) {
+    // Treść błędu (np. "credit balance is too low", błąd schematu) - bez niej nie da się naprawić przyczyny.
+    const body = err.error as { error?: { message?: string } } | undefined;
+    const msg = (body?.error?.message ?? err.message ?? "").replace(/\s+/g, " ").slice(0, 220);
+    return `błąd API ${err.status ?? ""}${msg ? `: ${msg}` : ""}`.trim();
+  }
   return (err as Error)?.message?.slice(0, 160) ?? "nieznany błąd";
 }
 
