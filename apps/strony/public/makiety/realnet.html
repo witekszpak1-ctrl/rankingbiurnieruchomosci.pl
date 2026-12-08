@@ -296,6 +296,15 @@ footer .copy{margin-top:34px;font-size:13.5px;opacity:.7;display:flex;flex-wrap:
 }
 @media (max-width:1023px){.hero .fbox{display:none}}
 @media (max-width:400px){.facts small{font-size:11.5px}.facts div{padding:14px 10px}.b{padding-left:18px}}
+
+/* Telefon: boksy reagują na dotknięcie (Witek 8.12) - lekko się unoszą i dostają mocniejszy cień */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .svc li,.offer,.step,.pts li,.zones span,.faq details,.cl a,.tabs button{transition:opacity .7s var(--ease),translate .7s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease),background .18s,color .18s}
+  .svc li:active,.offer:active,.step:active,.pts li:active,.zones span:active,.faq details:active,.cl a:active,.tabs button:active{transform:translateY(-3px) scale(.985);box-shadow:var(--sh2)}
+  .svc li:active .ico{background:var(--or);color:#fff}.step:active::after{transform:none}
+  .b:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body>
@@ -502,6 +511,7 @@ footer .copy{margin-top:34px;font-size:13.5px;opacity:.7;display:flex;flex-wrap:
 
 <script>
 (function(){
+  document.addEventListener('touchstart',function(){},{passive:true});
   var nav=document.getElementById('nav'),dock=document.getElementById('dock'),b=document.getElementById('burger'),c=document.getElementById('close'),m=document.getElementById('menu');
   var rest=[];
   function show(t){t.classList.add('in');setTimeout(function(){t.style.transitionDelay=''},1100)}
