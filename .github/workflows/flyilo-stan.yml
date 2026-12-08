@@ -29,7 +29,7 @@ permissions:
 jobs:
   stan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Pobierz stan z flyilo
         env:
@@ -43,10 +43,16 @@ jobs:
           echo "::add-mask::$TOKEN"
           PONOW_OK=$(printf '%s' "$PONOW" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)
           if [ -n "$PONOW_OK" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?ponow=$PONOW_OK"; echo; sleep 5; fi
+          if [ "${AKCJA#obrazy:}" != "$AKCJA" ]; then
+            OBR=$(printf '%s' "${AKCJA#obrazy:}" | tr -cd 'A-Za-z0-9_,:-' | cut -c1-200)
+            curl -sf -m 480 -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?obrazy=$OBR" -o stan.json
+          fi
           if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
           SLUG=$(printf '%s' "${AKCJA#strona:}" | tr -cd 'A-Za-z0-9_-' | cut -c1-80)
-          if [ "${AKCJA#strona:}" != "$AKCJA" ] && [ -n "$SLUG" ]; then
+          if [ "${AKCJA#obrazy:}" != "$AKCJA" ]; then
+            echo "obrazy gotowe"
+          elif [ "${AKCJA#strona:}" != "$AKCJA" ] && [ -n "$SLUG" ]; then
             curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?strona=$SLUG" -o stan.json
           else
           curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?dni=${DNI_OK:-7}" -o stan.json

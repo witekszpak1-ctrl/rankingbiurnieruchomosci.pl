@@ -4,6 +4,18 @@ import { fromOurWorkflow } from "@/lib/github-oidc";
 import { listListings } from "@/lib/oferty";
 import { productionList } from "@/lib/produkcja";
 import { listStoredSites } from "@/lib/store";
+import { aiPhoto } from "@/lib/obrazy-ai";
+
+/** Gotowe tematy zdjęć GPT do ręcznie dopracowanych stron (akcja flyilo-stan "obrazy:<slug>:<tematy>"). Żywe, słoneczne kolory. */
+const TEMATY: Record<string, string> = {
+  rynek: "Sunny old-town market square of a small Lower Silesian Polish town with colorful baroque tenement houses in vivid red, yellow, turquoise and coral, a historic town hall tower, clear deep blue sky, golden hour light, wide angle",
+  salon: "Bright modern apartment living room with large windows, white walls, light oak floor, a vivid red designer armchair and green plants, sunny afternoon",
+  dom: "Modern white detached family house with anthracite roof, large windows, green lawn and a paved driveway, the Sudety mountains in the background, deep blue summer sky",
+  lokal: "Bright modern retail premises with a large glass shopfront on a sunny old-town street in a Polish town, clean interior visible through the glass",
+  dzialka: "Green building plot with a lush summer meadow and a few trees, view of the Sudety mountains, deep blue sky with white clouds, vivid colors",
+  kuchnia: "Modern bright kitchen with a white island, light wood, black fittings and a bowl of red apples, sunlight through a big window",
+  sypialnia: "Bright cozy bedroom in a renovated apartment, white bedding, light wood, a coral accent wall, morning sun",
+};
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +60,14 @@ export async function GET(req: Request) {
 /** Dopchnięcie stron z bazy, które utknęły po analizie (strona nie ruszyła). Ten sam dostęp co GET. */
 export async function POST(req: Request) {
   if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
+  const obrazy = new URL(req.url).searchParams.get("obrazy") ?? "";
+  if (obrazy) {
+    const [slug, lista = ""] = obrazy.split(":");
+    if (!/^[\w-]{1,80}$/.test(slug)) return new Response("Zły slug", { status: 400 });
+    const tematy = lista.split(",").filter((t) => t in TEMATY).slice(0, 8);
+    const wynik = await Promise.all(tematy.map(async (t) => [t, await aiPhoto(slug, TEMATY[t], { quality: "high" })] as const));
+    return Response.json({ obrazy: Object.fromEntries(wynik) });
+  }
   const ponow = (new URL(req.url).searchParams.get("ponow") ?? "").split(",").filter((x) => /^[\w-]{6,64}$/.test(x));
   if (ponow.length) return Response.json({ ponowione: (await redoGeneration(ponow, originFrom(req))).length });
   const r = await resumeStuckProspects(originFrom(req));
