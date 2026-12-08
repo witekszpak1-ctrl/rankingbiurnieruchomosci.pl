@@ -4445,3 +4445,42 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Witek 8.12: każdy box po najechaniu unosi się i zmienia cień */
+.lp-prob,
+.lp-ap-side,
+.ix-pill {
+  transition:
+    transform 0.25s var(--ease, ease),
+    box-shadow 0.25s var(--ease, ease),
+    border-color 0.25s var(--ease, ease),
+    background 0.25s var(--ease, ease);
+}
+.lp-prob:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--tc) / 0.5);
+  box-shadow: 0 26px 44px -24px rgb(var(--tc) / 0.7);
+}
+.lp-ap-side:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 56px -30px rgb(var(--p-sh, 15 23 42) / 0.45);
+}
+.ix-feat {
+  transition:
+    transform 0.3s var(--ease, ease),
+    box-shadow 0.3s var(--ease, ease);
+}
+.ix-feat:hover {
+  box-shadow: 0 34px 60px -28px rgb(0 0 0 / 0.55);
+}
+.ix-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -18px rgb(0 0 0 / 0.6);
+}
+@media (hover: none) {
+  .lp-prob:hover,
+  .lp-ap-side:hover,
+  .ix-pill:hover {
+    transform: none;
+  }
+}
