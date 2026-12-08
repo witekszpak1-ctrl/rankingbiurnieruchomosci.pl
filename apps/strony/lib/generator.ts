@@ -1,7 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { SiteInventory } from "./analiza/crawl";
 import type { Report } from "./analiza/types";
+import { contrast } from "./color";
 import { STANDARD } from "./kompletnosc";
+import { logoColors } from "./logo-kolory";
 import { aiReady, key } from "./config";
 import { PREVIEW_DAYS, PRICE_FROM } from "./landing";
 import { loadSettings } from "./settings";
@@ -380,13 +382,26 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
   const realEstate = Boolean(c.isRealEstate);
   const offers = list<GenContent["offers"]["items"][number]>(c.offers?.items, 6).filter((o) => o && o.title);
   const logo = report.page?.logo && /^https:\/\//.test(report.page.logo) && !/\.ico(\?|$)/i.test(report.page.logo) ? report.page.logo : null;
-  const primary = HEX.test(c.theme?.primary ?? "") ? c.theme.primary.toLowerCase() : "#1f3a5f";
-  const accent = HEX.test(c.theme?.accent ?? "") ? c.theme.accent.toLowerCase() : "#d08c2b";
+  let primary = HEX.test(c.theme?.primary ?? "") ? c.theme.primary.toLowerCase() : "#1f3a5f";
+  let accent = HEX.test(c.theme?.accent ?? "") ? c.theme.accent.toLowerCase() : "#d08c2b";
   const city = t(c.company?.city, 40);
   // Zdjęcie do nagłówka: najpierw zdjęcia firmy, potem pierwsza oferta. Bez zdjęcia nie wybieramy układu "foto".
   // Najpierw zdjęcia ofert z galerią (pojedyncze zdjęcie bywa logo biura), potem reszta; zdjęcia ze strony bywają logo albo szyldem.
   const heroPhoto = [...[...(inv?.offers ?? [])].filter((o) => o.photos.length >= 3).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.offers ?? []).flatMap((o) => o.photos.slice(0, 1)), ...(inv?.photos ?? []).filter((x) => !/logo|szyld|baner|banner|favicon|icon/i.test(x))].find((x) => /^https:\/\//.test(x));
-  const design = await designFor(c.theme?.character, primary, report.domain, Boolean(heroPhoto), city);
+  let design = await designFor(c.theme?.character, primary, report.domain, Boolean(heroPhoto), city);
+  // Kolory z samego logo są pewniejsze niż odczyt AI: mocny kolor marki idzie na wyróżnienia, tło logo na menu.
+  const lc = await logoColors(logo);
+  if (lc?.brand && contrast(lc.brand, "#ffffff") >= 2.5) {
+    accent = lc.brand;
+    if (contrast(lc.brand, "#ffffff") >= 3.5) primary = lc.brand;
+  }
+  let nav: string | undefined;
+  if (lc?.bg && contrast(lc.bg, "#ffffff") >= 10) {
+    nav = lc.bg;
+    design = { ...design, chrome: "ciemny", surface: "bialy" };
+  } else if (lc?.bg && contrast(lc.bg, "#ffffff") <= 1.15) {
+    design = { ...design, chrome: "jasny" };
+  }
 
   const blocks: Block[] = [
     {
@@ -468,7 +483,7 @@ export async function assembleSite(c: GenContent, report: Report, inv?: SiteInve
       logoText: t(c.company?.logoText, 3).toUpperCase() || name.slice(0, 2).toUpperCase(),
       logoUrl: logo,
     },
-    theme: { primary, accent, ink: "#16181d", look, design },
+    theme: { primary, accent, ink: "#16181d", look, design, ...(nav ? { nav } : {}) },
     highlights: list<{ label: string; value: string }>(c.highlights, 3).map((h) => ({ label: t(h.label, 24), value: t(h.value, 40) })),
     seo: { title: t(c.seo?.title, 70), description: t(c.seo?.description, 160) },
     blocks: reorder(blocks, design.order),

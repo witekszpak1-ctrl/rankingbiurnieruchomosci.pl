@@ -47,6 +47,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
       data-shape={d?.shape}
       data-heads={d?.heads}
       data-fonts={d?.fonts}
+      data-chrome={d?.chrome}
       style={themeVars(site.theme)}
     >
       {children}

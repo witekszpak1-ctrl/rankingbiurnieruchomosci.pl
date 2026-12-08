@@ -95,6 +95,10 @@ export function themeVars(t: Theme): CSSProperties {
     "--hero-em": ensureContrast(t.accent, mix(t.primary, "#000000", 0.35), 3),
     // wyróżnienia na jasnych kartach formularzy (w każdym stylu karta formularza jest jasna)
     "--form-em": ensureContrast(mix(t.accent, t.ink, 0.25), "#ffffff", 3),
+    // menu w kolorze tła logo (tryb "ciemny"); wyróżnienia na nim w kolorze marki, czytelne na tym tle
+    "--nav": t.nav ?? "#0c0c0c",
+    "--nav-em": ensureContrast(t.primary, t.nav ?? "#0c0c0c", 3),
+    "--brand-strong": ensureContrast(t.primary, "#ffffff", 4.5),
   };
 
   let look: Record<string, string>;
