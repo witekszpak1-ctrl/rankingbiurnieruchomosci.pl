@@ -260,7 +260,8 @@ export async function redoGeneration(ids: string[], origin: string): Promise<str
   for (const id of ids.slice(0, 10)) {
     const a = await getAnalysis(id);
     if (!a?.report || a.status !== "gotowa" || a.contact?.source !== "ranking") continue;
-    if (a.gen.status === "czeka" || a.gen.status === "trwa") continue;
+    // Robienie przerwane wdrożeniem (serwer wstał od nowa) zostaje "w trakcie" na zawsze: takie po STALE_GENERATION_MS ponawiamy.
+    if ((a.gen.status === "czeka" || a.gen.status === "trwa") && Date.now() - a.updatedAt < STALE_GENERATION_MS) continue;
     const keep = a.gen.slug;
     await patchAnalysis(id, (x) => {
       x.gen = { status: "czeka", step: "Zaczynamy (ponownie)", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null, redoSlug: keep };

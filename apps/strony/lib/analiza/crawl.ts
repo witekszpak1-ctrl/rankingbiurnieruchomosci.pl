@@ -241,7 +241,8 @@ export async function crawlSite(startUrl: string, onProgress?: (done: number, to
     offersAhead = Math.max(0, offersAhead - batch.length);
     const got = await Promise.all(
       batch.map((u) =>
-        safeFetch(u, { timeoutMs: 15_000, maxBytes: 1_500_000 })
+        // Twardy limit na podstronę: zawieszone połączenie nie może zatrzymać całego przeglądania.
+        Promise.race([safeFetch(u, { timeoutMs: 15_000, maxBytes: 1_500_000 }), new Promise<never>((_, rej) => setTimeout(() => rej(new Error("limit czasu")), 25_000))])
           .then((r) => (r.status < 400 && /html/i.test(r.contentType) ? r : null))
           .catch(() => null),
       ),
