@@ -101,6 +101,8 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
       x.gen.step = "Składamy stronę i panel";
     });
     const site = await assembleSite(result.content, a.report, inv);
+    // Ponowne zrobienie: nowa treść pod starym adresem (oferty i link zostają).
+    if (a.gen.redoSlug) site.slug = a.gen.redoSlug;
     if (inv) {
       await patchAnalysis(id, (x) => {
         x.gen.step = "Kopiujemy zdjęcia ofert i firmy";
@@ -245,8 +247,9 @@ export async function redoGeneration(ids: string[], origin: string): Promise<str
     const a = await getAnalysis(id);
     if (!a?.report || a.status !== "gotowa" || a.contact?.source !== "ranking") continue;
     if (a.gen.status === "czeka" || a.gen.status === "trwa") continue;
+    const keep = a.gen.slug;
     await patchAnalysis(id, (x) => {
-      x.gen = { status: "czeka", step: "Zaczynamy (ponownie)", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null };
+      x.gen = { status: "czeka", step: "Zaczynamy (ponownie)", error: null, slug: null, ai: false, startedAt: Date.now(), finishedAt: null, usage: null, redoSlug: keep };
     });
     ok.push(id);
   }
