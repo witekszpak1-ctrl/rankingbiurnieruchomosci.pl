@@ -127,6 +127,8 @@ export type Analysis = {
     ai: boolean; // true = treść napisało AI, false = szablon (brak klucza albo błąd API)
     startedAt: number | null;
     finishedAt: number | null;
+    /** Ponowne zrobienie strony: zachowujemy jej dotychczasowy adres. */
+    redoSlug?: string | null;
     usage: { input: number; output: number } | null;
   };
   /** Nasz CRM: etap ustawiony ręcznie (null = liczony z danych) i notatka operatora. */

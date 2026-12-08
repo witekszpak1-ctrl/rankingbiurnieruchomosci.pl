@@ -48,10 +48,12 @@ const pair = obj({ title: S, text: S });
 const SCHEMA = obj({
   isRealEstate: { type: "boolean" },
   company: obj({ name: S, city: S, phone: S, whatsapp: S, email: S, address: S, hours: S, logoText: S }),
-  theme: obj({ primary: S, accent: S, look: { type: "string", enum: ["elegancki", "nowoczesny", "butikowy"] }, character: { type: "string", enum: [...CHARACTERS] } }),
+  // Bez enumów: API kompiluje schemat do gramatyki i przy zbyt dużej odrzuca zapytanie (400 "compiled grammar is too large").
+  // Dozwolone wartości są w SYSTEM, a kod i tak je sprawdza (lookFor, designFor).
+  theme: obj({ primary: S, accent: S, look: S, character: S }),
   highlights: arr(obj({ label: S, value: S })),
   seo: obj({ title: S, description: S }),
-  hero: obj({ variant: { type: "string", enum: ["split", "centered"] }, eyebrow: S, title: S, lead: S, bullets: arr(S), formTitle: S }),
+  hero: obj({ variant: S, eyebrow: S, title: S, lead: S, bullets: arr(S), formTitle: S }),
   services: obj({ title: S, lead: S, items: arr(pair) }),
   offers: obj({ title: S, lead: S, items: arr(obj({ title: S, place: S, area: S, price: S, tag: S })) }),
   process: obj({ title: S, steps: arr(pair) }),
@@ -159,24 +161,34 @@ export type GenResult = { content: GenContent; ai: boolean; usage: { input: numb
 /** Zrzut strony, która podoba się klientowi (base64, bez przedrostka data:). */
 export type ShotInput = { type: "image/jpeg" | "image/png" | "image/webp"; data: string };
 
+const isGrammarError = (e: unknown) => e instanceof Anthropic.BadRequestError && /grammar/i.test(JSON.stringify(e.error ?? e.message));
+
 async function viaClaude(report: Report, wishes: string, shots: ShotInput[], inv?: SiteInventory | null): Promise<{ content: GenContent; usage: { input: number; output: number } }> {
   const client = new Anthropic({ apiKey: key("ANTHROPIC_API_KEY"), maxRetries: 2, timeout: 9 * 60_000 });
-  const stream = client.messages.stream({
-    model: GEN_MODEL,
-    max_tokens: 16000,
-    thinking: { type: "adaptive" },
-    output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
-    system: SYSTEM,
-    messages: [{ role: "user", content: userContent(report, wishes, shots, inv) }],
+  const ask = (strict: boolean) =>
+    client.messages
+      .stream({
+        model: GEN_MODEL,
+        max_tokens: 16000,
+        thinking: { type: "adaptive" },
+        output_config: strict ? { effort: "medium", format: { type: "json_schema", schema: SCHEMA } } : { effort: "medium" },
+        system: strict ? SYSTEM : `${SYSTEM}\n\nOdpowiedz wyłącznie jednym obiektem JSON (bez komentarzy i bez bloku kodu) zgodnym z tym schematem:\n${JSON.stringify(SCHEMA)}`,
+        messages: [{ role: "user", content: userContent(report, wishes, shots, inv) }],
+      })
+      .finalMessage();
+  // Gdy API nie skompiluje schematu (za duża gramatyka), pytamy bez wymuszonego formatu i sprawdzamy JSON sami.
+  const msg = await ask(true).catch((e) => {
+    if (isGrammarError(e)) return ask(false);
+    throw e;
   });
-  const msg = await stream.finalMessage();
   if (msg.stop_reason === "refusal") throw new Error("Model odmówił napisania treści.");
   if (msg.stop_reason === "max_tokens") throw new Error("Odpowiedź modelu była za długa i została ucięta.");
   const text = msg.content
     .filter((b): b is Anthropic.TextBlock => b.type === "text")
     .map((b) => b.text)
     .join("");
-  const content = JSON.parse(text) as GenContent;
+  const json = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+  const content = JSON.parse(json) as GenContent;
   return { content, usage: { input: msg.usage.input_tokens, output: msg.usage.output_tokens } };
 }
 
