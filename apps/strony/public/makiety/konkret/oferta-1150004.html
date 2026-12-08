@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dom z ogrodem i widokiem na góry - Cieszyn, Błogocice | Biuro Konkret</title>
+<meta name="description" content="Dom na wynajem, Cieszyn, Błogocice. 3 800 zł/mc. Zobacz zdjęcia i opis, umów oglądanie z Biurem Konkret.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe7">
+<link rel="preload" href="../fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:"PF";src:url(../fonts/playfair-display-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PF";src:url(../fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PF";font-style:italic;src:url(../fonts/playfair-display-latin-ext-wght-italic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PF";font-style:italic;src:url(../fonts/playfair-display-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IN";src:url(../fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IN";src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  /* Kolory z logo Konkret: czerwień marki, grafit napisu; tło kremowe, akcent szlachetny */
+  --red:#e01b22;--red-d:#b5121a;--red-soft:#f8e3e0;
+  --ink:#24201d;--ink-2:#4f4943;--muted:#857d74;--line:#e6ddd0;--line-2:#d9cdbc;
+  --cream:#f4efe7;--cream-2:#ede6da;--card:#fbf9f5;
+  --fd:"PF","Playfair Display",Georgia,serif;--fb:"IN","Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh1:0 1px 2px rgb(60 45 30/.04),0 10px 24px -10px rgb(60 45 30/.10),0 30px 60px -36px rgb(60 45 30/.22);
+  --sh-in:inset 0 3px 10px rgb(60 45 30/.13),inset 0 -1px 0 rgb(255 255 255/.7),0 2px 6px -2px rgb(60 45 30/.14);
+  --g-dark:radial-gradient(120% 90% at 100% 0%,rgb(224 27 34/.28),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgb(160 110 60/.22),transparent 60%),linear-gradient(150deg,#2e2724,#1b1715 60%,#14110f);
+  --sh2:0 2px 4px rgb(60 45 30/.05),0 18px 36px -14px rgb(60 45 30/.16),0 44px 80px -40px rgb(60 45 30/.34);
+  --r:28px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--red)}
+p{margin:0}
+[id]{scroll-margin-top:96px}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+.eb{display:flex;align-items:center;gap:18px;font:500 13px/1 var(--fb);letter-spacing:.34em;text-transform:uppercase;color:var(--red-d)}
+.eb::before{content:"";width:56px;height:1px;background:var(--red-d);opacity:.6}
+.h2{margin-top:22px;font-size:clamp(38px,6vw,64px);line-height:1.08}
+.lead{margin-top:18px;max-width:620px;font-size:18.5px;color:var(--ink-2)}
+
+/* Przyciski: miękkie pigułki, rozstrzelone litery w głównych */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font:600 15px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+.b svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 14px 30px -14px rgb(224 27 34/.7)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:0 14px 30px -16px rgb(36 32 29/.7)}
+.b-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.55)}
+.b-soft{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+.b-full{width:100%}
+.lnk{display:inline-flex;align-items:center;gap:8px;color:var(--red-d);font-weight:500}
+.lnk svg{width:17px;height:17px;transition:transform .3s var(--ease)}
+@media (hover:hover){
+  .b:hover{transform:translateY(-2px)}
+  .b-red:hover{background:var(--red-d);box-shadow:0 20px 38px -14px rgb(224 27 34/.75)}
+  .b-ink:hover{box-shadow:0 20px 38px -14px rgb(36 32 29/.75)}
+  .b-ghost:hover{background:rgb(255 255 255/.12)}
+  .b:hover svg,.lnk:hover svg{transform:translateX(4px)}
+}
+
+/* Menu: kremowe, logo Konkret bez białego tła (multiply) */
+.nav{position:sticky;top:0;z-index:50;background:rgb(244 239 231/.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .3s}
+.nav.sh{box-shadow:0 1px 0 var(--line),0 16px 34px -24px rgb(60 45 30/.4)}
+.nav .w{display:flex;align-items:center;gap:14px;height:86px}
+.logo{margin-right:auto;display:flex;align-items:center}
+.logo img{height:52px;width:auto;mix-blend-mode:multiply}
+.nav ul{display:none;list-style:none;margin:0 18px 0 0;padding:0;gap:6px}
+.nav ul a{position:relative;display:block;padding:10px 14px;font-size:15px;color:var(--ink-2);transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover{color:var(--ink)}.nav ul a:hover::after{transform:none}
+.nav .b{display:none;min-height:50px;padding:0 24px;font-size:13.5px}
+.burger{display:grid;gap:7px;width:48px;height:48px;place-content:center;border:0;background:transparent;cursor:pointer}
+.burger span{display:block;width:30px;height:1.5px;background:var(--ink)}
+.menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--cream);padding:22px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.menu.open{opacity:1;visibility:visible}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu .x{width:48px;height:48px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.menu .x svg{width:26px;height:26px}
+.menu nav{margin-top:40px;display:grid}
+.menu nav a{padding:16px 0;border-bottom:1px solid var(--line);font:400 32px/1.15 var(--fd);transform:translateY(14px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.menu.open nav a{transform:none;opacity:1}
+.menu nav a:nth-child(2){transition-delay:.04s}.menu nav a:nth-child(3){transition-delay:.08s}.menu nav a:nth-child(4){transition-delay:.12s}.menu nav a:nth-child(5){transition-delay:.16s}.menu nav a:nth-child(6){transition-delay:.2s}
+.menu .bottom{margin-top:auto;display:grid;gap:10px}
+
+/* Nagłówek: zdjęcie na całą szerokość, szeryf, cechy z ikonami, karta formularza */
+.hero{position:relative;color:#fff;padding:0;overflow:hidden;background:#2a2420}
+.hero-ph{position:absolute;inset:0}
+.hero-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 2.4s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(30 24 20/.55) 0%,rgb(30 24 20/.35) 40%,rgb(30 24 20/.75) 100%)}
+.lbl{position:absolute;right:14px;top:14px;z-index:2;padding:5px 11px;border-radius:999px;background:rgb(30 24 20/.45);color:#fff;font-size:11.5px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .w{position:relative;z-index:1;display:grid;gap:44px;padding-top:110px;padding-bottom:70px}
+.hero .eb{color:#f3c9b9}.hero .eb::before{background:#f3c9b9}
+.hero h1{margin-top:26px;font-size:clamp(46px,11vw,92px);line-height:1.04}
+.hero h1 em{color:#ffb4a8}
+.hero .lead{color:rgb(255 255 255/.86);font-weight:300;font-size:19px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:40px}
+.feats div{display:grid;gap:12px;font-size:16px;color:rgb(255 255 255/.92)}
+.feats svg{width:34px;height:34px;color:#f3c9b9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.plan{padding:30px 26px;border-radius:var(--r);background:var(--cream);color:var(--ink);box-shadow:0 40px 80px -40px rgb(0 0 0/.65)}
+.plan h2{font-size:34px;line-height:1.1}
+.plan .sub{margin-top:8px;color:var(--muted);font-size:15.5px}
+
+/* Formularz */
+.f{display:grid;gap:12px;margin-top:22px}
+.f .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{position:relative;display:block;padding:14px 18px 12px;border-radius:18px;border:1px solid var(--line-2);background:#fff;transition:border-color .25s,box-shadow .25s}
+.fld:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgb(224 27 34/.1)}
+.fld span{display:block;font-size:13px;color:var(--muted)}
+.fld input,.fld textarea,.fld select{display:block;width:100%;margin-top:4px;padding:0;border:0;outline:0;background:transparent;font:400 17px/1.35 var(--fb);color:var(--ink);appearance:none;-webkit-appearance:none}
+.fld textarea{min-height:90px;resize:vertical}
+.fld select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23857d74' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center/18px no-repeat}
+.f .hp{position:absolute;left:-9999px}
+.rodo{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.rodo a{text-decoration:underline}
+
+/* Usługi: pigułki z ikoną (2 kolumny) */
+.chips{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:40px}
+.chip{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:24px;background:var(--card);border:1px solid rgb(60 45 30/.06);box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.chip svg{flex:none;width:24px;height:24px;color:var(--red-d)}
+.chip b{display:block;font-weight:500;font-size:17.5px}
+.chip small{display:block;margin-top:3px;color:var(--muted);font-size:14.5px;line-height:1.45}
+@media (hover:hover){.chip:hover{transform:translateY(-4px);box-shadow:var(--sh2)}}
+
+/* Zdjęcie z pływającą liczbą */
+.photo{position:relative;margin:56px 0 0}
+.photo img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:var(--r);box-shadow:var(--sh2)}
+.photo::before{content:"";position:absolute;inset:40px -14px -14px 40px;border:1px solid var(--line-2);border-radius:var(--r)}
+.photo .lbl{top:auto;bottom:14px}
+.float{position:absolute;left:-10px;bottom:-30px;padding:20px 26px;border-radius:24px;background:var(--cream);box-shadow:var(--sh2)}
+.float b{display:block;font:400 46px/1 var(--fd);color:var(--red-d)}
+.float small{display:block;margin-top:6px;font-size:15px;color:var(--ink-2)}
+
+/* Oferty */
+.offers{background:var(--cream-2)}
+.olist{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:16px;margin:40px -22px 0;padding:6px 22px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.olist::-webkit-scrollbar{display:none}
+.offer{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);box-shadow:var(--sh1);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.offer .ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--line)}
+.offer .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pill{position:absolute;left:16px;top:16px;padding:8px 15px;border-radius:999px;background:rgb(251 249 245/.92);color:var(--red-d);font:500 12px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.offer .typ{position:absolute;right:16px;top:16px;padding:6px 11px;border-radius:8px;background:rgb(30 24 20/.45);color:#fff;font-size:13px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.offer .bd{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+.offer h3{font-size:26px;line-height:1.2}
+.offer .loc{margin-top:8px;color:var(--red-d);font-size:15.5px;letter-spacing:.02em}
+.offer .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.offer .spec small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.offer .spec b{display:block;margin-top:4px;font-weight:500;font-size:15.5px;white-space:nowrap}
+.offer .spec .pr b{color:var(--red-d)}
+.offer .ft{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+@media (hover:hover){
+  .offer:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+  .offer:hover .ph img{transform:scale(1.05)}
+  .offer:hover .lnk svg{transform:translateX(4px)}
+}
+.more{margin-top:20px;display:flex;justify-content:center}
+
+/* Ludzie z uprawnieniami: duże karty z ikoną w kółku i liczbą */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:44px}
+.card{padding:34px 30px;border-radius:var(--r);background:var(--card);border:1px solid rgb(60 45 30/.05);box-shadow:var(--sh1);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.card .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid var(--line-2);color:var(--red-d);transition:background .35s,color .35s,border-color .35s}
+.card .ic svg{width:26px;height:26px}
+.card h3{margin-top:26px;font-size:30px;line-height:1.15}
+.card p{margin-top:14px;color:var(--ink-2)}
+.card .num{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.card .num b{display:block;font:400 44px/1 var(--fd);color:var(--red-d)}
+.card .num small{display:block;margin-top:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (hover:hover){.card:hover{transform:translateY(-6px);box-shadow:var(--sh2)}.card:hover .ic{background:var(--red);border-color:var(--red);color:#fff}}
+
+/* Kroki */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-2)}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 18px;padding:26px 0;border-bottom:1px solid var(--line-2)}
+.step .k{grid-row:1/3;font:italic 400 40px/1 var(--fd);color:var(--red-d)}
+.step h3{font-size:25px}
+.step p{color:var(--ink-2)}
+
+/* Praktycznie */
+.info{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line-2)}
+.info li{border-bottom:1px solid var(--line-2)}
+.info a,.info div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;align-items:start;padding:24px 0;transition:padding .3s var(--ease)}
+.info svg{width:28px;height:28px;color:var(--red-d);margin-top:2px}
+.info small{display:block;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.info b{display:block;margin-top:6px;font-weight:400;font-size:19px}
+@media (hover:hover){.info a:hover{padding-left:8px}}
+
+/* Pytania */
+.faq{display:grid;gap:12px;margin-top:40px}
+.faq details{border-radius:22px;background:var(--card);box-shadow:var(--sh1);transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
+.faq details[open]{box-shadow:var(--sh2)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;cursor:pointer;font:400 21px/1.3 var(--fd)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);color:var(--red-d);font-style:normal;font-size:20px;transition:transform .35s var(--ease),background .3s,color .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.faq details p{padding:0 24px 24px;color:var(--ink-2)}
+@media (hover:hover){.faq details:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+
+/* Rozmowa */
+.talk .box{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 26px;border-radius:32px;background:var(--ink);color:#fff;box-shadow:0 40px 80px -40px rgb(36 32 29/.8)}
+.talk h2{font-size:clamp(34px,5vw,52px);line-height:1.1}
+.talk h2 em{color:#ffb4a8}
+.talk p{margin-top:14px;color:rgb(255 255 255/.78);font-weight:300;font-size:18px}
+.talk .fld{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.18)}
+.talk .fld span{color:rgb(255 255 255/.6)}
+.talk .fld input{color:#fff}
+.talk .rodo{color:rgb(255 255 255/.55)}
+
+/* Stopka */
+footer{background:#1e1a17;color:rgb(255 255 255/.72);padding:70px 0 150px}
+footer .brand{font:400 40px/1.1 var(--fd);color:#fff}
+footer .brand em{font-style:italic;color:#ffb4a8}
+footer .cols{display:grid;gap:28px;margin-top:40px;padding-top:30px;border-top:1px solid rgb(255 255 255/.1)}
+footer h4{margin:0 0 14px;font:500 12.5px/1 var(--fb);letter-spacing:.3em;text-transform:uppercase;color:#f3c9b9}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a:hover{color:#fff}
+footer .copy{margin-top:40px;font-size:13.5px;opacity:.65;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+/* Dolny pasek: ciemna pigułka z przyciskiem */
+.dock{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:10px;border-radius:30px;background:rgb(36 32 29/.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -14px rgb(0 0 0/.5);transform:translateY(150%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .b{flex:1;min-height:52px;font-size:14px}
+.dock .x{flex:none;width:44px;height:44px;border:0;background:transparent;color:rgb(255 255 255/.7);cursor:pointer}
+.dock .x svg{width:20px;height:20px}
+.dock.off{display:none}
+
+/* Animacje: tekst wjeżdża spod maski, reszta delikatnie się pojawia (bez przesady) */
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.12s}.ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;animation:fade 1s var(--ease) .45s forwards}
+.fade.d2{animation-delay:.6s}.fade.d3{animation-delay:.75s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;translate:0 22px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease),background .3s}
+.rv.in{opacity:1;translate:none}
+.h2.rv{translate:0 14px;filter:blur(3px);transition:opacity 1s var(--ease),translate 1s var(--ease),filter 1s var(--ease)}
+.h2.rv.in{filter:none}
+@media (prefers-reduced-motion:reduce){.rv,.h2.rv{opacity:1;translate:none;filter:none;transition:none}.ln>span,.fade{animation:none;transform:none;opacity:1}.hero-ph img{animation:none;transform:none}}
+
+/* Telefon: boksy reagują na dotknięcie */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .chip,.offer,.card,.faq details{transition:opacity .9s var(--ease),translate .9s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .chip:active,.offer:active,.card:active,.faq details:active{transform:translateY(-3px) scale(.985);box-shadow:var(--sh2)}
+  .card:active .ic{background:var(--red);border-color:var(--red);color:#fff}
+  .b:active{transform:scale(.97)}
+}
+
+@media (min-width:720px){
+  .w{padding:0 36px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .olist{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:40px 0 0;padding:6px 0 0;gap:22px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  footer .cols{grid-template-columns:repeat(3,1fr)}
+  .talk .box{padding:56px}
+}
+@media (min-width:1024px){
+  section{padding:130px 0}
+  .nav ul{display:flex}
+  .nav .b{display:inline-flex}
+  .burger{display:none}
+  .hero .w{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:70px;padding-top:150px;padding-bottom:90px;min-height:calc(100svh - 86px)}
+  .hero h1{font-size:clamp(64px,6.4vw,96px)}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;align-items:center}
+  .photo{margin:0}
+  .olist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;border-top:0}
+  .step{grid-template-columns:minmax(0,1fr);border-bottom:0;border-top:1px solid var(--line-2);padding:28px 0 0}
+  .step .k{grid-row:auto;margin-bottom:14px}
+  .talk .box{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:60px;padding:70px}
+  .qa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px}
+  .qa .side{position:sticky;top:120px;align-self:start}
+  .qa .faq{margin-top:0}
+  .dock{display:none}
+  footer{padding-bottom:70px}
+}
+
+/* Witek 9.12: po najechaniu boks lekko się wciska; gradienty na ciemnych tłach */
+.talk .box,footer{background:var(--g-dark)}
+.dock{background:linear-gradient(120deg,rgb(46 39 36/.96),rgb(27 23 21/.96) 60%,rgb(90 20 24/.94))}
+.b-ink{background:linear-gradient(135deg,#3a312c,#1b1715)}
+.b-red{background:linear-gradient(135deg,#ef3a3f,var(--red) 45%,var(--red-d))}
+@media (hover:hover){
+  .chip:hover,.offer:hover,.card:hover,.faq details:hover{transform:translateY(2px) scale(.992);box-shadow:var(--sh-in)}
+  .offer:hover .ph img{transform:scale(1.04)}
+  .b:hover{transform:translateY(1px) scale(.985)}
+  .b-red:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.25),0 6px 14px -8px rgb(224 27 34/.6)}
+  .b-ink:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.35),0 6px 14px -8px rgb(0 0 0/.5)}
+}
+@media (hover:none){
+  .chip:active,.offer:active,.card:active,.faq details:active{transform:translateY(2px) scale(.985);box-shadow:var(--sh-in)}
+}
+
+/* Podstrony ofert (Witek 9.12: wszystko wewnątrz strony, bez linków zewnętrznych) */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.op-head{padding:40px 0 26px}
+.op-head .eb{margin-top:26px}
+.op-head h1{margin-top:18px;font-size:clamp(34px,5.4vw,60px);line-height:1.08}
+.op-head h1 em{font-style:italic;color:var(--red)}
+.gal{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.gal button{position:relative;display:block;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--line);box-shadow:var(--sh1)}
+.gal img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1s var(--ease)}
+.gal .t{display:none}
+.gal .all{position:absolute;right:16px;bottom:16px;padding:10px 16px;border-radius:999px;background:rgb(30 24 20/.7);color:#fff;font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (hover:hover){.gal button:hover img{transform:scale(1.03)}}
+.op-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{padding:18px 20px;border-radius:20px;background:var(--card);box-shadow:var(--sh1)}
+.kv small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kv b{display:block;margin-top:6px;font:500 22px/1.2 var(--fd)}
+.opis{margin-top:22px;color:var(--ink-2);font-size:17.5px}
+.opis h3{margin:30px 0 8px;font-size:26px;color:var(--ink)}
+.opis p{margin:0 0 12px}
+.opis ul{margin:0 0 14px;padding-left:20px}
+.op-main>h2{margin-top:54px;font-size:clamp(30px,4vw,40px)}
+.op-main>h2:first-child{margin-top:0}
+.det{display:grid;grid-template-columns:minmax(0,1fr);margin-top:20px;border-top:1px solid var(--line)}
+.det div{display:flex;justify-content:space-between;gap:20px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.det dt{color:var(--muted)}.det dd{margin:0;text-align:right;font-weight:500}
+.side{align-self:start;padding:30px 26px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2)}
+.side .cena{font:400 clamp(36px,5vw,46px)/1.05 var(--fd);color:var(--red-d)}
+.side .m2{margin-top:6px;color:var(--muted);font-size:15px}
+.side .sym{margin:18px 0 22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.side .ag{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.side .ag svg{width:22px;height:22px;flex:none;color:var(--red-d)}
+.side .ag a{color:var(--red-d);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:500 15px/1 var(--fb);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgb(36 32 29/.6)}
+.olist.all{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);overflow:visible;margin:34px 0 0;padding:6px 0 0}
+.offer[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgb(20 16 14/.94)}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:84vh;border-radius:14px;object-fit:contain}
+.lb button{position:absolute;width:54px;height:54px;border:0;border-radius:50%;background:rgb(255 255 255/.12);color:#fff;cursor:pointer;font-size:26px}
+.lb .lx{top:18px;right:18px}.lb .lp{left:14px;top:50%}.lb .ln{right:14px;top:50%}
+.lb .lc{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgb(255 255 255/.7);font-size:14px}
+@media (min-width:720px){
+  .gal{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}
+  .gal .t{display:block}
+  .gal button:first-child{grid-row:span 2}
+  .gal button:first-child img{aspect-ratio:auto;min-height:100%}
+  .gal img{aspect-ratio:4/3}
+  .kv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .det{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .olist.all{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  .op-grid{grid-template-columns:minmax(0,1fr) 380px;gap:60px}
+  .side{position:sticky;top:110px}
+  .olist.all{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="w">
+    <a class="logo" href="../konkret.html#top" aria-label="Nieruchomości Konkret - na górę strony"><img src="https://biurokonkret.com/grafika/logo-header.png" alt="Nieruchomości Konkret Real Estate" referrerpolicy="no-referrer" height="52"></a>
+    <ul>
+      <li><a href="../konkret.html#oferty">Oferty</a></li>
+      <li><a href="../konkret.html#uslugi">Usługi</a></li>
+      <li><a href="../konkret.html#zespol">Zespół</a></li>
+      <li><a href="../konkret.html#praktycznie">Kontakt</a></li>
+    </ul>
+    <a class="b b-red" href="tel:+48501120170">Zadzwoń</a>
+    <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <div class="top"><span class="logo"><img src="https://biurokonkret.com/grafika/logo-header.png" alt="Nieruchomości Konkret" referrerpolicy="no-referrer" height="52"></span><button class="x" id="close" aria-label="Zamknij menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav>
+    <a href="../konkret.html#oferty">Oferty</a>
+    <a href="../konkret.html#uslugi">Usługi</a>
+    <a href="../konkret.html#zespol">Zespół</a>
+    <a href="../konkret.html#wspolpraca">Współpraca</a>
+    <a href="../konkret.html#pytania">Pytania</a>
+    <a href="../konkret.html#praktycznie">Kontakt</a>
+  </nav>
+  <div class="bottom"><a class="b b-red b-full" href="tel:+48501120170">Zadzwoń: 501 120 170</a></div>
+</div>
+
+<main id="top"><section class="op-head"><div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="../konkret.html">Strona główna</a><span>/</span><a href="oferty.html">Oferty</a><span>/</span><span>Dom z ogrodem i widokiem na góry</span></nav><span class="eb">Dom na wynajem · Cieszyn, Błogocice</span><h1>Dom z ogrodem i widokiem <em>na góry</em></h1></div></section><section style="padding:0"><div class="w"><div class="gal"><button class="" data-i="0" aria-label="Powiększ zdjęcie 1"><img src="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931665_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931665_411_290_0_1_1.jpg" alt="Dom z ogrodem i widokiem na góry - zdjęcie 1" referrerpolicy="no-referrer" width="880" height="550"><span class="all">Wszystkie zdjęcia (21)</span></button><button class="t" data-i="1" aria-label="Powiększ zdjęcie 2"><img src="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931666_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931666_411_290_0_1_1.jpg" alt="Dom z ogrodem i widokiem na góry - zdjęcie 2" referrerpolicy="no-referrer" loading="lazy" width="880" height="550"></button><button class="t" data-i="2" aria-label="Powiększ zdjęcie 3"><img src="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931667_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931667_411_290_0_1_1.jpg" alt="Dom z ogrodem i widokiem na góry - zdjęcie 3" referrerpolicy="no-referrer" loading="lazy" width="880" height="550"></button><button class="t" data-i="3" aria-label="Powiększ zdjęcie 4"><img src="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931668_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931668_411_290_0_1_1.jpg" alt="Dom z ogrodem i widokiem na góry - zdjęcie 4" referrerpolicy="no-referrer" loading="lazy" width="880" height="550"></button><button class="t" data-i="4" aria-label="Powiększ zdjęcie 5"><img src="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931669_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931669_411_290_0_1_1.jpg" alt="Dom z ogrodem i widokiem na góry - zdjęcie 5" referrerpolicy="no-referrer" loading="lazy" width="880" height="550"></button></div></div></section><section style="padding-top:0"><div class="w op-grid"><div class="op-main"><div class="kv"><div><small>Metraż</small><b>150,00 m²</b></div><div><small>Pokoje</small><b>6</b></div><div><small>Działka</small><b>734 m²</b></div></div><h2 class="h2">Opis <em>oferty</em></h2><div class="opis"><h3>Dom z ogrodem i widokiem na góry w Cieszynie</h3><p>Do wynajęcia wolnostojący dom o powierzchni 150 m², położony na działce o powierzchni 734 m² przy ul. Generała Sikorskiego w Cieszynie, w dzielnicy Błogocice. <strong>Sześć pokoi, w tym dwa salony</strong>, oddzielna jadalnia oraz zadbany ogród zapewniają przestrzeń do życia rodzinnego, wypoczynku i pracy w domu.</p><h3>Wnętrza z ciepłym, domowym charakterem</h3><p>Główną część dzienną na piętrze tworzy przestronny salon z dużymi oknami i wyjściem na balkon. Drewniany parkiet ułożony w jodełkę, jasne ściany i zieleń za oknami nadają wnętrzu przyjazny charakter. Obok znajduje się jadalnia połączona przejściem z kuchnią, w której przewidziano również miejsce na stół.</p><p>Na parterze mieści się drugi salon z kominkiem - dodatkowe miejsce do odpoczynku i spotkań. Dwie strefy wypoczynkowe pozwalają domownikom wygodnie korzystać z przestrzeni na obu kondygnacjach. Na piętrze znajdują się również sypialnie, gabinet połączony z jedną z nich oraz pokój z biurkiem i łóżkiem.</p><h3>Ogród i widok na Beskidy</h3><p>Dom otacza ogród z trawnikiem, dorodnymi drzewami i ozdobnymi krzewami. Wśród zieleni urządzono utwardzone miejsce ze stołem i siedziskami, sprzyjające posiłkom na świeżym powietrzu i wypoczynkowi. Wysokie nasadzenia osłaniają część posesji, zapewniając poczucie prywatności.</p><p>Z balkonu oraz jadalni, przy dobrej widoczności, rozciąga się widok na Beskidy.</p><h3>Rozkład pomieszczeń</h3><p>Parter: <ul> <li> hol ze schodami i garderobą,</li> <li> salon z kominkiem,</li> <li> łazienka z prysznicem,</li> <li> pralnia,</li> <li> kotłownia,</li> <li> garaż połączony z domem.</li> </ul> Piętro: <ul> <li> salon z wyjściem na balkon,</li> <li> jadalnia,</li> <li> kuchnia z zabudową i miejscem na stół,</li> <li> gabinet połączony z sypialnią,</li> <li> pokój z biurkiem i łóżkiem,</li> <li> druga sypialnia,</li> <li> łazienka z wanną z hydromasażem.</li> </ul> Jedna z sypialni posiada wyjście na balkon. Dom oferuje łącznie <strong>6 pokoi, w tym dwa salony</strong>. Dodatkowy pokój na parterze pozostaje wyłączony z najmu.</p><h3>Udogodnienia</h3><p>Dom wyposażony jest w ogrzewanie gazowe, instalację fotowoltaiczną oraz klimatyzację w części dziennej na piętrze. Do dyspozycji najemców pozostaje garaż jednostanowiskowy i dwa miejsca postojowe na posesji. Brama wjazdowa sterowana jest pilotem.</p><p><strong> Warunki najmu</strong> <ul> <li> Czynsz najmu: <strong>3 800 zł miesięcznie</strong>.</li> <li> Kaucja: <strong>7 600 zł</strong>.</li> <li> Dodatkowo płatne: gaz, prąd i woda według zużycia oraz wywóz nieczystości.</li> <li> Umowa w formie <strong>najmu okazjonalnego</strong>.</li> </ul> Zapraszamy do kontaktu i umówienia prezentacji nieruchomości.</p></div><h2 class="h2">Szczegóły</h2><dl class="det"><div><dt>Powierzchnia</dt><dd>150,00 m²</dd></div><div><dt>Powierzchnia działki</dt><dd>734 m²</dd></div><div><dt>Liczba pokoi</dt><dd>6</dd></div><div><dt>Rodzaj domu</dt><dd>dom jednorodzinny</dd></div><div><dt>Technologia budowlana</dt><dd>beton, cegła</dd></div><div><dt>Kaucja zabezp.</dt><dd>7600,00</dd></div><div><dt>1</dt><dd>Zagosp. działki</dd></div><div><dt>w budynku</dt><dd>Stan prawny</dd></div><div><dt>Własność</dt><dd>Typ kaucji</dd></div><div><dt>dwumiesięczna</dt><dd>Okna</dd></div><div><dt>drewniane</dt><dd>Rok budowy</dd></div><div><dt>częściowo wymienione</dt><dd>Balkon</dd></div><div><dt>jest</dt><dd>Liczba balkonów</dd></div><div><dt>2</dt><dd>Liczba tarasów</dd></div><div><dt>zagospodarowana</dt><dd>Ukształtowanie działki</dd></div><div><dt>pochyła</dt><dd>Kształt działki</dd></div><div><dt>nieregularny</dt><dd>Pozwolenie na użytkowanie</dd></div><div><dt>tak</dt><dd>Pomieszczenia</dd></div><div><dt>do zamieszkania</dt><dd>Ogrodzenie działki</dd></div><div><dt>1980</dt><dd>Gaz</dd></div><div><dt>tak - miejski</dt><dd>Woda</dd></div><div><dt>tak - miejska</dt><dd>Dojazd</dd></div><div><dt>asfalt</dt><dd>Otoczenie</dd></div><div><dt>działki zabudowane</dt><dd>Ogrzewanie</dd></div><div><dt>gazowe</dt><dd>Umeblowanie</dd></div><div><dt>częściowo umeblowane</dt><dd>Tarasy</dd></div><div><dt>taras</dt><dd>Prąd</dd></div><div><dt>miejska</dt><dd>Liczba sypialni</dd></div><div><dt>3</dt><dd>Klimatyzacja</dd></div><div><dt>Podłogi pokoi</dt><dd>parkiet</dd></div><div><dt>Typ kuchni</dt><dd>z zabudową kuchenną</dd></div><div><dt>Rodzaj kuchni</dt><dd>oddzielna</dd></div><div><dt>Podłoga kuchni</dt><dd>terakota</dd></div><div><dt>Wyposażenie kuchni</dt><dd>MEBLE KUCHENNE W ZABUDOWIE, sprzęt AGD</dd></div><div><dt>Typ łazienki</dt><dd>razem z wc</dd></div><div><dt>Glazura łazienki</dt><dd>glazura</dd></div><div><dt>Podłoga łazienki</dt><dd>terakota</dd></div><div><dt>Wyposażenie łazienki</dt><dd>kabina prysznicowa, lustro, umywalka, wanna</dd></div><div><dt>Wyposażenie dodatkowe</dt><dd>pralka</dd></div><div><dt>Liczba przedpokoi</dt><dd>2</dd></div><div><dt>Podłoga przedpokoi</dt><dd>parkiet</dd></div></dl></div><aside class="side" id="formularz"><div class="cena">3 800 zł/mc</div><div class="sym">Symbol oferty: KNK-DW-12387</div><h3 style="font-size:26px;margin-bottom:16px">Chcesz <em style="color:var(--red)">zobaczyć?</em></h3><form class="f" action="/api/lead" method="post"><input type="hidden" name="slug" value="domy-2"><input type="hidden" name="back" value="/s/domy-2"><input type="hidden" name="message" value="Pytanie o ofertę KNK-DW-12387: Dom z ogrodem i widokiem na góry"><input type="hidden" name="source" value="oferta-1150004"><input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true"><div class="row2"><label class="fld"><span>Imię</span><input name="name" autocomplete="name" maxlength="120" placeholder="Anna"></label><label class="fld"><span>Telefon</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="600 100 200"></label></div><button class="b b-red b-full" type="submit">Umów oglądanie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><p class="rodo">Wysyłając formularz, zgadzasz się na kontakt w sprawie zapytania. Administratorem danych jest Biuro Konkret, szczegóły w <a href="/s/domy-2/polityka-prywatnosci">polityce prywatności</a>.</p><div class="ag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Agnieszka Kowalska<br><a href="tel:+48501120170">501 120 170</a></span></div></aside></div></section><section class="offers"><div class="w"><span class="eb">Zobacz też</span><h2 class="h2">Podobne <em>oferty</em></h2><div class="olist"><a class="offer" data-typ="Wynajem" href="oferta-1151698.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1151698/11956952_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1151698/11956952_411_290_0_1_1.jpg" alt="dwumiesięczna (2400 zł)" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Nowa oferta</span><span class="typ">Wynajem</span></div><div class="bd"><h3>dwumiesięczna (2400 zł)</h3><p class="loc">Bielsko-Biała, Kamienica</p><div class="spec"><div><small>Metraż</small><b>40,00 m</b></div><div><small>Pokoje</small><b>1</b></div><div class="pr"><small>Cena</small><b>1 200 zł/mc</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Wynajem" href="oferta-1151672.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1151672/11956597_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1151672/11956597_411_290_0_1_1.jpg" alt="jedno miejsce postojowe" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Nowa oferta</span><span class="typ">Wynajem</span></div><div class="bd"><h3>jedno miejsce postojowe</h3><p class="loc">Bielsko-Biała, Kamienica</p><div class="spec"><div><small>Metraż</small><b>87,44 m²</b></div><div><small>Pokoje</small><b>3</b></div><div class="pr"><small>Cena</small><b>2 800 zł/mc</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a></div></div></section><div class="lb" id="lb" role="dialog" aria-label="Zdjęcia oferty"><button class="lx" aria-label="Zamknij">&times;</button><button class="lp" aria-label="Poprzednie">&lsaquo;</button><img alt=""><button class="ln" aria-label="Następne">&rsaquo;</button><div class="lc"></div></div><script>(function(){var Z=["https://biurokonkret.com/photos/ofs_11/offer_1150004/11931665_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931666_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931667_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931668_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931669_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931670_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931671_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931672_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931673_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931674_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931675_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931676_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931677_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931678_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931679_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931680_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931681_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931682_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931683_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931684_2000_2000_1_0_0.jpg", "https://biurokonkret.com/photos/ofs_11/offer_1150004/11931685_2000_2000_1_0_0.jpg"],i=0,lb=document.getElementById("lb"),im=lb.querySelector("img"),lc=lb.querySelector(".lc");function sh(n){i=(n+Z.length)%Z.length;im.src=Z[i];im.referrerPolicy="no-referrer";lc.textContent=(i+1)+" / "+Z.length}document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){sh(+b.dataset.i);lb.classList.add("open");document.body.style.overflow="hidden"})});function cl(){lb.classList.remove("open");document.body.style.overflow=""}lb.querySelector(".lx").onclick=cl;lb.querySelector(".lp").onclick=function(){sh(i-1)};lb.querySelector(".ln").onclick=function(){sh(i+1)};lb.addEventListener("click",function(e){if(e.target===lb)cl()});addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")cl();if(e.key==="ArrowLeft")sh(i-1);if(e.key==="ArrowRight")sh(i+1)});var x0;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sh(i+(dx<0?1:-1))})})();</script></main>
+
+<footer>
+  <div class="w">
+    <p class="brand">Nieruchomości <em>Konkret</em></p>
+    <div class="cols">
+      <div><h4>Na stronie</h4><ul><li><a href="../konkret.html#oferty">Oferty</a></li><li><a href="../konkret.html#uslugi">Usługi</a></li><li><a href="../konkret.html#zespol">Zespół</a></li><li><a href="../konkret.html#pytania">Pytania</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+48501120170">501 120 170</a></li><li><a href="mailto:biurokonkret@biurokonkret.com">biurokonkret@biurokonkret.com</a></li><li>ul. Bohaterów Warszawy 1A, Bielsko-Biała</li></ul></div>
+      <div><h4>Informacje</h4><ul><li><a href="/s/domy-2/polityka-prywatnosci">Polityka prywatności</a></li><li>Licencja pośrednika nr 2657</li><li>Licencja pośrednika nr 29397</li></ul></div>
+    </div>
+    <div class="copy"><span>© Biuro Konkret, Agnieszka Kowalska</span><span>Strona: flyilo</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="b b-red" href="#formularz">Umów rozmowę</a>
+  <button class="x" id="dockx" aria-label="Ukryj pasek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<script>
+(function(){
+  document.addEventListener('touchstart',function(){},{passive:true});
+  var nav=document.getElementById('nav'),dock=document.getElementById('dock'),b=document.getElementById('burger'),c=document.getElementById('close'),m=document.getElementById('menu');
+  var rest=[];
+  function show(t){t.classList.add('in');setTimeout(function(){t.style.transitionDelay=''},1200)}
+  function sc(){var y=scrollY;nav.classList.toggle('sh',y>20);dock.classList.toggle('on',y>innerHeight*.8);
+    rest=rest.filter(function(t){if(t.classList.contains('in'))return false;if(t.getBoundingClientRect().top<innerHeight*1.05){show(t);return false}return true})}
+  addEventListener('scroll',sc,{passive:true});
+  function menu(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  b.addEventListener('click',function(){menu(true)});c.addEventListener('click',function(){menu(false)});
+  document.getElementById('dockx').addEventListener('click',function(){dock.classList.add('off')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv,.chip,.offer,.card,.step,.faq details').forEach(function(el,i){if(!el.classList.contains('rv'))el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';rest.push(el);io&&io.observe(el)});
+  sc();
+  document.querySelectorAll('img[data-alt]').forEach(function(i){i.addEventListener('error',function(){if(i.src!==i.dataset.alt)i.src=i.dataset.alt},{once:true})});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();menu(false);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))});
+})();
+</script>
+</body>
+</html>

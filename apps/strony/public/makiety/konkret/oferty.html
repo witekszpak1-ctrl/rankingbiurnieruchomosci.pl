@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oferty - Biuro Konkret Bielsko-Biała</title>
+<meta name="description" content="Aktualne oferty Biura Konkret: mieszkania i domy na sprzedaż i wynajem w Bielsku-Białej i okolicy.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe7">
+<link rel="preload" href="../fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:"PF";src:url(../fonts/playfair-display-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PF";src:url(../fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PF";font-style:italic;src:url(../fonts/playfair-display-latin-ext-wght-italic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PF";font-style:italic;src:url(../fonts/playfair-display-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IN";src:url(../fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IN";src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  /* Kolory z logo Konkret: czerwień marki, grafit napisu; tło kremowe, akcent szlachetny */
+  --red:#e01b22;--red-d:#b5121a;--red-soft:#f8e3e0;
+  --ink:#24201d;--ink-2:#4f4943;--muted:#857d74;--line:#e6ddd0;--line-2:#d9cdbc;
+  --cream:#f4efe7;--cream-2:#ede6da;--card:#fbf9f5;
+  --fd:"PF","Playfair Display",Georgia,serif;--fb:"IN","Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh1:0 1px 2px rgb(60 45 30/.04),0 10px 24px -10px rgb(60 45 30/.10),0 30px 60px -36px rgb(60 45 30/.22);
+  --sh-in:inset 0 3px 10px rgb(60 45 30/.13),inset 0 -1px 0 rgb(255 255 255/.7),0 2px 6px -2px rgb(60 45 30/.14);
+  --g-dark:radial-gradient(120% 90% at 100% 0%,rgb(224 27 34/.28),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgb(160 110 60/.22),transparent 60%),linear-gradient(150deg,#2e2724,#1b1715 60%,#14110f);
+  --sh2:0 2px 4px rgb(60 45 30/.05),0 18px 36px -14px rgb(60 45 30/.16),0 44px 80px -40px rgb(60 45 30/.34);
+  --r:28px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--red)}
+p{margin:0}
+[id]{scroll-margin-top:96px}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+.eb{display:flex;align-items:center;gap:18px;font:500 13px/1 var(--fb);letter-spacing:.34em;text-transform:uppercase;color:var(--red-d)}
+.eb::before{content:"";width:56px;height:1px;background:var(--red-d);opacity:.6}
+.h2{margin-top:22px;font-size:clamp(38px,6vw,64px);line-height:1.08}
+.lead{margin-top:18px;max-width:620px;font-size:18.5px;color:var(--ink-2)}
+
+/* Przyciski: miękkie pigułki, rozstrzelone litery w głównych */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font:600 15px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+.b svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 14px 30px -14px rgb(224 27 34/.7)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:0 14px 30px -16px rgb(36 32 29/.7)}
+.b-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.55)}
+.b-soft{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+.b-full{width:100%}
+.lnk{display:inline-flex;align-items:center;gap:8px;color:var(--red-d);font-weight:500}
+.lnk svg{width:17px;height:17px;transition:transform .3s var(--ease)}
+@media (hover:hover){
+  .b:hover{transform:translateY(-2px)}
+  .b-red:hover{background:var(--red-d);box-shadow:0 20px 38px -14px rgb(224 27 34/.75)}
+  .b-ink:hover{box-shadow:0 20px 38px -14px rgb(36 32 29/.75)}
+  .b-ghost:hover{background:rgb(255 255 255/.12)}
+  .b:hover svg,.lnk:hover svg{transform:translateX(4px)}
+}
+
+/* Menu: kremowe, logo Konkret bez białego tła (multiply) */
+.nav{position:sticky;top:0;z-index:50;background:rgb(244 239 231/.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .3s}
+.nav.sh{box-shadow:0 1px 0 var(--line),0 16px 34px -24px rgb(60 45 30/.4)}
+.nav .w{display:flex;align-items:center;gap:14px;height:86px}
+.logo{margin-right:auto;display:flex;align-items:center}
+.logo img{height:52px;width:auto;mix-blend-mode:multiply}
+.nav ul{display:none;list-style:none;margin:0 18px 0 0;padding:0;gap:6px}
+.nav ul a{position:relative;display:block;padding:10px 14px;font-size:15px;color:var(--ink-2);transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover{color:var(--ink)}.nav ul a:hover::after{transform:none}
+.nav .b{display:none;min-height:50px;padding:0 24px;font-size:13.5px}
+.burger{display:grid;gap:7px;width:48px;height:48px;place-content:center;border:0;background:transparent;cursor:pointer}
+.burger span{display:block;width:30px;height:1.5px;background:var(--ink)}
+.menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--cream);padding:22px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.menu.open{opacity:1;visibility:visible}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu .x{width:48px;height:48px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.menu .x svg{width:26px;height:26px}
+.menu nav{margin-top:40px;display:grid}
+.menu nav a{padding:16px 0;border-bottom:1px solid var(--line);font:400 32px/1.15 var(--fd);transform:translateY(14px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.menu.open nav a{transform:none;opacity:1}
+.menu nav a:nth-child(2){transition-delay:.04s}.menu nav a:nth-child(3){transition-delay:.08s}.menu nav a:nth-child(4){transition-delay:.12s}.menu nav a:nth-child(5){transition-delay:.16s}.menu nav a:nth-child(6){transition-delay:.2s}
+.menu .bottom{margin-top:auto;display:grid;gap:10px}
+
+/* Nagłówek: zdjęcie na całą szerokość, szeryf, cechy z ikonami, karta formularza */
+.hero{position:relative;color:#fff;padding:0;overflow:hidden;background:#2a2420}
+.hero-ph{position:absolute;inset:0}
+.hero-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 2.4s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(30 24 20/.55) 0%,rgb(30 24 20/.35) 40%,rgb(30 24 20/.75) 100%)}
+.lbl{position:absolute;right:14px;top:14px;z-index:2;padding:5px 11px;border-radius:999px;background:rgb(30 24 20/.45);color:#fff;font-size:11.5px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .w{position:relative;z-index:1;display:grid;gap:44px;padding-top:110px;padding-bottom:70px}
+.hero .eb{color:#f3c9b9}.hero .eb::before{background:#f3c9b9}
+.hero h1{margin-top:26px;font-size:clamp(46px,11vw,92px);line-height:1.04}
+.hero h1 em{color:#ffb4a8}
+.hero .lead{color:rgb(255 255 255/.86);font-weight:300;font-size:19px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:40px}
+.feats div{display:grid;gap:12px;font-size:16px;color:rgb(255 255 255/.92)}
+.feats svg{width:34px;height:34px;color:#f3c9b9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.plan{padding:30px 26px;border-radius:var(--r);background:var(--cream);color:var(--ink);box-shadow:0 40px 80px -40px rgb(0 0 0/.65)}
+.plan h2{font-size:34px;line-height:1.1}
+.plan .sub{margin-top:8px;color:var(--muted);font-size:15.5px}
+
+/* Formularz */
+.f{display:grid;gap:12px;margin-top:22px}
+.f .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{position:relative;display:block;padding:14px 18px 12px;border-radius:18px;border:1px solid var(--line-2);background:#fff;transition:border-color .25s,box-shadow .25s}
+.fld:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgb(224 27 34/.1)}
+.fld span{display:block;font-size:13px;color:var(--muted)}
+.fld input,.fld textarea,.fld select{display:block;width:100%;margin-top:4px;padding:0;border:0;outline:0;background:transparent;font:400 17px/1.35 var(--fb);color:var(--ink);appearance:none;-webkit-appearance:none}
+.fld textarea{min-height:90px;resize:vertical}
+.fld select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23857d74' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center/18px no-repeat}
+.f .hp{position:absolute;left:-9999px}
+.rodo{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.rodo a{text-decoration:underline}
+
+/* Usługi: pigułki z ikoną (2 kolumny) */
+.chips{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:40px}
+.chip{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:24px;background:var(--card);border:1px solid rgb(60 45 30/.06);box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.chip svg{flex:none;width:24px;height:24px;color:var(--red-d)}
+.chip b{display:block;font-weight:500;font-size:17.5px}
+.chip small{display:block;margin-top:3px;color:var(--muted);font-size:14.5px;line-height:1.45}
+@media (hover:hover){.chip:hover{transform:translateY(-4px);box-shadow:var(--sh2)}}
+
+/* Zdjęcie z pływającą liczbą */
+.photo{position:relative;margin:56px 0 0}
+.photo img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:var(--r);box-shadow:var(--sh2)}
+.photo::before{content:"";position:absolute;inset:40px -14px -14px 40px;border:1px solid var(--line-2);border-radius:var(--r)}
+.photo .lbl{top:auto;bottom:14px}
+.float{position:absolute;left:-10px;bottom:-30px;padding:20px 26px;border-radius:24px;background:var(--cream);box-shadow:var(--sh2)}
+.float b{display:block;font:400 46px/1 var(--fd);color:var(--red-d)}
+.float small{display:block;margin-top:6px;font-size:15px;color:var(--ink-2)}
+
+/* Oferty */
+.offers{background:var(--cream-2)}
+.olist{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:16px;margin:40px -22px 0;padding:6px 22px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.olist::-webkit-scrollbar{display:none}
+.offer{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);box-shadow:var(--sh1);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.offer .ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--line)}
+.offer .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pill{position:absolute;left:16px;top:16px;padding:8px 15px;border-radius:999px;background:rgb(251 249 245/.92);color:var(--red-d);font:500 12px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.offer .typ{position:absolute;right:16px;top:16px;padding:6px 11px;border-radius:8px;background:rgb(30 24 20/.45);color:#fff;font-size:13px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.offer .bd{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+.offer h3{font-size:26px;line-height:1.2}
+.offer .loc{margin-top:8px;color:var(--red-d);font-size:15.5px;letter-spacing:.02em}
+.offer .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.offer .spec small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.offer .spec b{display:block;margin-top:4px;font-weight:500;font-size:15.5px;white-space:nowrap}
+.offer .spec .pr b{color:var(--red-d)}
+.offer .ft{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+@media (hover:hover){
+  .offer:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+  .offer:hover .ph img{transform:scale(1.05)}
+  .offer:hover .lnk svg{transform:translateX(4px)}
+}
+.more{margin-top:20px;display:flex;justify-content:center}
+
+/* Ludzie z uprawnieniami: duże karty z ikoną w kółku i liczbą */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:44px}
+.card{padding:34px 30px;border-radius:var(--r);background:var(--card);border:1px solid rgb(60 45 30/.05);box-shadow:var(--sh1);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.card .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid var(--line-2);color:var(--red-d);transition:background .35s,color .35s,border-color .35s}
+.card .ic svg{width:26px;height:26px}
+.card h3{margin-top:26px;font-size:30px;line-height:1.15}
+.card p{margin-top:14px;color:var(--ink-2)}
+.card .num{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.card .num b{display:block;font:400 44px/1 var(--fd);color:var(--red-d)}
+.card .num small{display:block;margin-top:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (hover:hover){.card:hover{transform:translateY(-6px);box-shadow:var(--sh2)}.card:hover .ic{background:var(--red);border-color:var(--red);color:#fff}}
+
+/* Kroki */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-2)}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 18px;padding:26px 0;border-bottom:1px solid var(--line-2)}
+.step .k{grid-row:1/3;font:italic 400 40px/1 var(--fd);color:var(--red-d)}
+.step h3{font-size:25px}
+.step p{color:var(--ink-2)}
+
+/* Praktycznie */
+.info{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line-2)}
+.info li{border-bottom:1px solid var(--line-2)}
+.info a,.info div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;align-items:start;padding:24px 0;transition:padding .3s var(--ease)}
+.info svg{width:28px;height:28px;color:var(--red-d);margin-top:2px}
+.info small{display:block;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.info b{display:block;margin-top:6px;font-weight:400;font-size:19px}
+@media (hover:hover){.info a:hover{padding-left:8px}}
+
+/* Pytania */
+.faq{display:grid;gap:12px;margin-top:40px}
+.faq details{border-radius:22px;background:var(--card);box-shadow:var(--sh1);transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
+.faq details[open]{box-shadow:var(--sh2)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;cursor:pointer;font:400 21px/1.3 var(--fd)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);color:var(--red-d);font-style:normal;font-size:20px;transition:transform .35s var(--ease),background .3s,color .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.faq details p{padding:0 24px 24px;color:var(--ink-2)}
+@media (hover:hover){.faq details:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+
+/* Rozmowa */
+.talk .box{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 26px;border-radius:32px;background:var(--ink);color:#fff;box-shadow:0 40px 80px -40px rgb(36 32 29/.8)}
+.talk h2{font-size:clamp(34px,5vw,52px);line-height:1.1}
+.talk h2 em{color:#ffb4a8}
+.talk p{margin-top:14px;color:rgb(255 255 255/.78);font-weight:300;font-size:18px}
+.talk .fld{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.18)}
+.talk .fld span{color:rgb(255 255 255/.6)}
+.talk .fld input{color:#fff}
+.talk .rodo{color:rgb(255 255 255/.55)}
+
+/* Stopka */
+footer{background:#1e1a17;color:rgb(255 255 255/.72);padding:70px 0 150px}
+footer .brand{font:400 40px/1.1 var(--fd);color:#fff}
+footer .brand em{font-style:italic;color:#ffb4a8}
+footer .cols{display:grid;gap:28px;margin-top:40px;padding-top:30px;border-top:1px solid rgb(255 255 255/.1)}
+footer h4{margin:0 0 14px;font:500 12.5px/1 var(--fb);letter-spacing:.3em;text-transform:uppercase;color:#f3c9b9}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a:hover{color:#fff}
+footer .copy{margin-top:40px;font-size:13.5px;opacity:.65;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+/* Dolny pasek: ciemna pigułka z przyciskiem */
+.dock{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:10px;border-radius:30px;background:rgb(36 32 29/.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -14px rgb(0 0 0/.5);transform:translateY(150%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .b{flex:1;min-height:52px;font-size:14px}
+.dock .x{flex:none;width:44px;height:44px;border:0;background:transparent;color:rgb(255 255 255/.7);cursor:pointer}
+.dock .x svg{width:20px;height:20px}
+.dock.off{display:none}
+
+/* Animacje: tekst wjeżdża spod maski, reszta delikatnie się pojawia (bez przesady) */
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.12s}.ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;animation:fade 1s var(--ease) .45s forwards}
+.fade.d2{animation-delay:.6s}.fade.d3{animation-delay:.75s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;translate:0 22px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease),background .3s}
+.rv.in{opacity:1;translate:none}
+.h2.rv{translate:0 14px;filter:blur(3px);transition:opacity 1s var(--ease),translate 1s var(--ease),filter 1s var(--ease)}
+.h2.rv.in{filter:none}
+@media (prefers-reduced-motion:reduce){.rv,.h2.rv{opacity:1;translate:none;filter:none;transition:none}.ln>span,.fade{animation:none;transform:none;opacity:1}.hero-ph img{animation:none;transform:none}}
+
+/* Telefon: boksy reagują na dotknięcie */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .chip,.offer,.card,.faq details{transition:opacity .9s var(--ease),translate .9s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .chip:active,.offer:active,.card:active,.faq details:active{transform:translateY(-3px) scale(.985);box-shadow:var(--sh2)}
+  .card:active .ic{background:var(--red);border-color:var(--red);color:#fff}
+  .b:active{transform:scale(.97)}
+}
+
+@media (min-width:720px){
+  .w{padding:0 36px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .olist{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:40px 0 0;padding:6px 0 0;gap:22px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  footer .cols{grid-template-columns:repeat(3,1fr)}
+  .talk .box{padding:56px}
+}
+@media (min-width:1024px){
+  section{padding:130px 0}
+  .nav ul{display:flex}
+  .nav .b{display:inline-flex}
+  .burger{display:none}
+  .hero .w{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:70px;padding-top:150px;padding-bottom:90px;min-height:calc(100svh - 86px)}
+  .hero h1{font-size:clamp(64px,6.4vw,96px)}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;align-items:center}
+  .photo{margin:0}
+  .olist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;border-top:0}
+  .step{grid-template-columns:minmax(0,1fr);border-bottom:0;border-top:1px solid var(--line-2);padding:28px 0 0}
+  .step .k{grid-row:auto;margin-bottom:14px}
+  .talk .box{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:60px;padding:70px}
+  .qa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px}
+  .qa .side{position:sticky;top:120px;align-self:start}
+  .qa .faq{margin-top:0}
+  .dock{display:none}
+  footer{padding-bottom:70px}
+}
+
+/* Witek 9.12: po najechaniu boks lekko się wciska; gradienty na ciemnych tłach */
+.talk .box,footer{background:var(--g-dark)}
+.dock{background:linear-gradient(120deg,rgb(46 39 36/.96),rgb(27 23 21/.96) 60%,rgb(90 20 24/.94))}
+.b-ink{background:linear-gradient(135deg,#3a312c,#1b1715)}
+.b-red{background:linear-gradient(135deg,#ef3a3f,var(--red) 45%,var(--red-d))}
+@media (hover:hover){
+  .chip:hover,.offer:hover,.card:hover,.faq details:hover{transform:translateY(2px) scale(.992);box-shadow:var(--sh-in)}
+  .offer:hover .ph img{transform:scale(1.04)}
+  .b:hover{transform:translateY(1px) scale(.985)}
+  .b-red:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.25),0 6px 14px -8px rgb(224 27 34/.6)}
+  .b-ink:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.35),0 6px 14px -8px rgb(0 0 0/.5)}
+}
+@media (hover:none){
+  .chip:active,.offer:active,.card:active,.faq details:active{transform:translateY(2px) scale(.985);box-shadow:var(--sh-in)}
+}
+
+/* Podstrony ofert (Witek 9.12: wszystko wewnątrz strony, bez linków zewnętrznych) */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.op-head{padding:40px 0 26px}
+.op-head .eb{margin-top:26px}
+.op-head h1{margin-top:18px;font-size:clamp(34px,5.4vw,60px);line-height:1.08}
+.op-head h1 em{font-style:italic;color:var(--red)}
+.gal{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.gal button{position:relative;display:block;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--line);box-shadow:var(--sh1)}
+.gal img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1s var(--ease)}
+.gal .t{display:none}
+.gal .all{position:absolute;right:16px;bottom:16px;padding:10px 16px;border-radius:999px;background:rgb(30 24 20/.7);color:#fff;font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (hover:hover){.gal button:hover img{transform:scale(1.03)}}
+.op-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{padding:18px 20px;border-radius:20px;background:var(--card);box-shadow:var(--sh1)}
+.kv small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kv b{display:block;margin-top:6px;font:500 22px/1.2 var(--fd)}
+.opis{margin-top:22px;color:var(--ink-2);font-size:17.5px}
+.opis h3{margin:30px 0 8px;font-size:26px;color:var(--ink)}
+.opis p{margin:0 0 12px}
+.opis ul{margin:0 0 14px;padding-left:20px}
+.op-main>h2{margin-top:54px;font-size:clamp(30px,4vw,40px)}
+.op-main>h2:first-child{margin-top:0}
+.det{display:grid;grid-template-columns:minmax(0,1fr);margin-top:20px;border-top:1px solid var(--line)}
+.det div{display:flex;justify-content:space-between;gap:20px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.det dt{color:var(--muted)}.det dd{margin:0;text-align:right;font-weight:500}
+.side{align-self:start;padding:30px 26px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2)}
+.side .cena{font:400 clamp(36px,5vw,46px)/1.05 var(--fd);color:var(--red-d)}
+.side .m2{margin-top:6px;color:var(--muted);font-size:15px}
+.side .sym{margin:18px 0 22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.side .ag{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.side .ag svg{width:22px;height:22px;flex:none;color:var(--red-d)}
+.side .ag a{color:var(--red-d);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:500 15px/1 var(--fb);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgb(36 32 29/.6)}
+.olist.all{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);overflow:visible;margin:34px 0 0;padding:6px 0 0}
+.offer[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgb(20 16 14/.94)}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:84vh;border-radius:14px;object-fit:contain}
+.lb button{position:absolute;width:54px;height:54px;border:0;border-radius:50%;background:rgb(255 255 255/.12);color:#fff;cursor:pointer;font-size:26px}
+.lb .lx{top:18px;right:18px}.lb .lp{left:14px;top:50%}.lb .ln{right:14px;top:50%}
+.lb .lc{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgb(255 255 255/.7);font-size:14px}
+@media (min-width:720px){
+  .gal{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}
+  .gal .t{display:block}
+  .gal button:first-child{grid-row:span 2}
+  .gal button:first-child img{aspect-ratio:auto;min-height:100%}
+  .gal img{aspect-ratio:4/3}
+  .kv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .det{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .olist.all{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  .op-grid{grid-template-columns:minmax(0,1fr) 380px;gap:60px}
+  .side{position:sticky;top:110px}
+  .olist.all{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="w">
+    <a class="logo" href="../konkret.html#top" aria-label="Nieruchomości Konkret - na górę strony"><img src="https://biurokonkret.com/grafika/logo-header.png" alt="Nieruchomości Konkret Real Estate" referrerpolicy="no-referrer" height="52"></a>
+    <ul>
+      <li><a href="../konkret.html#oferty">Oferty</a></li>
+      <li><a href="../konkret.html#uslugi">Usługi</a></li>
+      <li><a href="../konkret.html#zespol">Zespół</a></li>
+      <li><a href="../konkret.html#praktycznie">Kontakt</a></li>
+    </ul>
+    <a class="b b-red" href="tel:+48501120170">Zadzwoń</a>
+    <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <div class="top"><span class="logo"><img src="https://biurokonkret.com/grafika/logo-header.png" alt="Nieruchomości Konkret" referrerpolicy="no-referrer" height="52"></span><button class="x" id="close" aria-label="Zamknij menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav>
+    <a href="../konkret.html#oferty">Oferty</a>
+    <a href="../konkret.html#uslugi">Usługi</a>
+    <a href="../konkret.html#zespol">Zespół</a>
+    <a href="../konkret.html#wspolpraca">Współpraca</a>
+    <a href="../konkret.html#pytania">Pytania</a>
+    <a href="../konkret.html#praktycznie">Kontakt</a>
+  </nav>
+  <div class="bottom"><a class="b b-red b-full" href="tel:+48501120170">Zadzwoń: 501 120 170</a></div>
+</div>
+
+<main id="top"><section class="op-head offers" style="padding-bottom:96px"><div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="../konkret.html">Strona główna</a><span>/</span><span>Oferty</span></nav><span class="eb">Oferty biura</span><h1>Wszystkie <em>aktualne oferty</em></h1><p class="lead">Mieszkania, domy i lokale w Bielsku-Białej i okolicy. 15 ofert na sprzedaż i wynajem.</p><div class="tabs" role="group" aria-label="Filtr ofert"><button aria-pressed="true" data-f="">Wszystkie</button><button aria-pressed="false" data-f="Sprzedaż">Sprzedaż</button><button aria-pressed="false" data-f="Wynajem">Wynajem</button></div><div class="olist all"><a class="offer" data-typ="Sprzedaż" href="oferta-1145783.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1145783/11861031_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1145783/11861031_411_290_0_1_1.jpg" alt="Mieszkanie na sprzedaż, Bielsko-Biała, Śródmieście Bielsko" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Oferta na wyłączność</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Mieszkanie na sprzedaż, Bielsko-Biała, Śródmieście Bielsko</h3><p class="loc">Bielsko-Biała, Śródmieście Bielsko</p><div class="spec"><div><small>Metraż</small><b>59,11 m</b></div><div><small>Pokoje</small><b>2</b></div><div class="pr"><small>Cena</small><b>558 030 zł</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1147327.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1147327/11887425_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1147327/11887425_411_290_0_1_1.jpg" alt="Mieszkanie na sprzedaż, Bielsko-Biała, Śródmieście Bielsko" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Oferta na wyłączność</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Mieszkanie na sprzedaż, Bielsko-Biała, Śródmieście Bielsko</h3><p class="loc">Bielsko-Biała, Śródmieście Bielsko</p><div class="spec"><div><small>Metraż</small><b>63,21 m</b></div><div><small>Pokoje</small><b>3</b></div><div class="pr"><small>Cena</small><b>560 000 zł</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Wynajem" href="oferta-1151698.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1151698/11956952_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1151698/11956952_411_290_0_1_1.jpg" alt="dwumiesięczna (2400 zł)" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Nowa oferta</span><span class="typ">Wynajem</span></div><div class="bd"><h3>dwumiesięczna (2400 zł)</h3><p class="loc">Bielsko-Biała, Kamienica</p><div class="spec"><div><small>Metraż</small><b>40,00 m</b></div><div><small>Pokoje</small><b>1</b></div><div class="pr"><small>Cena</small><b>1 200 zł/mc</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Wynajem" href="oferta-1151672.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1151672/11956597_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1151672/11956597_411_290_0_1_1.jpg" alt="jedno miejsce postojowe" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Nowa oferta</span><span class="typ">Wynajem</span></div><div class="bd"><h3>jedno miejsce postojowe</h3><p class="loc">Bielsko-Biała, Kamienica</p><div class="spec"><div><small>Metraż</small><b>87,44 m²</b></div><div><small>Pokoje</small><b>3</b></div><div class="pr"><small>Cena</small><b>2 800 zł/mc</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Wynajem" href="oferta-1150004.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931665_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1150004/11931665_411_290_0_1_1.jpg" alt="Dom z ogrodem i widokiem na góry w Cieszynie" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Nowa oferta</span><span class="typ">Wynajem</span></div><div class="bd"><h3>Dom z ogrodem i widokiem na góry w Cieszynie</h3><p class="loc">Cieszyn, Błogocice</p><div class="spec"><div><small>Metraż</small><b>150,00 m²</b></div><div><small>Pokoje</small><b>6</b></div><div class="pr"><small>Cena</small><b>3 800 zł/mc</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Cieszyn</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1146769.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1146769/11879499_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1146769/11879499_411_290_0_1_1.jpg" alt="Mieszkanie na sprzedaż, Bielsko-Biała, Osiedle Kopernika" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Mieszkanie na sprzedaż, Bielsko-Biała, Osiedle Kopernika</h3><p class="loc">Bielsko-Biała, Osiedle Kopernika</p><div class="spec"><div><small>Metraż</small><b>46,90 m²</b></div><div><small>Pokoje</small><b>3</b></div><div class="pr"><small>Cena</small><b>355 000 zł</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1109543.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1109543/11300931_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1109543/11300931_411_290_0_1_1.jpg" alt="5 pokoi z balkonem i ogrodem, ul. Pułaskiego" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>5 pokoi z balkonem i ogrodem, ul. Pułaskiego</h3><p class="loc">Bielsko-Biała, Górne Przedmieście</p><div class="spec"><div><small>Metraż</small><b>50,06 m</b></div><div><small>Pokoje</small><b>5</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1136535.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1136535/11710276_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1136535/11710276_411_290_0_1_1.jpg" alt="Komfortowy dom w Lipowej" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Komfortowy dom w Lipowej</h3><p class="loc">Lipowa</p><div class="spec"><div><small>Metraż</small><b>258,30 m²</b></div><div><small>Pokoje</small><b>5</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Lipowa</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1023570.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_10/offer_1023570/10161690_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_10/offer_1023570/10161690_411_290_0_1_1.jpg" alt="2 pokoje z tarasem i ogródkiem, os. Cztery Pory Roku" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>2 pokoje z tarasem i ogródkiem, os. Cztery Pory Roku</h3><p class="loc">Bielsko-Biała, Kamienica</p><div class="spec"><div><small>Metraż</small><b>36,00 m</b></div><div><small>Pokoje</small><b>2</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1118472.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1118472/11443292_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1118472/11443292_411_290_0_1_1.jpg" alt="Gospodarstwo w Bielowicku" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Gospodarstwo w Bielowicku</h3><p class="loc">Jasienica, Bielowicko</p><div class="spec"><div><small>Metraż</small><b>230,00 m²</b></div><div><small>Pokoje</small><b>4</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Jasienica</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1147031.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1147031/11882080_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1147031/11882080_411_290_0_1_1.jpg" alt="3 pokoje w odnowionej kamienicy przy Sukienniczej 7" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Oferta na wyłączność</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>3 pokoje w odnowionej kamienicy przy Sukienniczej 7</h3><p class="loc">Bielsko-Biała, Śródmieście Bielsko</p><div class="spec"><div><small>Metraż</small><b>58,74 m</b></div><div><small>Pokoje</small><b>3</b></div><div class="pr"><small>Cena</small><b>599 000 zł</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1108005.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1108005/11278480_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1108005/11278480_411_290_0_1_1.jpg" alt="Dom z klimatem na dużej działce" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Dom z klimatem na dużej działce</h3><p class="loc">Kęty (gw), Witkowice</p><div class="spec"><div><small>Metraż</small><b>192,00 m²</b></div><div><small>Pokoje</small><b>4</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Kęty (gw)</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1119102.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1119102/11526064_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1119102/11526064_411_290_0_1_1.jpg" alt="Dom w rejonie Błoni, ul. Jemiołowa" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Dom w rejonie Błoni, ul. Jemiołowa</h3><p class="loc">Bielsko-Biała, Mikuszowice Śląskie</p><div class="spec"><div><small>Metraż</small><b>130,98 m</b></div><div><small>Pokoje</small><b>5</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1116109.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1116109/11404070_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1116109/11404070_411_290_0_1_1.jpg" alt="Nowy bliźniak w Straconce" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Nowy bliźniak w Straconce</h3><p class="loc">Bielsko-Biała, Straconka</p><div class="spec"><div><small>Metraż</small><b>364,30 m</b></div><div><small>Pokoje</small><b>5</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Bielsko-Biała</span></div></div></a><a class="offer" data-typ="Sprzedaż" href="oferta-1137378.html"><div class="ph"><img src="https://biurokonkret.com/photos/ofs_11/offer_1137378/11724226_880_450_1_1_1.jpg" data-alt="https://biurokonkret.com/photos/ofs_11/offer_1137378/11724226_411_290_0_1_1.jpg" alt="Dom z ogrodem w Kozach" loading="lazy" referrerpolicy="no-referrer" width="880" height="605"><span class="pill">Rezerwacja</span><span class="typ">Sprzedaż</span></div><div class="bd"><h3>Dom z ogrodem w Kozach</h3><p class="loc">Kozy</p><div class="spec"><div><small>Metraż</small><b>158,31 m</b></div><div><small>Pokoje</small><b>4</b></div><div class="pr"><small>Cena</small><b>zapytaj</b></div></div><div class="ft"><span class="lnk">Zobacz szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Kozy</span></div></div></a></div></div></section><script>document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.querySelectorAll(".olist.all .offer").forEach(function(o){o.hidden=!!b.dataset.f&&o.dataset.typ!==b.dataset.f})})})</script></main>
+
+<footer>
+  <div class="w">
+    <p class="brand">Nieruchomości <em>Konkret</em></p>
+    <div class="cols">
+      <div><h4>Na stronie</h4><ul><li><a href="../konkret.html#oferty">Oferty</a></li><li><a href="../konkret.html#uslugi">Usługi</a></li><li><a href="../konkret.html#zespol">Zespół</a></li><li><a href="../konkret.html#pytania">Pytania</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+48501120170">501 120 170</a></li><li><a href="mailto:biurokonkret@biurokonkret.com">biurokonkret@biurokonkret.com</a></li><li>ul. Bohaterów Warszawy 1A, Bielsko-Biała</li></ul></div>
+      <div><h4>Informacje</h4><ul><li><a href="/s/domy-2/polityka-prywatnosci">Polityka prywatności</a></li><li>Licencja pośrednika nr 2657</li><li>Licencja pośrednika nr 29397</li></ul></div>
+    </div>
+    <div class="copy"><span>© Biuro Konkret, Agnieszka Kowalska</span><span>Strona: flyilo</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="b b-red" href="#formularz">Umów rozmowę</a>
+  <button class="x" id="dockx" aria-label="Ukryj pasek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<script>
+(function(){
+  document.addEventListener('touchstart',function(){},{passive:true});
+  var nav=document.getElementById('nav'),dock=document.getElementById('dock'),b=document.getElementById('burger'),c=document.getElementById('close'),m=document.getElementById('menu');
+  var rest=[];
+  function show(t){t.classList.add('in');setTimeout(function(){t.style.transitionDelay=''},1200)}
+  function sc(){var y=scrollY;nav.classList.toggle('sh',y>20);dock.classList.toggle('on',y>innerHeight*.8);
+    rest=rest.filter(function(t){if(t.classList.contains('in'))return false;if(t.getBoundingClientRect().top<innerHeight*1.05){show(t);return false}return true})}
+  addEventListener('scroll',sc,{passive:true});
+  function menu(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  b.addEventListener('click',function(){menu(true)});c.addEventListener('click',function(){menu(false)});
+  document.getElementById('dockx').addEventListener('click',function(){dock.classList.add('off')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv,.chip,.offer,.card,.step,.faq details').forEach(function(el,i){if(!el.classList.contains('rv'))el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';rest.push(el);io&&io.observe(el)});
+  sc();
+  document.querySelectorAll('img[data-alt]').forEach(function(i){i.addEventListener('error',function(){if(i.src!==i.dataset.alt)i.src=i.dataset.alt},{once:true})});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();menu(false);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))});
+})();
+</script>
+</body>
+</html>

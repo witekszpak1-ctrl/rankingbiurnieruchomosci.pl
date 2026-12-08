@@ -151,7 +151,7 @@ section{padding:96px 0}
 .offer .loc{margin-top:8px;color:var(--red-d);font-size:15.5px;letter-spacing:.02em}
 .offer .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .offer .spec small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.offer .spec b{display:block;margin-top:4px;font-weight:500;font-size:16px}
+.offer .spec b{display:block;margin-top:4px;font-weight:500;font-size:15.5px;white-space:nowrap}
 .offer .spec .pr b{color:var(--red-d)}
 .offer .ft{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
 @media (hover:hover){
@@ -297,6 +297,67 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (hover:none){
   .chip:active,.offer:active,.card:active,.faq details:active{transform:translateY(2px) scale(.985);box-shadow:var(--sh-in)}
 }
+
+/* Podstrony ofert (Witek 9.12: wszystko wewnątrz strony, bez linków zewnętrznych) */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.op-head{padding:40px 0 26px}
+.op-head .eb{margin-top:26px}
+.op-head h1{margin-top:18px;font-size:clamp(34px,5.4vw,60px);line-height:1.08}
+.op-head h1 em{font-style:italic;color:var(--red)}
+.gal{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.gal button{position:relative;display:block;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--line);box-shadow:var(--sh1)}
+.gal img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1s var(--ease)}
+.gal .t{display:none}
+.gal .all{position:absolute;right:16px;bottom:16px;padding:10px 16px;border-radius:999px;background:rgb(30 24 20/.7);color:#fff;font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (hover:hover){.gal button:hover img{transform:scale(1.03)}}
+.op-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{padding:18px 20px;border-radius:20px;background:var(--card);box-shadow:var(--sh1)}
+.kv small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kv b{display:block;margin-top:6px;font:500 22px/1.2 var(--fd)}
+.opis{margin-top:22px;color:var(--ink-2);font-size:17.5px}
+.opis h3{margin:30px 0 8px;font-size:26px;color:var(--ink)}
+.opis p{margin:0 0 12px}
+.opis ul{margin:0 0 14px;padding-left:20px}
+.op-main>h2{margin-top:54px;font-size:clamp(30px,4vw,40px)}
+.op-main>h2:first-child{margin-top:0}
+.det{display:grid;grid-template-columns:minmax(0,1fr);margin-top:20px;border-top:1px solid var(--line)}
+.det div{display:flex;justify-content:space-between;gap:20px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.det dt{color:var(--muted)}.det dd{margin:0;text-align:right;font-weight:500}
+.side{align-self:start;padding:30px 26px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2)}
+.side .cena{font:400 clamp(36px,5vw,46px)/1.05 var(--fd);color:var(--red-d)}
+.side .m2{margin-top:6px;color:var(--muted);font-size:15px}
+.side .sym{margin:18px 0 22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.side .ag{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.side .ag svg{width:22px;height:22px;flex:none;color:var(--red-d)}
+.side .ag a{color:var(--red-d);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:500 15px/1 var(--fb);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgb(36 32 29/.6)}
+.olist.all{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);overflow:visible;margin:34px 0 0;padding:6px 0 0}
+.offer[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgb(20 16 14/.94)}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:84vh;border-radius:14px;object-fit:contain}
+.lb button{position:absolute;width:54px;height:54px;border:0;border-radius:50%;background:rgb(255 255 255/.12);color:#fff;cursor:pointer;font-size:26px}
+.lb .lx{top:18px;right:18px}.lb .lp{left:14px;top:50%}.lb .ln{right:14px;top:50%}
+.lb .lc{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgb(255 255 255/.7);font-size:14px}
+@media (min-width:720px){
+  .gal{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}
+  .gal .t{display:block}
+  .gal button:first-child{grid-row:span 2}
+  .gal button:first-child img{aspect-ratio:auto;min-height:100%}
+  .gal img{aspect-ratio:4/3}
+  .kv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .det{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .olist.all{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  .op-grid{grid-template-columns:minmax(0,1fr) 380px;gap:60px}
+  .side{position:sticky;top:110px}
+  .olist.all{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -373,7 +434,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <h2 class="h2 rv">Wybrane <em>aktualne oferty</em></h2>
     <p class="lead rv">Mieszkania w odnowionej kamienicy przy Sukienniczej, domy pod Bielskiem i mieszkania na wynajem. Zadzwoń, aby umówić oglądanie.</p>
     <div class="olist">{{OFERTY}}</div>
-    <div class="more rv"><a class="b b-ink" href="https://biurokonkret.com/oferty" target="_blank" rel="noopener">Wszystkie oferty {{I_ARROW}}</a></div>
+    <div class="more rv"><a class="b b-ink" href="konkret/oferty.html">Wszystkie oferty {{I_ARROW}}</a></div>
   </div>
 </section>
 
@@ -421,7 +482,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <span class="eb rv">Praktycznie</span>
     <h2 class="h2 rv">Zapraszamy <em>do biura</em></h2>
     <ul class="info">
-      <li class="rv"><a href="https://www.google.com/maps/search/?api=1&amp;query=Boh.+Warszawy+1A+Bielsko-Bia%C5%82a" target="_blank" rel="noopener">{{I_PIN}}<span><small>Adres</small><b>ul. Bohaterów Warszawy 1A, 43-300 Bielsko-Biała</b></span></a></li>
+      <li class="rv"><div>{{I_PIN}}<span><small>Adres</small><b>ul. Bohaterów Warszawy 1A, 43-300 Bielsko-Biała</b></span></div></li>
       <li class="rv"><a href="tel:+48501120170">{{I_PHONE}}<span><small>Agnieszka Kowalska</small><b>501 120 170</b></span></a></li>
       <li class="rv"><a href="tel:+48533630772">{{I_PHONE}}<span><small>Jakub Waluś</small><b>533 630 772</b></span></a></li>
       <li class="rv"><a href="mailto:biurokonkret@biurokonkret.com">{{I_MAIL}}<span><small>E-mail</small><b>biurokonkret@biurokonkret.com</b></span></a></li>
