@@ -16,19 +16,23 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
   const thread = guest ? [] : (await listOrders(site.slug)).slice().reverse();
   const label = (k: string) => ORDER_KINDS.find((x) => x.id === k)?.label ?? k;
   const test = paymentSimulation();
-  // Na razie w ofercie tylko pakiet podstawowy (Witek 9.12.2026): 1 999 zł albo 249 zł brutto miesięcznie.
-  const plans = PLANS.slice(0, 1).map((p, i) => (
-    <label className="od-plan" key={p.id}>
-      {!demo && !guest && <input type="radio" name="plan" value={p.id} defaultChecked={i === 0} />}
-      <span>
-        <b>{p.name}</b>
-        <em>
-          {zl(p.price)} jednorazowo albo {zl(p.monthly)} brutto / mies.
-        </em>
-        <small>{p.lead}</small>
-      </span>
-    </label>
-  ));
+  // Na razie jedna oferta (Witek 9.12.2026): 1 999 zł jednorazowo albo 249 zł miesięcznie, ceny brutto. Kwoty mają być wyraźnie wyróżnione.
+  const p0 = PLANS[0];
+  const ceny = (radio: boolean) => (
+    <div className="od-ceny">
+      {[
+        { v: "jednorazowo", top: "Jednorazowo", kw: zl(p0.price), dol: `brutto, w tym ${HOSTING_MONTHS} mies. utrzymania` },
+        { v: "abonament", top: "Abonament", kw: zl(p0.monthly), dol: "brutto miesięcznie" },
+      ].map((c, i) => (
+        <label className={`od-cena${i === 0 ? " on" : ""}`} key={c.v}>
+          {radio && <input type="radio" name="billing" value={c.v} defaultChecked={i === 0} />}
+          <small>{c.top}</small>
+          <b>{c.kw}</b>
+          <span>{c.dol}</span>
+        </label>
+      ))}
+    </div>
+  );
   return (
     <OrderDrawer label="Zamów tę stronę">
       <div>
@@ -39,27 +43,17 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
           </p>
         ) : demo || guest ? (
           <>
-            <div className="od-plans">{plans}</div>
+            {ceny(false)}
             <p className="od-note">{guest ? "Napisz poniżej, że chcesz tę stronę, albo zadaj pytanie. Odezwiemy się na telefon albo e-mail." : "To strona przykładowa. Darmową stronę dla swojej firmy zamówisz na stronie głównej, wpisując adres obecnej strony."}</p>
           </>
         ) : (
           <form className="od-pay" action="/api/platnosc" method="post">
             <input type="hidden" name="slug" value={site.slug} />
             <input type="hidden" name="back" value={back} />
-            <fieldset className="od-plans">
-              <legend className="sr-only">Pakiet</legend>
-              {plans}
-            </fieldset>
-            <fieldset className="kinds">
+            <input type="hidden" name="plan" value={p0.id} />
+            <fieldset className="od-ceny-f">
               <legend className="sr-only">Sposób płatności</legend>
-              <label className="kind">
-                <input type="radio" name="billing" value="jednorazowo" defaultChecked />
-                <span>Jednorazowo</span>
-              </label>
-              <label className="kind">
-                <input type="radio" name="billing" value="abonament" />
-                <span>Abonament</span>
-              </label>
+              {ceny(true)}
             </fieldset>
             <label className="od-terms">
               <input type="checkbox" name="regulamin" value="tak" required />

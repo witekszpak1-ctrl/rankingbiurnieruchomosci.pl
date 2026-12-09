@@ -76,6 +76,12 @@ CSS = """<style>
 .fz-btn:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 .fz-m{padding:12px 14px;border-radius:12px;font-size:14.5px}
 .fz-ok{background:#dcfce7;color:#14532d}.fz-err{background:#fee2e2;color:#7f1d1d}
+.fz-ceny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fz-cena{display:grid;gap:2px;padding:16px 14px;border:2px solid #e2e8f0;border-radius:16px;background:#f8fafc}
+.fz-cena.on{border-color:#2563eb;background:linear-gradient(160deg,#eff6ff,#dbeafe);box-shadow:0 12px 24px -16px rgb(37 99 235/.8)}
+.fz-cena small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+.fz-cena b{font-size:30px;line-height:1.1;font-weight:800;color:#0b1220;letter-spacing:-.02em}
+.fz-cena span{font-size:12.5px;color:#475569}
 .fz-ex{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:#0b1220;text-decoration:none;box-shadow:0 8px 20px -14px rgb(11 18 32/.35);transition:box-shadow .25s,transform .25s}
 .fz-ex:hover{transform:translateY(1px);box-shadow:inset 0 2px 8px rgb(11 18 32/.12)}
 .fz-ex img{flex:none;height:30px;width:auto}
@@ -104,9 +110,10 @@ CSS = """<style>
 
 
 def blok(slug, firma, back):
-    plany = "".join(
-        f'<div class="fz-plan"><b>{html.escape(p["name"])}</b><em>{zl(p["price"])} jednorazowo albo {zl(p["monthly"])} brutto / mies.</em><small>{html.escape(p["lead"])}</small></div>'
-        for p in PLANY[:1])  # na razie tylko pakiet podstawowy (Witek 9.12.2026)
+    # Na razie jedna oferta, kwoty wyróżnione (Witek 9.12.2026): 1 999 zł jednorazowo albo 249 zł miesięcznie, ceny brutto.
+    p0 = PLANY[0]
+    plany = (f'<div class="fz-ceny"><div class="fz-cena on"><small>Jednorazowo</small><b>{zl(p0["price"])}</b><span>brutto, w tym {MIES} mies. utrzymania</span></div>'
+             f'<div class="fz-cena"><small>Abonament</small><b>{zl(p0["monthly"])}</b><span>brutto miesięcznie</span></div></div>')
     cechy = "".join(f"<li>{html.escape(c)}</li>" for c in PLANY[0]["features"])
     rodzaje = [("kupuje", "Kupuję stronę"), ("pytanie", "Mam pytanie"), ("poprawki", "Chcę poprawki"), ("rezygnacja", "Nie jestem zainteresowany")]
     radia = "".join(f'<label><input type="radio" name="kind" value="{k}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (k, t) in enumerate(rodzaje))
@@ -129,10 +136,9 @@ def blok(slug, firma, back):
     <div class="fz-m fz-err" id="fz-limit" role="alert" hidden>Wysłano już kilka wiadomości. Spróbuj za kilka minut.</div>
     <div><p class="fz-k">Twoja nowa strona</p><h3 style="margin-top:6px">Ta strona może być Twoja</h3>
     <p style="margin-top:8px">Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Wprowadzimy poprawki według Twoich uwag i opublikujemy na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p></div>
+    {plany}
     <a class="fz-ex" href="/#przyklady"><img src="/brand/flyilo-logo.svg" alt="flyilo" width="114" height="30"><span><b>Zobacz nasze strony</b><small>Przykłady stron, które zrobiliśmy</small></span><i aria-hidden="true">&rarr;</i></a>
-    <div class="fz-plans">{plany}</div>
     <ul>{cechy}</ul>
-    <p class="fz-s">Cena jednorazowa obejmuje {MIES} miesięcy utrzymania strony i panelu.</p>
     <form action="/api/demo-zamowienie" method="post">
       <input type="hidden" name="slug" value="{html.escape(slug)}"><input type="hidden" name="firma" value="{html.escape(firma)}"><input type="hidden" name="back" value="{html.escape(back)}">
       <input class="fz-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
