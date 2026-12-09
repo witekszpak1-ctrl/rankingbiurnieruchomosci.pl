@@ -35,7 +35,8 @@ function resultText(name: string, wynik: string): { cls: "ok" | "bad" | "info"; 
     });
   }
   const mail: Record<string, { cls: "ok" | "bad" | "info"; text: string }> = {
-    wyslany: { cls: "ok", text: "Wysłaliśmy próbny mail na Twój adres. Sprawdź skrzynkę, także folder spam." },
+    wyslany: { cls: "ok", text: "Wysłaliśmy próbny mail do firm (z dopiskiem [PRÓBA]) na Twój adres. Sprawdź skrzynkę, także folder spam." },
+    brak: { cls: "bad", text: "Najpierw wpisz swój adres w polu \u201eTwój e-mail (operator)\u201d niżej i kliknij Zapisz." },
     blad: { cls: "bad", text: "Serwer poczty nie przyjął maila. Szczegóły błędu są w zakładce Poczta." },
     testowy: { cls: "info", text: "Poczta nie jest jeszcze ustawiona, mail został tylko w zakładce Poczta." },
   };
@@ -169,7 +170,7 @@ export default async function AdminUstawienia({ searchParams }: { searchParams: 
                 <span>{mailReady() ? "Poczta ustawiona. Maile wychodzą przez Twój serwer SMTP." : "Bez kompletu ustawień maile zostają w zakładce Poczta i nic nie wychodzi."}</span>
                 {mailReady() && (
                   <button className="op-btn-o" type="submit" name="akcja" value="probny">
-                    Wyślij próbny mail na {me}
+                    Wyślij próbny mail na {me.includes("@") ? me : operators().join(", ") || "Twój e-mail (operator)"}
                   </button>
                 )}
               </form>
