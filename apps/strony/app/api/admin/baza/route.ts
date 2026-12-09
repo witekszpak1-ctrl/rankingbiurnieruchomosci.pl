@@ -3,7 +3,7 @@ import { runAnalysis } from "@/lib/analiza/run";
 import { isOperator, sessionEmail } from "@/lib/auth";
 import { loadBaza, mergeRanking, patchProspects } from "@/lib/baza";
 import { originFrom } from "@/lib/config";
-import { safeBack, sameOrigin, seeOther, withQuery } from "@/lib/http";
+import { safeBack, sameOrigin, seeOther } from "@/lib/http";
 import { generateForProspect, prepareProspect, runGeneration, startAnalysesInRow } from "@/lib/jobs";
 import { startBulk, stopBulk } from "@/lib/baza-analiza";
 import { fetchRankingFirms, katalogReady } from "@/lib/katalog";
@@ -21,10 +21,11 @@ export async function POST(req: Request) {
   if (!isOperator(await sessionEmail())) return new Response("Brak dostępu", { status: 403 });
   const form = await req.formData().catch(() => null);
   if (!form) return new Response("Błędny formularz", { status: 400 });
-  const back = safeBack(form.get("back"), "/admin/baza");
+  // Powrót z zachowanymi filtrami, sortowaniem i stroną listy (np. ?sort=najgorsze&s=3), bez starego komunikatu.
+  const back = backWithFilters(form.get("back"));
   // Przyciski w wierszach tabeli wysyłają formularz w tle (BazaWTle) i chcą odpowiedzi bez przekierowania, żeby nie gubić filtrów.
   const quiet = req.headers.get("x-w-tle") === "1";
-  const go = (q: Record<string, string>) => (quiet ? Response.json(q) : seeOther(withQuery(back, q)));
+  const go = (q: Record<string, string>) => (quiet ? Response.json(q) : seeOther(withFilters(back, q)));
   // Przycisk w wierszu tabeli niesie akcję i firmę naraz ("strona:<id>"), reszta przycisków działa na zaznaczonych.
   const [action, one] = field(form.get("action"), 100).split(":");
   const ids = one ? [one] : form
@@ -122,4 +123,23 @@ export async function POST(req: Request) {
   }
 
   return seeOther(back);
+}
+
+const INFO_KEYS = ["info", "nowe", "razem", "ile", "powod"];
+
+function backWithFilters(v: FormDataEntryValue | null): string {
+  const path = safeBack(v, "/admin/baza");
+  if (typeof v !== "string" || path !== "/admin/baza") return path;
+  const q = new URLSearchParams(v.split("#")[0].split("?")[1] ?? "");
+  for (const k of INFO_KEYS) q.delete(k);
+  const s = q.toString();
+  return s.length <= 500 ? `${path}${s ? `?${s}` : ""}` : path;
+}
+
+function withFilters(back: string, extra: Record<string, string>): string {
+  const [path, query] = back.split("?");
+  const q = new URLSearchParams(query ?? "");
+  for (const [k, v] of Object.entries(extra)) q.set(k, v);
+  const s = q.toString();
+  return `${path}${s ? `?${s}` : ""}`;
 }
