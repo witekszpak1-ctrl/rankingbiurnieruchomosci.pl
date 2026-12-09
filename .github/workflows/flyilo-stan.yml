@@ -64,7 +64,12 @@ jobs:
           if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
           SLUG=$(printf '%s' "${AKCJA#strona:}" | tr -cd 'A-Za-z0-9_-' | cut -c1-80)
-          if [ "${AKCJA#mailtest:}" != "$AKCJA" ]; then
+          if [ "$AKCJA" = "wysylka" ]; then
+            curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?wysylka=lista" -o stan.json
+          elif [ "${AKCJA#wyslij:}" != "$AKCJA" ]; then
+            WY=$(printf '%s' "${AKCJA#wyslij:}" | tr -cd 'A-Za-z0-9_,-' | cut -c1-1200)
+            curl -sf -m 300 -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?wyslij=$WY" -o stan.json
+          elif [ "${AKCJA#mailtest:}" != "$AKCJA" ]; then
             MT=$(printf '%s' "${AKCJA#mailtest:}" | tr -cd 'A-Za-z0-9_./-' | cut -c1-90)
             curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?mailtest=$MT" -o stan.json
             echo "mail próbny: $(jq -c '.mailtest | {do, poczta}' stan.json)"

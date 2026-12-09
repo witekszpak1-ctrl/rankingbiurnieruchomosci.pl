@@ -1,7 +1,9 @@
 import { key, mailReady, originFrom, siteUrl, smtpConfig } from "@/lib/config";
 import { loadSettings } from "@/lib/settings";
 import { listMails } from "@/lib/store";
-import { outreachConfig, unsubscribeUrl } from "@/lib/wysylka";
+import { cannotSend, outreachConfig, sendSiteToFirm, unsubscribeUrl } from "@/lib/wysylka";
+import { listAnalyses, getStoredSite } from "@/lib/store";
+import { demoFor } from "@/lib/stara-strona";
 import { mails, sendMail } from "@/lib/mail";
 import { operators } from "@/lib/config";
 import { adminLogin } from "@/lib/admin-haslo";
@@ -44,6 +46,16 @@ export async function GET(req: Request) {
   const slug = new URL(req.url).searchParams.get("strona");
   // Próbny mail do firmy (Witek 9.12.2026: "wyślij mi testowego maila"): ta sama treść co do firmy, ale TYLKO do operatorów
   // (STRONY_OPERATORS), z linkiem do podanej strony. Nic nie oznacza jako wysłane do firmy. W odpowiedzi bez adresów.
+  // Lista firm z bazy z gotową stroną: czy mail do nich może pójść (bez adresów e-mail).
+  if (new URL(req.url).searchParams.get("wysylka") === "lista") {
+    await loadSettings();
+    const all = (await listAnalyses(1000)).filter((a) => a.contact?.source === "ranking" && a.gen.status === "gotowa" && a.gen.slug);
+    return Response.json({
+      wysylka: await Promise.all(
+        all.map(async (a) => ({ id: a.id, firma: (await getStoredSite(a.gen.slug!))?.site.company.name ?? a.domain, slug: a.gen.slug, demo: demoFor(a.id), wyslany: a.outreach?.sentAt ?? null, klik: a.outreach?.clicks ?? null, przeszkoda: await cannotSend(a.id) })),
+      ),
+    });
+  }
   const mt = new URL(req.url).searchParams.get("mailtest");
   if (mt && /^\/(demo|s)\/[\w./-]{1,80}$/.test(mt) && !mt.includes("..")) {
     await loadSettings();
@@ -134,6 +146,17 @@ export async function POST(req: Request) {
     const wynik: [string, string | null][] = [];
     for (const u of urls) wynik.push([u, await copyOne(slug, u)]);
     return Response.json({ kopiuj: Object.fromEntries(wynik) });
+  }
+  // Mail do firm z linkiem do ich strony - tylko na wyraźne polecenie Witka (9.12.2026: "wysyłaj emaile wszędzie, gdzie masz gotowe strony").
+  // Te same warunki co przycisk "Akceptuję, wyślij" (jeden mail na firmę, bez wypisanych). Akcja flyilo-stan "wyslij:<id,id>".
+  const wyslij = (new URL(req.url).searchParams.get("wyslij") ?? "").split(",").filter((x) => /^[\w-]{6,64}$/.test(x)).slice(0, 30);
+  if (wyslij.length) {
+    const out: Record<string, string> = {};
+    for (const id of wyslij) {
+      const r = await sendSiteToFirm(id, "https://flyilo.com", "operator", "witek (polecenie w czacie)");
+      out[id] = r.ok ? "wyslany" : r.why;
+    }
+    return Response.json({ wyslij: out });
   }
   // "Zrób stronę" dla wskazanych firm z bazy - tylko na wyraźne polecenie Witka (akcja flyilo-stan "zrob:<id,id>").
   const stop = (new URL(req.url).searchParams.get("stop") ?? "").split(",").filter((x) => /^[\w-]{1,64}$/.test(x));
