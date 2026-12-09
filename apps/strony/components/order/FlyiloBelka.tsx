@@ -18,7 +18,7 @@ export function FlyiloBelka() {
             <a className="fzb-a" href="#zamow">
               Napisz do nas
             </a>
-            <a className="fzb-b" href="/#przyklady">
+            <a className="fzb-b" href="/#przyklady" target="_blank" rel="noopener">
               Zobacz nasze portfolio
             </a>
           </div>

@@ -27,10 +27,12 @@ export async function POST(req: Request) {
   const name = field(form.get("name"), 120);
   const email = field(form.get("email"), 160);
   const phone = field(form.get("phone"), 40);
-  const message = field(form.get("message"), 3000);
+  const wariant = { jednorazowo: "Jednorazowo (1 999 zł)", abonament: "Abonament (249 zł miesięcznie)" }[field(form.get("billing"), 20)] ?? "";
+  const tekst = field(form.get("message"), 3000);
+  const message = [wariant ? `Wariant: ${wariant}` : "", tekst].filter(Boolean).join("\n\n");
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   const phoneOk = phone.replace(/\D/g, "").length >= 9;
-  if ((!emailOk && !phoneOk) || ((kind === "pytanie" || kind === "poprawki") && message.length < 3)) {
+  if ((!emailOk && !phoneOk) || ((kind === "pytanie" || kind === "poprawki") && tekst.length < 3)) {
     return seeOther(withQuery(back, { zamowienie: "blad" }, "zamow"));
   }
 

@@ -1,5 +1,4 @@
-import { paymentSimulation } from "@/lib/config";
-import { HOSTING_MONTHS, MIN_MONTHS, PLANS } from "@/lib/landing";
+import { HOSTING_MONTHS, PLANS } from "@/lib/landing";
 import { listOrders, ORDER_KINDS, type SitePlan } from "@/lib/store";
 import { planLabel } from "@/lib/stripe";
 import { formatDate } from "@/lib/text";
@@ -15,7 +14,6 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
   // guest: podgląd strony oglądany bez logowania (np. firma z linku w mailu) - bez płatności i bez historii rozmowy
   const thread = guest ? [] : (await listOrders(site.slug)).slice().reverse();
   const label = (k: string) => ORDER_KINDS.find((x) => x.id === k)?.label ?? k;
-  const test = paymentSimulation();
   // Na razie jedna oferta (Witek 9.12.2026): 1 999 zł jednorazowo albo 249 zł miesięcznie, ceny brutto. Kwoty mają być wyraźnie wyróżnione.
   const p0 = PLANS[0];
   const ceny = (radio: boolean) => (
@@ -25,7 +23,7 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
         { v: "abonament", top: "Abonament", kw: zl(p0.monthly), dol: "brutto miesięcznie" },
       ].map((c, i) => (
         <label className={`od-cena${i === 0 ? " on" : ""}`} key={c.v}>
-          {radio && <input type="radio" name="billing" value={c.v} defaultChecked={i === 0} />}
+          {radio && <input type="radio" name="billing" form="od-form" value={c.v} defaultChecked={i === 0} />}
           <small>{c.top}</small>
           <b>{c.kw}</b>
           <span>{c.dol}</span>
@@ -41,41 +39,17 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
           <p className="od-paid">
             <Check /> Strona opłacona{planLabel(plan) ? `: ${planLabel(plan)}` : ""}. Dziękujemy!
           </p>
-        ) : demo || guest ? (
-          <>
-            {ceny(false)}
-            <p className="od-note">{guest ? "Napisz poniżej, że chcesz tę stronę, albo zadaj pytanie. Odezwiemy się na telefon albo e-mail." : "To strona przykładowa. Darmową stronę dla swojej firmy zamówisz na stronie głównej, wpisując adres obecnej strony."}</p>
-          </>
         ) : (
-          <form className="od-pay" action="/api/platnosc" method="post">
-            <input type="hidden" name="slug" value={site.slug} />
-            <input type="hidden" name="back" value={back} />
-            <input type="hidden" name="plan" value={p0.id} />
-            <fieldset className="od-ceny-f">
-              <legend className="sr-only">Sposób płatności</legend>
-              {ceny(true)}
-            </fieldset>
-            <label className="od-terms">
-              <input type="checkbox" name="regulamin" value="tak" required />
-              <span>
-                Akceptuję{" "}
-                <a href="/regulamin" target="_blank" rel="noopener">
-                  regulamin
-                </a>
-                , w tym zasady abonamentu i odstąpienia od umowy.
-              </span>
-            </label>
-            <button className="btn od-btn" type="submit">
-              {test ? "Zapłać (tryb testowy)" : "Przejdź do płatności"}
-            </button>
-            <small>
-              {test
-                ? "Lokalny test: płatność zostanie oznaczona bez pobierania pieniędzy."
-                : `Bezpieczna płatność przez Stripe. Jednorazowo: karta, BLIK lub Przelewy24, w cenie ${HOSTING_MONTHS} miesięcy utrzymania strony i panelu. Abonament: co miesiąc kartą, umowa na co najmniej ${MIN_MONTHS} miesięcy.`}
-            </small>
-          </form>
+          <>
+            {ceny(true)}
+            <p className="od-note">
+              {demo
+                ? "To strona przykładowa. Darmową stronę dla swojej firmy zamówisz na stronie głównej, wpisując adres obecnej strony."
+                : "Wybierz wariant, zaznacz \u201eKupuję stronę\u201d albo zadaj pytanie i wyślij. Odezwiemy się, a płatność ustalimy z Tobą."}
+            </p>
+          </>
         )}
-        <a className="od-ex" href="/#przyklady">
+        <a className="od-ex" href="/#przyklady" target="_blank" rel="noopener">
           <Logo height={28} />
           <span>
             <b>Zobacz nasze strony</b>
@@ -93,7 +67,7 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
         </ul>
       </div>
 
-      <form className="f" action={guest ? "/api/demo-zamowienie" : "/api/zamowienie"} method="post">
+      <form className="f" id="od-form" action={guest ? "/api/demo-zamowienie" : "/api/zamowienie"} method="post">
         <input type="hidden" name="slug" value={site.slug} />
         <input type="hidden" name="back" value={back} />
         <fieldset className="kinds">
