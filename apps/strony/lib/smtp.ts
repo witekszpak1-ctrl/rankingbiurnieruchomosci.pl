@@ -20,7 +20,7 @@ export type SmtpConfig = {
   tlsOptions?: tls.ConnectionOptions;
 };
 
-export type SmtpMessage = { from: string; to: string; subject: string; text: string; html?: string };
+export type SmtpMessage = { from: string; to: string; subject: string; text: string; html?: string; /** Link wypisania (nagłówki List-Unsubscribe, jedno kliknięcie). */ unsubscribe?: string };
 
 /** Na którym etapie rozmowy z serwerem coś poszło nie tak (do komunikatów w panelu). */
 export type SmtpStage = "polaczenie" | "szyfrowanie" | "logowanie" | "nadawca" | "odbiorca" | "tresc";
@@ -247,6 +247,9 @@ export function buildMessage(m: SmtpMessage, now = new Date()): string {
     `Message-ID: <${randomBytes(16).toString("hex")}@${domain}>`,
     "MIME-Version: 1.0",
   ];
+  if (m.unsubscribe && /^https:\/\/[^\s<>]+$/.test(m.unsubscribe)) {
+    headers.push(`List-Unsubscribe: <${m.unsubscribe}>`, "List-Unsubscribe-Post: List-Unsubscribe=One-Click");
+  }
   const text = m.text.replace(/\r?\n/g, "\r\n");
   if (!m.html) {
     return [...headers, "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", base64Lines(text), ""].join("\r\n");

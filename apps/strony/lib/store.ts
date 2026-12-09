@@ -131,6 +131,8 @@ export type Analysis = {
     redoSlug?: string | null;
     usage: { input: number; output: number } | null;
   };
+  /** Mail do firmy z linkiem do jej nowej strony (strony z bazy firm): kto i kiedy wysłał, albo czemu nie poszedł. */
+  outreach?: { sentAt: number | null; to: string; by: "auto" | "operator"; error: string | null; operator?: string | null };
   /** Nasz CRM: etap ustawiony ręcznie (null = liczony z danych) i notatka operatora. */
   crm?: { stage: string | null; note: string; updatedAt: number };
   createdAt: number;

@@ -1,4 +1,7 @@
-import { originFrom, siteUrl } from "@/lib/config";
+import { key, mailReady, originFrom, siteUrl } from "@/lib/config";
+import { loadSettings } from "@/lib/settings";
+import { listMails } from "@/lib/store";
+import { outreachConfig } from "@/lib/wysylka";
 import { redoGeneration, resumeStuckProspects } from "@/lib/jobs";
 import { fromOurWorkflow } from "@/lib/github-oidc";
 import { listListings } from "@/lib/oferty";
@@ -41,8 +44,14 @@ export async function GET(req: Request) {
   const days = Math.min(60, Math.max(1, Number(new URL(req.url).searchParams.get("dni")) || 7));
   const since = Date.now() - days * 24 * 3600_000;
   const sites = (await listStoredSites(300)).filter((s) => s.createdAt >= since);
+  await loadSettings();
+  const recent = (await listMails(300)).filter((m) => m.createdAt >= since);
+  const byTag: Record<string, Record<string, number>> = {};
+  for (const m of recent) (byTag[m.tag] ??= {})[m.status] = (byTag[m.tag]?.[m.status] ?? 0) + 1;
   return Response.json({
     teraz: Date.now(),
+    // Bez adresów i haseł: czy poczta działa, domena nadawcy, automat maili do firm, ile maili jakiego rodzaju.
+    poczta: { gotowa: mailReady(), domenaNadawcy: key("MAIL_FROM").split("@")[1]?.replace(/>.*$/, "") ?? null, automat: (await outreachConfig()).auto, maile: byTag },
     produkcja: await productionList(days),
     strony: await Promise.all(
       sites.map(async (s) => ({

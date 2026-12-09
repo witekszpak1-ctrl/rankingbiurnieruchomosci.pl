@@ -21,6 +21,8 @@ export type ProdRow = {
   finishedAt: number | null;
   offers: number | null; // ile ofert ze starej strony ma już podstrony
   design: string | null;
+  /** Mail do firmy z linkiem (tylko strony z bazy): wysłany, czeka na akceptację, nie poszedł (z powodem), brak maila. */
+  mail: { state: "wyslany" | "czeka" | "blad" | "brak"; at: number | null; by: "auto" | "operator" | null; note: string | null } | null;
 };
 
 const STALE_MS = 45 * 60_000;
@@ -69,6 +71,11 @@ export async function productionList(days = 7): Promise<ProdRow[]> {
       finishedAt: a.gen.finishedAt,
       offers: slug ? (await listListings(slug)).filter((l) => l.source === "skan").length : null,
       design: d ? `${d.fonts}, ${d.hero}, ${d.surface}, ${d.shape}` : null,
+      mail: a.contact?.source !== "ranking" ? null
+        : a.outreach?.sentAt ? { state: "wyslany", at: a.outreach.sentAt, by: a.outreach.by, note: null }
+        : !a.contact.email ? { state: "brak", at: null, by: null, note: "Firma nie ma maila." }
+        : a.outreach?.error ? { state: "blad", at: null, by: a.outreach.by, note: a.outreach.error }
+        : { state: "czeka", at: null, by: null, note: null },
     });
   }
   const order: Record<ProdStage, number> = { strona: 0, analiza: 1, blad: 2, gotowa: 3 };
