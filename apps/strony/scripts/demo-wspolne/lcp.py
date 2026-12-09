@@ -13,7 +13,7 @@ Wywołanie: python3 lcp.py  (każdy build.py dema woła go na końcu, przed zamo
 import pathlib, re
 
 DEMO = pathlib.Path(__file__).resolve().parents[2] / "public/demo"
-SZER = (480, 720, 960, 1280)
+SZER = (480, 720, 840, 1080, 1280)  # 840: telefon 412 px x 1,75 (pomiar Google)
 ZDJ = r'/api/zdjecia/[a-z0-9-]+/[0-9a-f]{20}\.(?:jpg|png|webp|avif)'
 
 
@@ -23,11 +23,13 @@ def srcset(src: str) -> str:
 
 def img(m: re.Match) -> str:
     tag = m.group(0)
-    if "srcset=" in tag:
-        return tag
     src = re.search(r'src="(' + ZDJ + ')"', tag)
     if not src:
+        if re.search(r'src="https?://', tag) and "loading=" not in tag and "fetchpriority=" not in tag:
+            # obce logo w nagłówku: nie zabiera łącza zdjęciu nagłówka
+            return tag[:-1].rstrip("/").rstrip() + ' fetchpriority="low" decoding="async">'
         return tag
+    tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", tag)
     hero = 'fetchpriority="high"' in tag
     sizes = "100vw" if hero else "(max-width: 760px) 100vw, 560px"
     return tag[:-1].rstrip("/").rstrip() + f' srcset="{srcset(src.group(1))}" sizes="{sizes}">'
@@ -35,11 +37,10 @@ def img(m: re.Match) -> str:
 
 def preload(m: re.Match) -> str:
     tag = m.group(0)
-    if "imagesrcset=" in tag:
-        return tag
     src = re.search(r'href="(' + ZDJ + ')"', tag)
     if not src:
         return tag
+    tag = re.sub(r'\s(?:imagesrcset|imagesizes)="[^"]*"', "", tag)
     return tag[:-1].rstrip("/").rstrip() + f' imagesrcset="{srcset(src.group(1))}" imagesizes="100vw">'
 
 
