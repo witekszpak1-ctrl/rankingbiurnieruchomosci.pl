@@ -11,6 +11,7 @@ import { createAnalysis, getAnalysis } from "@/lib/store";
 import { field } from "@/lib/text";
 
 const MAX_BATCH = 25;
+const MAX_SITES = 10;
 
 /**
  * Baza firm z rankingu: import z katalogu, analiza zaznaczonych stron, nowa strona dla firmy, pominięcie.
@@ -113,6 +114,60 @@ export async function POST(req: Request) {
       x.status = "strona";
     });
     return go({ info: "strona" });
+  }
+
+  // Zbiorczo "Zrób stronę" dla zaznaczonych (tylko po kliknięciu Witka). Brak pełnej analizy = najpierw analiza, potem strona.
+  // Wszystko po kolei w tle, z dziennym limitem stron (prepareProspect).
+  if (action === "strony") {
+    const all = (await loadBaza()).items.filter((p) => ids.includes(p.brandId)).slice(0, MAX_SITES);
+    const todo: { analysisId: string; url: string; host: string; name: string; email: string; analyse: boolean }[] = [];
+    const refused: string[] = [];
+    for (const p of all) {
+      if (!p.email) {
+        refused.push(`${p.name}: brak maila`);
+        continue;
+      }
+      const prev = p.analysisId ? await getAnalysis(p.analysisId) : null;
+      if ((!prev || prev.status === "blad") && p.url && p.host) {
+        const a = await createAnalysis({ url: p.url, domain: p.host, branza: "biura-nieruchomosci" });
+        await patchProspects([p.brandId], (x) => {
+          x.analysisId = a.id;
+          x.status = "strona";
+        });
+        todo.push({ analysisId: a.id, url: p.url, host: p.host, name: p.name, email: p.email, analyse: true });
+      } else if (prev && prev.status === "gotowa") {
+        const why = await prepareProspect(prev.id, p.name, p.email);
+        if (why) {
+          refused.push(`${p.name}: ${why}`);
+          continue;
+        }
+        await patchProspects([p.brandId], (x) => {
+          x.status = "strona";
+        });
+        todo.push({ analysisId: prev.id, url: p.url ?? "", host: p.host ?? "", name: p.name, email: p.email, analyse: false });
+      } else refused.push(`${p.name}: ${prev ? "analiza jeszcze trwa" : "bez strony"}`);
+    }
+    if (todo.length) {
+      const origin = originFrom(req);
+      after(async () => {
+        for (const t of todo) {
+          try {
+            if (t.analyse) {
+              await runAnalysis(t.analysisId, t.url, t.host);
+              const why = await prepareProspect(t.analysisId, t.name, t.email);
+              if (why) {
+                console.error(`[baza] strona ${t.host}: ${why}`);
+                continue;
+              }
+            }
+            await runGeneration(t.analysisId, origin);
+          } catch (e) {
+            console.error(`[baza] strona ${t.host}: ${(e as Error).message}`);
+          }
+        }
+      });
+    }
+    return go({ info: "strony", ile: String(todo.length), ...(refused.length ? { powod: refused.slice(0, 5).join("; ") } : {}) });
   }
 
   if (action === "pomin" || action === "przywroc") {

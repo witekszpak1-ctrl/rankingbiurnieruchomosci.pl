@@ -10,7 +10,7 @@ import { siteVerdict } from "@/lib/analiza/findings";
 import { CRITERIA, CRITERION_LABEL, SCORE_HEX, SCORE_WORD, scoreReport, scoreSite, MOBILE_REDO_BELOW, type Scores } from "@/lib/analiza/oceny";
 import { formatDate } from "@/lib/text";
 import { genPill, statusPill } from "../pills";
-import { DESIGN_LABEL, loadRatings, toRedo } from "@/lib/wyglad";
+import { DESIGN_LABEL, loadRatings, toRedo, type DesignRating } from "@/lib/wyglad";
 import { ensureBulkRunning, loadQueue, type QuickAnalysis } from "@/lib/baza-analiza";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +37,7 @@ const LOOKS = [
   { id: "ocenione", label: "Ocenione" },
   { id: "nieocenione", label: "Bez oceny wyglądu" },
 ] as const;
+type Look = DesignRating & { src: "zrzut" | "analiza" };
 const SCORE_COLOR = ["", "#b42318", "#b54708", "#667085", "#067647", "#067647"];
 
 const INFO: Record<string, (sp: Record<string, string | null>) => string> = {
@@ -53,6 +54,7 @@ const INFO: Record<string, (sp: Record<string, string | null>) => string> = {
   wszystkie: () => "Ruszyła analiza wszystkich stron (szybkość, SEO, wiek strony). Idzie w tle, wyniki dochodzą w tabeli.",
   zatrzymano: () => "Analiza wszystkich stron zatrzymana. Można ją wznowić tym samym przyciskiem.",
   nic: () => "Zaznacz przynajmniej jedną firmę.",
+  strony: (sp) => `Zlecone strony: ${sp.ile ?? 0}. Robią się po kolei w tle (gdzie nie było analizy, najpierw analiza z oceną wyglądu). Postęp w zakładce Produkcja.${sp.powod ? ` Pominięte: ${sp.powod}.` : ""}`,
 };
 
 /** Baza firm z rankingu biur nieruchomości: strony i maile do analizy i do zrobienia nowych stron. */
@@ -73,7 +75,13 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
   const queue = { ...queue0, active: queue0.active && !!queue0.manual };
   if (queue0.active) ensureBulkRunning();
   const sort = one(sp.sort) === "najgorsze" ? "najgorsze" : "";
-  const rating = (p: { host: string | null }) => (p.host ? ratings[p.host.toLowerCase()] : undefined);
+  // Wygląd: ocena ze zrzutu (plik wyglad.json, robiona osobno, bez analizy) albo ocena AI z analizy strony.
+  const rating = (p: { host: string | null; quick?: QuickAnalysis }): Look | undefined => {
+    const r = p.host ? ratings[p.host.toLowerCase()] : undefined;
+    if (r) return { ...r, src: "zrzut" };
+    const d = p.quick?.design;
+    return d && d >= 1 && d <= 5 ? { score: d as Look["score"], note: "", ratedAt: p.quick!.checkedAt, src: "analiza" } : undefined;
+  };
 
   const baza = await loadBaza();
   const counts = Object.fromEntries(STATUSES.map((s) => [s.id, s.id === "wszystkie" ? baza.items.length : baza.items.filter((p) => p.status === s.id).length]));
@@ -204,6 +212,9 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
           <button className="ui-btn" type="submit" name="action" value="analizuj">
             Analizuj zaznaczone (max 25)
           </button>
+          <button className="ui-btn" type="submit" name="action" value="strony" title="Dla zaznaczonych firm z mailem: gdzie nie ma analizy, najpierw analiza (z oceną wyglądu), potem strona. Po kolei w tle.">
+            Zrób stronę dla zaznaczonych (max 10)
+          </button>
           <button className="ui-btn-o" type="submit" name="action" value="pomin">
             Pomiń zaznaczone
           </button>
@@ -263,16 +274,22 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                       </td>
                       <td style={{ minWidth: 190 }}>
                         {(() => {
-                          const r = rating(p);
-                          if (!r) return <span className="ui-muted ui-small">{p.host ? "bez oceny" : "-"}</span>;
+                          const full = a?.report?.design;
+                          const r = rating(p) ?? (full ? { score: full.score, note: "", ratedAt: full.checkedAt, src: "analiza" as const } : undefined);
+                          if (!r) return <span className="ui-muted ui-small">{p.host ? (p.quick || a?.report ? "bez oceny (analiza nie oceniła wyglądu)" : "bez oceny - kliknij Analizuj") : "-"}</span>;
                           return (
                             <>
-                              <a href={`/api/admin/wyglad/${p.host}.jpg`} target="_blank" rel="noopener">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={`/api/admin/wyglad/${p.host}.jpg`} alt={`Zrzut ${p.host}`} loading="lazy" style={{ width: 180, height: 112, objectFit: "cover", objectPosition: "top", borderRadius: 6, border: "1px solid #e4e7ec", display: "block" }} />
-                              </a>
+                              {r.src === "zrzut" && (
+                                <a href={`/api/admin/wyglad/${p.host}.jpg`} target="_blank" rel="noopener">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={`/api/admin/wyglad/${p.host}.jpg`} alt={`Zrzut ${p.host}`} loading="lazy" style={{ width: 180, height: 112, objectFit: "cover", objectPosition: "top", borderRadius: 6, border: "1px solid #e4e7ec", display: "block" }} />
+                                </a>
+                              )}
                               <div className="ui-small" style={{ marginTop: 4, color: SCORE_COLOR[r.score], fontWeight: 600 }}>
                                 {r.score}/5 · {DESIGN_LABEL[r.score]}
+                              </div>
+                              <div className="ui-small ui-muted">
+                                {r.src === "zrzut" ? (p.quick || a?.report ? "ocena ze zrzutu" : "ocena tylko ze zrzutu, bez analizy") : "ocena AI z analizy"}
                               </div>
                               {r.note && <div className="ui-small ui-muted">{r.note}</div>}
                             </>
@@ -310,9 +327,12 @@ export default async function AdminBaza({ searchParams }: { searchParams: Search
                             )}
                           </>
                         ) : p.url ? (
-                          <button className="ui-btn-o" type="submit" name="action" value={`analizuj:${p.brandId}`}>
-                            Analizuj
-                          </button>
+                          <>
+                            <div className="ui-small ui-muted" style={{ marginBottom: 4 }}>Brak analizy (szybkość, SEO, wiek strony)</div>
+                            <button className="ui-btn-o" type="submit" name="action" value={`analizuj:${p.brandId}`}>
+                              Analizuj
+                            </button>
+                          </>
                         ) : (
                           <span className="ui-muted">-</span>
                         )}
