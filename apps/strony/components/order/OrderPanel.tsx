@@ -5,7 +5,9 @@ import { formatDate } from "@/lib/text";
 import type { Site } from "@/lib/types";
 import { Check } from "../Icons";
 import { Logo } from "../Logo";
+import { oldSiteFor } from "@/lib/stara-strona";
 import OrderDrawer from "./OrderDrawer";
+import { StaraStrona } from "./StaraStrona";
 
 const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
 
@@ -16,6 +18,7 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
   const label = (k: string) => ORDER_KINDS.find((x) => x.id === k)?.label ?? k;
   // Jedna oferta (Witek 9.12.2026): kup jednorazowo 1 999 zł albo na raty 12 × 249 zł, ceny brutto, strona na własność. Nigdy "abonament".
   const p0 = PLANS[0];
+  const old = site.status === "kupiona" ? null : await oldSiteFor({ slug: site.slug });
   const ceny = (radio: boolean) => (
     <div className="od-ceny">
       {[
@@ -36,6 +39,7 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
     <OrderDrawer label="Zamów tę stronę">
       <div>
         <p className="od-kicker">Twoja nowa strona jest już gotowa!</p>
+        {old && <StaraStrona old={old} />}
         <p className="od-ai">
           <b>✦ Przyjazna Google i AI</b>
           Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoją firmę klientom.

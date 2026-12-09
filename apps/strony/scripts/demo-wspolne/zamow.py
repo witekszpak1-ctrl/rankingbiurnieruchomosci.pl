@@ -10,7 +10,7 @@ Przyklejona do dołu ekranu cienka belka flyilo (Witek 9.12): logo, "Twoja nowa 
 
 Wywołanie: python3 zamow.py  (każdy build.py dema woła go na końcu; skrypt jest idempotentny - podmienia blok między znacznikami)
 """
-import html, pathlib, re
+import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 APP = ROOT.parents[1]
@@ -26,6 +26,18 @@ FIRMY = {
     "helik": ("biuro-obrotu-nieruchomosciami-helik", "Helik Gniezno"),
     "dalar": ("dalar-nieruchomosci", "DALAR Góra Kalwaria"),
     "tekton": ("tekton-property", "Tekton Property"),
+}
+# Analiza starej strony firmy (id z /analiza/<id>): belka i panel pokazują zrzut, parametry i link do raportu.
+# Nowe demo: dopisz klucz tu i w FIRMY.
+ANALIZY = {
+    "alfa": "f61932df-2eeb-4367-ad7f-7fff99df3011",
+    "realnet": "07bf80be-6c7b-4f91-b075-bb913e44c099",
+    "konkret": "796982c4-973a-4694-a346-98965f8c9711",
+    "adma": "249a9a4a-124a-41b5-950e-75d4cfdc93f2",
+    "bs": "20ce1c01-826e-46b8-b164-a3ff7e38afbf",
+    "helik": "062b7051-4175-410e-b283-02b71fe7b388",
+    "dalar": "527d43f4-9312-4720-9542-f62a25ff91a8",
+    "tekton": "ba0980c8-825a-49fa-bf52-db2b49d472fc",
 }
 START, KONIEC = "<!-- flyilo-zamow -->", "<!-- /flyilo-zamow -->"
 
@@ -128,11 +140,32 @@ CSS = """<style>
 .fz-wl{font-size:13.5px;font-weight:600;color:#0b1220!important;padding:10px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0}
 @media (max-width:860px){.fz-tab{top:34%;padding:20px 12px;font-size:15.5px;border-radius:0 14px 14px 0}.fz-tab i{width:9px;height:9px}.fz-tt small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.fz,.fz-bg{transition:none}.fz-tab i{animation:none}}
+/* Stara strona firmy (Witek 9.12.2026) - to samo w app/globals.css */
+.fzb a.fzb-r{display:grid;justify-items:start;gap:1px;padding:6px 14px;border-radius:14px;background:rgb(239 68 68/.16);border:1px solid rgb(248 113 113/.5);color:#fff!important}
+.fzb-r small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5}
+.fzb-r b{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;color:#fff}
+.fzb-r span{font-size:11px;color:rgb(255 255 255/.78);text-decoration:underline}
+.fzb a.fzb-r:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
+@media (max-width:1440px){.fzb .fzb-d{display:none}.fzb .fzb-m{display:inline}.fzb-t b{font-size:16px;white-space:nowrap}.fzb-in{gap:10px;justify-content:space-between}.fzb-t{flex:none}}
+@media (max-width:1400px){.fzb a.fzb-pf{display:none}}
+@media (max-width:1300px){.fzb-t{flex:0 1 auto;min-width:0}.fzb-t b{white-space:normal;font-size:15px}.fzb-h em{font-size:12px!important}}
+@media (max-width:1120px){.fzb a.fzb-r{display:none}}
+.fso[hidden],.fzb a.fzb-r[hidden]{display:none!important}
+.fso{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid #fecaca;border-radius:16px;background:#fff7f7;color:#0b1220}
+.fso .fso-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b91c1c}
+.fso img{display:block;width:100%;height:auto;max-height:230px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 8px 20px -14px rgb(11 18 32/.4)}
+.fso p{margin:0;font-size:14px;line-height:1.45;color:#334155}
+.fso ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.fso li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #fde2e2;font-size:13.5px;color:#334155}
+.fso li::before{content:none!important;display:none!important}
+.fso li b{white-space:nowrap;font-weight:700}
+.fso .l-zle b{color:#b91c1c}.fso .l-uwaga b{color:#b45309}.fso .l-ok b{color:#15803d}
+.fso a{font-size:14px;font-weight:700;color:#b91c1c!important;text-decoration:underline}
 </style>"""
 
 
-def blok(slug, firma, back):
-    # Na razie jedna oferta, kwoty wyróżnione (Witek 9.12.2026): 1 999 zł jednorazowo albo 249 zł miesięcznie, ceny brutto.
+def blok(slug, firma, back, analiza=""):
+    # Jedna oferta (Witek 9.12.2026): kup jednorazowo 1 999 zł albo na raty 12 × 249 zł (razem 2 988 zł), ceny brutto.
     p0 = PLANY[0]
     plany = (f'<div class="fz-ceny" role="radiogroup" aria-label="Wariant"><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="jednorazowo" checked><small>Kup jednorazowo</small><b>{zl(p0["price"])}</b><span>brutto, bez dodatkowych opłat miesięcznych</span></label>'
              f'<label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="abonament"><small>Kup na raty</small><b>{RATY} &times; {zl(p0["monthly"])}</b><span>brutto, razem {zl(RATY * p0["monthly"])}. Po {RATY} miesiącach koniec płatności</span></label></div>'
@@ -144,6 +177,7 @@ def blok(slug, firma, back):
 {CSS}
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
   <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em>&#10022; Przyjazna Google i AI<span class="fzb-d"> - gotowa, by polecał ją ChatGPT</span></em></div></div>
+  <a class="fzb-r" id="fzb-r" href="#" target="_blank" rel="noopener" hidden><small>Obecna strona</small><b></b><span>Zobacz raport &#8599;</span></a>
   <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Kup jednorazowo</small><strong>{zl(p0["price"])}</strong><span>Bez dodatkowych opłat miesięcznych</span></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Kup na raty</small><strong>{RATY} &times; {zl(p0["monthly"])}</strong><span>Po {RATY} miesiącach koniec płatności</span></a><a class="fzb-a" href="#zamow">Chcę tę stronę</a></div>
   <a class="fzb-pf" href="/#przyklady" target="_blank" rel="noopener"><span class="fzb-d">Zobacz portfolio</span><span class="fzb-m">Portfolio</span> &#8599;</a>
 </div></div>
@@ -155,8 +189,9 @@ def blok(slug, firma, back):
     <div class="fz-m fz-ok" id="fz-ok" role="status" hidden>Dziękujemy, wiadomość dotarła. Odezwiemy się na podany telefon albo e-mail.</div>
     <div class="fz-m fz-err" id="fz-err" role="alert" hidden>Podaj telefon albo poprawny e-mail. Przy pytaniu i poprawkach napisz kilka słów.</div>
     <div class="fz-m fz-err" id="fz-limit" role="alert" hidden>Wysłano już kilka wiadomości. Spróbuj za kilka minut.</div>
-    <div><p class="fz-k">Twoja nowa strona</p><h3 style="margin-top:6px">Twoja nowa strona jest już gotowa!</h3>
+    <div><h3>Twoja nowa strona jest już gotowa!</h3>
     <p style="margin-top:8px">Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Wprowadzimy poprawki według Twoich uwag i opublikujemy na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p></div>
+    <div class="fso" id="fz-old" hidden></div>
     <p class="fz-ai"><b>&#10022; Przyjazna Google i AI</b>Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoje biuro klientom.</p>
     {plany}
     <a class="fz-ex" href="/#przyklady" target="_blank" rel="noopener"><img src="/brand/flyilo-logo.svg" alt="flyilo" width="114" height="30"><span><b>Zobacz nasze strony</b><small>Przykłady stron, które zrobiliśmy</small></span><i aria-hidden="true">&rarr;</i></a>
@@ -187,6 +222,12 @@ if(e.dataset.fzbB!=='x')e.style.setProperty('bottom',(parseFloat(e.dataset.fzbB)
 function h(){{var x=b.offsetHeight;d.style.setProperty('--fzb-h',x+'px');document.body.style.paddingBottom=x+'px';przesun(x)}}
 h();addEventListener('resize',h);addEventListener('load',h);setTimeout(h,1500);setTimeout(h,4000);
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('#fzb [data-billing]');if(!a)return;var r=document.querySelector('input[name="billing"][value="'+a.dataset.billing+'"]');if(r){{r.checked=true;r.dispatchEvent(new Event('change',{{bubbles:true}}))}}}},true)}})();</script>
+<script>(function(){{var id={json.dumps(analiza)};if(!id)return;
+function e(x){{return String(x).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+fetch('/api/stara-strona?analiza='+encodeURIComponent(id)).then(function(r){{return r.ok?r.json():null}}).then(function(o){{if(!o)return;
+var b=document.getElementById('fzb-r');if(b&&o.short){{b.href=o.reportUrl;b.querySelector('b').textContent=o.short;b.hidden=false;dispatchEvent(new Event('resize'))}}
+var p=document.getElementById('fz-old');if(!p)return;
+p.innerHTML='<p class="fso-k">Twoja obecna strona: '+e(o.domain)+'</p>'+(o.shotUrl?'<img src="'+e(o.shotUrl)+'" alt="Zrzut obecnej strony '+e(o.domain)+'" loading="lazy" width="640" height="400">':'')+'<p>'+e(o.headline)+'</p><ul>'+o.params.map(function(x){{return '<li class="l-'+e(x.level)+'"><span>'+e(x.label)+'</span><b>'+e(x.value)+'</b></li>'}}).join('')+'</ul><a href="'+e(o.reportUrl)+'" target="_blank" rel="noopener">Zobacz pełny raport obecnej strony &#8599;</a>';p.hidden=false}}).catch(function(){{}})}})();</script>
 {KONIEC}"""
 
 
@@ -199,7 +240,7 @@ for f in sorted(DEMO.rglob("*.html")):
     slug, firma = FIRMY[klucz]
     s = f.read_text()
     s = re.sub(re.escape(START) + r".*?" + re.escape(KONIEC) + r"\n?", "", s, flags=re.S)
-    s = s.replace("</body>", blok(slug, firma, "/demo/" + rel.as_posix()) + "\n</body>", 1)
+    s = s.replace("</body>", blok(slug, firma, "/demo/" + rel.as_posix(), ANALIZY.get(klucz, "")) + "\n</body>", 1)
     f.write_text(s)
     n += 1
 print("zakładka Zamów tę stronę:", n, "plików")

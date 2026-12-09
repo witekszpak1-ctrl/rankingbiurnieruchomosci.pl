@@ -1497,3 +1497,24 @@ textarea.copy {
   --ff-intertight: "Inter Tight Variable", sans-serif;
   --ff-fraunces: "Fraunces Variable", serif;
 }
+
+/* Stara strona firmy: belka (komputer) i panel Zamów (Witek 9.12.2026) - to samo w scripts/demo-wspolne/zamow.py */
+.fzb a.fzb-r{display:grid;justify-items:start;gap:1px;padding:6px 14px;border-radius:14px;background:rgb(239 68 68/.16);border:1px solid rgb(248 113 113/.5);color:#fff!important}
+.fzb-r small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5}
+.fzb-r b{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;color:#fff}
+.fzb-r span{font-size:11px;color:rgb(255 255 255/.78);text-decoration:underline}
+.fzb a.fzb-r:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
+@media (max-width:1440px){.fzb .fzb-d{display:none}.fzb .fzb-m{display:inline}.fzb-t b{font-size:16px;white-space:nowrap}.fzb-in{gap:10px;justify-content:space-between}.fzb-t{flex:none}}
+@media (max-width:1400px){.fzb a.fzb-pf{display:none}}
+@media (max-width:1300px){.fzb-t{flex:0 1 auto;min-width:0}.fzb-t b{white-space:normal;font-size:15px}.fzb-h em{font-size:12px!important}}
+@media (max-width:1120px){.fzb a.fzb-r{display:none}}
+.fso{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid #fecaca;border-radius:16px;background:#fff7f7;color:#0b1220}
+.fso .fso-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b91c1c}
+.fso img{display:block;width:100%;height:auto;max-height:230px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 8px 20px -14px rgb(11 18 32/.4)}
+.fso p{margin:0;font-size:14px;line-height:1.45;color:#334155}
+.fso ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.fso li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #fde2e2;font-size:13.5px;color:#334155}
+.fso li::before{content:none!important;display:none!important}
+.fso li b{white-space:nowrap;font-weight:700}
+.fso .l-zle b{color:#b91c1c}.fso .l-uwaga b{color:#b45309}.fso .l-ok b{color:#15803d}
+.fso a{font-size:14px;font-weight:700;color:#b91c1c!important;text-decoration:underline}

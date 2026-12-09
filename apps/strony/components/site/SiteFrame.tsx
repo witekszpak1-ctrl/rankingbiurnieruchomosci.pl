@@ -188,7 +188,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
         }
       />
       {cookies && tracking && <Consent slug={site.slug} company={c.name} ids={consentIds(tracking)} policyHref={`${base}/polityka-prywatnosci`} />}
-      {showBar && site.status !== "kupiona" && <FlyiloBelka />}
+      {showBar && site.status !== "kupiona" && <FlyiloBelka slug={site.slug} />}
       {manage ? (
         <OrderPanel site={site} back={back} demo={demo} plan={access?.entry.stored?.plan} />
       ) : (

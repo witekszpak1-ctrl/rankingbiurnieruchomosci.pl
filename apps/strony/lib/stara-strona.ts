@@ -1,0 +1,120 @@
+import type { Analysis } from "./store";
+import type { FindingArea, FindingLevel, Report } from "./analiza/types";
+import { getAnalysis, getStoredSite } from "./store";
+import { readShot } from "./wyglad";
+
+/**
+ * Podsumowanie starej strony firmy do belki i panelu "Zamów tę stronę" (Witek 9.12.2026): zrzut starej strony,
+ * najważniejsze parametry (szybkość, SEO, widoczność w AI, telefon, wygląd) i link do pełnego raportu analizy.
+ * Tylko liczby i oceny z analizy, bez danych osobowych - dlatego endpoint z tym podsumowaniem może być publiczny.
+ */
+export type Param = { label: string; value: string; level: FindingLevel };
+export type OldSite = {
+  domain: string;
+  reportUrl: string;
+  shotUrl: string | null;
+  /** Jedno zdanie do panelu, np. "Twoja obecna strona ładuje się wolno, więc klienci odchodzą, zanim zobaczą ofertę." */
+  headline: string;
+  /** Krótki tekst do belki na komputerze, np. "Telefon 34/100 · 7,2 s · AI słabo". */
+  short: string;
+  params: Param[];
+  bad: number;
+};
+
+const ORDER: FindingLevel[] = ["ok", "uwaga", "zle"];
+const worse = (a: FindingLevel, b: FindingLevel) => (ORDER.indexOf(a) >= ORDER.indexOf(b) ? a : b);
+const WORD: Record<FindingLevel, string> = { ok: "dobrze", uwaga: "średnio", zle: "słabo" };
+const sec = (ms: number) => (ms / 1000).toLocaleString("pl-PL", { maximumFractionDigits: 1 });
+const lvl100 = (v: number, good = 90, mid = 50): FindingLevel => (v >= good ? "ok" : v >= mid ? "uwaga" : "zle");
+
+function areaLevel(r: Report, area: FindingArea): FindingLevel | null {
+  let out: FindingLevel | null = null;
+  for (const f of r.findings) if (f.area === area) out = out ? worse(out, f.level) : f.level;
+  return out;
+}
+
+export function summarize(a: Analysis, design: number | null = null, shotQuery: string | null = null): OldSite | null {
+  const r = a.report;
+  if (!r) return null;
+  const params: Param[] = [];
+  const m = r.speed.mobile;
+  const d = r.speed.desktop;
+  if (m?.performance != null) params.push({ label: "Szybkość na telefonie", value: `${m.performance}/100`, level: lvl100(m.performance) });
+  if (m?.lcpMs != null) params.push({ label: "Czas ładowania", value: `${sec(m.lcpMs)} s`, level: m.lcpMs <= 2500 ? "ok" : m.lcpMs <= 4000 ? "uwaga" : "zle" });
+  if (d?.performance != null) params.push({ label: "Szybkość na komputerze", value: `${d.performance}/100`, level: lvl100(d.performance) });
+  const g = areaLevel(r, "google");
+  const seo = m?.seo ?? d?.seo ?? null;
+  if (g || seo != null) {
+    const l = worse(g ?? "ok", seo != null ? lvl100(seo, 95, 80) : "ok");
+    params.push({ label: "SEO (Google)", value: seo != null ? `${WORD[l]}, ${seo}/100` : WORD[l], level: l });
+  }
+  const ai = areaLevel(r, "ai");
+  if (ai) params.push({ label: "Widoczność w AI (GEO)", value: WORD[ai], level: ai });
+  const tel = areaLevel(r, "telefon");
+  if (tel) params.push({ label: "Wygoda na telefonie", value: WORD[tel], level: tel });
+  const ds = design ?? r.design?.score ?? null;
+  if (ds != null) params.push({ label: "Wygląd", value: `${ds}/5`, level: ds >= 4 ? "ok" : ds === 3 ? "uwaga" : "zle" });
+  if (!params.length) return null;
+
+  const slow = (m?.performance != null && m.performance < 50) || (m?.lcpMs != null && m.lcpMs > 4000);
+  const old = ds != null && ds <= 2;
+  const headline = slow
+    ? "Twoja obecna strona ładuje się wolno, więc jest mało atrakcyjna: klienci odchodzą, zanim zobaczą ofertę, a Google pokazuje ją niżej."
+    : old
+      ? "Twoja obecna strona wygląda przestarzale, więc klienci ufają jej mniej i częściej wybierają konkurencję."
+      : ai === "zle" || ai === "uwaga"
+        ? "Twoja obecna strona jest słabo widoczna dla czatów AI i Google, więc trafia do niej mniej klientów."
+        : "Nowa strona jest szybsza i lepiej przygotowana pod Google i czaty AI niż obecna.";
+  const short = [
+    m?.performance != null ? `telefon ${m.performance}/100` : null,
+    m?.lcpMs != null ? `${sec(m.lcpMs)} s` : null,
+    ai ? `AI ${WORD[ai]}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return {
+    domain: a.domain,
+    reportUrl: `/analiza/${a.id}`,
+    shotUrl: shotQuery ? `/api/stara-strona/zrzut?${shotQuery}` : null,
+    headline,
+    short: short || params.map((p) => `${p.label.toLowerCase()} ${p.value}`).slice(0, 2).join(" · "),
+    params,
+    bad: params.filter((p) => p.level === "zle").length,
+  };
+}
+
+/** Klucz strony: slug strony z generatora (analiza z jej zapisu) albo wprost id analizy (dema statyczne). */
+export type OldSiteKey = { slug?: string | null; id?: string | null };
+
+async function analysisFor(k: OldSiteKey): Promise<Analysis | null> {
+  if (k.id) return getAnalysis(k.id);
+  const s = k.slug ? await getStoredSite(k.slug) : null;
+  return s?.analysisId ? getAnalysis(s.analysisId) : null;
+}
+
+const keyQuery = (k: OldSiteKey) => (k.id ? `analiza=${encodeURIComponent(k.id)}` : `slug=${encodeURIComponent(k.slug ?? "")}`);
+
+/** Zrzut starej strony: najpierw zrzut z komputera z oceny wyglądu (/data/wyglad), potem zrzut z pomiaru Google. */
+export async function oldSiteShot(k: OldSiteKey): Promise<{ bytes: Uint8Array; type: string } | null> {
+  const a = await analysisFor(k);
+  if (!a?.report) return null;
+  const host = a.domain.replace(/^www\./, "");
+  const own = (await readShot(host)) ?? (await readShot(`www.${host}`));
+  if (own) return { bytes: own, type: "image/jpeg" };
+  const data = a.report.speed.desktop?.screenshot ?? a.report.speed.mobile?.screenshot ?? null;
+  const mm = data?.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+  return mm ? { bytes: new Uint8Array(Buffer.from(mm[2], "base64")), type: mm[1] } : null;
+}
+
+export async function oldSiteFor(k: OldSiteKey): Promise<OldSite | null> {
+  try {
+    const a = await analysisFor(k);
+    if (!a?.report) return null;
+    const host = a.domain.replace(/^www\./, "").toLowerCase();
+    const hasShot = !!(a.report.speed.desktop?.screenshot || a.report.speed.mobile?.screenshot) || !!(await readShot(host));
+    // Ocena z wyglad.json jest tylko dla operatora, klientowi pokazujemy ocenę wyglądu z analizy (jest w raporcie).
+    return summarize(a, null, hasShot ? keyQuery(k) : null);
+  } catch {
+    return null;
+  }
+}
