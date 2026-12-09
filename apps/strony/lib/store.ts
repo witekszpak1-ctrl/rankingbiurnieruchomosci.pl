@@ -132,7 +132,7 @@ export type Analysis = {
     usage: { input: number; output: number } | null;
   };
   /** Mail do firmy z linkiem do jej nowej strony (strony z bazy firm): kto i kiedy wysłał, albo czemu nie poszedł. */
-  outreach?: { sentAt: number | null; to: string; by: "auto" | "operator"; error: string | null; operator?: string | null };
+  outreach?: { sentAt: number | null; to: string; by: "auto" | "operator"; error: string | null; operator?: string | null; clicks?: import("./klik").Clicks };
   /** Pomiar Google PageSpeed naszej nowej strony (lib/nowa-szybkosc.ts), do porównania w raporcie. */
   newSpeed?: import("./nowa-szybkosc").NewSpeed;
   /** Nasz CRM: etap ustawiony ręcznie (null = liczony z danych) i notatka operatora. */

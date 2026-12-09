@@ -5,6 +5,7 @@ import { db } from "./db";
 import { katalogReady } from "./katalog";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { loadSettings } from "./settings";
+import { trackedLinks } from "./klik";
 import { serverKey } from "./secret";
 import { getAnalysis, getStoredSite, listAnalyses, patchAnalysis } from "./store";
 
@@ -134,7 +135,9 @@ export async function sendSiteToFirm(analysisId: string, origin: string, by: "au
   });
   if (!first) return { ok: false, why: "Mail do tej firmy już poszedł." };
   const url = siteUrl(origin, stored.site.slug);
-  const m = await sendMail(mails.siteForFirm(to, stored.site.company.name, stored.site.company.city, url, stored.site.previewDays, await unsubscribeUrl(origin, to)));
+  // Linki w HTML idą przez /k/<token> (lib/klik.ts), żeby było widać kliknięcia z maila.
+  const track = await trackedLinks(origin, analysisId);
+  const m = await sendMail(mails.siteForFirm(to, stored.site.company.name, stored.site.company.city, url, stored.site.previewDays, await unsubscribeUrl(origin, to), track));
   if (m.status !== "wyslany") {
     await patchAnalysis(analysisId, (x) => {
       x.outreach = { sentAt: null, to, by, error: m.error ?? "Mail nie wyszedł.", operator };

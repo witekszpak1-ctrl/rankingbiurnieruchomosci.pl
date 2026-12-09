@@ -107,6 +107,14 @@ export default async function AdminProdukcja({ searchParams }: Props) {
                         <span className={`ui-pill ${MAIL_PILL[r.mail.state][1]}`}>{MAIL_PILL[r.mail.state][0]}</span>
                         {r.mail.at && <div className="ui-muted">{ago(r.mail.at)}{r.mail.by === "auto" ? ", automat" : ""}</div>}
                         {r.mail.note && <div className="ui-muted">{r.mail.note}</div>}
+                        {r.mail.state === "wyslany" && (
+                          <div className="ui-muted" title="Kliknięcia linków w mailu. Otwarcia są przybliżone (obrazki bywają blokowane albo pobierane przez serwer poczty).">
+                            {r.mail.clicks && (r.mail.clicks.strona || r.mail.clicks.panel)
+                              ? `kliknięcia: strona ${r.mail.clicks.strona}, panel ${r.mail.clicks.panel}${r.mail.clicks.last ? `, ostatnio ${ago(r.mail.clicks.last)}` : ""}`
+                              : "jeszcze bez kliknięć"}
+                            {r.mail.clicks?.otwarcia ? ` · otwarcia ${r.mail.clicks.otwarcia}` : ""}
+                          </div>
+                        )}
                         {r.stage === "gotowa" && (r.mail.state === "czeka" || r.mail.state === "blad") && (
                           <form method="post" action="/api/admin/wysylka" style={{ marginTop: 6 }}>
                             <button className="ui-btn-o" name="action" value={`wyslij:${r.analysisId}`} type="submit">
