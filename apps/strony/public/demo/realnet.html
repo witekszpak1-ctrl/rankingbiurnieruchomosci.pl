@@ -589,11 +589,25 @@ f.addEventListener('change',up);up()})();</script>
 .fzb-r b{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;color:#fff}
 .fzb-r span{font-size:11px;color:rgb(255 255 255/.78);text-decoration:underline}
 .fzb a.fzb-r:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
-@media (max-width:1440px){.fzb .fzb-d{display:none}.fzb .fzb-m{display:inline}.fzb-t b{font-size:16px;white-space:nowrap}.fzb-in{gap:10px;justify-content:space-between}.fzb-t{flex:none}}
-@media (max-width:1400px){.fzb a.fzb-pf{display:none}}
-@media (max-width:1300px){.fzb-t{flex:0 1 auto;min-width:0}.fzb-t b{white-space:normal;font-size:15px}.fzb-h em{font-size:12px!important}}
+/* Belka v3 (Witek 9.12 17:32): nic się nie zawija, "Przyjazna Google i AI" jako znaczek, obecna strona z miniaturą i domeną */
+.fzb-in{justify-content:space-between}
+.fzb-t{flex:none}
+.fzb-t b{white-space:nowrap}
+.fzb .fzb-h em.fzb-ai{display:inline-flex;justify-self:start;align-items:center;padding:3px 10px;border-radius:999px;background:rgb(34 197 94/.14);border:1px solid rgb(134 239 172/.55);font-size:12px!important;line-height:1.2;white-space:nowrap}
+.fzb a.fzb-r{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px}
+.fzb-r img{flex:none;width:68px;height:46px;object-fit:cover;object-position:top;border-radius:9px;border:1px solid rgb(255 255 255/.35);background:#fff}
+.fzb-r .fzb-r-t{display:grid;gap:1px;justify-items:start}
+.fzb-r b{font-size:14px}.fzb-r b i{font-style:normal;color:#fca5a5}
+.fzb-r .fzb-r-t>span{font-size:11px;color:rgb(255 255 255/.8);white-space:nowrap;text-decoration:none}
+.fzb-r .fzb-r-t>span u{text-decoration:underline}
+.fzb a.fzb-r *{text-decoration:none!important}.fzb-r .fzb-r-t>span u{text-decoration:underline!important}
+.fzb-p span{font-size:10.5px}
+@media (max-width:1800px){.fzb a.fzb-pf{display:none}}
+@media (max-width:1560px){.fzb-in{gap:10px}.fzb a.fzb-p{padding:6px 12px}.fzb a.fzb-a{padding:0 16px}}
+@media (max-width:1500px){.fzb-t b{white-space:normal;max-width:180px;font-size:15px}}
+@media (max-width:1240px){.fzb-r img{display:none}.fzb a.fzb-r{padding-left:12px}}
 @media (max-width:1120px){.fzb a.fzb-r{display:none}}
-.fso[hidden],.fzb a.fzb-r[hidden]{display:none!important}
+.fso[hidden],.fzb a.fzb-r[hidden],.fzb-r img[hidden]{display:none!important}
 .fso{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid #fecaca;border-radius:16px;background:#fff7f7;color:#0b1220}
 .fso .fso-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b91c1c}
 .fso img{display:block;width:100%;height:auto;max-height:230px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 8px 20px -14px rgb(11 18 32/.4)}
@@ -606,8 +620,8 @@ f.addEventListener('change',up);up()})();</script>
 .fso a{font-size:14px;font-weight:700;color:#b91c1c!important;text-decoration:underline}
 </style>
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
-  <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em>&#10022; Przyjazna Google i AI<span class="fzb-d"> - gotowa, by polecał ją ChatGPT</span></em></div></div>
-  <a class="fzb-r" id="fzb-r" href="#" target="_blank" rel="noopener" hidden><small>Obecna strona</small><b></b><span>Zobacz raport &#8599;</span></a>
+  <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em class="fzb-ai">&#10022; Przyjazna Google i AI</em></div></div>
+  <a class="fzb-r" id="fzb-r" href="#" target="_blank" rel="noopener" title="Raport Twojej obecnej strony" hidden><img alt="" width="68" height="46" hidden><span class="fzb-r-t"><small>Twoja obecna strona</small><b></b><span></span></span></a>
   <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Kup jednorazowo</small><strong>1 999 zł</strong><span>Bez dodatkowych opłat miesięcznych</span></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Kup na raty</small><strong>12 &times; 249 zł</strong><span>Po 12 miesiącach koniec płatności</span></a><a class="fzb-a" href="#zamow">Chcę tę stronę</a></div>
   <a class="fzb-pf" href="/#przyklady" target="_blank" rel="noopener"><span class="fzb-d">Zobacz portfolio</span><span class="fzb-m">Portfolio</span> &#8599;</a>
 </div></div>
@@ -655,7 +669,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>(function(){var id="07bf80be-6c7b-4f91-b075-bb913e44c099";if(!id)return;
 function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 fetch('/api/stara-strona?analiza='+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(o){if(!o)return;
-var b=document.getElementById('fzb-r');if(b&&o.short){b.href=o.reportUrl;b.querySelector('b').textContent=o.short;b.hidden=false;dispatchEvent(new Event('resize'))}
+var b=document.getElementById('fzb-r');if(b&&o.short){b.href=o.reportUrl;var im=b.querySelector('img');if(o.shotUrl){im.src=o.shotUrl;im.hidden=false}b.querySelector('b').innerHTML=e(o.domain)+': <i>'+e(o.tag)+'</i>';b.querySelector('.fzb-r-t>span').innerHTML=e(o.short)+' &middot; <u>raport &#8599;</u>';b.hidden=false;dispatchEvent(new Event('resize'))}
 var p=document.getElementById('fz-old');if(!p)return;
 p.innerHTML='<p class="fso-k">Twoja obecna strona: '+e(o.domain)+'</p>'+(o.shotUrl?'<img src="'+e(o.shotUrl)+'" alt="Zrzut obecnej strony '+e(o.domain)+'" loading="lazy" width="640" height="400">':'')+'<p>'+e(o.headline)+'</p><ul>'+o.params.map(function(x){return '<li class="l-'+e(x.level)+'"><span>'+e(x.label)+'</span><b>'+e(x.value)+'</b></li>'}).join('')+'</ul><a href="'+e(o.reportUrl)+'" target="_blank" rel="noopener">Zobacz pełny raport obecnej strony &#8599;</a>';p.hidden=false}).catch(function(){})})();</script>
 <!-- /flyilo-zamow -->
