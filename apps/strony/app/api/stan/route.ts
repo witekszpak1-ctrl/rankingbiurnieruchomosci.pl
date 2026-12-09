@@ -11,6 +11,7 @@ import { listListings } from "@/lib/oferty";
 import { productionList } from "@/lib/produkcja";
 import { listStoredSites } from "@/lib/store";
 import { aiPhoto } from "@/lib/obrazy-ai";
+import { copyOne } from "@/lib/zdjecia";
 import { makeSitesForProspects, stopSites, worstProspects } from "@/lib/baza-strony";
 import { getAnalysis } from "@/lib/store";
 import { loadBaza } from "@/lib/baza";
@@ -119,6 +120,16 @@ export async function POST(req: Request) {
     const tematy = lista.split(",").filter((t) => t in TEMATY).slice(0, 8);
     const wynik = await Promise.all(tematy.map(async (t) => [t, await aiPhoto(slug, TEMATY[t], { quality: "high" })] as const));
     return Response.json({ obrazy: Object.fromEntries(wynik) });
+  }
+  // Zdjęcia ze starej strony firmy do ręcznie robionego dema (akcja flyilo-stan "kopiuj:<slug>:<adresy w base64url, jeden na linię>").
+  const kopiuj = new URL(req.url).searchParams.get("kopiuj") ?? "";
+  if (kopiuj) {
+    const [slug, b64 = ""] = kopiuj.split(":");
+    if (!/^[\w-]{1,80}$/.test(slug)) return new Response("Zły slug", { status: 400 });
+    const urls = Buffer.from(b64, "base64url").toString("utf8").split("\n").map((u) => u.trim()).filter((u) => /^https?:\/\/[^\s]+$/.test(u)).slice(0, 40);
+    const wynik: [string, string | null][] = [];
+    for (const u of urls) wynik.push([u, await copyOne(slug, u)]);
+    return Response.json({ kopiuj: Object.fromEntries(wynik) });
   }
   // "Zrób stronę" dla wskazanych firm z bazy - tylko na wyraźne polecenie Witka (akcja flyilo-stan "zrob:<id,id>").
   const stop = (new URL(req.url).searchParams.get("stop") ?? "").split(",").filter((x) => /^[\w-]{1,64}$/.test(x));
