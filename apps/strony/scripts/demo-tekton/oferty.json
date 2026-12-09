@@ -1,0 +1,738 @@
+[
+{
+"title": "Reda, Henryka Wieniawskiego",
+"area": "57.35 m²",
+"price": "629 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/b0672062a91cc72af746.jpg",
+"rooms": "3"
+},
+{
+"title": "Lublewo Gdańskie, Wrzosowa",
+"area": "2398 m²",
+"price": "1 449 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/f14e4ff9f27583e7e1e9.jpg",
+"rooms": "5"
+},
+{
+"title": "Kraków, Prądnik Biały, Stefana Banacha",
+"area": "49,97 m²",
+"price": "899 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/a3667c44522c3ea09aac.jpg",
+"rooms": "3"
+},
+{
+"title": "Gdańsk, Śródmieście, Sienna Grobla",
+"area": "44.68 m²",
+"price": "999 000 zł",
+"tag": "Wynajem",
+"photo": "/api/zdjecia/tekton-property/df04c75e00953dfcfc90.jpg",
+"rooms": "2"
+},
+{
+"title": "Nowy Targ, Kokoszków Boczna",
+"area": "1325 m²",
+"price": "880 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/c0c9600ab233890bd67c.jpg",
+"rooms": ""
+},
+{
+"title": "Kołobrzeg, Portowa",
+"area": "60.70 m²",
+"price": "739 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/d74f6294df6c1ca43293.jpg",
+"rooms": "3"
+},
+{
+"title": "Bydgoszcz, Staroszkolna",
+"area": "35.00 m²",
+"price": "339 000 zł",
+"tag": "Wynajem",
+"photo": "/api/zdjecia/tekton-property/f2e52a2054f1c18c9572.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Śródmieście, Chocimska",
+"area": "46.40 m²",
+"price": "349 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/8670351b3ab5e6c44777.jpg",
+"rooms": "2"
+},
+{
+"title": "Łódź, Śródmieście, Andrzeja Struga",
+"area": "61 m²",
+"price": "445 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/bdcb0b31033a7c2fd0fd.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Okole, Chełmińska",
+"area": "30 m²",
+"price": "329 999 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/bb2c96a699a1bd6787f8.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Szwederowo, Marii Konopnickiej",
+"area": "42.40 m²",
+"price": "345 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/95ed5505218f3a3f3fbc.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Śródmieście, Tadeusza Kościuszki",
+"area": "27.42 m²",
+"price": "342 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/c1e0cf9afee3d941795c.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Błonie, Szubińska",
+"area": "47 m²",
+"price": "360 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/1e412759b5ac03f1a31c.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Śródmieście, ks. Augustyna Kordeckiego",
+"area": "40.00 m²",
+"price": "309 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/6518756ac7a513c9701a.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Śródmieście, Tadeusza Kościuszki",
+"area": "33.10 m²",
+"price": "289 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/87365254ececb63ceb05.jpg",
+"rooms": "2"
+},
+{
+"title": "Bydgoszcz, Okole, Władysława Łokietka",
+"area": "27,5 m²",
+"price": "269 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/320506c5b78c89b82f65.jpg",
+"rooms": "1"
+},
+{
+"title": "Bydgoszcz, Bocianowo, Bocianowo",
+"area": "27.78 m²",
+"price": "268 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/b789ccd61c7b70dc928d.jpg",
+"rooms": "1"
+},
+{
+"title": "Bydgoszcz, Stefana Okrzei",
+"area": "20,2 m²",
+"price": "249 500 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/88cd99f9d5b4698900d8.jpg",
+"rooms": "1"
+},
+{
+"title": "Bydgoszcz, Igrzyskowa",
+"area": "31,6 m²",
+"price": "260 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/67d906472a8528b886ca.jpg",
+"rooms": "1"
+},
+{
+"title": "Bydgoszcz, Leśne, Leśna",
+"area": "27.60 m²",
+"price": "225 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/1ae1d88e98126276a557.jpg",
+"rooms": "1"
+},
+{
+"title": "Gdańsk, Siedlce, Nad Jarem",
+"area": "1110.00 m²",
+"price": "8 700 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/ab70496968edec151f18.jpg",
+"rooms": "32"
+},
+{
+"title": "Gdańsk, Oliwa, Artura Grottgera",
+"area": "42.50 m²",
+"price": "625 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/b15b6507dfc6b6965a3d.jpg",
+"rooms": "2"
+},
+{
+"title": "Gdańsk, Strzyża, Ludowa",
+"area": "360.00 m²",
+"price": "6 600 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/be15078bb402d97bb70e.jpg",
+"rooms": "5"
+},
+{
+"title": "Gdańsk, Śródmieście, Wałowa",
+"area": "39.25 m²",
+"price": "815 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/51acf417d29fbb77d864.jpg",
+"rooms": "1"
+},
+{
+"title": "Gdańsk, Stare Miasto, Podzamcze",
+"area": "35.20 m²",
+"price": "700 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/7f8eeb92fc430d5f54f0.jpg",
+"rooms": "2"
+},
+{
+"title": "Gdańsk, Śródmieście, Wałowa",
+"area": "22.46 m²",
+"price": "469 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/1208f83a0b3a53764855.jpg",
+"rooms": "1"
+},
+{
+"title": "Gdańsk, Suchanino, Ludwika Beethovena",
+"area": "200.00 m²",
+"price": "2 110 000 zł",
+"tag": "Wynajem",
+"photo": "/api/zdjecia/tekton-property/8e0db1149811ace4c767.jpg",
+"rooms": "8"
+},
+{
+"title": "Gdańsk, Ujeścisko, Kazimierza Porębskiego",
+"area": "54.79 m²",
+"price": "656 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/5e52b111d0d05cd034d9.jpg",
+"rooms": "2"
+},
+{
+"title": "Gdańsk, Wrzeszcz Dolny, Jana Ostroroga",
+"area": "53 m²",
+"price": "619 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/54f76c6d7fdf7c28b8cc.jpg",
+"rooms": "3"
+},
+{
+"title": "Gdańsk, Przymorze, Obrońców Wybrzeża",
+"area": "38.00 m²",
+"price": "579 000 zł",
+"tag": "Wynajem",
+"photo": "/api/zdjecia/tekton-property/978804df63f96e91559e.jpg",
+"rooms": "2"
+},
+{
+"title": "Gdańsk, Śródmieście, ks. Jerzego Popiełuszki",
+"area": "47.90 m²",
+"price": "1 104 000 zł",
+"tag": "Wynajem",
+"photo": "/api/zdjecia/tekton-property/e1c3d0fe07826f9d1332.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Śródmieście, Niska",
+"area": "37.80 m²",
+"price": "749 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/1d442f300ad827f0f70e.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Bielany Wrzeciono, Szegedyńska",
+"area": "17,5 m²",
+"price": "410 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/94f8550984b4a126575b.jpg",
+"rooms": "1"
+},
+{
+"title": "Warszawa, Wawer",
+"area": "2914.00 m²",
+"price": "2 499 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/3de9537ab99708fd9f2c.jpg",
+"rooms": ""
+},
+{
+"title": "Warszawa, Mokotów Wierzbno, Mariana Zdziechowskiego",
+"area": "47.14 m²",
+"price": "1 419 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/0ca991bc3173992dec98.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Mokotów Stegny, Wróbla",
+"area": "572.00 m²",
+"price": "3 600 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/ca7abd48cc263160e6bb.jpg",
+"rooms": "12"
+},
+{
+"title": "Warszawa, Wawer, Żwanowiecka",
+"area": "98.60 m²",
+"price": "997 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/7b3fbec074c8f0d350d5.jpg",
+"rooms": "3"
+},
+{
+"title": "Warszawa, Ursynów Wyczółki, Hilarego Koprowskiego",
+"area": "40 m²",
+"price": "891 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/87f063adf132a52cf5a0.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Wola Czyste, Józefa Bema",
+"area": "49.39 m²",
+"price": "1 479 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/3d781b8ce2ea60557851.jpg",
+"rooms": "1"
+},
+{
+"title": "Warszawa, Włochy Stare Włochy, Aleje Jerozolimskie",
+"area": "37 m²",
+"price": "850 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/2038307851c9a33d014a.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Rembertów, Chełmżyńska",
+"area": "674 m²",
+"price": "890 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/bb973a9f5b94a4ba43fc.jpg",
+"rooms": ""
+},
+{
+"title": "Warszawa, Śródmieście, Aleje Jerozolimskie",
+"area": "61.03 m²",
+"price": "1 585 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/7b325559e475a50ddd18.jpg",
+"rooms": "3"
+},
+{
+"title": "Warszawa, Wawer, Żwanowiecka",
+"area": "101.80 m²",
+"price": "1 047 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/8f7fb720e08379b61abc.jpg",
+"rooms": "4"
+},
+{
+"title": "Warszawa, Wawer, Ogórkowa",
+"area": "254 m²",
+"price": "2 440 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/90c5c60ba58cddba80cc.jpg",
+"rooms": "6"
+},
+{
+"title": "Warszawa, Ursus Niedźwiadek, Warszawska",
+"area": "48.50 m²",
+"price": "699 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/d832c60745670ad0cf9d.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Białołęka Żerań, Marywilska",
+"area": "51,80 m²",
+"price": "869 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/7aa9864d924d39037bd2.jpg",
+"rooms": "3"
+},
+{
+"title": "Warszawa, Ochota Szczęśliwice, Włodarzewska",
+"area": "112.57 m²",
+"price": "1 850 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/83d7661b2831bc087402.jpg",
+"rooms": "4"
+},
+{
+"title": "Warszawa, Ursynów Natolin, Stanisława Kazury",
+"area": "51,20 m²",
+"price": "920 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/450adf155b63744ed018.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Bemowo Górce, Narwik",
+"area": "56,5 m²",
+"price": "980 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/2ea156a3e7db05907358.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Ursus Skorosze, Tomcia Palucha",
+"area": "60.00 m²",
+"price": "949 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/39bbcdd7401598597382.jpg",
+"rooms": "3"
+},
+{
+"title": "Warszawa, Ursynów Północny, Edwarda Dembowskiego",
+"area": "52,8 m²",
+"price": "820 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/4c6fcc65775233bbd088.jpg",
+"rooms": "3"
+},
+{
+"title": "Warszawa, Białołęka, Skarbka z Gór",
+"area": "76 m²",
+"price": "979 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/a7b9d5b7137c6b6daf1a.jpg",
+"rooms": "4"
+},
+{
+"title": "Warszawa, Praga-Południe Gocławek, Szaserów",
+"area": "46.30 m²",
+"price": "1 050 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/47f32f261eb12967ddf9.jpg",
+"rooms": "2"
+},
+{
+"title": "Warszawa, Włochy, Aleje Jerozolimskie",
+"area": "26,52 m²",
+"price": "459 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/d90ab222d8f17f33a775.jpg",
+"rooms": "1"
+},
+{
+"title": "Warszawa, Praga-Południe Gocław, Szkoły Orląt",
+"area": "72.70 m²",
+"price": "1 199 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/a32378c9b4ab3253eb86.jpg",
+"rooms": "3"
+},
+{
+"title": "Warszawa, Wawer Zerzeń, Ligustrowa",
+"area": "219.80 m²",
+"price": "1 690 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/847a88ffc53559c70360.jpg",
+"rooms": "5"
+},
+{
+"title": "Wrocław, Stare Miasto, Tadeusza Zielińskiego",
+"area": "39 m²",
+"price": "506 500 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/623dd39f8a75e5bc204c.jpg",
+"rooms": "2"
+},
+{
+"title": "Wrocław, Partynice, gen. Stanisława Maczka",
+"area": "110 m²",
+"price": "1 550 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/4b04405e9d98b8a4d0e3.jpg",
+"rooms": "4"
+},
+{
+"title": "Wrocław, Nadodrze, Ludwika Rydygiera",
+"area": "41.30 m²",
+"price": "470 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/b6a24b0d11913cc325cc.jpg",
+"rooms": "1"
+},
+{
+"title": "Wrocław, Klecina, Marchewkowa",
+"area": "53.66 m²",
+"price": "720 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/7c87232f3f1df63a6f6d.jpg",
+"rooms": "3"
+},
+{
+"title": "Wrocław, Fabryczna, Drohobycka",
+"area": "84,7 m²",
+"price": "829 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/5fc6a09d063ad10a6d6d.jpg",
+"rooms": "2"
+},
+{
+"title": "Wrocław, Śródmieście, Marii Curie-Skłodowskiej",
+"area": "93.53 m²",
+"price": "949 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/adb714c4f6c098a1340e.jpg",
+"rooms": "3"
+},
+{
+"title": "Wrocław, Przedmieście Oławskie, gen. Karola Kniaziewicza",
+"area": "46.38 m²",
+"price": "535 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/710269a38a1664c7be5c.jpg",
+"rooms": "3"
+},
+{
+"title": "Bydgoszcz, Bocianowo",
+"area": "26,6 m²",
+"price": "215 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/853e3bd73ed25dd2cddd.jpg",
+"rooms": "1"
+},
+{
+"title": "Kraków, Łagiewniki, Kołodziejska",
+"area": "11.33 m²",
+"price": "199 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/d883c59511af4a074fb9.jpg",
+"rooms": "1"
+},
+{
+"title": "Kraków, Stare Podgórze, Smolki",
+"area": "66 m²",
+"price": "1 650 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/b9dd168d78d50380c24a.jpg",
+"rooms": "2"
+},
+{
+"title": "Poznań, Junikowo, Jeleniogórska",
+"area": "60.34 m²",
+"price": "849 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/f1c8aca1cc1727b56b8e.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Umultowo, Maków Polnych",
+"area": "30,42 m²",
+"price": "488 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/b8dd8fb2c8500ebd9831.jpg",
+"rooms": "1"
+},
+{
+"title": "Poznań, Wilda, Jana Umińskiego",
+"area": "57.74 m²",
+"price": "749 999 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/4390de0f9eec7034e009.jpg",
+"rooms": "2"
+},
+{
+"title": "Poznań, Jeżyce, Poznańska",
+"area": "28.00 m²",
+"price": "679 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/07f1b7f30e8cff0cc847.jpg",
+"rooms": "1"
+},
+{
+"title": "Poznań, Winogrady, Hawelańska",
+"area": "54.74 m²",
+"price": "729 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/a922db2775781ec24367.jpg",
+"rooms": "2"
+},
+{
+"title": "Poznań, Jeżyce, Stanisława Barańczaka",
+"area": "38.95 m²",
+"price": "649 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/d75ecdfe75c2e82aa77b.jpg",
+"rooms": "2"
+},
+{
+"title": "Poznań, Stare Miasto, Łąkowa",
+"area": "72.79 m²",
+"price": "824 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/f916a120f15c68958429.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Piątkowo, Jana Sokołowskiego",
+"area": "277 m²",
+"price": "2 390 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/225a09cccd908908eb71.jpg",
+"rooms": "6"
+},
+{
+"title": "Poznań, Suchy Las",
+"area": "153 m²",
+"price": "1 990 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/91b5e7327165919fe89a.jpg",
+"rooms": "5"
+},
+{
+"title": "Poznań, Łazarz, Lodowa",
+"area": "45.69 m²",
+"price": "580 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/4ae676644cf828901cbf.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Centrum, Aleje Karola Marcinkowskiego",
+"area": "57.00 m²",
+"price": "599 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/24200007796842f94dca.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Centrum, Aleje Karola Marcinkowskiego",
+"area": "188.46 m²",
+"price": "1 399 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/5d90a9e9a790b1ab52ad.jpg",
+"rooms": "6"
+},
+{
+"title": "Poznań, Centrum, Garbary",
+"area": "43.24 m²",
+"price": "779 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/2422b2e446c88ae19d4c.jpg",
+"rooms": "2"
+},
+{
+"title": "Poznań, Rataje, Polanka",
+"area": "59.68 m²",
+"price": "725 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/47eb4ff1c4b3a50bc60e.jpg",
+"rooms": "2"
+},
+{
+"title": "Poznań, Centrum, Aleje Karola Marcinkowskiego",
+"area": "108.17 m²",
+"price": "1 129 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/c27ee8eddbbe684ba4fc.jpg",
+"rooms": "5"
+},
+{
+"title": "Poznań, Centrum, Garbary",
+"area": "43.24 m²",
+"price": "799 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/5cefac834d509b429d84.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Centrum, Garbary",
+"area": "31.55 m²",
+"price": "580 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/4fb0501e6950c3310a30.jpg",
+"rooms": "1"
+},
+{
+"title": "Poznań, Łazarz, Antoniego Małeckiego",
+"area": "116.60 m²",
+"price": "1 270 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/bb3d7d8fe457e904991a.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Nowe Miasto, Aleksandra Studniarskiego",
+"area": "34.86 m²",
+"price": "385 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/f124d2a9ed041668f543.jpg",
+"rooms": "1"
+},
+{
+"title": "Poznań, Junikowo, Forsycjowa",
+"area": "84 m²",
+"price": "550 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/432175edeb6471c153df.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Jeżyce, Henryka Sienkiewicza",
+"area": "138,9 m²",
+"price": "1 500 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/2f5a2eca35c6df2c3ab1.jpg",
+"rooms": "5"
+},
+{
+"title": "Poznań, Centrum, Aleje Karola Marcinkowskiego",
+"area": "77.76 m²",
+"price": "870 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/5f0c606fdeba6427438f.jpg",
+"rooms": "3"
+},
+{
+"title": "Poznań, Suchy Las",
+"area": "1018.00 m²",
+"price": "950 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/97a5fe71d68ffd749747.jpg",
+"rooms": ""
+},
+{
+"title": "Poznań, Łazarz, Łazarski",
+"area": "107.88 m²",
+"price": "1 070 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/8fc18390b83862f3d25a.jpg",
+"rooms": "4"
+},
+{
+"title": "Poznań, Grunwald, Górczyńska",
+"area": "109,5 m²",
+"price": "866 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/c23d6b0a9606fd43ca0d.jpg",
+"rooms": "4"
+},
+{
+"title": "Poznań, Piątkowo, Stefana Batorego",
+"area": "49.70 m²",
+"price": "587 000 zł",
+"tag": "Sprzedaż",
+"photo": "/api/zdjecia/tekton-property/8ca6d74a3a2ae767ba88.jpg",
+"rooms": "2"
+}
+]
