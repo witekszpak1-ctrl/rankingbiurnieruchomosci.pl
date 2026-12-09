@@ -13,6 +13,7 @@ import { mails, notifyOperators, sendMail } from "./mail";
 import { hit } from "./ratelimit";
 import { countStoredSites, getAnalysis, getStoredSite, getUploads, listAnalyses, patchAnalysis, saveStoredSite, type Consents, type StoredSite } from "./store";
 import { importFromUrls, listListings, MAX_LISTINGS } from "./oferty";
+import { autoSendAfterGeneration } from "./wysylka";
 
 /**
  * Zadania w tle: analiza strony i robienie nowej strony. Startują po odpowiedzi na formularz (next/server `after`),
@@ -135,9 +136,12 @@ export async function runGeneration(id: string, origin: string): Promise<void> {
       x.gen = { ...x.gen, status: "gotowa", step: "Gotowe", slug: site.slug, ai: result.ai, usage: result.usage, finishedAt: Date.now(), error: null };
     });
     const url = siteUrl(origin, site.slug);
-    // Strona z bazy firm (ranking): firma jeszcze o niej nie wie, mail do niej wysyła dopiero operator, po decyzji.
+    // Strona z bazy firm (ranking): firma jeszcze o niej nie wie. Mail z linkiem wysyła automat (gdy Witek go włączył)
+    // albo operator przyciskiem "Akceptuję, wyślij" w /admin/produkcja (lib/wysylka.ts).
     if (a.contact.source !== "ranking") {
       await sendMail(mails.siteReady(a.contact.email, site.company.name, url, `${url}/panel`, site.previewDays)).catch(() => {});
+    } else {
+      await autoSendAfterGeneration(id, origin).catch((e) => console.error(`[wysylka] ${a.domain}: ${(e as Error).message}`));
     }
     await notifyOperators(
       `Nowa strona: ${site.company.name}`,

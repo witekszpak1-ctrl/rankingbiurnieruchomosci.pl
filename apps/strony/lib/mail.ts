@@ -10,7 +10,7 @@ import { addMail, listMails, type Mail } from "./store";
  * "testowy" i widać go tylko w panelu (lokalnie także kod logowania na stronie).
  */
 
-type Outgoing = { to: string; subject: string; text: string; tag: string };
+type Outgoing = { to: string; subject: string; text: string; tag: string; unsubscribe?: string };
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -29,7 +29,7 @@ async function sendViaSmtp(m: Outgoing): Promise<{ ok: true } | { ok: false; err
   const cfg = smtpConfig();
   if (!cfg) return { ok: false, error: "Brak ustawień SMTP" };
   try {
-    await smtpSend(cfg, { from: key("MAIL_FROM"), to: m.to, subject: m.subject, text: m.text, html: toHtml(m.text) });
+    await smtpSend(cfg, { from: key("MAIL_FROM"), to: m.to, subject: m.subject, text: m.text, html: toHtml(m.text), unsubscribe: m.unsubscribe });
     return { ok: true };
   } catch (err) {
     return { ok: false, error: `SMTP: ${(err as Error).message}`.slice(0, 300) };
@@ -95,6 +95,30 @@ Panel admina (leady, CRM, czat AI, blog, frazy):
 ${panel}
 
 Do panelu logujesz się kodem z maila wysłanym na ten adres. Podgląd jest bezpłatny przez ${days} dni. Jeśli strona Ci się podoba, kupisz ją w panelu: ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")} w abonamencie. Chcesz coś zmienić? Napisz w panelu w zakładce "Zamów tę stronę", poprawimy.`,
+  }),
+
+  /** Do firmy z bazy (ranking), która stronę dostaje bez zamówienia. Treść do akceptacji Witka (9.12). */
+  siteForFirm: (to: string, name: string, city: string, url: string, days: number, unsubscribe: string): Outgoing => ({
+    to,
+    tag: "strona-dla-firmy",
+    unsubscribe: unsubscribe.replace("/wypisz?", "/api/wypisz?"),
+    subject: `Nowa strona dla ${name} - gotowa do obejrzenia`,
+    text: `Dzień dobry,
+
+przygotowaliśmy bezpłatnie nową stronę internetową dla ${name}${city ? ` (${city})` : ""}. Powstała na podstawie Państwa obecnej strony i ofert. Jest szybka, czytelna na telefonie i przygotowana tak, żeby Google i asystenci AI (ChatGPT, Gemini) łatwo polecali Państwa biuro.
+
+Podgląd strony:
+${url}
+
+Strona ma własny panel: zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail:
+${url}/panel
+
+Podgląd jest bezpłatny przez ${days} dni i do niczego nie zobowiązuje. Jeśli strona się spodoba, można ją przejąć za ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")}. Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.
+
+Pozdrawiamy
+Zespół ${BRAND.name}
+
+Nie chcą Państwo więcej wiadomości od nas? Wypisz się: ${unsubscribe}`,
   }),
 
   paid: (to: string, name: string, panel: string, what: string): Outgoing => ({
