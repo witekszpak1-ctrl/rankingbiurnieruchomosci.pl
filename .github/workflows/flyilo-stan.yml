@@ -10,7 +10,7 @@ on:
         description: "Klucz publiczny RSA (PEM w base64, jedna linia) do zaszyfrowania wyniku"
         required: true
       akcja:
-        description: "stan, dopchnij, strona:<slug>, baza:najgorsze albo baza:<id,id> (stan firm z bazy), zrob:<id,id> (Zrób stronę - tylko na polecenie Witka)"
+        description: "stan, dopchnij, strona:<slug>, baza:najgorsze albo baza:<id,id> (stan firm z bazy), zrob:<id,id> (Zrób stronę - tylko na polecenie Witka), kopiuj:<slug>:<base64url adresów zdjęć>"
         required: false
         default: "stan"
       ponow:
@@ -47,6 +47,10 @@ jobs:
             OBR=$(printf '%s' "${AKCJA#obrazy:}" | tr -cd 'A-Za-z0-9_,:-' | cut -c1-200)
             curl -sf -m 480 -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?obrazy=$OBR" -o stan.json
           fi
+          if [ "${AKCJA#kopiuj:}" != "$AKCJA" ]; then
+            KOP=$(printf '%s' "${AKCJA#kopiuj:}" | tr -cd 'A-Za-z0-9_:-' | cut -c1-8000)
+            curl -sf -m 480 -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?kopiuj=$KOP" -o stan.json
+          fi
           if [ "${AKCJA#stop:}" != "$AKCJA" ]; then
             STOP=$(printf '%s' "${AKCJA#stop:}" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)
             curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?stop=$STOP"; echo
@@ -66,6 +70,8 @@ jobs:
             echo "mail próbny: $(jq -c '.mailtest | {do, poczta}' stan.json)"
           elif [ "${AKCJA#obrazy:}" != "$AKCJA" ]; then
             echo "obrazy gotowe"
+          elif [ "${AKCJA#kopiuj:}" != "$AKCJA" ]; then
+            echo "skopiowane: $(jq '[.kopiuj[] | select(. != null)] | length' stan.json)"
           elif [ "${AKCJA#baza:}" != "$AKCJA" ]; then
             BAZA=$(printf '%s' "${AKCJA#baza:}" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)
             curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?baza=$BAZA" -o stan.json
