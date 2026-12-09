@@ -1,298 +1,111 @@
 #!/usr/bin/env python3
-"""Buduje stronę Biura Konkret (public/demo/konkret.html) z szablonu.
-
-Użycie: python3 build.py obrazy.json oferty.json
-  obrazy.json - zdjęcia GPT (beskidy, kamienica) z flyilo-stan.sh "obrazy:domy-2:beskidy,kamienica"
-  oferty.json - oferty z ich strony (biurokonkret.com/oferty)
+"""Demo Biuro Konkret, Bielsko-Biała - styl v2 (demo-wspolne/styl2.py, Witek 9.12.2026).
+Kolory z marki: czerwień z logo #e01b22, białe menu (logo na białym). Oferty z ich strony (oferty-pelne.json),
+zdjęcia skopiowane na nasz serwer (flyilo-stan kopiuj:domy-2), mapa adresów w zdjecia.json.
 """
-import json, sys, pathlib, html, re
-
+import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT.parents[1] / "public/demo/konkret.html"
-img = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
-img = img.get("obrazy", img)
-OF = {o["id"]: o for o in json.loads(pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "oferty.json").read_text())}
+sys.path.insert(0, str(ROOT.parent / "demo-wspolne"))
+import styl2
+
 SLUG = "domy-2"
+Z = f"/api/zdjecia/{SLUG}/"
+PELNE = json.loads((ROOT / "oferty-pelne.json").read_text())
+FOTO = json.loads((ROOT / "zdjecia.json").read_text())  # adres na ich stronie -> /api/zdjecia/...
 
-
-def svg(d, w=1.5):
-    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
-
-
-I = {
-    "X": svg('<path d="M6 6l12 12M18 6 6 18"/>'),
-    "ARROW": svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 1.6),
-    "CHEV": svg('<path d="m9 6 6 6-6 6"/>', 1.8),
-    "PIN": svg('<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
-    "PHONE": svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'),
-    "MAIL": svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+TYTULY = {
+    "1145783": "Nowe 2 pokoje przy Sukienniczej 7", "1147327": "3 pokoje, salon od południa",
+    "1151698": "Kawalerka z widokiem na Szyndzielnię", "1151672": "3 pokoje z garażem i miejscem postojowym",
+    "1150004": "Dom z ogrodem i widokiem na góry", "1146769": "3 pokoje z balkonem, os. Kopernika",
+    "1109543": "5 pokoi z balkonem i ogrodem, ul. Pułaskiego", "1136535": "Komfortowy dom w Lipowej",
+    "1023570": "2 pokoje z tarasem i ogródkiem, os. Cztery Pory Roku", "1118472": "Gospodarstwo w Bielowicku",
+    "1147031": "3 pokoje w odnowionej kamienicy przy Sukienniczej 7", "1108005": "Dom z klimatem na dużej działce",
+    "1119102": "Dom w rejonie Błoni, ul. Jemiołowa", "1116109": "Nowy bliźniak w Straconce", "1137378": "Dom z ogrodem w Kozach",
 }
-F = {
-    "KEY": svg('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>', 1.3),
-    "SEARCH": svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', 1.3),
-    "SHIELD": svg('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', 1.3),
-    "MOUNT": svg('<path d="m3 20 6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>', 1.3),
-}
-ICO = {
-    "dom": svg('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
-    "klucz": F["KEY"], "szukaj": F["SEARCH"], "tarcza": F["SHIELD"],
-    "budynek": svg('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/>'),
-    "wykres": svg('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
-    "dyplom": svg('<circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/>'),
-    "waga": svg('<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>'),
-}
-
-
-def esc(s):
-    return html.escape(s, quote=True)
-
-
-USLUGI = [
-    ("dom", "Sprzedaż", "Mieszkania, domy, działki, lokale, hale i kamienice."),
-    ("klucz", "Wynajem", "Znajdujemy najemców dla mieszkań, domów, lokali i hal."),
-    ("tarcza", "Najem okazjonalny", "Umowa, która lepiej chroni właściciela."),
-    ("szukaj", "Na zamówienie", "Opisz, czego szukasz, a znajdziemy to dla Ciebie."),
-    ("budynek", "Zarządzanie", "Licencja zarządcy, zadbamy o Twoją nieruchomość."),
-    ("wykres", "Doradztwo", "Certyfikowany doradca rynku nieruchomości."),
-]
-uslugi = "".join(f'<div class="chip">{ICO[i]}<span><b>{esc(t)}</b><small>{esc(x)}</small></span></div>' for i, t, x in USLUGI)
-
-KARTY = [
-    ("dyplom", "Agnieszka <em>Kowalska</em>", "Prowadzi biuro. Pośrednik w obrocie nieruchomościami, zarządca nieruchomości i certyfikowany doradca rynku nieruchomości.", "nr 2657", "licencja pośrednika"),
-    ("waga", "Zadania <em>szczególne</em>", "Zarządca sądowy (przymusowy) i kurator spadków nieobjętych. Sprawy, przy których potrzebne jest zaufanie sądu.", "nr 292", "zarządca sądowy"),
-    ("klucz", "Jakub <em>Waluś</em>", "Licencjonowany pośrednik w obrocie nieruchomościami. Oglądania, prezentacje i prowadzenie transakcji.", "nr 29397", "licencja pośrednika"),
-]
-karty = "".join(f'<article class="card"><span class="ic">{ICO[i]}</span><h3>{t}</h3><p>{esc(x)}</p><div class="num"><b>{esc(n)}</b><small>{esc(s)}</small></div></article>' for i, t, x, n, s in KARTY)
-
-KROKI = [
-    ("Rozmowa", "Dzwonisz albo zostawiasz numer. Mówisz, co chcesz sprzedać, wynająć lub kupić."),
-    ("Oględziny", "Poznajemy nieruchomość albo Twoje oczekiwania i ustalamy zasady współpracy."),
-    ("Oferta i prezentacje", "Przygotowujemy ogłoszenie ze zdjęciami i pokazujemy nieruchomość zainteresowanym."),
-    ("Umowa", "Wspieramy Cię w negocjacjach i przy podpisaniu umowy sprzedaży lub najmu."),
-]
-kroki = "".join(f'<li class="step"><span class="k">0{i+1}</span><h3>{esc(t)}</h3><p>{esc(x)}</p></li>' for i, (t, x) in enumerate(KROKI))
-
-# Wybrane oferty: (id, tytuł, status, typ, cena) - ceny z ich strony; rezerwacje bez ceny
-WYB = [
-    ("1145783", "Nowe 2 pokoje przy Sukienniczej 7", "Na wyłączność", "Sprzedaż", None),
-    ("1147327", "3 pokoje, salon od południa", "Na wyłączność", "Sprzedaż", None),
-    ("1151698", "Kawalerka z widokiem na Szyndzielnię", "Nowa oferta", "Wynajem", None),
-    ("1151672", "3 pokoje z garażem i miejscem postojowym", "Nowa oferta", "Wynajem", None),
-    ("1150004", "Dom z ogrodem i widokiem na góry", "Nowa oferta", "Wynajem", None),
-    ("1146769", "3 pokoje z balkonem, os. Kopernika", None, "Sprzedaż", None),
-]
+KOLEJ = ["1145783", "1147327", "1151698", "1151672", "1150004", "1146769"]
 
 
 def liczba(s):
-    s = (s or "").replace("\xa0", "").replace(" ", "").replace("zł", "").replace("m2", "").replace("m²", "").replace(",", ".")
     try:
-        return float(s)
+        return float(re.sub(r"[^\d,.]", "", s or "").replace(",", ".") or 0)
     except ValueError:
         return 0.0
 
 
-def zl(v):
-    return f"{round(v):,}".replace(",", " ") + " zł"
+def m2(v):
+    v = (v or "").replace("\xa0", " ").strip()
+    return re.sub(r"\s*m(²|2)?$", " m²", v) if v else ""
 
 
-PELNE = json.loads((ROOT / "oferty-pelne.json").read_text())
-SUB = OUT.parent / "konkret"
-
-
-TYTULY = {  # krótkie tytuły z pierwszych zdań ich opisów
-    "1109543": "5 pokoi z balkonem i ogrodem, ul. Pułaskiego",
-    "1136535": "Komfortowy dom w Lipowej",
-    "1023570": "2 pokoje z tarasem i ogródkiem, os. Cztery Pory Roku",
-    "1118472": "Gospodarstwo w Bielowicku",
-    "1147031": "3 pokoje w odnowionej kamienicy przy Sukienniczej 7",
-    "1108005": "Dom z klimatem na dużej działce",
-    "1119102": "Dom w rejonie Błoni, ul. Jemiołowa",
-    "1116109": "Nowy bliźniak w Straconce",
-    "1137378": "Dom z ogrodem w Kozach",
-}
-STATUSY = {"1119102": "Rezerwacja"}
-
-
-def tytul(o):
-    if o["id"] in TYTULY:
-        return TYTULY[o["id"]]
-    """Tytuł oferty: pierwszy pogrubiony nagłówek z ich opisu, a gdy go nie ma - rodzaj i miejsce."""
-    m = re.search(r"<strong>([^<]{12,90})</strong>", o["opis"])
-    return (m.group(1).strip(" .") if m else f'{o["typ"]}, {o["loc"]}')
-
-
-def cena_txt(o):
+OF = []
+for oid in KOLEJ + [k for k in PELNE if k not in KOLEJ]:
+    o = PELNE.get(oid)
+    if not o:
+        continue
+    d = o["szczegoly"]
+    zd = [FOTO[u + "_2000_2000_1_0_0.jpg"] for u in o["zdjecia"][:4] if (u + "_2000_2000_1_0_0.jpg") in FOTO]
+    if not zd:
+        continue
+    najem = "wynajem" in o["typ"]
     c = (o["cena"] or "").replace("\xa0", " ").strip()
-    if not c or liczba(c) < 10:
-        return "Cena na zapytanie"
-    return c + ("/mc" if "wynajem" in o["typ"] else "")
+    cena = (c + " / mies." if najem else c) if liczba(c) >= 10 else "Cena na zapytanie"
+    sp = [("Powierzchnia", m2(d.get("Powierzchnia użytkowa") or d.get("Powierzchnia")))]
+    if d.get("Liczba pokoi"):
+        sp.append(("Pokoje", d["Liczba pokoi"]))
+    dl = list(sp)
+    if d.get("Powierzchnia działki"):
+        dl.append(("Działka", m2(d["Powierzchnia działki"])))
+    elif d.get("Piętro"):
+        dl.append(("Piętro", d["Piętro"]))
+    if re.fullmatch(r"\d{4}", d.get("Rok budowy", "")):
+        dl.append(("Rok budowy", d["Rok budowy"]))
+    if d.get("Symbol oferty"):
+        dl.append(("Symbol", d["Symbol oferty"]))
+    OF.append(dict(id=oid, title=TYTULY.get(oid) or f'{o["typ"]}, {o["loc"]}', place=o["loc"], price=cena,
+                   note="" if liczba(c) >= 10 else "zadzwoń, podamy cenę", tag="Wynajem" if najem else "Sprzedaż",
+                   k="rent" if najem else "sale", specs=sp, dl=dl, zdjecia=zd, desc=styl2.akapity(o["opis"])))
 
-
-def foto(base, r="_880_450_1_1_1"):
-    return f"{base}{r}.jpg"
-
-
-def karta(oid, tyt=None, status=None, pref=""):
-    o = PELNE[oid]
-    d = o["szczegoly"]
-    typ = "Wynajem" if "wynajem" in o["typ"] else "Sprzedaż"
-    lista = OF.get(oid, {})
-    status = status or STATUSY.get(oid) or (lista.get("flag") or "").capitalize() or None
-    tyt = tyt or tytul(o)
-    pok = d.get("Liczba pokoi") or "-"
-    ph = o["zdjecia"][0] if o["zdjecia"] else ""
-    c = cena_txt(o)
-    return (
-        f'<a class="offer" data-typ="{typ}" href="{pref}oferta-{oid}.html"><div class="ph">'
-        f'<img src="{esc(foto(ph))}" data-alt="{esc(foto(ph, "_411_290_0_1_1"))}" alt="{esc(tyt)}" loading="lazy" referrerpolicy="no-referrer" width="880" height="605">'
-        + (f'<span class="pill">{esc(status)}</span>' if status else "") +
-        f'<span class="typ">{typ}</span></div><div class="bd"><h3>{esc(tyt)}</h3><p class="loc">{esc(o["loc"])}</p>'
-        f'<div class="spec"><div><small>Metraż</small><b>{esc(d.get("Powierzchnia", "-"))}</b></div>'
-        f'<div><small>Pokoje</small><b>{esc(pok)}</b></div><div class="pr"><small>Cena</small><b>{esc(c if len(c) < 16 else "zapytaj")}</b></div></div>'
-        f'<div class="ft"><span class="lnk">Zobacz szczegóły {I["CHEV"]}</span><span>{esc(o["loc"].split(",")[0])}</span></div></div></a>'
-    )
-
-
-oferty = "".join(karta(oid, tyt, status, "konkret/") for oid, tyt, status, typ, _ in WYB if oid in PELNE)
-
-FAQ = [
-    ("Ile kosztuje usługa pośrednictwa?", "Wynagrodzenie zależy od rodzaju nieruchomości i zakresu współpracy. Szczegóły podamy w rozmowie, zanim podpiszesz umowę."),
-    ("Czy pomagacie w najmie okazjonalnym?", "Tak. Wiele naszych ofert wynajmu to najem okazjonalny. Wyjaśnimy, jakie dokumenty są potrzebne i jak przebiega taka umowa."),
-    ("Czy możecie znaleźć dla mnie konkretną nieruchomość?", "Tak, szukamy nieruchomości na indywidualne zamówienie. Wystarczy, że opiszesz, czego potrzebujesz."),
-    ("Na jakim terenie działacie?", "Głównie w Bielsku-Białej i powiecie bielskim, a także w okolicznych miejscowościach, np. w Kozach, Jasienicy, Czernichowie czy Cieszynie."),
-    ("Jak szybko sprzedam lub wynajmę nieruchomość?", "To zależy od lokalizacji, stanu nieruchomości i ceny. Po oględzinach powiemy, czego realnie można się spodziewać."),
-]
-faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}<i>+</i></summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(FAQ))
-
-
-def form(src, label="Proszę o telefon", btn="b-red", cel=True):
-    h = (f'<form class="f" action="/api/lead" method="post"><input type="hidden" name="slug" value="{SLUG}"><input type="hidden" name="back" value="/s/{SLUG}">'
-         f'<input type="hidden" name="source" value="{src}"><input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">')
-    if cel:
-        h += (f'<label class="fld"><span>Czego szukasz?</span><select name="message"><option>Chcę kupić</option><option>Chcę sprzedać</option>'
-              f'<option>Chcę wynająć mieszkanie</option><option>Mam nieruchomość do wynajęcia</option><option>Szukam na zamówienie</option></select></label>')
-    h += (f'<div class="row2"><label class="fld"><span>Imię</span><input name="name" autocomplete="name" maxlength="120" placeholder="Anna"></label>'
-          f'<label class="fld"><span>Telefon</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="600 100 200"></label></div>'
-          f'<button class="b {btn} b-full" type="submit">{label} {I["ARROW"]}</button></form>'
-          f'<p class="rodo">Wysyłając formularz, zgadzasz się na kontakt w sprawie zapytania. Administratorem danych jest Biuro Konkret, szczegóły w <a href="/s/{SLUG}/polityka-prywatnosci">polityce prywatności</a>.</p>')
-    return h
-
-
-s = (ROOT / "szablon.html").read_text()
-rep = {
-    "HERO": img.get("beskidy") or "", "WNETRZE": img.get("kamienica") or "",
-    "USLUGI": uslugi, "KARTY": karty, "KROKI": kroki, "OFERTY": oferty, "FAQ": faq,
-    "FORM_HERO": form("hero"), "FORM_TALK": form("talk", label="Oddzwońcie do mnie", cel=False),
-}
-rep.update({f"I_{k}": v for k, v in I.items()})
-rep.update({f"F_{k}": v for k, v in F.items()})
-for k, v in rep.items():
-    s = s.replace("{{" + k + "}}", v)
-assert "{{" not in s, s[s.find("{{"):s.find("{{") + 40]
-OUT.write_text(s)
-print(OUT, len(s), "ofert:", oferty.count('class="offer"'))
-
-
-# ---------- Podstrony: lista ofert i strona każdej oferty (bez linków zewnętrznych) ----------
-glowa, reszta = s.split('<main id="top">', 1)
-stopka = reszta.split("</main>", 1)[1]
-
-
-def powloka(x):
-    x = re.sub(r'href="#(?!formularz)([\w-]*)"', lambda m: f'href="../konkret.html#{m.group(1) or "top"}"', x)
-    return x
-
-
-glowa_s, stopka_s = powloka(glowa), powloka(stopka)
-glowa_s = glowa_s.replace('href="konkret/', 'href="').replace("url(fonts/", "url(../fonts/")
-glowa_s = glowa_s.replace('href="fonts/', 'href="../fonts/')
-glowa_s = re.sub(r'<link rel="preload" as="image"[^>]*>', "", glowa_s)
-
-
-def strona(tytul_strony, opis, tresc, plik):
-    h = re.sub(r"<title>.*?</title>", f"<title>{esc(tytul_strony)}</title>", glowa_s, count=1, flags=re.S)
-    h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(opis)}"', h, count=1)
-    (SUB / plik).write_text(h + '<main id="top">' + tresc + "</main>" + stopka_s)
-
-
-def opis_html(raw):
-    raw = raw.replace("<strong><br>", "<br><strong>").replace("<br></strong>", "</strong><br>")
-    out = []
-    for kaw in re.split(r"<br>", raw):
-        k = kaw.strip()
-        if not k or k in ("<strong></strong>",):
-            continue
-        if re.fullmatch(r"<strong>[^<]{3,120}</strong>:?", k):
-            out.append(f"<h3>{k[8:].split('</strong>')[0].strip(' :')}</h3>")
-        elif k.startswith(("<ul", "<ol", "<p", "<h3")):
-            out.append(k)
-        else:
-            out.append(f"<p>{k}</p>")
-    return "".join(out)
-
-
-SUB.mkdir(exist_ok=True)
-POMIN = {"Symbol oferty", "Standard", "Pomieszczenia"}
-kolejnosc = [oid for oid, *_ in WYB if oid in PELNE] + [k for k in PELNE if k not in {w[0] for w in WYB}]
-for oid in kolejnosc:
-    o = PELNE[oid]
-    d = o["szczegoly"]
-    tyt = next((t for i, t, *_ in WYB if i == oid), None) or tytul(o)
-    words = tyt.split()
-    h1 = " ".join(words[:-2]) + (" <em>" + " ".join(words[-2:]) + "</em>" if len(words) > 3 else "")
-    zd = o["zdjecia"]
-    gal = "".join(
-        f'<button class="{"t" if i else ""}" data-i="{i}" aria-label="Powiększ zdjęcie {i + 1}"><img src="{esc(foto(z))}" data-alt="{esc(foto(z, "_411_290_0_1_1"))}" alt="{esc(tyt)} - zdjęcie {i + 1}" referrerpolicy="no-referrer"{"" if i == 0 else " loading=\"lazy\""} width="880" height="550">'
-        + (f'<span class="all">Wszystkie zdjęcia ({len(zd)})</span>' if i == 0 and len(zd) > 1 else "") + "</button>"
-        for i, z in enumerate(zd[:5])
-    )
-    kv = [("Metraż", d.get("Powierzchnia")), ("Pokoje", d.get("Liczba pokoi")),
-          ("Działka", d.get("Powierzchnia działki")) if d.get("Powierzchnia działki") else ("Piętro", d.get("Piętro")),
-          ("Rok budowy", d.get("Rok budowy"))]
-    kv_h = "".join(f'<div><small>{k}</small><b>{esc(v)}</b></div>' for k, v in kv if v)
-    det = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in d.items() if v and k not in POMIN and len(v) < 60)
-    c = cena_txt(o)
-    m2 = (d.get("Cena za m2") or "")
-    sym = d.get("Symbol oferty", "")
-    inne = [k for k in kolejnosc if k != oid and ("wynajem" in PELNE[k]["typ"]) == ("wynajem" in o["typ"])][:3]
-    formularz = form(f"oferta-{oid}", label="Umów oglądanie", cel=False).replace(
-        '<input type="hidden" name="source"', f'<input type="hidden" name="message" value="Pytanie o ofertę {esc(sym)}: {esc(tyt)}"><input type="hidden" name="source"', 1)
-    tresc = (
-        f'<section class="op-head"><div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="../konkret.html">Strona główna</a><span>/</span><a href="oferty.html">Oferty</a><span>/</span><span>{esc(tyt)}</span></nav>'
-        f'<span class="eb">{esc(o["typ"])} · {esc(o["loc"])}</span><h1>{h1}</h1></div></section>'
-        f'<section style="padding:0"><div class="w"><div class="gal">{gal}</div></div></section>'
-        f'<section style="padding-top:0"><div class="w op-grid"><div class="op-main"><div class="kv">{kv_h}</div>'
-        f'<h2 class="h2">Opis <em>oferty</em></h2><div class="opis">{opis_html(o["opis"])}</div>'
-        f'<h2 class="h2">Szczegóły</h2><dl class="det">{det}</dl></div>'
-        f'<aside class="side" id="formularz"><div class="cena">{esc(c)}</div>' + (f'<div class="m2">{esc(m2)} za m²</div>' if m2 and liczba(c) > 10 else "") +
-        f'<div class="sym">Symbol oferty: {esc(sym)}</div><h3 style="font-size:26px;margin-bottom:16px">Chcesz <em style="color:var(--red)">zobaczyć?</em></h3>{formularz}'
-        f'<div class="ag">{I["PHONE"]}<span>Agnieszka Kowalska<br><a href="tel:+48501120170">501 120 170</a></span></div></aside></div></section>'
-        + (f'<section class="offers"><div class="w"><span class="eb">Zobacz też</span><h2 class="h2">Podobne <em>oferty</em></h2><div class="olist">{"".join(karta(k) for k in inne)}</div></div></section>' if inne else "")
-        + '<div class="lb" id="lb" role="dialog" aria-label="Zdjęcia oferty"><button class="lx" aria-label="Zamknij">&times;</button><button class="lp" aria-label="Poprzednie">&lsaquo;</button><img alt=""><button class="ln" aria-label="Następne">&rsaquo;</button><div class="lc"></div></div>'
-        + '<script>(function(){var Z=' + json.dumps([foto(z, "_2000_2000_1_0_0") for z in zd]) + ',i=0,lb=document.getElementById("lb"),im=lb.querySelector("img"),lc=lb.querySelector(".lc");'
-        'function sh(n){i=(n+Z.length)%Z.length;im.src=Z[i];im.referrerPolicy="no-referrer";lc.textContent=(i+1)+" / "+Z.length}'
-        'document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){sh(+b.dataset.i);lb.classList.add("open");document.body.style.overflow="hidden"})});'
-        'function cl(){lb.classList.remove("open");document.body.style.overflow=""}'
-        'lb.querySelector(".lx").onclick=cl;lb.querySelector(".lp").onclick=function(){sh(i-1)};lb.querySelector(".ln").onclick=function(){sh(i+1)};'
-        'lb.addEventListener("click",function(e){if(e.target===lb)cl()});addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")cl();if(e.key==="ArrowLeft")sh(i-1);if(e.key==="ArrowRight")sh(i+1)});'
-        'var x0;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sh(i+(dx<0?1:-1))})})();</script>'
-    )
-    strona(f"{tyt} - {o['loc']} | Biuro Konkret", f"{o['typ']}, {o['loc']}. {c}. Zobacz zdjęcia i opis, umów oglądanie z Biurem Konkret.", tresc, f"oferta-{oid}.html")
-
-wszystkie = "".join(karta(k) for k in kolejnosc)
-lista = (
-    '<section class="op-head offers" style="padding-bottom:96px"><div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="../konkret.html">Strona główna</a><span>/</span><span>Oferty</span></nav>'
-    f'<span class="eb">Oferty biura</span><h1>Wszystkie <em>aktualne oferty</em></h1><p class="lead">Mieszkania, domy i lokale w Bielsku-Białej i okolicy. {len(kolejnosc)} ofert na sprzedaż i wynajem.</p>'
-    '<div class="tabs" role="group" aria-label="Filtr ofert"><button aria-pressed="true" data-f="">Wszystkie</button><button aria-pressed="false" data-f="Sprzedaż">Sprzedaż</button><button aria-pressed="false" data-f="Wynajem">Wynajem</button></div>'
-    f'<div class="olist all">{wszystkie}</div></div></section>'
-    '<script>document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
-    'document.querySelectorAll(".olist.all .offer").forEach(function(o){o.hidden=!!b.dataset.f&&o.dataset.typ!==b.dataset.f})})})</script>'
+C = dict(
+    key="konkret", slug=SLUG, name="Biuro Konkret", tel="+48501120170", tel_h="501 120 170", mail="biurokonkret@biurokonkret.com",
+    logo=FOTO.get("https://biurokonkret.com/grafika/logo-header.png"), logo_bg="#ffffff", logo_h=46, logo_w=150,
+    br="#e01b22", br_dk="#b5121a", br_tx="#c4141b", br_on_dk="#ff5a5f", br_soft="#fdeceb",
+    fd="inter-tight", fb="inter", wd=800, ls="-.045em",
+    title="Biuro Konkret Bielsko-Biała - nieruchomości na sprzedaż i wynajem, na zamówienie",
+    desc="Biuro nieruchomości w centrum Bielska-Białej. Mieszkania i domy na sprzedaż i wynajem, szukanie na zamówienie, najem okazjonalny. Zadzwoń: 501 120 170.",
+    hero=dict(img=Z + "ab17513d89b9da024325.webp", alt="Beskidy nad Bielskiem-Białą", pogladowe=True, lab="Bielsko-Biała i Beskidy",
+              h1='Nieruchomości <span class="hl">na indywidualne zamówienie</span>',
+              p="Biuro nieruchomości w centrum Bielska-Białej. Sprzedajemy i wynajmujemy, a czego nie ma w ofercie, znajdziemy dla Ciebie."),
+    stats=[(str(len(OF)), "aktualnych ofert"), ("2657", "nr licencji pośrednika"), ("3", "licencje i certyfikaty w zespole")],
+    oferty=OF, oferty_max=7, oferty_h="Aktualne oferty",
+    oferty_p="Mieszkania w odnowionej kamienicy przy Sukienniczej, domy pod Bielskiem i mieszkania na wynajem.",
+    tabs=[("*", "Wszystkie"), ("sale", "Sprzedaż"), ("rent", "Wynajem")],
+    zalety=[("star", "Agnieszka Kowalska", "Prowadzi biuro. Pośrednik, zarządca nieruchomości i certyfikowany doradca rynku nieruchomości.", "nr 2657", "licencja pośrednika"),
+            ("shield", "Zadania szczególne", "Zarządca sądowy (przymusowy) i kurator spadków nieobjętych.", "nr 292", "zarządca sądowy"),
+            ("key", "Jakub Waluś", "Licencjonowany pośrednik. Oglądania, prezentacje i prowadzenie transakcji.", "nr 29397", "licencja pośrednika")],
+    zalety_h="Ludzie z uprawnieniami", zalety_lab="Zespół", zalety_p="Z każdym klientem rozmawiamy osobiście i konkretnie. Za każdą umową stoją licencje i certyfikaty.",
+    uslugi=[("home", "Sprzedaż", "Mieszkania, domy, działki, lokale, hale i kamienice."),
+            ("key", "Wynajem", "Znajdujemy najemców dla mieszkań, domów, lokali i hal."),
+            ("shield", "Najem okazjonalny", "Umowa, która lepiej chroni właściciela. Wyjaśnimy, jakie dokumenty są potrzebne."),
+            ("search", "Na zamówienie", "Opisz, czego szukasz, a znajdziemy to dla Ciebie."),
+            ("build", "Zarządzanie", "Licencja zarządcy. Zadbamy o Twoją nieruchomość."),
+            ("chat", "Doradztwo", "Certyfikowany doradca rynku nieruchomości.")],
+    uslugi_h="Wszystko przy nieruchomości", uslugi_p="Działamy w Bielsku-Białej i okolicy: od Jaworza, Kóz i Wilkowic po Jasienicę, Czernichów i Cieszyn.",
+    uslugi_img=Z + "47ade9c6c3ce0198d8ba.webp", uslugi_alt="Kamienica w Bielsku-Białej", uslugi_pg=True,
+    kroki=[("Rozmowa", "Dzwonisz albo zostawiasz numer. Mówisz, co chcesz sprzedać, wynająć lub kupić."),
+           ("Oględziny", "Poznajemy nieruchomość albo Twoje oczekiwania i ustalamy zasady współpracy."),
+           ("Oferta i prezentacje", "Przygotowujemy ogłoszenie ze zdjęciami i pokazujemy nieruchomość zainteresowanym."),
+           ("Umowa", "Wspieramy Cię w negocjacjach i przy podpisaniu umowy sprzedaży lub najmu.")],
+    faq=[("Ile kosztuje usługa pośrednictwa?", "Wynagrodzenie zależy od rodzaju nieruchomości i zakresu współpracy. Szczegóły podamy w rozmowie, zanim podpiszesz umowę."),
+         ("Czy pomagacie w najmie okazjonalnym?", "Tak. Wiele naszych ofert wynajmu to najem okazjonalny. Wyjaśnimy, jakie dokumenty są potrzebne i jak przebiega taka umowa."),
+         ("Czy możecie znaleźć dla mnie konkretną nieruchomość?", "Tak, szukamy nieruchomości na indywidualne zamówienie. Wystarczy, że opiszesz, czego potrzebujesz."),
+         ("Na jakim terenie działacie?", "Głównie w Bielsku-Białej i powiecie bielskim, a także w okolicznych miejscowościach, np. w Kozach, Jasienicy, Czernichowie czy Cieszynie."),
+         ("Jak szybko sprzedam lub wynajmę nieruchomość?", "To zależy od lokalizacji, stanu nieruchomości i ceny. Po oględzinach powiemy, czego realnie można się spodziewać.")],
+    band=dict(h="Nie ma tu tego, czego szukasz?", p="Opisz nam swoją wymarzoną nieruchomość. Znajdziemy ją na zamówienie.", img=OF[2]["zdjecia"][0] if len(OF) > 2 else Z + "ab17513d89b9da024325.webp"),
+    biura=[("Bielsko-Biała", "ul. Bohaterów Warszawy 1A<br>43-300 Bielsko-Biała<br>Agnieszka Kowalska: 501 120 170<br>Jakub Waluś: 533 630 772")],
+    lead_opts=["Chcę kupić", "Chcę sprzedać", "Chcę wynająć mieszkanie", "Mam nieruchomość do wynajęcia", "Szukam na zamówienie"],
+    admin="Biuro Konkret, Agnieszka Kowalska", stopka="Biuro nieruchomości w Bielsku-Białej. Sprzedaż, wynajem, najem okazjonalny i szukanie na zamówienie.",
+    legal="Biuro Konkret, Agnieszka Kowalska, ul. Bohaterów Warszawy 1A, 43-300 Bielsko-Biała.",
+    lic="Licencja pośrednika nr 2657 i nr 29397.",
+    nav=[("oferty", "Oferty"), ("uslugi", "Usługi"), ("zalety", "Zespół"), ("pytania", "Pytania"), ("kontakt", "Kontakt")],
 )
-strona("Oferty - Biuro Konkret Bielsko-Biała", "Aktualne oferty Biura Konkret: mieszkania i domy na sprzedaż i wynajem w Bielsku-Białej i okolicy.", lista, "oferty.html")
-print("podstrony:", len(list(SUB.glob("*.html"))))
-zew = [m for f in SUB.glob("*.html") for m in re.findall(r'<a [^>]*href="(https?://[^"]+)"', f.read_text())] + re.findall(r'<a [^>]*href="(https?://[^"]+)"', s)
-assert not zew, f"linki zewnętrzne: {zew[:5]}"
-
-# Zakładka "Zamów tę stronę" na każdej stronie dema (stały element)
-import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/lcp.py"))
-import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/zamow.py"))
+styl2.zbuduj(C)
