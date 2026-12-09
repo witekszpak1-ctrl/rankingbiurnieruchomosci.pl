@@ -5,9 +5,9 @@ import { formatDate } from "@/lib/text";
 type Item = { id: string; at: number; kind: string; who: string; text: string };
 
 export default async function Wiadomosci({ params }: { params: Promise<{ slug: string }> }) {
-  const { site } = await panelCtx(params);
-  const leads = await listLeads(site.slug);
-  const chats = await listChats(site.slug, "public");
+  const { site, guest } = await panelCtx(params);
+  const leads = guest ? [] : await listLeads(site.slug);
+  const chats = guest ? [] : await listChats(site.slug, "public");
   const items: Item[] = [
     ...leads.map((l) => ({ id: l.id, at: l.createdAt, kind: "Formularz", who: l.name || l.phone || l.email || "Bez imienia", text: l.message || "Prośba o kontakt" })),
     ...chats.map((c) => ({ id: c.id, at: c.createdAt, kind: "Czat AI", who: "Odwiedzający stronę", text: `Pytanie: ${c.question}\nOdpowiedź: ${c.answer}` })),

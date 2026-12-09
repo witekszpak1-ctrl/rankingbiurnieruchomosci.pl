@@ -537,6 +537,11 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 .fz-ex span{flex:1;display:grid;gap:2px;padding-left:14px;border-left:1px solid #e2e8f0}
 .fz-ex b{font-size:15px}.fz-ex small{font-size:13px;color:#64748b}
 .fz-ex i{font-style:normal;font-size:20px;color:#2563eb}
+.fz-ex .fz-pi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#eef2ff;color:#4338ca}
+.fz-pn{margin-bottom:10px}
+.fzb a.fzb-pn{display:grid;gap:1px;color:#fff!important;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;padding:6px 14px;border:1px solid rgb(255 255 255/.3);border-radius:12px;transition:background .2s}
+.fzb a.fzb-pn small{font-size:11px;font-weight:500;opacity:.75}
+.fzb a.fzb-pn:hover{background:rgb(255 255 255/.12)}
 .fz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fz-s{font-size:12.5px;color:#64748b}
 .fz-wl{font-size:13.5px;font-weight:600;color:#0b1220!important;padding:10px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0}
@@ -566,6 +571,7 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 @media (max-width:1500px){.fzb-t b{white-space:normal;max-width:180px;font-size:15px}}
 @media (max-width:1240px){.fzb-r img{display:none}.fzb a.fzb-r{padding-left:12px}}
 @media (max-width:1120px){.fzb a.fzb-r{display:none}}
+@media (max-width:1300px){.fzb a.fzb-pn small{display:none}.fzb a.fzb-pn{padding:6px 12px}}
 .fso[hidden],.fzb a.fzb-r[hidden],.fzb-r img[hidden]{display:none!important}
 .fso{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid #fecaca;border-radius:16px;background:#fff7f7;color:#0b1220}
 .fso .fso-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b91c1c}
@@ -616,7 +622,7 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
   <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em class="fzb-ai">&#10022; Przyjazna Google i AI</em></div></div>
   <a class="fzb-r" id="fzb-r" href="#" target="_blank" rel="noopener" title="Raport Twojej obecnej strony" hidden><img alt="" width="68" height="46" hidden><span class="fzb-r-t"><small>Twoja obecna strona</small><b></b><span></span></span></a>
-  <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Kup jednorazowo</small><strong>1 999 zł</strong><span>Bez dodatkowych opłat miesięcznych</span></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Kup na raty</small><strong>12 &times; 249 zł</strong><span>Po 12 miesiącach koniec płatności</span></a><a class="fzb-a" href="#zamow">Chcę tę stronę</a></div>
+  <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Kup jednorazowo</small><strong>1 999 zł</strong><span>Bez dodatkowych opłat miesięcznych</span></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Kup na raty</small><strong>12 &times; 249 zł</strong><span>Po 12 miesiącach koniec płatności</span></a><a class="fzb-pn" href="/s/demo/panel" target="_blank" rel="noopener"><small>Twój panel</small>Zobacz panel &#8599;</a><a class="fzb-a" href="#zamow">Chcę tę stronę</a></div>
   <a class="fzb-pf" href="/#przyklady" target="_blank" rel="noopener"><span class="fzb-d">Zobacz portfolio</span><span class="fzb-m">Portfolio</span> &#8599;</a>
 </div></div>
 <button class="fz-tab" type="button" id="fz-tab" aria-expanded="false" aria-controls="zamow"><i aria-hidden="true"></i><span class="fz-tt">Zamów tę stronę<small>Przyjazna Google i AI</small></span></button>
@@ -634,6 +640,7 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
     <a class="fz-chce" href="#fz-form" id="fz-chce">Chcę tę stronę</a>
     <p>Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Poprawki według Twoich uwag i publikacja na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p>
     <p class="fz-ai"><b>&#10022; Przyjazna Google i AI</b>Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoje biuro klientom.</p>
+    <a class="fz-ex fz-pn" href="/s/demo/panel" target="_blank" rel="noopener"><i class="fz-pi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></i><span><b>Zobacz panel strony</b><small>Zapytania klientów, oferty, blog i czat AI</small></span><i aria-hidden="true">&rarr;</i></a>
     <a class="fz-ex" href="/#przyklady" target="_blank" rel="noopener"><img src="/brand/flyilo-logo.svg" alt="flyilo" width="114" height="30"><span><b>Zobacz nasze strony</b><small>Przykłady stron, które zrobiliśmy</small></span><i aria-hidden="true">&rarr;</i></a>
     <ul><li>Nowa strona na Twojej domenie</li><li>Wbudowany CRM: leady i etapy rozmów</li><li>Blog i frazy dla Twojego miasta</li><li>Czat AI na stronie i baza wiedzy</li><li>Poprawki według Twoich uwag przed publikacją</li></ul>
     <form id="fz-form" action="/api/demo-zamowienie" method="post">

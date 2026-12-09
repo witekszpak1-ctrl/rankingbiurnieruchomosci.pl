@@ -33,12 +33,12 @@ function Rows({ rows, onSite, empty }: { rows: KeywordRow[]; onSite: (p: string)
 }
 
 export default async function Frazy({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: SearchParams }) {
-  const { site, base, panel } = await panelCtx(params);
+  const { site, base, panel, guest } = await panelCtx(params);
   const sp = await searchParams;
   const wanted = one(sp.miasto);
   const city = CITIES.find((c) => slugify(c.name) === wanted) ?? CITIES.find((c) => c.name === site.company.city) ?? CITIES[0];
   const { phrases, questions, hasData, checkedAt } = keywordsFor(city);
-  const siteText = fold(buildKnowledge(site, base, await listFiles(site.slug)).map((c) => `${c.title} ${c.text}`).join(" \n "));
+  const siteText = fold(buildKnowledge(site, base, (guest ? [] : await listFiles(site.slug))).map((c) => `${c.title} ${c.text}`).join(" \n "));
   const onSite = (p: string) => siteText.includes(fold(p));
   const all = [...phrases, ...questions];
   const covered = all.filter((r) => onSite(r.keyword)).length;
