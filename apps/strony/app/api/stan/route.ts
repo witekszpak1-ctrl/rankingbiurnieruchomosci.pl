@@ -1,4 +1,4 @@
-import { key, mailReady, originFrom, siteUrl } from "@/lib/config";
+import { key, mailReady, originFrom, siteUrl, smtpConfig } from "@/lib/config";
 import { loadSettings } from "@/lib/settings";
 import { listMails } from "@/lib/store";
 import { outreachConfig, unsubscribeUrl } from "@/lib/wysylka";
@@ -89,7 +89,11 @@ export async function GET(req: Request) {
   return Response.json({
     teraz: Date.now(),
     // Bez adresów i haseł: czy poczta działa, domena nadawcy, automat maili do firm, ile maili jakiego rodzaju.
-    poczta: { gotowa: mailReady(), domenaNadawcy: key("MAIL_FROM").split("@")[1]?.replace(/>.*$/, "") ?? null, automat: (await outreachConfig()).auto, maile: byTag },
+    poczta: {
+      // Ostatnie błędy wysyłki (bez adresów: maskujemy wszystko, co wygląda na e-mail).
+      bledy: (await listMails(50)).filter((m) => m.status === "blad").slice(0, 5).map((m) => ({ kiedy: m.createdAt, tag: m.tag, blad: (m.error ?? "").replace(/[^\s<>"']+@[^\s<>"']+/g, "<adres>").slice(0, 400) })),
+      smtp: (() => { const c = smtpConfig(); return c ? { host: c.host, port: c.port, login: c.user.replace(/^[^@]+/, "***") } : null; })(),
+      gotowa: mailReady(), domenaNadawcy: key("MAIL_FROM").split("@")[1]?.replace(/>.*$/, "") ?? null, automat: (await outreachConfig()).auto, maile: byTag },
     produkcja: await productionList(days),
     strony: await Promise.all(
       sites.map(async (s) => ({
