@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { contrast, ensureContrast, mix } from "./color";
+import { paleta } from "./paleta";
 import type { Theme } from "./types";
 
 /**
@@ -15,75 +16,30 @@ const hexRgb = (hex: string) => {
 };
 
 
-/** Żywy odcień koloru marki (HSL): nasycenie min. 62%, jasność 40-54%, opcjonalnie przesunięty odcień. */
-/** HSL -> #hex (do liczenia kontrastu gradientów). */
-function hslHex(h: number, s: number, l: number): string {
-  const f = (n: number) => {
-    const k = (n + h / 30) % 12;
-    const c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-    return Math.round(c * 255).toString(16).padStart(2, "0");
-  };
-  return `#${f(0)}${f(8)}${f(4)}`;
-}
-const hslToHex = (css: string) => {
-  const m = css.match(/hsl\((\d+) (\d+)% (\d+)%\)/);
-  return m ? hslHex(+m[1], +m[2] / 100, +m[3] / 100) : css;
-};
-
-function vivid(hex: string, shift = 0, light?: number, minSat = 0.62): string {
-  const h0 = hex.replace("#", "");
-  const n = parseInt(h0.length === 3 ? h0.replace(/./g, "$&$&") : h0, 16);
-  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
-  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-  let h = 0;
-  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  h = (h * 60 + 360 + shift) % 360;
-  let l = (mx + mn) / 2;
-  let sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
-  sat = d < 0.04 ? sat : Math.max(sat, minSat);
-  l = light ?? Math.min(0.54, Math.max(0.4, l));
-  return `hsl(${Math.round(h)} ${Math.round(sat * 100)}% ${Math.round(l * 100)}%)`;
-}
-
 export function szVars(t: Theme): CSSProperties {
-  const cream = mix(t.primary, "#faf9f6", 0.95);
-  const cream2 = mix(t.primary, "#f2f0eb", 0.9);
-  const ink = contrast(t.ink, cream) >= 7 ? t.ink : "#17181c";
-  // ciemne tło stopki i boksu rozmowy: ciemny odcień marki
-  const dark = mix(t.primary, "#0d0d10", 0.82);
-  const darkL = mix(t.primary, "#0d0d10", 0.68);
-  // przycisk główny w kolorze marki; jeśli marka jest bardzo jasna, przyciemniamy, żeby był wyraźny
-  const gold = contrast(t.primary, cream) >= 2.2 ? t.primary : ensureContrast(t.primary, cream, 2.6);
-  const onGold = contrast(gold, "#ffffff") >= 4.5 ? "#ffffff" : contrast(gold, "#ffffff") >= 3.2 && contrast(gold, ink) < 6 ? "#ffffff" : ink;
-  // wyróżnienia: akcent tylko gdy sam jest wyraźny na jasnym tle, inaczej kolor marki (bez przyciemnionych "brudnych" odcieni)
-  const em = t.accent !== t.primary && contrast(t.accent, cream) >= 3.2 ? t.accent : ensureContrast(t.primary, cream, 3.2);
-  const emD = ensureContrast(t.primary, cream, 4.6);
-  // akcent na ciemnym zdjęciu: ten sam kolor co wyróżnienia (marka), rozjaśniony do czytelności
-  const heroAcc = ensureContrast(mix(em, "#ffffff", 0.12), "#15151a", 6);
+  // Paleta 60/30/10 (lib/paleta.ts, wzory od Witka 9.12): jasne tło, głęboki kolor marki, jeden żywy akcent przeciwny do marki.
+  const P = paleta(t.primary, t.accent);
+  const cream = P.ivory;
+  const cream2 = mix(P.ivory, P.second, 0.05);
+  const ink = mix(P.second, "#0b0b0f", 0.55);
+  const dark = P.second;
+  const darkL = mix(P.second, "#ffffff", 0.12);
+  // akcent jako tekst na jasnym tle: gdy za jasny (limonka, mięta) - przyciemniony do czytelności
+  const accTxt = ensureContrast(P.acc, cream, 3.2);
+  // przycisk na jasnym tle: akcent; gdy akcent za jasny na kremowym tle - kolor marki z białym napisem
+  const btnOnLight = contrast(P.acc, cream) >= 2.2;
+  const gold = btnOnLight ? P.acc : P.second;
+  const onGold = btnOnLight ? P.accInk : "#ffffff";
+  const em = accTxt;
+  const emD = ensureContrast(P.acc, cream, 4.6);
+  const heroAcc = P.acc;
   const nav = t.nav ?? "#ffffff";
   const navDark = contrast(nav, "#ffffff") >= 4.5;
-  // gradienty w barwach marki (jak belka flyilo): kolor marki -> sąsiedni odcień
-  const g1 = vivid(t.primary, 0), g2 = vivid(t.primary, 32);
-  const g1l = vivid(t.primary, 0, 0.66, 0.9), g2l = vivid(t.primary, 32, 0.64, 0.92);
-  // Witek 9.12: przycisk MUSI odcinać się od tła, na którym stoi (Zadzwoń w kolorze menu = źle). Dwie wersje:
-  // --cta na jasnym tle strony, --cta-dk na ciemnym (menu w kolorze logo, nagłówek na zdjęciu, dolny pasek, stopka).
-  const navBgHex = navDark ? nav : "#ffffff";
-  const midOf = ([a, b]: [string, string]) => mix(hslToHex(a), hslToHex(b), 0.5);
-  const lightOpts: [string, string][] = [
-    [g1, g2],
-    [vivid(t.accent, 0), vivid(t.accent, 28)],
-  ];
-  const [ctaA, ctaB] = lightOpts.find((o) => contrast(midOf(o), cream) >= 3) ?? [vivid(t.primary, 0, 0.42, 0.8), vivid(t.primary, 30, 0.42, 0.8)];
-  const cta = `linear-gradient(120deg, ${ctaA}, ${ctaB})`;
-  const darkBgs = [navDark ? nav : dark, dark];
-  const okDark = (o: [string, string]) => darkBgs.every((bg) => contrast(midOf(o), bg) >= 3);
-  const darkOpts: [string, string, string][] = [
-    [ctaA, ctaB, "#ffffff"],
-    [vivid(t.accent, 0), vivid(t.accent, 28), "#ffffff"],
-    [vivid(t.primary, 0, 0.72, 0.9), vivid(t.primary, 32, 0.68, 0.92), ink],
-    ["hsl(44 96% 62%)", "hsl(30 95% 58%)", "#17181c"],
-  ];
-  const [dkA, dkB, dkInk] = darkOpts.find((o) => okDark([o[0], o[1]]) && contrast(midOf([o[0], o[1]]), o[2]) >= 3) ?? darkOpts[3];
+  const g1 = P.acc, g2 = P.acc, g1l = P.acc, g2l = P.acc;
+  const ctaA = gold;
+  const cta = gold;
+  // na ciemnym/kolorowym tle (menu w kolorze logo, nagłówek na zdjęciu, pasek, stopka) zawsze żywy akcent
+  const dkA = P.acc, dkInk = P.accInk;
   const vars: Record<string, string> = {
     "--g1": g1,
     "--g2": g2,
@@ -93,7 +49,7 @@ export function szVars(t: Theme): CSSProperties {
     "--grad-l": `linear-gradient(120deg, ${g1l}, ${g2l})`,
     "--cta": cta,
     "--cta-1": ctaA,
-    "--cta-dk": `linear-gradient(120deg, ${dkA}, ${dkB})`,
+    "--cta-dk": dkA,
     "--cta-dk-1": dkA,
     "--on-cta-dk": dkInk,
     "--fd": "'Playfair Display Variable', Georgia, serif",
@@ -102,7 +58,10 @@ export function szVars(t: Theme): CSSProperties {
     "--r": "28px",
     "--red": em,
     "--red-d": emD,
-    "--red-soft": mix(t.primary, "#ffffff", 0.88),
+    "--red-soft": mix(P.second, cream, 0.9),
+    "--second": P.second,
+    "--acc": P.acc,
+    "--acc-ink": P.accInk,
     "--gold": gold,
     "--gold-h": mix(gold, "#000000", 0.08),
     "--gold-l": mix(gold, "#ffffff", 0.22),
@@ -118,15 +77,15 @@ export function szVars(t: Theme): CSSProperties {
     "--card": "#ffffff",
     "--dark": dark,
     "--dark-l": darkL,
-    "--shr": hexRgb(mix(t.primary, "#1a1a22", 0.8)),
-    "--dkr": hexRgb(mix(t.primary, "#0d0d10", 0.85)),
+    "--shr": hexRgb(mix(P.second, "#1a1a22", 0.5)),
+    "--dkr": hexRgb(mix(P.second, "#0a0a12", 0.35)),
     "--hero-acc": heroAcc,
     "--navbg": navDark ? nav : "rgb(255 255 255 / .94)",
     "--nav-ink": navDark ? "#ffffff" : ink,
     "--sh1": "0 1px 2px rgb(var(--shr)/.04),0 10px 24px -10px rgb(var(--shr)/.10),0 30px 60px -36px rgb(var(--shr)/.22)",
     "--sh2": "0 2px 4px rgb(var(--shr)/.05),0 18px 36px -14px rgb(var(--shr)/.16),0 44px 80px -40px rgb(var(--shr)/.34)",
     "--sh-in": "inset 0 3px 10px rgb(var(--shr)/.13),inset 0 -1px 0 rgb(255 255 255/.7),0 2px 6px -2px rgb(var(--shr)/.14)",
-    "--g-dark": `radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, ${g2} 55%, transparent), transparent 70%), radial-gradient(60% 110% at 0% 100%, color-mix(in srgb, ${g1} 60%, transparent), transparent 70%), linear-gradient(150deg, ${darkL}, ${dark} 60%, ${mix(dark, "#000000", 0.3)})`,
+    "--g-dark": `radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, ${P.acc} 16%, transparent), transparent 70%), linear-gradient(160deg, ${darkL}, ${dark} 55%)`,
   };
   return vars as CSSProperties;
 }

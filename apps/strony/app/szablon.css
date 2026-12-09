@@ -480,31 +480,45 @@
 .sf.sz .demo-bar a.btn-admin{color:#0b1220}
 .sf.sz .demo-bar a.lnk{color:#e5e7eb}
 
-/* === 9.12 Witek: żywe kolory z gradientami jak belka flyilo + przyklejone menu-pigułka === */
-.sf.sz .z-nav{top:10px;margin:10px 10px 0;border-radius:999px;box-shadow:0 18px 40px -22px rgb(var(--shr)/.55),inset 0 0 0 1px rgb(255 255 255/.08)}
-.sf.sz .z-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.95}
-.sf.sz .z-nav .z-w{height:70px;padding:0 14px 0 22px}
-.sf.sz .z-nav.z-sh{box-shadow:0 22px 44px -20px rgb(var(--shr)/.6)}
+/* === 9.12 PALETA 60/30/10 (wzory od Witka): 60% jasne tło --cream, 30% głęboki kolor marki --second
+   (nagłówki, ciemne sekcje, kółka ikon), 10% żywy akcent --acc (przyciski, wyróżnione słowo, ikony, paski). Bez gradientów. === */
+.sf.sz{background:var(--cream)}
+.sf.sz h1,.sf.sz h2,.sf.sz h3{color:var(--second)}
+.sf.sz .z-hero h1,.sf.sz .z-talk h2,.sf.sz footer h2,.sf.sz footer h3{color:#fff}
+.sf.sz h2 em,.sf.sz h3 em{color:var(--red);background:none;-webkit-text-fill-color:currentColor}
+.sf.sz .z-hero h1 em,.sf.sz .z-glass b em,.sf.sz .z-talk h2 em,.sf.sz footer .z-brand em{color:var(--acc);background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+.sf.sz .z-step .z-k,.sf.sz .z-card .z-num b{color:var(--red)}
+.sf.sz .z-eb{color:var(--red-d)}
+.sf.sz .z-eb::before{background:var(--acc);height:3px;border-radius:3px;opacity:1}
+.sf.sz .z-hero .z-eb{color:var(--acc)}
+.sf.sz .z-hero .z-eb::before{background:var(--acc)}
+/* menu: przyklejona pigułka, tło = tło logo */
+.sf.sz .z-nav{top:10px;margin:10px 10px 0;border-radius:999px;box-shadow:0 18px 40px -22px rgb(var(--shr)/.55),inset 0 0 0 1px rgb(255 255 255/.1)}
+.sf.sz .z-nav .z-w{height:70px;padding:0 12px 0 22px}
 .sf.sz .z-hero{margin-top:-80px}
 .sf.sz .z-hero .z-w{padding-top:120px}
 @media (min-width:1024px){.sf.sz .z-nav{margin:12px auto 0;max-width:1240px;top:12px}.sf.sz .z-nav .z-w{height:76px}.sf.sz .z-hero{margin-top:-88px}.sf.sz .z-hero .z-w{padding-top:180px}}
-.sf.sz .z-b-red,.sf.sz .z-b-ink{background:var(--cta);color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.25);box-shadow:0 16px 32px -14px color-mix(in srgb,var(--cta-1) 80%,transparent),inset 0 1px 0 rgb(255 255 255/.3),0 0 0 1px rgb(255 255 255/.12)}
-.sf.sz .z-b-red:hover,.sf.sz .z-b-ink:hover{background:var(--cta);filter:saturate(1.15) brightness(1.05);box-shadow:inset 0 3px 10px rgb(0 0 0/.22),0 6px 14px -8px color-mix(in srgb,var(--cta-1) 60%,transparent)}
-.sf.sz h2 em,.sf.sz h3 em,.sf.sz .z-step .z-k,.sf.sz .z-card .z-num b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.sf.sz .z-hero h1 em,.sf.sz .z-glass b em,.sf.sz .z-talk h2 em,.sf.sz footer .z-brand em{background:var(--grad-l);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.sf.sz .z-eb{color:var(--g1)}
-.sf.sz .z-eb::before{background:var(--grad)!important;height:2px}
-.sf.sz .z-chip .z-ic,.sf.sz .z-card .z-ic{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--g1) 80%,transparent)}
-.sf.sz .z-offer .z-spec .z-pr b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sf.sz .z-offer{position:relative}
-.sf.sz .z-offer::before,.sf.sz .z-chip::before,.sf.sz .z-post::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad);z-index:2}
-.sf.sz .z-chip{position:relative;overflow:hidden}
-.sf.sz .z-post{position:relative}
-.sf.sz #oferty,.sf.sz #poradnik,.sf.sz #jak-dzialamy{background:radial-gradient(50% 40% at 100% 0%,color-mix(in srgb,var(--g2) 13%,transparent),transparent 70%),radial-gradient(45% 40% at 0% 100%,color-mix(in srgb,var(--g1) 11%,transparent),transparent 70%),var(--cream-2)}
-.sf.sz #uslugi,.sf.sz #faq{background:radial-gradient(40% 35% at 0% 0%,color-mix(in srgb,var(--g1) 9%,transparent),transparent 70%),radial-gradient(40% 35% at 100% 100%,color-mix(in srgb,var(--g2) 9%,transparent),transparent 70%)}
-.sf.sz .z-hero-ph::after{background:linear-gradient(180deg,rgb(var(--dkr)/.6) 0%,rgb(var(--dkr)/.46) 35%,rgb(var(--dkr)/.72) 65%,rgb(var(--dkr)/.92) 100%),radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--g2) 35%,transparent),transparent 70%)}
-.sf.sz .z-dock{background:rgb(var(--dkr)/.9)}
-.sf.sz .z-hero h1 em{text-shadow:none;filter:drop-shadow(0 2px 10px rgb(0 0 0/.35))}
+/* przyciski: na jasnym tle --gold/--on-gold, na ciemnym i kolorowym zawsze żywy akcent */
+.sf.sz .z-b-red,.sf.sz .z-b-ink{background:var(--gold);color:var(--on-gold);font-weight:700;text-shadow:none;box-shadow:0 14px 28px -14px rgb(var(--shr)/.55),inset 0 -2px 0 rgb(0 0 0/.12)}
+.sf.sz .z-b-red:hover,.sf.sz .z-b-ink:hover{background:var(--gold);filter:brightness(1.06);transform:translateY(-1px)}
+.sf.sz[data-nav=dark] .z-nav .z-b-red,.sf.sz .z-hero .z-b-red,.sf.sz .z-dock .z-b-red,.sf.sz .z-talk .z-b-red,.sf.sz footer .z-b-red,.sf.sz .z-menu .z-b-red{background:var(--acc);color:var(--acc-ink)}
+.sf.sz .z-b-red svg,.sf.sz .z-b-ink svg{color:currentColor}
+/* ikony: kółko w kolorze marki, ikona w akcencie - zawsze widoczna */
+.sf.sz .z-chip .z-ic,.sf.sz .z-card .z-ic{background:var(--second);border:0;color:var(--acc);box-shadow:0 10px 22px -12px rgb(var(--shr)/.7)}
+.sf.sz .z-chip .z-ic svg,.sf.sz .z-card .z-ic svg{color:var(--acc);stroke-width:2.2}
+.sf.sz .z-pts svg,.sf.sz .z-info svg,.sf.sz .z-side .z-ag svg{color:var(--red)}
+.sf.sz .z-feats svg{color:var(--acc)}
+/* karty: cienki pasek akcentu */
+.sf.sz .z-offer,.sf.sz .z-post,.sf.sz .z-chip{position:relative}
+.sf.sz .z-chip{overflow:hidden}
+.sf.sz .z-offer::before,.sf.sz .z-chip::before,.sf.sz .z-post::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--acc);z-index:2}
+.sf.sz .z-offer .z-spec .z-pr b{color:var(--second);font-weight:700}
+/* sekcje na zmianę: jasna / lekko przyciemniona */
+.sf.sz #oferty,.sf.sz #poradnik,.sf.sz #jak-dzialamy{background:var(--cream-2)}
+.sf.sz .z-talk .z-box,.sf.sz footer{background:var(--g-dark)}
+.sf.sz .z-hero-ph::after{background:linear-gradient(180deg,rgb(var(--dkr)/.62) 0%,rgb(var(--dkr)/.48) 35%,rgb(var(--dkr)/.74) 65%,rgb(var(--dkr)/.93) 100%)}
+.sf.sz .z-dock{background:rgb(var(--dkr)/.92)}
+.sf.sz .z-hero h1 em{filter:none}
 .sf.sz .z-logo img{display:block;max-height:52px;width:auto;max-width:220px;object-fit:contain}
-.sf.sz[data-nav=dark] .z-nav .z-b-red,.sf.sz .z-hero .z-b-red,.sf.sz .z-dock .z-b-red,.sf.sz .z-talk .z-b-red,.sf.sz footer .z-b-red,.sf.sz .z-menu .z-b-red{background:var(--cta-dk);color:var(--on-cta-dk);text-shadow:none;box-shadow:0 16px 32px -14px color-mix(in srgb,var(--cta-dk-1) 70%,transparent),inset 0 1px 0 rgb(255 255 255/.35)}
-.sf.sz[data-nav=dark] .z-nav .z-b-red:hover,.sf.sz .z-hero .z-b-red:hover,.sf.sz .z-dock .z-b-red:hover{background:var(--cta-dk)}
+.site .sf.sz .lf .sbtn,.site .sf.sz .pf .sbtn{background:var(--gold);color:var(--on-gold);font-weight:700;box-shadow:0 14px 28px -14px rgb(var(--shr)/.55),inset 0 -2px 0 rgb(0 0 0/.12)}
+.site .sf.sz .z-talk .pf .sbtn,.site .sf.sz .z-talk .lf .sbtn,.site .sf.sz footer .pf .sbtn{background:var(--acc);color:var(--acc-ink)}
