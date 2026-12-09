@@ -26,12 +26,14 @@ export async function POST(req: Request) {
 
   const kindRaw = field(form.get("kind"), 20);
   const kind = (ORDER_KINDS.some((k) => k.id === kindRaw) ? kindRaw : "pytanie") as OrderKind;
-  const message = field(form.get("message"), 3000);
+  const wariant = { jednorazowo: "Jednorazowo (1 999 zł)", abonament: "Abonament (249 zł miesięcznie)" }[field(form.get("billing"), 20)] ?? "";
+  const tekst = field(form.get("message"), 3000);
+  const message = [wariant ? `Wariant: ${wariant}` : "", tekst].filter(Boolean).join("\n\n");
   const name = field(form.get("name"), 120);
   const email = field(form.get("email"), 160);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   const needsText = kind === "pytanie" || kind === "poprawki";
-  if (!emailOk || (needsText && message.length < 3)) return seeOther(withQuery(back, { zamowienie: "blad" }, "zamow"));
+  if (!emailOk || (needsText && tekst.length < 3)) return seeOther(withQuery(back, { zamowienie: "blad" }, "zamow"));
 
   await addOrder({ slug, kind, name, email, message });
   const label = ORDER_KINDS.find((k) => k.id === kind)?.label ?? kind;
