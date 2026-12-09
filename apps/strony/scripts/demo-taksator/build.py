@@ -117,6 +117,7 @@ p{margin:0}
 .top .w{display:flex;align-items:center;gap:24px;min-height:74px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo img{height:40px;width:auto}
+.lgi{object-fit:cover;aspect-ratio:2.5/1;object-position:50% 0;mix-blend-mode:multiply}
 .logo-n{font:800 22px/1 var(--f-d);letter-spacing:-.03em}
 .nav{display:flex;gap:2px;margin-left:auto}
 .nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15.5px;color:var(--ink-2);transition:background-color .2s,color .2s}
@@ -355,7 +356,9 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 
 B = "/demo/taksator.html"
 NAV = [(f"{B}#oferty", "Oferty"), (f"{B}#wycena", "Wycena"), (f"{B}#uslugi", "Usługi"), (f"{B}#pytania", "Pytania"), (f"{B}#kontakt", "Kontakt")]
-LOGO = f'<img src="/api/logo/{SLUG}" alt="TAKSATOR" width="150" height="40" data-fb="TAKSATOR">'
+# /api/logo nie ma logo TAKSATOR; ich logo (czerwony dach, białe tło) jest zdjęciem oferty 550
+LOGO_SRC = next(o["zdjecia"][0] for o in OF if o.get("logo_zdjecie"))
+LOGO = f'<img class="lgi" src="{LOGO_SRC}?w=480" alt="TAKSATOR" width="100" height="40" data-fb="TAKSATOR">'
 
 
 def head(title, desc, path):
