@@ -60,7 +60,11 @@ jobs:
           if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
           SLUG=$(printf '%s' "${AKCJA#strona:}" | tr -cd 'A-Za-z0-9_-' | cut -c1-80)
-          if [ "${AKCJA#obrazy:}" != "$AKCJA" ]; then
+          if [ "${AKCJA#mailtest:}" != "$AKCJA" ]; then
+            MT=$(printf '%s' "${AKCJA#mailtest:}" | tr -cd 'A-Za-z0-9_./-' | cut -c1-90)
+            curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?mailtest=$MT" -o stan.json
+            echo "mail próbny: $(jq -c '.mailtest | {do, poczta}' stan.json)"
+          elif [ "${AKCJA#obrazy:}" != "$AKCJA" ]; then
             echo "obrazy gotowe"
           elif [ "${AKCJA#baza:}" != "$AKCJA" ]; then
             BAZA=$(printf '%s' "${AKCJA#baza:}" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)

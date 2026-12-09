@@ -1,7 +1,9 @@
 import { key, mailReady, originFrom, siteUrl } from "@/lib/config";
 import { loadSettings } from "@/lib/settings";
 import { listMails } from "@/lib/store";
-import { outreachConfig } from "@/lib/wysylka";
+import { outreachConfig, unsubscribeUrl } from "@/lib/wysylka";
+import { mails, sendMail } from "@/lib/mail";
+import { operators } from "@/lib/config";
 import { redoGeneration, resumeStuckProspects } from "@/lib/jobs";
 import { fromOurWorkflow } from "@/lib/github-oidc";
 import { listListings } from "@/lib/oferty";
@@ -38,6 +40,21 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
   const slug = new URL(req.url).searchParams.get("strona");
+  // Próbny mail do firmy (Witek 9.12.2026: "wyślij mi testowego maila"): ta sama treść co do firmy, ale TYLKO do operatorów
+  // (STRONY_OPERATORS), z linkiem do podanej strony. Nic nie oznacza jako wysłane do firmy. W odpowiedzi bez adresów.
+  const mt = new URL(req.url).searchParams.get("mailtest");
+  if (mt && /^\/(demo|s)\/[\w./-]{1,80}$/.test(mt) && !mt.includes("..")) {
+    await loadSettings();
+    const ops = operators();
+    const url = "https://flyilo.com" + mt;
+    const out: string[] = [];
+    for (const to of ops) {
+      const m = mails.siteForFirm(to, "Twoja firma (mail próbny)", "", url, 14, await unsubscribeUrl("https://flyilo.com", to));
+      const r = await sendMail({ ...m, subject: `[PRÓBA] ${m.subject}`, tag: "probny" });
+      out.push(r.status + (r.error ? `: ${r.error.slice(0, 200)}` : ""));
+    }
+    return Response.json({ mailtest: { do: ops.length, wynik: out, poczta: mailReady() } });
+  }
   // Baza firm: najgorsze strony (kandydaci na nowe strony) albo stan zleconych firm. Bez maili firm.
   const baza = new URL(req.url).searchParams.get("baza");
   if (baza) {
