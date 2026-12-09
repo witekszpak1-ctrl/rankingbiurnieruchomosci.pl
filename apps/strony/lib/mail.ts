@@ -29,7 +29,9 @@ function toHtml(text: string): string {
  * Mail do firmy w wersji HTML (Witek 9.12.2026: "ładny, czysty, nowoczesny, z cieniami, boksy"). Ta sama treść co tekst. BEZ CEN (Witek 9.12).
  * Tabele i style w linii (Gmail, Outlook, Apple Mail); cienie i zaokrąglenia tam, gdzie program je obsługuje.
  */
-function firmHtml(o: { name: string; city: string; url: string; panel: string; days: number; unsubscribe: string }): string {
+function firmHtml(o: { name: string; city: string; url: string; panel: string; days: number; unsubscribe: string; track?: { site: string; panel: string; pixel: string } | null }): string {
+  const go = o.track?.site ?? o.url;
+  const goPanel = o.track?.panel ?? o.panel;
   const e = escapeHtml;
   const F = "font-family:'Segoe UI',Helvetica,Arial,sans-serif";
   const card = "background:#ffffff;border:1px solid #e6e9f2;border-radius:18px;box-shadow:0 18px 40px -22px rgba(15,23,42,.35)";
@@ -51,8 +53,8 @@ function firmHtml(o: { name: string; city: string; url: string; panel: string; d
     <p style="margin:0">przygotowaliśmy bezpłatnie nową stronę internetową dla ${e(o.name)}${o.city ? ` (${e(o.city)})` : ""}. Powstała na podstawie Państwa obecnej strony i ofert.</p>
   </td></tr>
   <tr><td align="center" style="padding:20px 28px 6px">
-    <a href="${e(o.url)}" style="display:inline-block;padding:16px 34px;border-radius:999px;background:#16a34a;color:#ffffff;text-decoration:none;${F};font-size:17px;font-weight:800;box-shadow:0 14px 26px -12px rgba(22,163,74,.9)">Zobacz podgląd strony &rarr;</a>
-    <div style="margin-top:10px;${F};font-size:12.5px;color:#64748b"><a href="${e(o.url)}" style="color:#64748b">${e(o.url.replace(/^https?:\/\//, ""))}</a></div>
+    <a href="${e(go)}" style="display:inline-block;padding:16px 34px;border-radius:999px;background:#16a34a;color:#ffffff;text-decoration:none;${F};font-size:17px;font-weight:800;box-shadow:0 14px 26px -12px rgba(22,163,74,.9)">Zobacz podgląd strony &rarr;</a>
+    <div style="margin-top:10px;${F};font-size:12.5px;color:#64748b"><a href="${e(go)}" style="color:#64748b">${e(o.url.replace(/^https?:\/\//, ""))}</a></div>
   </td></tr>
   <tr><td style="padding:16px 22px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
     ${box("&#9889;", "Szybka", "Ładuje się szybko, także na słabym internecie.")}
@@ -60,7 +62,7 @@ function firmHtml(o: { name: string; city: string; url: string; panel: string; d
     ${box("&#10022;", "Google i AI", "Łatwo ją polecają Google i asystenci AI (ChatGPT, Gemini).")}
   </tr></table></td></tr>
   <tr><td style="padding:14px 28px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px"><tr><td style="padding:16px 18px;${F};font-size:14.5px;line-height:1.55;color:#14532d">
-    <b style="color:#0b1220">Własny panel strony:</b> zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail.<br><a href="${e(o.panel)}" style="color:#15803d;font-weight:700">Otwórz panel &rarr;</a>
+    <b style="color:#0b1220">Własny panel strony:</b> zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail.<br><a href="${e(goPanel)}" style="color:#15803d;font-weight:700">Otwórz panel &rarr;</a>
   </td></tr></table></td></tr>
   <tr><td style="padding:14px 28px 28px;${F};font-size:14.5px;line-height:1.6;color:#334155">
     <p style="margin:0 0 12px">Podgląd jest bezpłatny przez ${o.days} dni i do niczego nie zobowiązuje. Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.</p>
@@ -68,7 +70,7 @@ function firmHtml(o: { name: string; city: string; url: string; panel: string; d
   </td></tr></table>
 </td></tr>
 <tr><td align="center" style="padding:18px 10px;${F};font-size:12px;line-height:1.5;color:#8a91a5">Nie chcą Państwo więcej wiadomości od nas? <a href="${e(o.unsubscribe)}" style="color:#8a91a5">Wypisz się</a></td></tr>
-</table></td></tr></table></body></html>`;
+</table></td></tr></table>${o.track ? `<img src="${e(o.track.pixel)}" width="1" height="1" alt="" style="display:block;border:0">` : ""}</body></html>`;
 }
 
 async function sendViaSmtp(m: Outgoing): Promise<{ ok: true } | { ok: false; error: string }> {
@@ -144,10 +146,10 @@ Do panelu logujesz się kodem z maila wysłanym na ten adres. Podgląd jest bezp
   }),
 
   /** Do firmy z bazy (ranking), która stronę dostaje bez zamówienia. Treść do akceptacji Witka (9.12). */
-  siteForFirm: (to: string, name: string, city: string, url: string, days: number, unsubscribe: string): Outgoing => ({
+  siteForFirm: (to: string, name: string, city: string, url: string, days: number, unsubscribe: string, track: { site: string; panel: string; pixel: string } | null = null): Outgoing => ({
     to,
     tag: "strona-dla-firmy",
-    html: firmHtml({ name, city, url, panel: `${url}/panel`, days, unsubscribe }),
+    html: firmHtml({ name, city, url, panel: `${url}/panel`, days, unsubscribe, track }),
     unsubscribe: unsubscribe.replace("/wypisz?", "/api/wypisz?"),
     subject: `Nowa strona dla ${name} - gotowa do obejrzenia`,
     text: `Dzień dobry,
