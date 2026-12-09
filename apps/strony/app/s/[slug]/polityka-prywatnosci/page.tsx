@@ -28,16 +28,16 @@ export default async function PolitykaPage({ params }: Props) {
   const body = privacyPolicy(site, tracking, { aiChat: aiReady(), updatedAt });
   return (
     <SiteFrame site={site} base={base} back={`${base}/polityka-prywatnosci`}>
-      <article className="article">
-        <div className="article-head">
-          <nav className="crumbs" aria-label="Okruszki">
+      <article className="z-art">
+        <div className="z-w z-art-head">
+          <nav className="z-crumbs" aria-label="Okruszki">
             <a href={`${base}/`}>Strona główna</a>
           </nav>
-          {site.status === "podglad" && <span className="sample-badge">Wzór przygotowany automatycznie z danych firmy. Przed publikacją strony sprawdź go z prawnikiem</span>}
+          {site.status === "podglad" && <span className="z-badge">Wzór przygotowany automatycznie z danych firmy. Przed publikacją strony sprawdź go z prawnikiem</span>}
           <h1>Polityka prywatności</h1>
-          <p className="lead">Jak {site.company.name} chroni dane osób, które odwiedzają tę stronę, piszą przez formularz albo czat.</p>
+          <p className="z-lead">Jak {site.company.name} chroni dane osób, które odwiedzają tę stronę, piszą przez formularz albo czat.</p>
         </div>
-        <div className="article-body">
+        <div className="z-w z-art-body">
           <Prose body={body} />
         </div>
       </article>

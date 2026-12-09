@@ -147,3 +147,12 @@ Każda strona i podstrona dema ma boczną zakładkę "Zamów tę stronę" (jak O
 - Belka i panel są też dla gościa bez logowania na stronach /s/ w podglądzie (firma z linku w mailu): panel w wariancie guest, formularz do /api/demo-zamowienie, bez płatności i historii.
 - CENNIK w panelu (Witek 9.12): na razie tylko jeden pakiet - 1 999 zł jednorazowo albo 249 zł brutto / mies. (lib/landing.ts PLANS[0].monthly = 249). Drugiego pakietu w panelu nie pokazujemy. Kwoty WYRÓŻNIONE (Witek): dwa duże boksy obok siebie "Jednorazowo 1 999 zł" i "Abonament 249 zł", pod spodem "brutto", zaraz pod wstępem panelu Boksy to wybór wariantu (radio) w formularzu wiadomości. NA RAZIE BEZ PŁATNOŚCI w panelu (Witek 9.12): tylko wybór Jednorazowo/Abonament, rodzaj wiadomości, pola i "Wyślij" - wariant trafia do treści zamówienia.
 - Linki "Zobacz nasze strony" i "Zobacz nasze portfolio" otwierają się w nowej karcie (target=_blank).
+
+## 12. Generator (/s/<slug>) = styl dem. ZAKAZ starego stylu (Witek 9.12.2026)
+
+- Witek o stronach B&S i Tekton: "masakra, toporne", "tego miałeś już nie używać", "ten styl w ogóle usuń". Stary wygląd generatora (kwadraty w kolorze marki z ikonką domku, ciemne pigułki na zdjęciach ofert, wielkie tytuły ofert z kodami, warianty data-look / data-design / uklad) jest USUNIĘTY z kodu (app/site.css zostawił tylko baner cookies). Nie przywracać, nie dodawać podobnych elementów.
+- Strony z generatora składa styl dema ADMA/Konkret ze szklanym nagłówkiem: components/site/SiteFrame.tsx (menu w kolorze tła logo, menu na cały ekran na telefonie, stopka z gradientem, dolny pasek na telefonie), components/site/Blocks.tsx (bloki), app/szablon.css (CSS z scripts/demo-adma/szablon.html, klasy z-*), kolory z logo: lib/szablon.ts szVars. Strona składa się na bieżąco z danych, więc zmiana wyglądu obejmuje od razu wszystkie strony /s/.
+- Ikony usług: małe, w jasnym kółku przy pigułce usługi, nigdy duże pełne kwadraty. Pigułki na zdjęciach ofert: jasne (białe 95%), tekst w kolorze marki.
+- Tytuły ofert zawsze przez cleanOfferTitle (lib/szablon.ts): bez kodów "[TC541399]" i nazwy firmy na końcu, na karcie max 2 linie, 22 px.
+- Wyróżnienia (kursywa w nagłówkach): akcent z logo tylko gdy jest wyraźny na jasnym tle, inaczej kolor marki. Żadnych brudnych, przyciemnionych odcieni.
+- Nowy styl z biblioteki (Alfa, REALNET styl 4, Konkret) przenosimy do generatora tak samo: CSS z dema + bloki, bez mieszania ze starym.

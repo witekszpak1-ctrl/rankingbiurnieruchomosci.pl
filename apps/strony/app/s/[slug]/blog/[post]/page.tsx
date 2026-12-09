@@ -31,47 +31,48 @@ export default async function BlogPostPage({ params, searchParams }: Props & { s
   const cover = postPhoto(site, p.slug);
   return (
     <SiteFrame site={site} base={base} back={back}>
-      <article className="article">
-        <div className="article-head">
-          <nav className="crumbs" aria-label="Okruszki">
+      <article className="z-art">
+        <div className="z-w z-art-head">
+          <nav className="z-crumbs" aria-label="Okruszki">
             <a href={`${base}/`}>Strona główna</a>
             <span aria-hidden="true">/</span>
             <a href={`${base}/blog`}>Poradnik</a>
           </nav>
-          {site.status === "podglad" && <span className="sample-badge">Przykładowy artykuł, w panelu podmienisz go na własny</span>}
+          {site.status === "podglad" && <span className="z-badge">Przykładowy artykuł, w panelu podmienisz go na własny</span>}
           <h1>{p.title}</h1>
-          <p className="lead">{p.lead}</p>
-          <span className="article-meta">{p.minutes} min czytania</span>
+          <p className="z-lead">{p.lead}</p>
+          <span className="z-meta">{p.minutes} min czytania</span>
         </div>
         {cover && (
-          <figure className="article-cover">
+          <figure className="z-w z-cover">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cover} alt="" decoding="async" />
           </figure>
         )}
-        <div className="article-body">
+        <div className="z-w z-art-body">
           <Prose body={p.body} />
         </div>
-        <div className="cta-panel cta-panel-sm" id="f-artykul">
-          <div>
-            <span className="eyebrow eyebrow-light">Bezpłatna porada</span>
-            <h2>
-              Masz pytania o <em>swoją sprawę?</em>
-            </h2>
-            <p>Zostaw numer telefonu, oddzwonimy i doradzimy bezpłatnie.</p>
-          </div>
-          <PhoneForm site={site} back={back} source="artykul" state={state} button="Proszę o kontakt" policy={`${base}/polityka-prywatnosci`} />
-        </div>
       </article>
-      {others.length > 0 && (
-        <section className="sec sec-alt">
-          <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">Poradnik</span>
+      <section className="z-talk" aria-label="Rozmowa">
+        <div className="z-w">
+          <div className="z-box" id="f-artykul">
+            <div>
               <h2>
-                Przeczytaj <em>też</em>
+                Masz pytania o <em>swoją sprawę?</em>
               </h2>
+              <p>Zostaw numer telefonu, oddzwonimy i doradzimy bezpłatnie.</p>
             </div>
+            <PhoneForm site={site} back={back} source="artykul" state={state} button="Proszę o kontakt" policy={`${base}/polityka-prywatnosci`} />
+          </div>
+        </div>
+      </section>
+      {others.length > 0 && (
+        <section className="z-offers">
+          <div className="z-w">
+            <span className="z-eb">Poradnik</span>
+            <h2 className="z-h2">
+              Przeczytaj <em>też</em>
+            </h2>
             <PostGrid posts={others} base={base} site={site} />
           </div>
         </section>

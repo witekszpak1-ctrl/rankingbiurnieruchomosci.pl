@@ -32,25 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Kolory i fonty klienta jako zmienne CSS: te same bloki wyglądają inaczej na każdej stronie. */
+/** Kolory klienta jako zmienne CSS. Wygląd stron = styl dem (components/site/SiteFrame, app/szablon.css); stare warianty data-look/data-design usunięte 9.12.2026. */
 export default async function SiteLayout({ children, params }: Props & { children: React.ReactNode }) {
   const { slug } = await params;
   const site = await getSite(slug);
   if (!site) notFound();
-  const d = site.theme.design;
   return (
-    <div
-      className="site"
-      data-look={site.theme.look}
-      data-design={d ? "" : undefined}
-      data-surface={d?.surface}
-      data-shape={d?.shape}
-      data-heads={d?.heads}
-      data-fonts={d?.fonts}
-      data-chrome={d?.chrome}
-      data-uklad={d?.uklad}
-      style={themeVars(site.theme)}
-    >
+    <div className="site" style={themeVars(site.theme)}>
       {children}
     </div>
   );

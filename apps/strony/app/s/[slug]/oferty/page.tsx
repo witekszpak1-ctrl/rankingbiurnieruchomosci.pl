@@ -28,32 +28,42 @@ export default async function OffersIndex({ params, searchParams }: Props & { se
   const back = `${base}/oferty`;
   return (
     <SiteFrame site={site} base={base} back={back}>
-      <section className="sec sec-page">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">Oferty</span>
+      <section className="z-page">
+        <div className="z-w">
+          <div className="z-sub-head">
+            <nav className="z-crumbs" aria-label="Okruszki">
+              <a href={`${base}/`}>Strona główna</a>
+              <span aria-hidden="true">/</span>
+              <span>Oferty</span>
+            </nav>
+            <span className="z-eb" style={{ marginTop: 26 }}>
+              Oferty
+            </span>
             <h1>
               Nasze <em>oferty</em>
             </h1>
-            <p>{all.length ? `Aktualnie ${all.filter((l) => l.status === "aktywna").length} ofert. Zadzwoń albo zostaw numer, a opowiemy o szczegółach.` : "Nowe oferty pojawią się tu wkrótce. Zostaw numer, a damy znać o pasujących."}</p>
+            <p className="z-lead">{all.length ? `Aktualnie ${all.filter((l) => l.status === "aktywna").length} ofert. Zadzwoń albo zostaw numer, a opowiemy o szczegółach.` : "Nowe oferty pojawią się tu wkrótce. Zostaw numer, a damy znać o pasujących."}</p>
           </div>
           {all.some((l) => l.deal === "wynajem") && all.some((l) => l.deal === "sprzedaz") && (
-            <p style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 24 }}>
-              <a className={deal ? "btn-o" : "sbtn sbtn-main"} href={back}>
+            <div className="z-tabs">
+              <a aria-current={deal ? undefined : "page"} href={back}>
                 Wszystkie
               </a>
-              <a className={deal === "sprzedaz" ? "sbtn sbtn-main" : "btn-o"} href={`${back}?typ=sprzedaz`}>
+              <a aria-current={deal === "sprzedaz" ? "page" : undefined} href={`${back}?typ=sprzedaz`}>
                 Sprzedaż
               </a>
-              <a className={deal === "wynajem" ? "sbtn sbtn-main" : "btn-o"} href={`${back}?typ=wynajem`}>
+              <a aria-current={deal === "wynajem" ? "page" : undefined} href={`${back}?typ=wynajem`}>
                 Wynajem
               </a>
-            </p>
+            </div>
           )}
-          {list.length > 0 && <OfferCards listings={list} base={base} />}
-          <div className="cta-panel cta-panel-sm" id="f-oferty" style={{ marginTop: 40 }}>
+          {list.length > 0 && <OfferCards listings={list} base={base} site={site} all />}
+        </div>
+      </section>
+      <section className="z-talk" style={{ paddingTop: 0 }} aria-label="Rozmowa">
+        <div className="z-w">
+          <div className="z-box" id="f-oferty">
             <div>
-              <span className="eyebrow eyebrow-light">Szukasz czegoś innego?</span>
               <h2>
                 Powiedz, czego <em>szukasz</em>
               </h2>
