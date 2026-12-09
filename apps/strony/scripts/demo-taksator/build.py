@@ -158,6 +158,8 @@ small,.lbl{font-size:var(--text-sm);font-weight:500;color:var(--color-muted)}
 .ix .k small{display:block}
 .ix .p{grid-column:10/13;justify-self:end;text-align:right;font:700 var(--text-title)/1.1 var(--font-display);letter-spacing:-.02em}
 .ix .p small{display:block;font-family:var(--font-body);letter-spacing:0;margin-top:4px}
+.ix .ph-logo{background:var(--color-paper)}
+.ix .ph-logo img{object-fit:contain;padding:10%}
 .ix a:hover h3{color:var(--color-mark)}
 .ix a:hover .ph img{transform:scale(1.03)}
 .ix li.lead-row a{padding:28px 0 32px}
@@ -401,7 +403,7 @@ for i, o in enumerate(OF):
     if o.get("plot"):
         k.append(f'{o["plot"]}<small>działka</small>')
     kk = '<div class="k">' + "".join(f'<div>{x}</div>' for x in k[:2]) + '</div>'
-    img = (f'<div class="ph"><img src="{ph}" alt="{esc(o["title"])}, {esc(o["place"])}" width="800" height="600"'
+    img = (f'<div class="ph{" ph-logo" if o.get("logo_zdjecie") else ""}"><img src="{ph}" alt="{esc(o["title"])}, {esc(o["place"])}" width="800" height="600"'
            f'{" fetchpriority=\"high\"" if False else " loading=\"lazy\""} decoding="async"></div>') if ph else '<div class="ph"></div>'
     rows.append(f'<li{" class=\"lead-row\"" if i == 0 else ""}><a href="/demo/taksator/oferta-{o["id"]}.html">{img}'
                 f'<div class="t"><h3>{esc(o["title"])}</h3><p>{esc(o["tag"])}, {esc(o["place"])}</p></div>{kk}'
