@@ -22,13 +22,18 @@ export type Plan = {
   features: string[];
 };
 
-/** Abonament trwa co najmniej tyle miesięcy (informujemy przed płatnością, Stripe pobiera co miesiąc). */
-export const MIN_MONTHS = 12;
+/**
+ * Zakup na raty (Witek 9.12.2026): tyle rat miesięcznych, potem koniec płatności, strona jest klienta na własność.
+ * To nie abonament ani wynajem - w tekstach dla klientów nie używamy słowa "abonament". W kodzie wariant nadal nazywa się "abonament".
+ */
+export const RATY = 12;
+/** Stara nazwa (umowa na co najmniej tyle miesięcy) - dziś to liczba rat. */
+export const MIN_MONTHS = RATY;
 
 /** Przez tyle miesięcy od płatności jednorazowej utrzymujemy stronę z panelem (decyzja właściciela 6.12.2026). */
 export const HOSTING_MONTHS = 12;
 
-/** Cennik (decyzja właściciela 6.12.2026, abonament 249 zł brutto od 9.12.2026). Kwoty w zł, bez dopisków o VAT, dopóki nie ustalimy, czy to netto, czy brutto. */
+/** Cennik (decyzja właściciela 6.12.2026, raty 12 × 249 zł od 9.12.2026). Kwoty w zł brutto. monthly = jedna rata. */
 export const PLANS: Plan[] = [
   {
     id: "strona",
@@ -58,9 +63,14 @@ export function isBilling(v: string | null | undefined): v is Billing {
   return v === "jednorazowo" || v === "abonament";
 }
 
-/** "1999 zł jednorazowo" albo "249 zł miesięcznie". */
+/** Łączna cena zakupu na raty (np. 12 × 249 zł = 2 988 zł). */
+export function totalInstallments(plan: Plan): number {
+  return plan.monthly * RATY;
+}
+
+/** "1 999 zł jednorazowo" albo "12 × 249 zł na raty". */
 export function planAmount(plan: Plan, billing: Billing): string {
-  return billing === "abonament" ? `${plan.monthly.toLocaleString("pl-PL")} zł miesięcznie` : `${plan.price.toLocaleString("pl-PL")} zł jednorazowo`;
+  return billing === "abonament" ? `${RATY} × ${plan.monthly.toLocaleString("pl-PL")} zł na raty` : `${plan.price.toLocaleString("pl-PL")} zł jednorazowo`;
 }
 
 /** Nagłówek i przykładowa rozmowa na stronie głównej (bez wybranej branży). */
@@ -174,7 +184,7 @@ export const COMMON_FAQ: { q: string; a: string }[] = [
   { q: "Ile to trwa?", a: "Raport z analizy widzisz od razu. Nową stronę przygotowujemy w ciągu 3 godzin, link do podglądu wysyłamy na e-mail." },
   {
     q: "Ile kosztuje strona?",
-    a: `${PLANS[0].name}: ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")} w abonamencie. ${PLANS[1].name} (dodatkowe automatyzacje i wdrożenia ustalone z Tobą): ${planAmount(PLANS[1], "jednorazowo")} albo ${planAmount(PLANS[1], "abonament")}. Cena jednorazowa obejmuje ${HOSTING_MONTHS} miesięcy utrzymania strony i panelu. Abonament zawierasz na co najmniej ${MIN_MONTHS} miesięcy.`,
+    a: `${PLANS[0].name}: ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")} (razem ${totalInstallments(PLANS[0]).toLocaleString("pl-PL")} zł). Po ${RATY} ratach koniec płatności. W obu wariantach kupujesz stronę na własność - to nie wynajem ani abonament. Ceny brutto.`,
   },
   { q: "Czy mogę wprowadzić poprawki?", a: "Tak. W podglądzie z boku jest panel, w którym opiszesz poprawki, zadasz pytanie albo zamówisz stronę." },
   { q: "Czy strona będzie szybka?", a: "Budujemy ją z gotowych, lekkich bloków i projektujemy pod najwyższy wynik w Google PageSpeed. Wynik zobaczysz w raporcie przed zakupem." },

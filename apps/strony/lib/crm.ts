@@ -16,7 +16,7 @@ export const STAGES: { id: StageId; label: string; hint: string; color: string }
   { id: "gotowa", label: "Strona gotowa", hint: "Dostał link, czekamy na decyzję", color: "37 99 235" },
   { id: "pytania", label: "Ma pytania", hint: "Pytanie albo prośba o poprawki bez odpowiedzi", color: "234 88 12" },
   { id: "chce-kupic", label: "Chce kupić", hint: "Kliknął Kupuję, płatności jeszcze nie ma", color: "16 185 129" },
-  { id: "kupil", label: "Kupił", hint: "Opłacona strona albo abonament", color: "5 150 105" },
+  { id: "kupil", label: "Kupił", hint: "Opłacona strona (jednorazowo albo na raty)", color: "5 150 105" },
   { id: "rezygnacja", label: "Rezygnacja", hint: "Nie jest zainteresowany", color: "148 163 184" },
 ];
 

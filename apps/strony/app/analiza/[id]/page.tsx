@@ -13,7 +13,7 @@ import type { Finding, FindingArea, FindingLevel, Report, SpeedResult } from "@/
 import { pendingEmail, sessionEmail } from "@/lib/auth";
 import { mailPreview, siteUrl } from "@/lib/config";
 import { STALE_ANALYSIS_MS, STALE_GENERATION_MS } from "@/lib/jobs";
-import { HOSTING_MONTHS, MIN_MONTHS, PLANS, READY_IN } from "@/lib/landing";
+import { PLANS, RATY, READY_IN } from "@/lib/landing";
 import { lastTestCode } from "@/lib/mail";
 import { one, type SearchParams } from "@/lib/page";
 import { getAnalysis } from "@/lib/store";
@@ -730,12 +730,14 @@ export default async function AnalizaPage({ params, searchParams }: { params: Pr
                   <div className="ui-mini-price" key={p.id}>
                     <span>{p.name}</span>
                     <b>{p.price.toLocaleString("pl-PL")} zł</b>
-                    <small>albo {p.monthly.toLocaleString("pl-PL")} zł miesięcznie</small>
                     <small>jednorazowo</small>
+                    <small>
+                      albo {RATY} × {p.monthly.toLocaleString("pl-PL")} zł na raty
+                    </small>
                   </div>
                 ))}
                 <p className="ui-small">
-                  W cenie jednorazowej {HOSTING_MONTHS} miesięcy utrzymania strony i panelu. Abonament na co najmniej {MIN_MONTHS} miesięcy.
+                  W obu wariantach strona jest Twoja. Po {RATY} ratach koniec płatności. Ceny brutto.
                 </p>
               </div>
               <ul className="ui-finds" style={{ marginTop: 16 }}>

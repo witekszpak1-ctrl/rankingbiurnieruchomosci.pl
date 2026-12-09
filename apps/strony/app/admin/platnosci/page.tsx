@@ -11,7 +11,7 @@ export default async function AdminPlatnosci() {
   const list = await listPayments();
   return (
     <>
-      <OpHead title={`Płatności (${list.length})`} desc="Płatności Stripe za strony i kolejne raty abonamentów. Testowe z trybu lokalnego są oznaczone osobno." />
+      <OpHead title={`Płatności (${list.length})`} desc="Płatności Stripe za strony i kolejne raty. Testowe z trybu lokalnego są oznaczone osobno." />
       <div className="op-card op-flush">
       <div className="ui-table-wrap">
         <table className="ui-table">

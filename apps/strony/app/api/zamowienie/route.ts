@@ -26,7 +26,7 @@ export async function POST(req: Request) {
 
   const kindRaw = field(form.get("kind"), 20);
   const kind = (ORDER_KINDS.some((k) => k.id === kindRaw) ? kindRaw : "pytanie") as OrderKind;
-  const wariant = { jednorazowo: "Jednorazowo (1 999 zł)", abonament: "Abonament (249 zł miesięcznie)" }[field(form.get("billing"), 20)] ?? "";
+  const wariant = { jednorazowo: "Kup jednorazowo (1 999 zł)", abonament: "Kup na raty (12 × 249 zł)" }[field(form.get("billing"), 20)] ?? "";
   const tekst = field(form.get("message"), 3000);
   const message = [wariant ? `Wariant: ${wariant}` : "", tekst].filter(Boolean).join("\n\n");
   const name = field(form.get("name"), 120);

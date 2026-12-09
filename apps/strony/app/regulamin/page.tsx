@@ -7,7 +7,7 @@ import { serviceTerms } from "@/lib/regulamin";
 export const metadata: Metadata = { title: `Regulamin | ${BRAND.name}` };
 
 /** Data ostatniej zmiany treści regulaminu. Zmieniasz tekst w lib/regulamin.ts: zmień też datę. */
-const UPDATED = "6 grudnia 2026";
+const UPDATED = "9 grudnia 2026";
 
 /** Regulamin serwisu. Na subdomenach stron klientów ten adres też prowadzi tutaj (middleware), bo link jest w panelu zamówienia. */
 export default function Regulamin() {
@@ -16,7 +16,7 @@ export default function Regulamin() {
       <article className="ui-legal">
         <p className="ui-kicker">{BRAND.name}</p>
         <h1 className="ui-h1">Regulamin</h1>
-        <p className="ui-lead">Zasady darmowej analizy i podglądu, zakupu strony, abonamentu i korzystania z panelu.</p>
+        <p className="ui-lead">Zasady darmowej analizy i podglądu, zakupu strony (jednorazowo albo na raty) i korzystania z panelu.</p>
         <Prose body={serviceTerms(UPDATED)} />
         <p className="ui-small">
           Zobacz też <a href="/polityka-prywatnosci">politykę prywatności</a>.

@@ -1,11 +1,12 @@
-import { PLANS } from "@/lib/landing";
+import { PLANS, RATY } from "@/lib/landing";
 import { FlyiloBelkaSkrypt } from "./FlyiloBelkaSkrypt";
 
 const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
 
 /**
  * Belka flyilo przyklejona do dołu ekranu na stronie przygotowanej dla firmy (Witek 9.12.2026): cienka, z logo,
- * "Ta strona może być Twoja", cenami (otwierają panel z wybranym wariantem), Napisz do nas i portfolio.
+ * "Twoja nowa strona jest już gotowa!", cenami Kup jednorazowo / Kup na raty (otwierają panel z wybranym wariantem),
+ * "Chcę tę stronę" i portfolio. Na telefonie ukryta (zasłaniałaby przyklejone przyciski strony), zostaje zakładka z prawej.
  */
 export function FlyiloBelka() {
   const p0 = PLANS[0];
@@ -17,7 +18,7 @@ export function FlyiloBelka() {
           <img src="/brand/flyilo-logo-white.svg" alt="flyilo" width={92} height={24} />
           <div className="fzb-h">
             <b>
-              Ta strona może być <span>Twoja</span>
+              Twoja nowa strona jest <span>już gotowa!</span>
             </b>
             <em>
               ✦ Przyjazna Google i AI<span className="fzb-d"> - gotowa, by polecał ją ChatGPT</span>
@@ -26,18 +27,19 @@ export function FlyiloBelka() {
         </div>
         <div className="fzb-c">
           <a className="fzb-p" href="#zamow" data-billing="jednorazowo">
-            <small>Jednorazowo</small>
+            <small>Kup jednorazowo</small>
             <strong>{zl(p0.price)}</strong>
+            <span>Bez dodatkowych opłat miesięcznych</span>
           </a>
           <a className="fzb-p" href="#zamow" data-billing="abonament">
-            <small>Abonament</small>
+            <small>Kup na raty</small>
             <strong>
-              {zl(p0.monthly)}
-              <i>/mies.</i>
+              {RATY} × {zl(p0.monthly)}
             </strong>
+            <span>Po {RATY} miesiącach koniec płatności</span>
           </a>
           <a className="fzb-a" href="#zamow">
-            Napisz do nas
+            Chcę tę stronę
           </a>
         </div>
         <a className="fzb-pf" href="/#przyklady" target="_blank" rel="noopener">

@@ -1,14 +1,14 @@
-import { BRAND, HOSTING_MONTHS, MIN_MONTHS, PLANS, planAmount, PREVIEW_DAYS, READY_IN } from "./landing";
+import { BRAND, HOSTING_MONTHS, PLANS, RATY, totalInstallments, PREVIEW_DAYS, READY_IN } from "./landing";
 import { OPERATOR } from "./operator";
 
 /**
- * Regulamin serwisu (markdown dla Prose). Fakty bierzemy z oferty i kodu: cennik i abonament z lib/landing.ts,
+ * Regulamin serwisu (markdown dla Prose). Fakty bierzemy z oferty i kodu: cennik i raty z lib/landing.ts,
  * firma z lib/operator.ts, metody płatności jak w lib/stripe.ts. Zmieniasz tekst: zmień też datę na stronie /regulamin.
  */
 export function serviceTerms(updated: string): string {
   const o = OPERATOR;
   const b = BRAND.name;
-  const prices = PLANS.map((p) => `- ${p.name}: ${planAmount(p, "jednorazowo")} (z utrzymaniem przez ${HOSTING_MONTHS} miesięcy) albo ${planAmount(p, "abonament")} w abonamencie.`).join("\n");
+  const prices = PLANS.map((p) => `- ${p.name}: kup jednorazowo ${p.price.toLocaleString("pl-PL")} zł albo kup na raty ${RATY} × ${p.monthly.toLocaleString("pl-PL")} zł (razem ${totalInstallments(p).toLocaleString("pl-PL")} zł). Ceny brutto. W obu wariantach Strona jest Twoja, to nie wynajem ani abonament.`).join("\n");
   return [
     `## 1. Kto prowadzi serwis\n\nSerwis ${b} prowadzi ${o.name}, nr rej. ${o.regNo}, ${o.address} (dalej: "my"). Kontakt we wszystkich sprawach: ${o.email}.`,
     `Ten regulamin opisuje zasady korzystania z serwisu, w tym usług świadczonych drogą elektroniczną, zamawiania i kupowania stron. Jest dostępny bezpłatnie pod adresem /regulamin, możesz go zapisać albo wydrukować.`,
@@ -34,20 +34,19 @@ export function serviceTerms(updated: string): string {
     `## 6. Zamówienie i płatność\n\nStronę kupujesz w Panelu, w zakładce "Zamów tę stronę": wybierasz Pakiet i sposób płatności. Aktualny cennik:`,
     prices,
     `- Ceny podajemy w złotych. Kwotę do zapłaty widzisz na stronie płatności przed jej potwierdzeniem.
-- Płatności obsługuje Stripe. Płatność jednorazową opłacisz kartą, BLIK-iem albo przez Przelewy24, abonament kartą.
+- Płatności obsługuje Stripe. Płatność jednorazową opłacisz kartą, BLIK-iem albo przez Przelewy24, raty kartą.
 - Umowę sprzedaży Strony zawieramy w chwili potwierdzenia płatności. Potwierdzenie i fakturę wysyłamy na adres e-mail Klienta.
 - W Pakiecie "${PLANS[1].name}" zakres automatyzacji i wdrożeń ustalamy razem po zamówieniu, w Panelu albo e-mailem. Ustalony zakres jest częścią umowy.`,
 
-    `## 7. Abonament\n\n- Abonament zawierasz na co najmniej ${MIN_MONTHS} miesięcy. Opłatę pobieramy z karty co miesiąc, z góry.
-- Po ${MIN_MONTHS} miesiącach abonament trwa dalej z miesiąca na miesiąc. Możesz go wtedy wypowiedzieć w każdej chwili e-mailem, ze skutkiem na koniec opłaconego miesiąca.
-- Przed upływem ${MIN_MONTHS} miesięcy możesz zakończyć abonament, jeśli poważnie naruszymy umowę i nie naprawimy tego w ciągu 14 dni od Twojego zgłoszenia.
-- Gdy płatność się nie uda, poprosimy o jej uzupełnienie. Jeśli zaległość trwa dłużej niż 14 dni, możemy wstrzymać działanie Strony, uprzedzając Cię e-mailem.
-- Po zakończeniu abonamentu wyłączamy Stronę. Przez 30 dni na Twoją prośbę przekażemy treści Strony i zgłoszenia z Panelu, potem je usuwamy, poza danymi, które musimy przechowywać z mocy prawa.`,
+    `## 7. Zakup na raty\n\n- Przy zakupie na raty płacisz ${RATY} miesięcznych rat. Ratę pobieramy z karty co miesiąc, z góry.
+- Po ${RATY}. racie płatności same się kończą. Strona jest Twoja, nie ma dalszych opłat za raty.
+- Możesz w każdej chwili spłacić pozostałe raty naraz, pisząc do nas.
+- Gdy płatność raty się nie uda, poprosimy o jej uzupełnienie. Jeśli zaległość trwa dłużej niż 14 dni, możemy wstrzymać działanie Strony do czasu spłaty, uprzedzając Cię e-mailem.`,
 
     `## 8. Co robimy po zakupie\n\n- W ciągu jednego dnia roboczego od płatności odzywamy się w sprawie podłączenia Twojej domeny i ostatnich poprawek.
 - Domena pozostaje Twoja: rejestrujesz ją i opłacasz u swojego rejestratora, a my podajemy ustawienia, które trzeba w niej wpisać.
 - Strona i Panel działają na naszym serwerze. Zakres Pakietu to funkcje opisane w ofercie w chwili zamówienia.
-- Płatność jednorazowa obejmuje przygotowanie Strony i jej utrzymanie razem z Panelem przez ${HOSTING_MONTHS} miesięcy od płatności. Przed końcem tego okresu napiszemy e-mailem, na jakich warunkach można przedłużyć utrzymanie. Jeśli go nie przedłużysz, wyłączamy Stronę, a przez 30 dni na Twoją prośbę przekażemy jej treści i zgłoszenia z Panelu, potem je usuwamy.
+- Zakup (jednorazowo albo na raty) obejmuje przygotowanie Strony i jej utrzymanie razem z Panelem przez ${HOSTING_MONTHS} miesięcy od pierwszej płatności. Przed końcem tego okresu napiszemy e-mailem, na jakich warunkach można przedłużyć utrzymanie. Jeśli go nie przedłużysz, wyłączamy Stronę, a przez 30 dni na Twoją prośbę przekażemy jej treści i zgłoszenia z Panelu, potem je usuwamy.
 - Poprawki zgłaszasz w Panelu. Przed publikacją Strony wprowadzamy poprawki według Twoich uwag.`,
 
     `## 9. Treści na Stronie\n\nTreści Strony przygotowujemy automatycznie, z pomocą sztucznej inteligencji, na podstawie publicznych informacji z obecnej strony firmy i jej wizytówki oraz Twoich uwag. Mogą zawierać błędy, dlatego przed publikacją sprawdź je, zwłaszcza dane firmy, ceny, oferty i obietnice. Za treści opublikowane na Stronie odpowiada Klient.`,
