@@ -1563,3 +1563,11 @@ textarea.copy {
 .nst-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#fff;color:#0b1220!important;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 26px -12px rgb(147 197 253/.9)}
 .nst-btn-o{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid rgb(255 255 255/.4);color:#fff!important;font-weight:700;text-decoration:none}
 @media (max-width:640px){.nst{padding:18px;border-radius:18px}.nst-shots,.nst-ceny{grid-template-columns:1fr}.nst-cmp{font-size:13px}.nst-cmp th,.nst-cmp td{padding:8px}}
+
+/* iPhone (Safari z przezroczystym paskiem): panel i tło do samego dołu ekranu, zamknięcie dobrze widoczne (Witek 9.12) */
+.fz,.od{bottom:auto!important;height:100vh;height:100lvh}
+.fz-bg,.od-backdrop{bottom:auto!important;height:100vh;height:100lvh}
+.fz-b{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+.od{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.fz-h,.od-head{position:sticky;top:0;z-index:2;background:#fff}
+.fz-x{width:46px!important;height:46px!important;background:#0b1220!important;color:#fff!important;font-size:26px!important;flex:none}
