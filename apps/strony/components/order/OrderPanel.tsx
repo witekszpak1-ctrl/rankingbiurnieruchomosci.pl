@@ -35,6 +35,10 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
     <OrderDrawer label="Zamów tę stronę">
       <div>
         <p className="od-kicker">Twoja nowa strona</p>
+        <p className="od-ai">
+          <b>✦ Przyjazna Google i AI</b>
+          Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoją firmę klientom.
+        </p>
         {site.status === "kupiona" && !demo ? (
           <p className="od-paid">
             <Check /> Strona opłacona{planLabel(plan) ? `: ${planLabel(plan)}` : ""}. Dziękujemy!

@@ -15,9 +15,14 @@ export function FlyiloBelka() {
         <div className="fzb-t">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/flyilo-logo-white.svg" alt="flyilo" width={92} height={24} />
-          <b>
-            Ta strona może być <span>Twoja</span>
-          </b>
+          <div className="fzb-h">
+            <b>
+              Ta strona może być <span>Twoja</span>
+            </b>
+            <em>
+              ✦ Przyjazna Google i AI<span className="fzb-d"> - gotowa, by polecał ją ChatGPT</span>
+            </em>
+          </div>
         </div>
         <div className="fzb-c">
           <a className="fzb-p" href="#zamow" data-billing="jednorazowo">
