@@ -384,3 +384,6 @@ page("biuro-polityka.html", "Polityka prywatności - Lumen Nieruchomości (demo 
 
 for o in OFERTY:
     page(o["slug"], f"{o['t']} - {o['d']}, Gdańsk (demo flyilo)", f"{o['t']}: {o['m']} m², {pokoje(o["r"])}, {cena(o).rstrip(".")}. {o["opis"]}", offer_page(o), "biuro-oferty.html")
+
+# Zakładka "Zamów tę stronę" na każdej stronie dema (stały element)
+import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/zamow.py"))

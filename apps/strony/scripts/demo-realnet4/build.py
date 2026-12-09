@@ -418,3 +418,6 @@ strona("Oferty - REALNET Nieruchomości Busko-Zdrój", f"{N} ofert biura REALNET
 print(OUT, len(glowna), "ofert:", N, CNT, "podstrony:", len(list(SUB.glob("*.html"))))
 zew = [m for f in [OUT, *SUB.glob("*.html")] for m in re.findall(r'<a [^>]*href="(https?://[^"]+)"', f.read_text())]
 assert not zew, f"linki zewnętrzne: {zew[:5]}"
+
+# Zakładka "Zamów tę stronę" na każdej stronie dema (stały element)
+import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/zamow.py"))
