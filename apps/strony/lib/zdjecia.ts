@@ -77,3 +77,34 @@ export async function readPhoto(slug: string, file: string): Promise<{ data: Buf
     return null;
   }
 }
+
+/**
+ * Logo firmy u nas (Witek 9.12: logo z cudzej strony potrafiło się nie wczytać). Pobieramy raz z adresu logo strony,
+ * trzymamy w /data/zdjecia/<slug>/logo.<ext>. SVG sprawdzamy, czy to obrazek bez skryptów.
+ */
+const LOGO_EXT: Record<string, string> = { ...EXT, "image/svg+xml": "svg" };
+export async function readLogo(slug: string, url: string): Promise<{ data: Buffer; type: string } | null> {
+  if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(slug)) return null;
+  const key = createHash("sha1").update(url).digest("hex").slice(0, 12);
+  for (const [type, ext] of Object.entries(LOGO_EXT)) {
+    try {
+      return { data: await readFile(path.join(photoDir(slug), `logo-${key}.${ext}`)), type };
+    } catch {}
+  }
+  try {
+    const r = await safeFetch(url, { maxBytes: 2 * 1024 * 1024, timeoutMs: 15_000, accept: "image/*", raw: true });
+    if (r.status >= 400 || !r.raw || r.raw.length < 60) return null;
+    const buf = Buffer.from(r.raw);
+    let type = photoType(buf);
+    if (!type) {
+      const txt = buf.subarray(0, 4000).toString("utf8");
+      if (/<svg[\s>]/i.test(txt) && !/<script|on[a-z]+\s*=|javascript:|<foreignObject/i.test(buf.toString("utf8"))) type = "image/svg+xml";
+    }
+    if (!type) return null;
+    await mkdir(photoDir(slug), { recursive: true });
+    await writeFile(path.join(photoDir(slug), `logo-${key}.${LOGO_EXT[type]}`), buf);
+    return { data: buf, type };
+  } catch {
+    return null;
+  }
+}

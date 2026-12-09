@@ -46,7 +46,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
   const logo = (h: number) =>
     c.logoUrl ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={c.logoUrl} alt={c.name} referrerPolicy="no-referrer" height={h} />
+      <img src={/^https?:\/\//.test(c.logoUrl) ? `/api/logo/${site.slug}` : c.logoUrl} alt={c.name} height={h} data-logo-fallback={c.name} />
     ) : (
       <span className="z-logo-t">{c.name}</span>
     );
