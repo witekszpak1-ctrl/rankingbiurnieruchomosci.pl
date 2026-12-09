@@ -171,7 +171,7 @@ p{margin:0}
 @media (max-width:920px){
   .hero{padding-top:28px}
   .hero .w{grid-template-columns:minmax(0,1fr);gap:28px}
-  .float{left:auto;right:12px;bottom:auto;top:-18px}
+  .float{display:none}
   .stats div{padding-right:10px}.stats div+div{padding-left:14px}
 }
 @media (max-width:520px){.cta .b{flex:1 1 100%}.stats span{font-size:13.5px}}
