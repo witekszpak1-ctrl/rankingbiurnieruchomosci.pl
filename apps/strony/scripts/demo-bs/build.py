@@ -67,9 +67,9 @@ FAQ = [
 ]
 OFERTA = {"tytul": "Mieszkanie w wysokim standardzie", "miejsce": "Braniewo", "metraz": "77,52 m²", "typ": "Sprzedaż",
           "foto": Z + "c1a6c6ebe3a4dcfe67ba.jpg"}
-GALERIA = [("c82dad4ecafd2a0fb244.jpg", "Salon z biblioteczką"), ("1d43e4256d7f80322df5.jpg", "Zabytkowa kamienica"),
-           ("ecd3f2890a7990c3ee05.jpg", "Krajobraz Warmii"), ("650479135536db4f6c5f.jpg", "Jadalnia"),
-           ("6bf70495f8c8e79aa021.jpg", "Braniewo z lotu ptaka")]
+GALERIA = [("6bf70495f8c8e79aa021.jpg", "Braniewo z lotu ptaka"), ("1d43e4256d7f80322df5.jpg", "Zabytkowa kamienica"),
+           ("ecd3f2890a7990c3ee05.jpg", "Okolice Braniewa"), ("650479135536db4f6c5f.jpg", "Jadalnia"),
+           ("21adbc5a8807063bc24d.jpg", "Wnętrze")]
 
 FONTS = "".join(
     f'@font-face{{font-family:"{fam}";src:url(/demo/fonts/{plik}-latin{ext}-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:{ur}}}'
