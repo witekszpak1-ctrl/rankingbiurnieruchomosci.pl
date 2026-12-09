@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     const url = "https://flyilo.com" + mt;
     const out: string[] = [];
     for (const to of ops) {
-      const m = mails.siteForFirm(to, "Twoja firma (mail próbny)", "", url, 14, await unsubscribeUrl("https://flyilo.com", to));
+      const m = mails.siteForFirm(to, "Alfa Świdnica", "", url, 14, await unsubscribeUrl("https://flyilo.com", to));
       const r = await sendMail({ ...m, subject: `[PRÓBA] ${m.subject}`, tag: "probny" });
       out.push(r.status + (r.error ? `: ${r.error.slice(0, 200)}` : ""));
     }

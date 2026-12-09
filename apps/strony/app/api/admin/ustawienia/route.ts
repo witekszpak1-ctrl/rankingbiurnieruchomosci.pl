@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     if (!to.length) return back("mail-brak");
     let status = "wyslany";
     for (const t of to) {
-      const f = mails.siteForFirm(t, "Twoja firma (mail próbny)", "", "https://flyilo.com/demo/alfa.html", 14, await unsubscribeUrl("https://flyilo.com", t));
+      const f = mails.siteForFirm(t, "Alfa Świdnica", "", "https://flyilo.com/s/myszewska", 14, await unsubscribeUrl("https://flyilo.com", t));
       const m = await sendMail({ ...f, subject: `[PRÓBA] ${f.subject}`, tag: "probny" });
       if (m.status !== "wyslany") status = m.status;
     }
