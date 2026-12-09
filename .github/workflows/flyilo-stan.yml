@@ -10,7 +10,7 @@ on:
         description: "Klucz publiczny RSA (PEM w base64, jedna linia) do zaszyfrowania wyniku"
         required: true
       akcja:
-        description: "stan, dopchnij (rusza strony z bazy, które utknęły po analizie) albo strona:<slug> (cała strona i próbka ofert)"
+        description: "stan, dopchnij, strona:<slug>, baza:najgorsze albo baza:<id,id> (stan firm z bazy), zrob:<id,id> (Zrób stronę - tylko na polecenie Witka)"
         required: false
         default: "stan"
       ponow:
@@ -47,11 +47,19 @@ jobs:
             OBR=$(printf '%s' "${AKCJA#obrazy:}" | tr -cd 'A-Za-z0-9_,:-' | cut -c1-200)
             curl -sf -m 480 -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?obrazy=$OBR" -o stan.json
           fi
+          if [ "${AKCJA#zrob:}" != "$AKCJA" ]; then
+            ZROB=$(printf '%s' "${AKCJA#zrob:}" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)
+            curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?zrob=$ZROB" -o zrob.json; echo "ruszyly: $(jq ".ruszyly | length" zrob.json), odmowy: $(jq ".odmowy | length" zrob.json)"
+            AKCJA="baza:$ZROB"
+          fi
           if [ "$AKCJA" = "dopchnij" ]; then curl -sf -X POST -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan"; echo; sleep 5; fi
           DNI_OK=$(printf '%s' "$DNI" | tr -cd '0-9' | cut -c1-2)
           SLUG=$(printf '%s' "${AKCJA#strona:}" | tr -cd 'A-Za-z0-9_-' | cut -c1-80)
           if [ "${AKCJA#obrazy:}" != "$AKCJA" ]; then
             echo "obrazy gotowe"
+          elif [ "${AKCJA#baza:}" != "$AKCJA" ]; then
+            BAZA=$(printf '%s' "${AKCJA#baza:}" | tr -cd 'A-Za-z0-9_,-' | cut -c1-700)
+            curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?baza=$BAZA" -o stan.json
           elif [ "${AKCJA#strona:}" != "$AKCJA" ] && [ -n "$SLUG" ]; then
             curl -sf -H "Authorization: Bearer $TOKEN" "https://flyilo.com/api/stan?strona=$SLUG" -o stan.json
           else

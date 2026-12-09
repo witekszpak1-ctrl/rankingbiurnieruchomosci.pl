@@ -8,6 +8,9 @@ import { listListings } from "@/lib/oferty";
 import { productionList } from "@/lib/produkcja";
 import { listStoredSites } from "@/lib/store";
 import { aiPhoto } from "@/lib/obrazy-ai";
+import { makeSitesForProspects, worstProspects } from "@/lib/baza-strony";
+import { getAnalysis } from "@/lib/store";
+import { loadBaza } from "@/lib/baza";
 
 /** Gotowe tematy zdjęć GPT do ręcznie dopracowanych stron (akcja flyilo-stan "obrazy:<slug>:<tematy>"). Żywe, słoneczne kolory. */
 const TEMATY: Record<string, string> = {
@@ -35,6 +38,20 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   if (!(await fromOurWorkflow(req))) return new Response("Brak dostępu", { status: 403 });
   const slug = new URL(req.url).searchParams.get("strona");
+  // Baza firm: najgorsze strony (kandydaci na nowe strony) albo stan zleconych firm. Bez maili firm.
+  const baza = new URL(req.url).searchParams.get("baza");
+  if (baza) {
+    const ids = baza.split(",").filter((x) => /^[\w-]{1,64}$/.test(x));
+    const pick = baza === "najgorsze" ? (await worstProspects(15)).map((x) => ({ ...x.p, ocena: x.o })) : (await loadBaza()).items.filter((p) => ids.includes(p.brandId)).map((p) => ({ ...p, ocena: null }));
+    return Response.json({
+      baza: await Promise.all(
+        pick.map(async (p) => {
+          const a = p.analysisId ? await getAnalysis(p.analysisId) : null;
+          return { id: p.brandId, firma: p.name, miasto: p.city, strona: p.host, status: p.status, ocena: p.ocena, telefon: p.quick?.mobile ?? null, wyglad: p.quick?.design ?? null, analiza: a?.status ?? null, gen: a?.gen.status ?? null, krok: a?.gen.step ?? null, blad: a?.gen.error ?? null, nowa: a?.gen.slug ? siteUrl("https://flyilo.com", a.gen.slug) : null };
+        }),
+      ),
+    });
+  }
   if (slug && /^[\w-]{1,80}$/.test(slug)) {
     // Cała strona (bloki, kolory, wygląd) i próbka ofert - do sprawdzenia i odtworzenia lokalnie.
     const s = (await listStoredSites(300)).find((x) => x.site.slug === slug);
@@ -82,6 +99,12 @@ export async function POST(req: Request) {
     const tematy = lista.split(",").filter((t) => t in TEMATY).slice(0, 8);
     const wynik = await Promise.all(tematy.map(async (t) => [t, await aiPhoto(slug, TEMATY[t], { quality: "high" })] as const));
     return Response.json({ obrazy: Object.fromEntries(wynik) });
+  }
+  // "Zrób stronę" dla wskazanych firm z bazy - tylko na wyraźne polecenie Witka (akcja flyilo-stan "zrob:<id,id>").
+  const zrob = (new URL(req.url).searchParams.get("zrob") ?? "").split(",").filter((x) => /^[\w-]{1,64}$/.test(x));
+  if (zrob.length) {
+    const r = await makeSitesForProspects(zrob, originFrom(req));
+    return Response.json({ ruszyly: r.started, odmowy: r.refused.map((x) => x.replace(/^.*?: /, "")) });
   }
   const ponow = (new URL(req.url).searchParams.get("ponow") ?? "").split(",").filter((x) => /^[\w-]{6,64}$/.test(x));
   if (ponow.length) return Response.json({ ponowione: (await redoGeneration(ponow, originFrom(req))).length });
