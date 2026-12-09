@@ -10,6 +10,17 @@ export function SzSkrypt() {
     const menu = document.getElementById("z-menu");
     const burger = document.getElementById("z-burger");
     const close = document.getElementById("z-close");
+    // logo, które się nie wczytało -> nazwa firmy tekstem (nigdy ikonka zepsutego obrazka)
+    document.querySelectorAll<HTMLImageElement>(".sz img[data-logo-fallback]").forEach((img) => {
+      const swap = () => {
+        const t = document.createElement("span");
+        t.className = "z-logo-t";
+        t.textContent = img.dataset.logoFallback ?? "";
+        img.replaceWith(t);
+      };
+      if (img.complete && img.naturalWidth === 0) swap();
+      else img.addEventListener("error", swap, { once: true });
+    });
     const show = (t: Element) => t.classList.add("z-in");
     const els = Array.from(document.querySelectorAll<HTMLElement>(".sz .z-rv, .sz .z-chip, .sz .z-offer, .sz .z-step, .sz .z-faq details"));
     els.forEach((el, i) => {

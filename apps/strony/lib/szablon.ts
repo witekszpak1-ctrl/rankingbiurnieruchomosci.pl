@@ -16,6 +16,20 @@ const hexRgb = (hex: string) => {
 
 
 /** Żywy odcień koloru marki (HSL): nasycenie min. 62%, jasność 40-54%, opcjonalnie przesunięty odcień. */
+/** HSL -> #hex (do liczenia kontrastu gradientów). */
+function hslHex(h: number, s: number, l: number): string {
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    const c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(c * 255).toString(16).padStart(2, "0");
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+const hslToHex = (css: string) => {
+  const m = css.match(/hsl\((\d+) (\d+)% (\d+)%\)/);
+  return m ? hslHex(+m[1], +m[2] / 100, +m[3] / 100) : css;
+};
+
 function vivid(hex: string, shift = 0, light?: number, minSat = 0.62): string {
   const h0 = hex.replace("#", "");
   const n = parseInt(h0.length === 3 ? h0.replace(/./g, "$&$&") : h0, 16);
@@ -51,6 +65,25 @@ export function szVars(t: Theme): CSSProperties {
   // gradienty w barwach marki (jak belka flyilo): kolor marki -> sąsiedni odcień
   const g1 = vivid(t.primary, 0), g2 = vivid(t.primary, 32);
   const g1l = vivid(t.primary, 0, 0.66, 0.9), g2l = vivid(t.primary, 32, 0.64, 0.92);
+  // Witek 9.12: przycisk MUSI odcinać się od tła, na którym stoi (Zadzwoń w kolorze menu = źle). Dwie wersje:
+  // --cta na jasnym tle strony, --cta-dk na ciemnym (menu w kolorze logo, nagłówek na zdjęciu, dolny pasek, stopka).
+  const navBgHex = navDark ? nav : "#ffffff";
+  const midOf = ([a, b]: [string, string]) => mix(hslToHex(a), hslToHex(b), 0.5);
+  const lightOpts: [string, string][] = [
+    [g1, g2],
+    [vivid(t.accent, 0), vivid(t.accent, 28)],
+  ];
+  const [ctaA, ctaB] = lightOpts.find((o) => contrast(midOf(o), cream) >= 3) ?? [vivid(t.primary, 0, 0.42, 0.8), vivid(t.primary, 30, 0.42, 0.8)];
+  const cta = `linear-gradient(120deg, ${ctaA}, ${ctaB})`;
+  const darkBgs = [navDark ? nav : dark, dark];
+  const okDark = (o: [string, string]) => darkBgs.every((bg) => contrast(midOf(o), bg) >= 3);
+  const darkOpts: [string, string, string][] = [
+    [ctaA, ctaB, "#ffffff"],
+    [vivid(t.accent, 0), vivid(t.accent, 28), "#ffffff"],
+    [vivid(t.primary, 0, 0.72, 0.9), vivid(t.primary, 32, 0.68, 0.92), ink],
+    ["hsl(44 96% 62%)", "hsl(30 95% 58%)", "#17181c"],
+  ];
+  const [dkA, dkB, dkInk] = darkOpts.find((o) => okDark([o[0], o[1]]) && contrast(midOf([o[0], o[1]]), o[2]) >= 3) ?? darkOpts[3];
   const vars: Record<string, string> = {
     "--g1": g1,
     "--g2": g2,
@@ -58,6 +91,11 @@ export function szVars(t: Theme): CSSProperties {
     "--g2l": g2l,
     "--grad": `linear-gradient(120deg, ${g1}, ${g2})`,
     "--grad-l": `linear-gradient(120deg, ${g1l}, ${g2l})`,
+    "--cta": cta,
+    "--cta-1": ctaA,
+    "--cta-dk": `linear-gradient(120deg, ${dkA}, ${dkB})`,
+    "--cta-dk-1": dkA,
+    "--on-cta-dk": dkInk,
     "--fd": "'Playfair Display Variable', Georgia, serif",
     "--fb": "'Inter Variable', system-ui, sans-serif",
     "--ease": "cubic-bezier(.2,.8,.2,1)",

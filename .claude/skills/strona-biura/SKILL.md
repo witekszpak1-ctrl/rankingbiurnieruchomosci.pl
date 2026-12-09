@@ -155,4 +155,7 @@ Każda strona i podstrona dema ma boczną zakładkę "Zamów tę stronę" (jak O
 - Ikony usług: małe, w jasnym kółku przy pigułce usługi, nigdy duże pełne kwadraty. Pigułki na zdjęciach ofert: jasne (białe 95%), tekst w kolorze marki.
 - Tytuły ofert zawsze przez cleanOfferTitle (lib/szablon.ts): bez kodów "[TC541399]" i nazwy firmy na końcu, na karcie max 2 linie, 22 px.
 - Wyróżnienia (kursywa w nagłówkach): akcent z logo tylko gdy jest wyraźny na jasnym tle, inaczej kolor marki. Żadnych brudnych, przyciemnionych odcieni.
+- KONTRAST WSZĘDZIE (Witek 9.12, "pamiętaj, wszędzie kontrast"): przycisk nigdy w kolorze tła, na którym stoi (Zadzwoń w kolorze menu = błąd). szVars liczy dwie wersje: --cta na jasnym tle i --cta-dk na ciemnym (menu w kolorze logo, nagłówek na zdjęciu, dolny pasek, stopka), min. kontrast 3:1 do tła i do napisu. Każdy nowy element sprawdzaj tak samo.
+- Gradienty jak belka flyilo (Witek 9.12): kolor marki -> sąsiedni odcień (--grad), na przyciskach, kursywie nagłówków, ikonach, paskach kart, tłach sekcji. Menu = przyklejona pływająca pigułka z gradientową obwódką, tło nadal = tło logo.
+- Logo zawsze z naszego serwera (/api/logo/<slug>, kopia z ich strony); jeśli się nie wczyta, pokazujemy nazwę firmy tekstem - nigdy ikonki zepsutego obrazka.
 - Nowy styl z biblioteki (Alfa, REALNET styl 4, Konkret) przenosimy do generatora tak samo: CSS z dema + bloki, bez mieszania ze starym.
