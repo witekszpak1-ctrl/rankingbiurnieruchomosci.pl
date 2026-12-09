@@ -20,9 +20,9 @@ function kb(n: number) {
 }
 
 export default async function Wiedza({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: SearchParams }) {
-  const { site, base, panel } = await panelCtx(params);
+  const { site, base, panel, guest } = await panelCtx(params);
   const sp = await searchParams;
-  const files = await listFiles(site.slug);
+  const files = guest ? [] : await listFiles(site.slug);
   const chunks = buildKnowledge(site, base, files);
   const q = (one(sp.q) ?? "").slice(0, 200);
   const results = q ? search(chunks, q, 6) : [];

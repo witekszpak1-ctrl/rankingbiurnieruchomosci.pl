@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Panel admina", robots: { index: fals
  * i operator. Na górze pasek podglądu, z boku panel zamówienia z płatnością.
  */
 export default async function PanelLayout({ children, params }: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
-  const { entry, site, base, email, operator } = await panelCtx(params);
+  const { entry, site, base, email, operator, guest } = await panelCtx(params);
   return (
     <>
       <DemoBar base={base} active="panel" demo={entry.demo} paid={site.status === "kupiona"} />
@@ -25,6 +25,8 @@ export default async function PanelLayout({ children, params }: { children: Reac
               <b>Panel admina</b>
               {entry.demo ? (
                 <span className="pn-badge">Wersja demo, bez logowania</span>
+              ) : guest ? (
+                <span className="pn-badge">Podgląd panelu Twojej strony - zapisywanie zmian po zakupie</span>
               ) : (
                 <span className="pn-badge">{operator && email !== entry.stored?.ownerEmail ? "Operator" : site.status === "kupiona" ? "Strona opłacona" : "Podgląd do kupienia"}</span>
               )}
@@ -46,7 +48,7 @@ export default async function PanelLayout({ children, params }: { children: Reac
           <div className="pn-content">{children}</div>
         </div>
       </div>
-      <OrderPanel site={site} back={`${base}/panel`} demo={entry.demo} plan={entry.stored?.plan} />
+      <OrderPanel site={site} back={`${base}/panel`} demo={entry.demo} plan={entry.stored?.plan} guest={guest} />
     </>
   );
 }

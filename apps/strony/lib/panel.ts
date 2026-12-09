@@ -1,10 +1,14 @@
 import { notFound, redirect } from "next/navigation";
 import { canManage, isOperator, sessionEmail } from "./auth";
 import { getSiteEntry, siteBase, type SiteEntry } from "./sites";
+import { demoFor } from "./stara-strona";
 
 /**
  * Strona i prefiks adresu dla podstron panelu. Panel strony demo jest otwarty, panel strony klienta tylko dla
  * właściciela i operatora: pozostałych odsyłamy do logowania kodem z maila.
+ * Wyjątek (Witek 9.12.2026: "każda strona ma mieć swój dashboard"): niekupiona strona firmy z gotowym demem ma
+ * panel do obejrzenia bez logowania (guest). Gość nie widzi danych osobowych (leady, czaty, pliki), a zapisy
+ * w API i tak wymagają canManage.
  */
 export async function panelCtx(params: Promise<{ slug: string }>) {
   const { slug } = await params;
@@ -12,8 +16,16 @@ export async function panelCtx(params: Promise<{ slug: string }>) {
   if (!entry) notFound();
   const base = await siteBase(slug);
   const email = await sessionEmail();
-  if (!canManage(email, entry)) redirect(`/logowanie?dalej=${encodeURIComponent(`${base}/panel`)}`);
-  return { entry, site: entry.site, base, panel: `${base}/panel`, email, operator: isOperator(email) };
+  const manage = canManage(email, entry);
+  const guest = !manage && guestPreview(entry);
+  if (!manage && !guest) redirect(`/logowanie?dalej=${encodeURIComponent(`${base}/panel`)}`);
+  return { entry, site: entry.site, base, panel: `${base}/panel`, email, operator: isOperator(email), guest };
+}
+
+/** Panel bez logowania: tylko niekupiona strona firmy, która ma gotowe demo (lib/dema.json). */
+export function guestPreview(entry: SiteEntry): boolean {
+  const st = entry.stored;
+  return !entry.demo && !!st && !st.paidAt && !!st.analysisId && !!demoFor(st.analysisId);
 }
 
 /** Dla tras API: strona i informacja, czy zalogowana osoba może nią zarządzać. */

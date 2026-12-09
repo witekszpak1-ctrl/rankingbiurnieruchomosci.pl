@@ -6,9 +6,9 @@ import { formatDate } from "@/lib/text";
 const SOURCE: Record<string, string> = { hero: "Formularz w nagłówku", cta: "Pasek z telefonem", kontakt: "Formularz kontaktowy", artykul: "Artykuł na blogu" };
 
 export default async function Leady({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: SearchParams }) {
-  const { site, base, panel } = await panelCtx(params);
+  const { site, base, panel, guest } = await panelCtx(params);
   const sp = await searchParams;
-  const leads = await listLeads(site.slug);
+  const leads = guest ? [] : await listLeads(site.slug);
   return (
     <>
       <h1>Leady i CRM</h1>

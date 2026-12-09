@@ -19,9 +19,11 @@ const PAY_MSG: Record<string, { ok: boolean; text: string }> = {
 };
 
 export default async function Pulpit({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: SearchParams }) {
-  const { site, base, panel, entry } = await panelCtx(params);
+  const { site, base, panel, entry, guest } = await panelCtx(params);
   const pay = PAY_MSG[one((await searchParams).platnosc) ?? ""];
-  const [leads, files, chats, orderList] = await Promise.all([listLeads(site.slug), listFiles(site.slug), listChats(site.slug, "public"), listOrders(site.slug)]);
+  const [leads, files, chats, orderList] = guest
+    ? [[], [], [], []]
+    : await Promise.all([listLeads(site.slug), listFiles(site.slug), listChats(site.slug, "public"), listOrders(site.slug)]);
   const kb = buildKnowledge(site, base, files);
   const fresh = leads.filter((l) => l.status === "nowy").length;
   const orders = orderList.length;
