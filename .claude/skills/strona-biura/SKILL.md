@@ -143,3 +143,4 @@ Każda strona i podstrona dema ma boczną zakładkę "Zamów tę stronę" (jak O
 - Formularz: /api/demo-zamowienie (publiczny, limit 6/10 min, powrót tylko na /demo, ?zamowienie=ok#zamow otwiera panel z potwierdzeniem). Zapis w zamówieniach strony (gdy slug jest w bazie) + mail do operatorów.
 - Link a href="#zamow" w treści dema też otwiera panel.
 - W panelu zaraz pod wstępem karta z logo flyilo i linkiem do naszych przykładów (/#przyklady, nasza domena, więc to nie jest link zewnętrzny) - Witek 9.12. To samo w generatorze (OrderPanel, klasa od-ex).
+- Na samym dole każdej strony (pod stopką) belka flyilo (Witek 9.12): ciemny granat z niebiesko-fioletową poświatą, białe logo, "Ta strona może być Twoja", przyciski "Napisz do nas" (otwiera panel) i "Zobacz nasze portfolio" (/#przyklady). Dema: ten sam zamow.py, generator: components/order/FlyiloBelka.tsx (tylko dopóki strona nie jest kupiona).

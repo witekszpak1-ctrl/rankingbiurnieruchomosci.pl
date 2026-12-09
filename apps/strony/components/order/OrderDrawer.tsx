@@ -19,6 +19,23 @@ export default function OrderDrawer({ label, children }: { label: string; childr
   }, []);
 
   useEffect(() => {
+    const onHash = () => window.location.hash === "#zamow" && setOpen(true);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href="#zamow"]');
+      if (a) {
+        e.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);

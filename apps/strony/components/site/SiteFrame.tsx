@@ -4,6 +4,7 @@ import { consentIds, needsConsent } from "@/lib/tracking";
 import type { Site } from "@/lib/types";
 import ChatWidget from "../chat/ChatWidget";
 import { OrderPanel } from "../order/OrderPanel";
+import { FlyiloBelka } from "../order/FlyiloBelka";
 import { Arrow, Mail, Menu, Phone, Pin, Whatsapp } from "../Icons";
 import { SECTION_IDS } from "./Blocks";
 import Consent from "./Consent";
@@ -197,6 +198,7 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
         }
       />
       {cookies && tracking && <Consent slug={site.slug} company={c.name} ids={consentIds(tracking)} policyHref={`${base}/polityka-prywatnosci`} />}
+      {manage && site.status !== "kupiona" && <FlyiloBelka />}
       {manage && <OrderPanel site={site} back={back} demo={demo} plan={access?.entry.stored?.plan} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </div>
