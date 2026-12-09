@@ -511,6 +511,27 @@ footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .od{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .fz-h,.od-head{position:sticky;top:0;z-index:2;background:#fff}
 .fz-x{width:46px!important;height:46px!important;background:#0b1220!important;color:#fff!important;font-size:26px!important;flex:none}
+/* Karta analizy starej strony z kółkami (Witek 9.12.2026) - to samo w app/globals.css */
+.fso-h{margin:4px 0 -4px!important;font-size:19px!important;line-height:1.25!important;font-weight:800!important;color:#0b1220!important;letter-spacing:-.01em}
+.fso.fso2{gap:12px;margin:0;padding:16px;border:2px solid #fca5a5;border-radius:18px;background:linear-gradient(180deg,#fff1f1,#fff 60%);box-shadow:0 18px 36px -24px rgb(185 28 28/.55)}
+.fso-top{display:flex;align-items:center;gap:12px;min-width:0}
+.fso.fso2 .fso-top img{flex:none;width:72px;height:48px;max-height:none;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #e5e7eb;box-shadow:none}
+.fso-top span{flex:1;min-width:0;display:grid;gap:1px}
+.fso-top small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+.fso-top b{font-size:15.5px;font-weight:800;color:#0b1220;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fso-top em{flex:none;padding:6px 12px;border-radius:999px;background:#dc2626;color:#fff;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 16px -10px rgb(220 38 38/.9)}
+.fso-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
+.fso-ring{display:grid;justify-items:center;gap:6px;text-align:center}
+.fso-ring i{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e8ebf0 0)}
+.fso-ring i::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.fso-ring b{position:relative;font-style:normal;font-size:24px;font-weight:800;line-height:1;color:var(--c);letter-spacing:-.02em}
+.fso-ring b.w{font-size:14px;letter-spacing:0}
+.fso-ring span{font-size:12.5px;font-weight:700;color:#334155;line-height:1.2}
+.fso p.fso-v{margin:0;padding:10px 12px;border-radius:12px;background:#fee2e2;color:#991b1b;font-size:15px;font-weight:700;line-height:1.35;text-align:center}
+.fso.fso2>a{justify-self:center;font-size:13.5px}
+.od-chce,.fz-chce{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#16a34a,#15803d)!important;color:#fff!important;font-size:17px;font-weight:800;text-decoration:none!important;box-shadow:0 14px 26px -14px rgb(22 163 74/.9);transition:box-shadow .2s,transform .2s}
+.od-chce:hover,.fz-chce:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
+@media (max-width:400px){.fso-ring i{width:64px;height:64px}.fso-ring i::before{inset:7px}.fso-ring b{font-size:20px}.fso-ring b.w{font-size:12.5px}}
 </style>
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
   <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em class="fzb-ai">&#10022; Przyjazna Google i AI</em></div></div>
@@ -526,11 +547,13 @@ footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     <div class="fz-m fz-ok" id="fz-ok" role="status" hidden>Dziękujemy, wiadomość dotarła. Odezwiemy się na podany telefon albo e-mail.</div>
     <div class="fz-m fz-err" id="fz-err" role="alert" hidden>Podaj telefon albo poprawny e-mail. Przy pytaniu i poprawkach napisz kilka słów.</div>
     <div class="fz-m fz-err" id="fz-limit" role="alert" hidden>Wysłano już kilka wiadomości. Spróbuj za kilka minut.</div>
-    <div><h3>Twoja nowa strona jest już gotowa!</h3>
-    <p style="margin-top:8px">Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Wprowadzimy poprawki według Twoich uwag i opublikujemy na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p></div>
-    <div class="fso" id="fz-old" hidden></div>
-    <p class="fz-ai"><b>&#10022; Przyjazna Google i AI</b>Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoje biuro klientom.</p>
+    <h3>Twoja nowa strona jest już gotowa!</h3>
+    <h3 class="fso-h" id="fz-old-h" hidden>Analiza Twojej starej strony</h3>
+    <div class="fso fso2" id="fz-old" hidden></div>
     <div class="fz-ceny" role="radiogroup" aria-label="Wariant"><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="jednorazowo" checked><small>Kup jednorazowo</small><b>1 999 zł</b><span>brutto, bez dodatkowych opłat miesięcznych</span></label><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="abonament"><small>Kup na raty</small><b>12 &times; 249 zł</b><span>brutto, razem 2 988 zł. Po 12 miesiącach koniec płatności</span></label></div><p class="fz-wl">W obu wariantach kupujesz stronę na własność. To nie wynajem ani abonament.</p>
+    <a class="fz-chce" href="#fz-form" id="fz-chce">Chcę tę stronę</a>
+    <p>Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Poprawki według Twoich uwag i publikacja na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p>
+    <p class="fz-ai"><b>&#10022; Przyjazna Google i AI</b>Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoje biuro klientom.</p>
     <a class="fz-ex" href="/#przyklady" target="_blank" rel="noopener"><img src="/brand/flyilo-logo.svg" alt="flyilo" width="114" height="30"><span><b>Zobacz nasze strony</b><small>Przykłady stron, które zrobiliśmy</small></span><i aria-hidden="true">&rarr;</i></a>
     <ul><li>Nowa strona na Twojej domenie</li><li>Wbudowany CRM: leady i etapy rozmów</li><li>Blog i frazy dla Twojego miasta</li><li>Czat AI na stronie i baza wiedzy</li><li>Poprawki według Twoich uwag przed publikacją</li></ul>
     <form id="fz-form" action="/api/demo-zamowienie" method="post">
@@ -564,7 +587,7 @@ function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;',
 fetch('/api/stara-strona?analiza='+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(o){if(!o)return;
 var b=document.getElementById('fzb-r');if(b&&o.short){b.href=o.reportUrl;var im=b.querySelector('img');if(o.shotUrl){im.src=o.shotUrl;im.hidden=false}b.querySelector('b').innerHTML=e(o.domain)+': <i>'+e(o.tag)+'</i>';b.querySelector('.fzb-r-t>span').innerHTML=e(o.short)+' &middot; <u>raport &#8599;</u>';b.hidden=false;dispatchEvent(new Event('resize'))}
 var p=document.getElementById('fz-old');if(!p)return;
-p.innerHTML='<p class="fso-k">Twoja obecna strona: '+e(o.domain)+'</p>'+(o.shotUrl?'<img src="'+e(o.shotUrl)+'" alt="Zrzut obecnej strony '+e(o.domain)+'" loading="lazy" width="640" height="400">':'')+'<p>'+e(o.headline)+'</p><ul>'+o.params.map(function(x){return '<li class="l-'+e(x.level)+'"><span>'+e(x.label)+'</span><b>'+e(x.value)+'</b></li>'}).join('')+'</ul><a href="'+e(o.reportUrl)+'" target="_blank" rel="noopener">Zobacz pełny raport obecnej strony &#8599;</a>';p.hidden=false}).catch(function(){})})();</script>
+var K={zle:'#dc2626',uwaga:'#d97706',ok:'#16a34a'};p.innerHTML='<div class="fso-top">'+(o.shotUrl?'<img src="'+e(o.shotUrl)+'" alt="Zrzut obecnej strony '+e(o.domain)+'" loading="lazy" width="96" height="64">':'')+'<span><small>Twoja obecna strona</small><b>'+e(o.domain)+'</b></span><em>'+e(o.grade)+'</em></div>'+'<div class="fso-rings">'+(o.rings||[]).map(function(r){var t=String(r.text);return '<div class="fso-ring"><i style="--p:'+Math.max(4,Math.min(100,+r.p||0))+';--c:'+(K[r.level]||'#64748b')+'"><b'+(t.length>3?' class="w"':'')+'>'+e(t)+'</b></i><span>'+e(r.label)+'</span></div>'}).join('')+'</div>'+'<p class="fso-v">'+e(o.verdict)+'</p><a href="'+e(o.reportUrl)+'" target="_blank" rel="noopener">Pełny raport obecnej strony &#8599;</a>';document.getElementById('fz-old-h').hidden=false;p.hidden=false}).catch(function(){})})();</script>
 <!-- /flyilo-zamow -->
 </body>
 </html>
