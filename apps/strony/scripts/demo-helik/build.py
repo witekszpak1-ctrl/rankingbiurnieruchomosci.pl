@@ -48,7 +48,7 @@ C = dict(
          ("Co sprawdzić przed zakupem działki budowlanej?", "Rodzaj gruntu, dostęp do drogi publicznej i położenie przyłączy. Od tego zależą dodatkowe koszty budowy. Możemy to sprawdzić za Ciebie."),
          ("Ile kosztuje współpraca z biurem?", "Koszt zależy od rodzaju usługi i nieruchomości. Warunki przedstawimy w rozmowie telefonicznej lub na spotkaniu w biurze.")],
     band=dict(h="Skup nieruchomości za gotówkę", p="Kupujemy mieszkania i domy do kapitalnego remontu, budynki do wyburzenia, grunty rolne oraz lokale i obiekty komercyjne.",
-              img=Z + "90a3918baca2c0117cd1.webp"),
+              img=Z + "90a3918baca2c0117cd1.webp", pg=True),
     biura=[("Gniezno", "ul. Dąbrówki 18<br>62-200 Gniezno<br>tel. <a href=\"tel:+48614258586\">61 425 85 86</a>")],
     kontakt_h="Zapraszamy do biura w Gnieźnie", kontakt_p="Wysłuchamy i podpowiemy, jak najlepiej sprzedać, kupić lub wynająć.",
     lead_opts=["Chcę sprzedać nieruchomość", "Skup za gotówkę", "Chcę kupić dom lub działkę", "Spadek i stan prawny", "Wycena", "Wynajem"],

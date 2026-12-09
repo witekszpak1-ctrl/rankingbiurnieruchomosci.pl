@@ -51,7 +51,7 @@ C = dict(
          ("Ile kosztuje współpraca z biurem?", "Wynagrodzenie zależy od rodzaju nieruchomości i usługi. Szczegóły przedstawimy w rozmowie."),
          ("Czy pomożecie w uzyskaniu kredytu?", "Pomagamy w sprawach związanych z finansowaniem zakupu. Zakres pomocy omówimy podczas rozmowy."),
          ("Co to są oferty bezpośrednie?", "To nieruchomości, które prowadzimy sami. Część z nich jest dostępna wyłącznie w naszym biurze.")],
-    band=dict(h="Szukasz lub sprzedajesz w okolicy?", p="Zostaw numer, oddzwonimy i porozmawiamy o Twojej nieruchomości.", img=Z + "e82d433a1f86c860b0f1.webp"),
+    band=dict(h="Szukasz lub sprzedajesz w okolicy?", p="Zostaw numer, oddzwonimy i porozmawiamy o Twojej nieruchomości.", img=Z + "e82d433a1f86c860b0f1.webp", pg=True),
     biura=[("Góra Kalwaria", "Działamy w Górze Kalwarii, Warce i okolicznych miejscowościach na południe od Warszawy.")],
     kontakt_h="Szukasz lub sprzedajesz nieruchomość w okolicy?", kontakt_p="Zostaw numer, oddzwonimy.",
     lead_opts=["Szukam mieszkania", "Szukam domu", "Szukam działki", "Chcę sprzedać nieruchomość", "Wynajem"],

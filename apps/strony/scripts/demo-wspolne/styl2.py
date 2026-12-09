@@ -426,6 +426,15 @@ def odm(n, a, b, c):
     return c
 
 
+def akapity(h, maks=8):
+    """Opis oferty z HTML starej strony -> lista zwykłych akapitów (bez tagów, krótki myślnik)."""
+    h = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</h\d>|</div>", "\n", h or "")
+    t = html.unescape(re.sub(r"<[^>]+>", " ", h)).replace("\u2013", "-").replace("\u2014", "-").replace("\xa0", " ")
+    out = [re.sub(r"\s+", " ", x).strip(" -") for x in t.split("\n")]
+    out = [x for x in out if len(x) > 2 and "www." not in x and "http" not in x]
+    return out[:maks]
+
+
 def zbuduj(C):
     """C: key (nazwa pliku demo), slug, name, tel, tel_h, mail, adres (lista linii), logo (src albo None), logo_bg (hex tła logo = tło menu),
     logo_h (px), br (kolor marki), br_dk, fd/fb (pliki czcionek), wd (grubość nagłówków), ls (odstęp liter),
@@ -581,7 +590,7 @@ def zbuduj(C):
     # zalety z liczbami
     if C.get("zalety"):
         z = C["zalety"]
-        body += (f'<section class="sec"><div class="w"><div class="head c rv"><span class="lab">{esc(C.get("zalety_lab", "Dlaczego my"))}</span><h2>{esc(C.get("zalety_h", "Dlaczego warto z nami"))}</h2>'
+        body += (f'<section class="sec" id="zalety"><div class="w"><div class="head c rv"><span class="lab">{esc(C.get("zalety_lab", "Dlaczego my"))}</span><h2>{esc(C.get("zalety_h", "Dlaczego warto z nami"))}</h2>'
                  + (f'<p>{esc(C["zalety_p"])}</p>' if C.get("zalety_p") else "") + f'</div><div class="g{4 if len(z) >= 4 else 3}">'
                  + "".join(f'<article class="card rv"><span class="ic">{I[ic]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p>'
                            + (f'<b class="num">{esc(num)}</b><small>{esc(pod)}</small>' if num else "") + '</article>' for ic, t, d, num, pod in z)
@@ -617,7 +626,8 @@ def zbuduj(C):
     if C.get("band"):
         bd = C["band"]
         body += (f'<section class="band rv" id="skup"><img src="{bd["img"]}" alt="" width="1600" height="800" loading="lazy" decoding="async"><div class="w"><div><h2>{esc(bd["h"])}</h2><p>{esc(bd["p"])}</p></div>'
-                 f'<div class="cta">' + (f'<a class="b b-w" href="tel:{TEL}">{I["phone"]}{TEL_H}</a>' if TEL else "") + f'<a class="b {"b-g" if TEL else "b-w"}" href="#formularz">Zostaw numer {I["arrow"]}</a></div></div></section>'
+                 f'<div class="cta">' + (f'<a class="b b-w" href="tel:{TEL}">{I["phone"]}{TEL_H}</a>' if TEL else "") + f'<a class="b {"b-g" if TEL else "b-w"}" href="#formularz">Zostaw numer {I["arrow"]}</a></div></div>'
+                 + ('<small class="pg" style="position:absolute;right:18px;bottom:14px;padding:4px 9px;border-radius:999px;background:rgb(10 10 14/.5);color:#fff;font-size:11.5px;z-index:2">Zdjęcie poglądowe</small>' if bd.get("pg") else "") + '</section>'
                  '<div style="height:var(--sec)"></div>')
     body += kontakt(f"demo-{key}")
     s = strona(f"{key}.html", C["title"], C["desc"], body)
