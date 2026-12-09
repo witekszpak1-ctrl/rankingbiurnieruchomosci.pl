@@ -113,7 +113,7 @@ ${url}
 Strona ma własny panel: zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail:
 ${url}/panel
 
-Podgląd jest bezpłatny przez ${days} dni i do niczego nie zobowiązuje. Jeśli strona się spodoba, można ją przejąć za ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")}. Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.
+Podgląd jest bezpłatny przez ${days} dni i do niczego nie zobowiązuje. Jeśli strona się spodoba, można ją przejąć za ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")} (ceny brutto). Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.
 
 Pozdrawiamy
 Zespół ${BRAND.name}
