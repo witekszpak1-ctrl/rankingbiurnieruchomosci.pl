@@ -1,5 +1,7 @@
 import { PLANS, RATY } from "@/lib/landing";
+import { oldSiteFor } from "@/lib/stara-strona";
 import { FlyiloBelkaSkrypt } from "./FlyiloBelkaSkrypt";
+import { StaraStronaBelka } from "./StaraStrona";
 
 const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
 
@@ -8,8 +10,9 @@ const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
  * "Twoja nowa strona jest już gotowa!", cenami Kup jednorazowo / Kup na raty (otwierają panel z wybranym wariantem),
  * "Chcę tę stronę" i portfolio. Na telefonie ukryta (zasłaniałaby przyklejone przyciski strony), zostaje zakładka z prawej.
  */
-export function FlyiloBelka() {
+export async function FlyiloBelka({ slug }: { slug: string }) {
   const p0 = PLANS[0];
+  const old = await oldSiteFor({ slug });
   return (
     <div className="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo">
       <div className="fzb-in">
@@ -25,6 +28,7 @@ export function FlyiloBelka() {
             </em>
           </div>
         </div>
+        {old && <StaraStronaBelka old={old} />}
         <div className="fzb-c">
           <a className="fzb-p" href="#zamow" data-billing="jednorazowo">
             <small>Kup jednorazowo</small>
