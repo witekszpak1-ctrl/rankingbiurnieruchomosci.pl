@@ -26,6 +26,7 @@ FIRMY = {
     "helik": ("biuro-obrotu-nieruchomosciami-helik", "Helik Gniezno"),
     "dalar": ("dalar-nieruchomosci", "DALAR Góra Kalwaria"),
     "tekton": ("tekton-property", "Tekton Property"),
+    "taksator": ("agencja-obrotu-nieruchomosciami-i-wyceny", "TAKSATOR Tarnobrzeg"),
 }
 # Analiza starej strony firmy (id z /analiza/<id>): belka i panel pokazują zrzut, parametry i link do raportu.
 # Nowe demo: dopisz klucz tu i w FIRMY.
@@ -38,6 +39,7 @@ ANALIZY = {
     "helik": "062b7051-4175-410e-b283-02b71fe7b388",
     "dalar": "527d43f4-9312-4720-9542-f62a25ff91a8",
     "tekton": "ba0980c8-825a-49fa-bf52-db2b49d472fc",
+    "taksator": "f88701f2-1935-4a1d-9096-c2d9e3b1fdbd",
 }
 START, KONIEC = "<!-- flyilo-zamow -->", "<!-- /flyilo-zamow -->"
 
