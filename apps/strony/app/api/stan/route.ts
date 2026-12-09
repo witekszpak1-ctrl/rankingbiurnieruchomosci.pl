@@ -4,6 +4,7 @@ import { listMails } from "@/lib/store";
 import { outreachConfig, unsubscribeUrl } from "@/lib/wysylka";
 import { mails, sendMail } from "@/lib/mail";
 import { operators } from "@/lib/config";
+import { adminLogin } from "@/lib/admin-haslo";
 import { redoGeneration, resumeStuckProspects } from "@/lib/jobs";
 import { fromOurWorkflow } from "@/lib/github-oidc";
 import { listListings } from "@/lib/oferty";
@@ -45,7 +46,9 @@ export async function GET(req: Request) {
   const mt = new URL(req.url).searchParams.get("mailtest");
   if (mt && /^\/(demo|s)\/[\w./-]{1,80}$/.test(mt) && !mt.includes("..")) {
     await loadSettings();
-    const ops = operators();
+    // Brak STRONY_OPERATORS: login administratora, jeśli jest adresem e-mail (Witek loguje się mailem).
+    const login = await adminLogin();
+    const ops = operators().length ? operators() : login?.includes("@") ? [login] : [];
     const url = "https://flyilo.com" + mt;
     const out: string[] = [];
     for (const to of ops) {
@@ -53,7 +56,7 @@ export async function GET(req: Request) {
       const r = await sendMail({ ...m, subject: `[PRÓBA] ${m.subject}`, tag: "probny" });
       out.push(r.status + (r.error ? `: ${r.error.slice(0, 200)}` : ""));
     }
-    return Response.json({ mailtest: { do: ops.length, wynik: out, poczta: mailReady() } });
+    return Response.json({ mailtest: { do: ops.length, wynik: out, poczta: mailReady(), operatorzy: operators().length, loginMail: !!login?.includes("@") } });
   }
   // Baza firm: najgorsze strony (kandydaci na nowe strony) albo stan zleconych firm. Bez maili firm.
   const baza = new URL(req.url).searchParams.get("baza");
