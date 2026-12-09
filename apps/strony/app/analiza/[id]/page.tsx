@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { after } from "next/server";
 import { NowaStronaTop } from "@/components/analiza/NowaStronaTop";
 import { measureNewSite, needsMeasure, pageOrigin } from "@/lib/nowa-szybkosc";
-import { summarize } from "@/lib/stara-strona";
+import { demoExists, demoNeedsMeasure, demoSpeed, measureDemo } from "@/lib/demo-szybkosc";
+import { demoFor, summarize } from "@/lib/stara-strona";
 import { Arrow, Check, Doc, Gauge, Globe, Mail, Phone, Spark } from "@/components/Icons";
 import AutoRefresh from "@/components/ui/AutoRefresh";
 import ConsentAll from "@/components/ui/ConsentAll";
@@ -459,19 +460,34 @@ export default async function AnalizaPage({ params, searchParams }: { params: Pr
   const url = gen.slug ? siteUrl("", gen.slug) : null;
   const isOwner = Boolean(session && a.contact && session === a.contact.email);
   // Pomiar Google naszej nowej strony do porównania (raz, przy pierwszym otwarciu raportu po zrobieniu strony).
-  let measuring = gen.status === "gotowa" && !!a.newSpeed && !a.newSpeed.checkedAt && now - a.newSpeed.startedAt < 15 * 60_000;
-  if (needsMeasure(a, now)) {
-    const origin = await pageOrigin();
-    measuring = true;
-    after(() => measureNewSite(a.id, origin));
+  // Firma ma ręcznie zrobione demo (public/demo): to ono jest "Twoją nową stroną" i jego pomiar pokazujemy.
+  const demo = demoFor(a.id);
+  let neu = a.newSpeed;
+  let measuring = false;
+  if (demo) {
+    neu = (await demoSpeed(demo)) ?? undefined;
+    measuring = !neu?.checkedAt;
+    if (demoNeedsMeasure(neu ?? null, now) && (await demoExists(demo))) {
+      const origin = await pageOrigin();
+      measuring = true;
+      after(() => measureDemo(demo, origin).catch(() => {}));
+    }
+  } else {
+    measuring = gen.status === "gotowa" && !!a.newSpeed && !a.newSpeed.checkedAt && now - a.newSpeed.startedAt < 15 * 60_000;
+    if (needsMeasure(a, now)) {
+      const origin = await pageOrigin();
+      measuring = true;
+      after(() => measureNewSite(a.id, origin));
+    }
   }
+  const newUrl = demo ?? (gen.status === "gotowa" ? url : null);
 
   return (
     <Shell right={right}>
       {genRunning && !genStale && <AutoRefresh ms={3000} />}
       {measuring && <AutoRefresh ms={20000} />}
-      {gen.status === "gotowa" && url && (
-        <NowaStronaTop analysisId={a.id} url={url} oldM={r.speed.mobile} oldD={r.speed.desktop} old={summarize(a)} neu={a.newSpeed} measuring={measuring} isOwner={isOwner} />
+      {newUrl && (
+        <NowaStronaTop analysisId={a.id} url={newUrl} panel={!demo} oldM={r.speed.mobile} oldD={r.speed.desktop} old={summarize(a)} neu={neu} measuring={measuring} isOwner={isOwner} />
       )}
       <span className="ui-kicker">
         <span className="dot" />

@@ -4,6 +4,8 @@ export type SpeedResult = {
   strategy: "mobile" | "desktop";
   performance: number | null; // 0-100, wynik Google PageSpeed
   seo: number | null;
+  /** SEO bez audytu blokady indeksowania (podgląd ma noindex, po publikacji go nie ma). */
+  seoPub?: number | null;
   accessibility: number | null;
   bestPractices: number | null;
   lcpMs: number | null; // największy element widoczny po tylu milisekundach

@@ -14,10 +14,11 @@ type Row = { label: string; old: string; oldT: string; neu: string; neuT: string
  * Góra raportu, gdy nowa strona firmy jest gotowa (Witek 9.12.2026): zamów i cennik od razu na górze
  * oraz porównanie obecnej strony z nową. Liczby nowej strony tylko z prawdziwego pomiaru Google (lib/nowa-szybkosc.ts).
  */
-export function NowaStronaTop({ analysisId, url, oldM, oldD, old, neu, measuring, isOwner }: { isOwner: boolean; analysisId: string; url: string; oldM: SpeedResult | null; oldD: SpeedResult | null; old: OldSite | null; neu: NewSpeed | undefined; measuring: boolean }) {
+export function NowaStronaTop({ analysisId, url, panel = true, oldM, oldD, old, neu, measuring, isOwner }: { isOwner: boolean; panel?: boolean; analysisId: string; url: string; oldM: SpeedResult | null; oldD: SpeedResult | null; old: OldSite | null; neu: NewSpeed | undefined; measuring: boolean }) {
   const p0 = PLANS[0];
   const nm = neu?.mobile ?? null;
   const nd = neu?.desktop ?? null;
+  const nSeo = nm?.seoPub ?? nd?.seoPub ?? null;
   const pend = measuring || (!neu?.checkedAt && !neu?.error) ? "mierzymy..." : "brak pomiaru";
   const n100 = (v: number | null | undefined) => (v != null ? `${v}/100` : pend);
   const o100 = (v: number | null | undefined) => (v != null ? `${v}/100` : "brak pomiaru");
@@ -26,7 +27,8 @@ export function NowaStronaTop({ analysisId, url, oldM, oldD, old, neu, measuring
     { label: "Szybkość na komputerze (Google)", old: o100(oldD?.performance), oldT: tone(oldD?.performance), neu: n100(nd?.performance), neuT: tone(nd?.performance) },
     { label: "Czas ładowania na telefonie", old: oldM?.lcpMs != null ? sec(oldM.lcpMs) : "brak pomiaru", oldT: toneMs(oldM?.lcpMs), neu: nm?.lcpMs != null ? sec(nm.lcpMs) : pend, neuT: toneMs(nm?.lcpMs) },
     // Podgląd jest celowo ukryty przed Google (noindex), więc Google obniża mu SEO. Prawdziwy wynik dopiero po publikacji.
-    { label: "SEO (Google)", old: o100(oldM?.seo ?? oldD?.seo), oldT: tone(oldM?.seo ?? oldD?.seo), neu: "zmierzymy po publikacji*", neuT: "" },
+    // seoPub: ten sam pomiar SEO bez audytu blokady indeksowania (lib/analiza/pagespeed.ts).
+    { label: "SEO (Google)", old: o100(oldM?.seo ?? oldD?.seo), oldT: tone(oldM?.seo ?? oldD?.seo), neu: nSeo != null ? `${nSeo}/100*` : "zmierzymy po publikacji*", neuT: tone(nSeo) },
   ];
   const geo = old?.params.find((x) => x.label.startsWith("Widoczność w AI"));
   if (geo) rows.push({ label: "Widoczność w AI (GEO)", old: geo.value, oldT: geo.level, neu: "przygotowana: llms.txt i dane o firmie", neuT: "ok" });
@@ -75,7 +77,7 @@ export function NowaStronaTop({ analysisId, url, oldM, oldD, old, neu, measuring
           ))}
         </tbody>
       </table>
-      <p className="nst-src">Wyniki z Google PageSpeed Insights, ten sam pomiar dla obu stron. * Podgląd nowej strony jest ukryty przed Google, dopóki go nie zatwierdzisz, dlatego jego SEO mierzymy po publikacji.</p>
+      <p className="nst-src">Wyniki z Google PageSpeed Insights, ten sam pomiar dla obu stron. * Podgląd nowej strony jest ukryty przed Google, dopóki go nie zatwierdzisz, dlatego w SEO nie liczymy punktu za tę blokadę.</p>
 
       <div className="nst-ceny">
         <a href={`${url}#zamow`}>
@@ -99,9 +101,11 @@ export function NowaStronaTop({ analysisId, url, oldM, oldD, old, neu, measuring
         <a className="nst-btn-o" href={url}>
           Zobacz nową stronę ↗
         </a>
-        <a className="nst-btn-o" href={`${url}/panel`} title={isOwner ? undefined : "Zalogujesz się kodem z maila"}>
-          Panel admina
-        </a>
+        {panel && (
+          <a className="nst-btn-o" href={`${url}/panel`} title={isOwner ? undefined : "Zalogujesz się kodem z maila"}>
+            Panel admina
+          </a>
+        )}
       </p>
     </section>
   );

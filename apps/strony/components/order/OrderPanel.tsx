@@ -7,7 +7,7 @@ import { Check } from "../Icons";
 import { Logo } from "../Logo";
 import { oldSiteFor } from "@/lib/stara-strona";
 import OrderDrawer from "./OrderDrawer";
-import { StaraStrona } from "./StaraStrona";
+import { RaportLink, StaraStrona } from "./StaraStrona";
 
 const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
 
@@ -135,6 +135,7 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
           ))}
         </div>
       </section>
+      {old && <RaportLink old={old} />}
     </OrderDrawer>
   );
 }

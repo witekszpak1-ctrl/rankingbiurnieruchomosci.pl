@@ -1,4 +1,4 @@
-import type { OldSite } from "@/lib/stara-strona";
+import type { OldSite, Ring } from "@/lib/stara-strona";
 
 const KOLOR = { zle: "#dc2626", uwaga: "#d97706", ok: "#16a34a" } as const;
 
@@ -7,6 +7,21 @@ const KOLOR = { zle: "#dc2626", uwaga: "#d97706", ok: "#16a34a" } as const;
  * link do pełnego raportu (Witek 9.12.2026: "te kółka takie wyraźne, mniej tekstu, od razu że jest słaba i na dole oferta").
  * To samo w demach: scripts/demo-wspolne/zamow.py.
  */
+function Kolka({ rings }: { rings: Ring[] }) {
+  return (
+    <div className="fso-rings">
+      {rings.map((r) => (
+        <div className="fso-ring" key={r.label}>
+          <i style={{ ["--p" as string]: Math.max(4, Math.min(100, r.p)), ["--c" as string]: KOLOR[r.level] }}>
+            <b className={r.text.length > 3 ? "w" : undefined}>{r.text}</b>
+          </i>
+          <span>{r.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function StaraStrona({ old }: { old: OldSite }) {
   return (
     <div className="fso fso2">
@@ -21,21 +36,30 @@ export function StaraStrona({ old }: { old: OldSite }) {
         </span>
         <em>{old.grade}</em>
       </div>
-      <div className="fso-rings">
-        {old.rings.map((r) => (
-          <div className="fso-ring" key={r.label}>
-            <i style={{ ["--p" as string]: Math.max(4, Math.min(100, r.p)), ["--c" as string]: KOLOR[r.level] }}>
-              <b className={r.text.length > 3 ? "w" : undefined}>{r.text}</b>
-            </i>
-            <span>{r.label}</span>
-          </div>
-        ))}
-      </div>
+      <Kolka rings={old.rings} />
       <p className="fso-v">{old.verdict}</p>
-      <a href={old.reportUrl} target="_blank" rel="noopener">
-        Pełny raport obecnej strony ↗
-      </a>
+      {old.neu && (
+        <div className="fso-neu">
+          <div className="fso-top">
+            <span>
+              <small>Twoja nowa strona</small>
+              <b>Wyniki z tego samego pomiaru Google</b>
+            </span>
+            <em>gotowa</em>
+          </div>
+          <Kolka rings={old.neu} />
+        </div>
+      )}
     </div>
+  );
+}
+
+/** Link do pełnego raportu na samym dole panelu (Witek 9.12: klient ma najpierw zobaczyć ofertę, nie uciekać z panelu). */
+export function RaportLink({ old }: { old: OldSite }) {
+  return (
+    <a className="fso-rap" href={old.reportUrl} target="_blank" rel="noopener">
+      Pełny raport obecnej strony {old.domain} ↗
+    </a>
   );
 }
 

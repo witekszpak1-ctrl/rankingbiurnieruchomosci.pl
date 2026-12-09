@@ -2,6 +2,27 @@ import type { Analysis } from "./store";
 import type { FindingArea, FindingLevel, Report } from "./analiza/types";
 import { getAnalysis, getStoredSite } from "./store";
 import { readShot } from "./wyglad";
+import type { NewSpeed } from "./nowa-szybkosc";
+import { demoSpeed } from "./demo-szybkosc";
+import DEMA from "./dema.json";
+
+/** Analiza -> główna strona dema dla tej firmy (plik generuje scripts/demo-wspolne/zamow.py). */
+export const demoFor = (id: string): string | null => (DEMA as Record<string, string>)[id] ?? null;
+
+const lvlN = (v: number): FindingLevel => (v >= 90 ? "ok" : v >= 50 ? "uwaga" : "zle");
+/** Kółka naszej nowej strony: tylko z prawdziwego pomiaru Google. SEO bez blokady podglądu (noindex). */
+export function newRings(n: NewSpeed | null | undefined): Ring[] | null {
+  const m = n?.mobile;
+  const d = n?.desktop;
+  if (m?.performance == null && d?.performance == null) return null;
+  const out: Ring[] = [];
+  if (m?.performance != null) out.push({ label: "Telefon", p: m.performance, text: String(m.performance), level: lvlN(m.performance) });
+  if (d?.performance != null) out.push({ label: "Komputer", p: d.performance, text: String(d.performance), level: lvlN(d.performance) });
+  const seo = m?.seoPub ?? d?.seoPub ?? m?.seo ?? d?.seo;
+  if (seo != null) out.push({ label: "SEO", p: seo, text: String(seo), level: lvlN(seo) });
+  out.push({ label: "AI (GEO)", p: 100, text: "✓", level: "ok" });
+  return out;
+}
 
 /**
  * Podsumowanie starej strony firmy do belki i panelu "Zamów tę stronę" (Witek 9.12.2026): zrzut starej strony,
@@ -27,6 +48,8 @@ export type OldSite = {
   rings: Ring[];
   /** Ocena całości jednym słowem: "słaba" albo "do poprawy". */
   grade: string;
+  /** Kółka naszej nowej strony (z pomiaru Google), null gdy jeszcze nie zmierzona. */
+  neu?: Ring[] | null;
   /** Jedno krótkie zdanie pod kółkami, np. "Strona jest bardzo wolna: ładuje się 7,6 s na telefonie." */
   verdict: string;
 };
@@ -106,7 +129,7 @@ export function summarize(a: Analysis, design: number | null = null, shotQuery: 
   const bad = params.filter((p) => p.level === "zle").length;
   const grade = verySlow || bad >= 2 ? "słaba" : "do poprawy";
   const verdict =
-    `Strona jest ${tag}` + (m?.lcpMs != null && m.lcpMs > 2500 ? `: ładuje się ${sec(m.lcpMs)} s na telefonie.` : ".");
+    `Strona jest ${tag}` + (m?.lcpMs != null && m.lcpMs > 2500 ? `: ładuje się ${sec(m.lcpMs)}\u00a0s na telefonie.` : ".");
   return {
     domain: a.domain,
     reportUrl: `/analiza/${a.id}`,
@@ -139,7 +162,9 @@ export async function oldSiteShot(k: OldSiteKey, nowa = false): Promise<{ bytes:
   if (!a?.report) return null;
   if (nowa) {
     // Zrzut naszej nowej strony z pomiaru Google (lib/nowa-szybkosc.ts).
-    const mm = a.newSpeed?.desktop?.screenshot?.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+    const dp = k.id ? demoFor(k.id) : null;
+    const shot = dp ? (await demoSpeed(dp))?.desktop?.screenshot : a.newSpeed?.desktop?.screenshot;
+    const mm = shot?.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
     return mm ? { bytes: new Uint8Array(Buffer.from(mm[2], "base64")), type: mm[1] } : null;
   }
   const host = a.domain.replace(/^www\./, "");
@@ -157,7 +182,12 @@ export async function oldSiteFor(k: OldSiteKey): Promise<OldSite | null> {
     const host = a.domain.replace(/^www\./, "").toLowerCase();
     const hasShot = !!(a.report.speed.desktop?.screenshot || a.report.speed.mobile?.screenshot) || !!(await readShot(host));
     // Ocena z wyglad.json jest tylko dla operatora, klientowi pokazujemy ocenę wyglądu z analizy (jest w raporcie).
-    return summarize(a, null, hasShot ? keyQuery(k) : null);
+    const o = summarize(a, null, hasShot ? keyQuery(k) : null);
+    if (o) {
+      const dp = k.id ? demoFor(k.id) : null;
+      o.neu = newRings(dp ? await demoSpeed(dp) : a.newSpeed);
+    }
+    return o;
   } catch {
     return null;
   }
