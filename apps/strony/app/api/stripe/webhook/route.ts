@@ -2,6 +2,7 @@ import { key, originFrom } from "@/lib/config";
 import { loadSettings } from "@/lib/settings";
 import { getPayment, savePayment } from "@/lib/store";
 import {
+  endAfterInstallments,
   markPaid,
   recordInvoiceFailed,
   recordInvoicePaid,
@@ -16,8 +17,8 @@ import {
 /**
  * Webhook Stripe (adres do wpisania w panelu Stripe: <STRONY_URL>/api/stripe/webhook). Zdarzenia do zaznaczenia:
  * checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed,
- * checkout.session.expired (zakup strony), invoice.paid i invoice.payment_failed (kolejne raty abonamentu),
- * customer.subscription.deleted (koniec abonamentu). Podpis zawsze sprawdzany.
+ * checkout.session.expired (zakup strony), invoice.paid i invoice.payment_failed (kolejne raty),
+ * customer.subscription.deleted (koniec rat). Podpis zawsze sprawdzany.
  */
 export async function POST(req: Request) {
   await loadSettings();
@@ -40,7 +41,12 @@ export async function POST(req: Request) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
         const s = obj as StripeSession;
-        if (event.type === "checkout.session.async_payment_succeeded" || s.payment_status === "paid") await markPaid(sessionToPayment(s), origin);
+        if (event.type === "checkout.session.async_payment_succeeded" || s.payment_status === "paid") {
+          const p = sessionToPayment(s);
+          await markPaid(p, origin);
+          // Raty: po 12. racie koniec płatności (subskrypcja sama wygasa).
+          if (p.subscriptionId) await endAfterInstallments(p.subscriptionId).catch((e) => console.error(`[stripe] koniec rat: ${(e as Error).message}`));
+        }
         break;
       }
       case "checkout.session.async_payment_failed":

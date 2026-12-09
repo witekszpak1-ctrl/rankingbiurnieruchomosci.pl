@@ -403,19 +403,14 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 .fzb-p small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.68)}
 .fzb-p strong{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap}
 .fzb-p strong i{font-style:normal;font-size:12px;font-weight:600;opacity:.75}
+.fzb-p span{font-size:11px;font-weight:500;line-height:1.2;color:rgb(255 255 255/.72);white-space:nowrap}
 .fzb a.fzb-a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#0b1220!important;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -12px rgb(147 197 253/.9)}
 .fzb a.fzb-pf{color:#fff!important;font-size:14px;font-weight:600;white-space:nowrap;opacity:.85;border-bottom:1px solid rgb(255 255 255/.35)}
 .fzb a.fzb-p:hover,.fzb a.fzb-a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 .fzb a.fzb-pf:hover{opacity:1}
 .fzb-m{display:none}
-@media (max-width:860px){.fzb{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-.fzb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
-.fzb-t{gap:9px}.fzb-t img{height:17px}.fzb-t b{font-size:14.5px}.fzb-h{padding-left:9px;gap:1px}.fzb-h em{font-size:11.5px}
-.fzb-c{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:6px}
-.fzb a.fzb-p{justify-items:center;padding:5px 6px;border-radius:12px}
-.fzb-p small{font-size:9.5px;letter-spacing:.06em}.fzb-p strong{font-size:15px}
-.fzb a.fzb-a{min-height:44px;padding:0 8px;font-size:14px}
-.fzb a.fzb-pf{grid-column:2;grid-row:1;font-size:13px}.fzb-d{display:none}.fzb-m{display:inline}}
+@media (max-width:860px){.fzb{display:none!important}}
+@media (max-width:1180px) and (min-width:861px){.fzb .fzb-d{display:none}.fzb .fzb-m{display:inline}.fzb-t b{font-size:16px}.fzb a.fzb-p{padding:6px 12px}.fzb a.fzb-a{padding:0 16px}.fzb-in{gap:10px}}
 .fz-tab{position:fixed;right:0;top:38%;z-index:85;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;gap:8px;padding:18px 11px;border:0;border-radius:0 12px 12px 0;background:#0b1220;color:#fff;font:700 14.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px -10px rgb(0 0 0/.55)}
 .fz-tt{display:flex;flex-direction:column;gap:5px}.fz-tt small{font-size:11px;font-weight:600;letter-spacing:.01em;color:#86efac}
 .fz-tab i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94/.6);animation:fzp 2.2s infinite}
@@ -461,7 +456,7 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 .fz-cena{cursor:pointer;position:relative}.fz-cena input{position:absolute;opacity:0}.fz-cena:has(input:focus-visible){outline:3px solid #2563eb;outline-offset:2px}
 .fz-cena:has(input:checked){border-color:#2563eb;background:linear-gradient(160deg,#eff6ff,#dbeafe);box-shadow:0 12px 24px -16px rgb(37 99 235/.8)}
 .fz-cena small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
-.fz-cena b{font-size:30px;line-height:1.1;font-weight:800;color:#0b1220;letter-spacing:-.02em}
+.fz-cena b{font-size:26px;white-space:nowrap;line-height:1.1;font-weight:800;color:#0b1220;letter-spacing:-.02em}
 .fz-cena span{font-size:12.5px;color:#475569}
 .fz-ex{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:#0b1220;text-decoration:none;box-shadow:0 8px 20px -14px rgb(11 18 32/.35);transition:box-shadow .25s,transform .25s}
 .fz-ex:hover{transform:translateY(1px);box-shadow:inset 0 2px 8px rgb(11 18 32/.12)}
@@ -471,12 +466,13 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 .fz-ex i{font-style:normal;font-size:20px;color:#2563eb}
 .fz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fz-s{font-size:12.5px;color:#64748b}
-@media (max-width:760px){.fz-tab{top:auto;bottom:160px;padding:12px 7px;font-size:12px;border-radius:0 10px 10px 0}.fz-tab i{width:6px;height:6px}.fz-tt small{font-size:10px}}
+.fz-wl{font-size:13.5px;font-weight:600;color:#0b1220!important;padding:10px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0}
+@media (max-width:860px){.fz-tab{top:34%;padding:20px 12px;font-size:15.5px;border-radius:0 14px 14px 0}.fz-tab i{width:9px;height:9px}.fz-tt small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.fz,.fz-bg{transition:none}.fz-tab i{animation:none}}
 </style>
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
-  <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Ta strona może być <span>Twoja</span></b><em>&#10022; Przyjazna Google i AI<span class="fzb-d"> - gotowa, by polecał ją ChatGPT</span></em></div></div>
-  <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Jednorazowo</small><strong>1 999 zł</strong></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Abonament</small><strong>249 zł<i>/mies.</i></strong></a><a class="fzb-a" href="#zamow">Napisz do nas</a></div>
+  <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em>&#10022; Przyjazna Google i AI<span class="fzb-d"> - gotowa, by polecał ją ChatGPT</span></em></div></div>
+  <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Kup jednorazowo</small><strong>1 999 zł</strong><span>Bez dodatkowych opłat miesięcznych</span></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Kup na raty</small><strong>12 &times; 249 zł</strong><span>Po 12 miesiącach koniec płatności</span></a><a class="fzb-a" href="#zamow">Chcę tę stronę</a></div>
   <a class="fzb-pf" href="/#przyklady" target="_blank" rel="noopener"><span class="fzb-d">Zobacz portfolio</span><span class="fzb-m">Portfolio</span> &#8599;</a>
 </div></div>
 <button class="fz-tab" type="button" id="fz-tab" aria-expanded="false" aria-controls="zamow"><i aria-hidden="true"></i><span class="fz-tt">Zamów tę stronę<small>Przyjazna Google i AI</small></span></button>
@@ -487,10 +483,10 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
     <div class="fz-m fz-ok" id="fz-ok" role="status" hidden>Dziękujemy, wiadomość dotarła. Odezwiemy się na podany telefon albo e-mail.</div>
     <div class="fz-m fz-err" id="fz-err" role="alert" hidden>Podaj telefon albo poprawny e-mail. Przy pytaniu i poprawkach napisz kilka słów.</div>
     <div class="fz-m fz-err" id="fz-limit" role="alert" hidden>Wysłano już kilka wiadomości. Spróbuj za kilka minut.</div>
-    <div><p class="fz-k">Twoja nowa strona</p><h3 style="margin-top:6px">Ta strona może być Twoja</h3>
+    <div><p class="fz-k">Twoja nowa strona</p><h3 style="margin-top:6px">Twoja nowa strona jest już gotowa!</h3>
     <p style="margin-top:8px">Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Wprowadzimy poprawki według Twoich uwag i opublikujemy na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p></div>
     <p class="fz-ai"><b>&#10022; Przyjazna Google i AI</b>Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoje biuro klientom.</p>
-    <div class="fz-ceny" role="radiogroup" aria-label="Wariant"><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="jednorazowo" checked><small>Jednorazowo</small><b>1 999 zł</b><span>brutto, w tym 12 mies. utrzymania</span></label><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="abonament"><small>Abonament</small><b>249 zł</b><span>brutto miesięcznie</span></label></div>
+    <div class="fz-ceny" role="radiogroup" aria-label="Wariant"><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="jednorazowo" checked><small>Kup jednorazowo</small><b>1 999 zł</b><span>brutto, bez dodatkowych opłat miesięcznych</span></label><label class="fz-cena"><input type="radio" name="billing" form="fz-form" value="abonament"><small>Kup na raty</small><b>12 &times; 249 zł</b><span>brutto, razem 2 988 zł. Po 12 miesiącach koniec płatności</span></label></div><p class="fz-wl">W obu wariantach kupujesz stronę na własność. To nie wynajem ani abonament.</p>
     <a class="fz-ex" href="/#przyklady" target="_blank" rel="noopener"><img src="/brand/flyilo-logo.svg" alt="flyilo" width="114" height="30"><span><b>Zobacz nasze strony</b><small>Przykłady stron, które zrobiliśmy</small></span><i aria-hidden="true">&rarr;</i></a>
     <ul><li>Nowa strona na Twojej domenie</li><li>Wbudowany CRM: leady i etapy rozmów</li><li>Blog i frazy dla Twojego miasta</li><li>Czat AI na stronie i baza wiedzy</li><li>Poprawki według Twoich uwag przed publikacją</li></ul>
     <form id="fz-form" action="/api/demo-zamowienie" method="post">

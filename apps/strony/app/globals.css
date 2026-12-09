@@ -454,19 +454,18 @@ select {
   background: #22c55e;
   margin-bottom: 8px;
 }
-@media (max-width: 760px) {
-  /* Na telefonie węższa zakładka niżej na ekranie, żeby mniej zasłaniała tekst. */
+@media (max-width: 860px) {
+  /* Na telefonie belki nie ma (Witek 9.12.2026), zostaje większa zakładka z prawej. */
   .od-tab {
-    top: auto;
-    bottom: 160px;
-    padding: 12px 7px;
-    font-size: 12px !important;
-    border-radius: 0 10px 10px 0;
+    top: 34%;
+    padding: 20px 12px;
+    font-size: 15.5px !important;
+    border-radius: 0 14px 14px 0;
   }
+  .od-tab .od-tt small { font-size: 12px; }
   .od-tab .dot {
-    width: 6px;
-    height: 6px;
-    margin-bottom: 6px;
+    width: 9px;
+    height: 9px;
   }
 }
 .od-backdrop {
@@ -516,19 +515,15 @@ select {
 .fzb-p small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.68)}
 .fzb-p strong{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap}
 .fzb-p strong i{font-style:normal;font-size:12px;font-weight:600;opacity:.75}
+.fzb-p span{font-size:11px;font-weight:500;line-height:1.2;color:rgb(255 255 255/.72);white-space:nowrap}
 .fzb a.fzb-a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#0b1220!important;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -12px rgb(147 197 253/.9)}
 .fzb a.fzb-pf{color:#fff!important;font-size:14px;font-weight:600;white-space:nowrap;opacity:.85;border-bottom:1px solid rgb(255 255 255/.35)}
 .fzb a.fzb-p:hover,.fzb a.fzb-a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 .fzb a.fzb-pf:hover{opacity:1}
 .fzb-m{display:none}
-@media (max-width:860px){.fzb{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-.fzb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
-.fzb-t{gap:9px}.fzb-t img{height:17px}.fzb-t b{font-size:14.5px}.fzb-h{padding-left:9px;gap:1px}.fzb-h em{font-size:11.5px}
-.fzb-c{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:6px}
-.fzb a.fzb-p{justify-items:center;padding:5px 6px;border-radius:12px}
-.fzb-p small{font-size:9.5px;letter-spacing:.06em}.fzb-p strong{font-size:15px}
-.fzb a.fzb-a{min-height:44px;padding:0 8px;font-size:14px}
-.fzb a.fzb-pf{grid-column:2;grid-row:1;font-size:13px}.fzb-d{display:none}.fzb-m{display:inline}}
+@media (max-width:860px){.fzb{display:none!important}}
+@media (max-width:1180px) and (min-width:861px){.fzb .fzb-d{display:none}.fzb .fzb-m{display:inline}.fzb-t b{font-size:16px}.fzb a.fzb-p{padding:6px 12px}.fzb a.fzb-a{padding:0 16px}.fzb-in{gap:10px}}
+.od-wl{grid-column:1/-1;margin:0;font-size:13.5px;font-weight:600;color:#0b1220;padding:10px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0}
 .od-ceny {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -573,7 +568,8 @@ select {
   color: #64748b;
 }
 .od-cena b {
-  font-size: 30px;
+  white-space: nowrap;
+  font-size: 26px;
   line-height: 1.1;
   font-weight: 800;
   color: #0b1220;

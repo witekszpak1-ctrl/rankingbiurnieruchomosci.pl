@@ -1,7 +1,7 @@
 import { CITIES, PHRASE_GROUPS, phrasesFor } from "@/lib/branze/nieruchomosci";
 import { Logo } from "../Logo";
 import { factsFor } from "@/lib/fakty";
-import { AI_READY, BRAND, COMMON_FAQ, GENERAL, HOSTING_MONTHS, INDUSTRIES, MIN_MONTHS, PLANS, PRICE_FROM, READY_IN, REALIZATIONS, SITE_SHOTS, type Industry } from "@/lib/landing";
+import { AI_READY, BRAND, COMMON_FAQ, GENERAL, INDUSTRIES, PLANS, PRICE_FROM, RATY, READY_IN, REALIZATIONS, SITE_SHOTS, type Industry } from "@/lib/landing";
 import type { Look, Site } from "@/lib/types";
 import { Arrow, Book, ChatIcon, Check, Doc, Eye, Gauge, Globe, Inbox, Key, Layout, Pen, Phone, Plus, Spark, Tag, Users } from "../Icons";
 import { Emph } from "../site/Emph";
@@ -293,7 +293,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
               </div>
               <div>
                 <b>{PRICE_FROM.toLocaleString("pl-PL")} zł</b>
-                <span>jednorazowo albo {PLANS[0].monthly} zł miesięcznie, jeśli zatrzymasz stronę</span>
+                <span>jednorazowo albo {RATY} × {PLANS[0].monthly} zł na raty, strona na własność</span>
               </div>
             </div>
           </div>
@@ -636,15 +636,15 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
             <Head
               eyebrow="Cena"
               title="Płacisz dopiero, *gdy strona Ci się podoba*"
-              text="Analiza i podgląd nowej strony są bezpłatne. Jeśli strona Ci odpowiada, wybierasz pakiet i płacisz jednorazowo albo w abonamencie."
+              text="Analiza i podgląd nowej strony są bezpłatne. Jeśli strona Ci odpowiada, wybierasz pakiet i kupujesz ją na własność: jednorazowo albo na raty."
               center
             />
             <div className="lp-bill" role="radiogroup" aria-label="Sposób płatności">
               <input className="sr-only" type="radio" name="lp-bill" id="lp-bill-once" defaultChecked />
-              <label htmlFor="lp-bill-once">Jednorazowo</label>
+              <label htmlFor="lp-bill-once">Kup jednorazowo</label>
               <input className="sr-only" type="radio" name="lp-bill" id="lp-bill-sub" />
               <label htmlFor="lp-bill-sub">
-                Abonament <small>min. {MIN_MONTHS} mies.</small>
+                Kup na raty <small>{RATY} rat</small>
               </label>
             </div>
             <div className="lp-plans">
@@ -661,16 +661,18 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
                       <span>jednorazowo</span>
                     </div>
                     <small>
-                      w tym {HOSTING_MONTHS} miesięcy utrzymania strony, albo {p.monthly.toLocaleString("pl-PL")} zł miesięcznie w abonamencie
+                      bez dodatkowych opłat miesięcznych, albo {RATY} × {p.monthly.toLocaleString("pl-PL")} zł na raty
                     </small>
                   </div>
                   <div className="lp-plan-cost lp-p-sub">
                     <div className="lp-plan-price">
-                      <b>{p.monthly.toLocaleString("pl-PL")} zł</b>
-                      <span>miesięcznie</span>
+                      <b>
+                        {RATY} × {p.monthly.toLocaleString("pl-PL")} zł
+                      </b>
+                      <span>na raty</span>
                     </div>
                     <small>
-                      umowa na min. {MIN_MONTHS} miesięcy, albo {p.price.toLocaleString("pl-PL")} zł jednorazowo
+                      razem {(p.monthly * RATY).toLocaleString("pl-PL")} zł, po {RATY} miesiącach koniec płatności, albo {p.price.toLocaleString("pl-PL")} zł jednorazowo
                     </small>
                   </div>
                   <ul className="lp-list">
@@ -688,8 +690,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
               ))}
             </div>
             <p className="lp-plan-note">
-              Analiza i podgląd: 0 zł, bez karty i bez zobowiązań. Cena jednorazowa obejmuje {HOSTING_MONTHS} miesięcy utrzymania strony i panelu. Abonament zawierasz
-              na co najmniej {MIN_MONTHS} miesięcy.
+              Analiza i podgląd: 0 zł, bez karty i bez zobowiązań. W obu wariantach kupujesz stronę na własność - to nie wynajem ani abonament. Ceny brutto.
             </p>
           </div>
         </section>

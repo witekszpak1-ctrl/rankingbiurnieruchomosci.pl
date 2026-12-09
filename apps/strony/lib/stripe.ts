@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { key, siteUrl, stripeReady } from "./config";
-import { getPlan, isBilling, MIN_MONTHS, planAmount, type Billing, type Plan, type PlanId } from "./landing";
+import { getPlan, isBilling, planAmount, RATY, totalInstallments, type Billing, type Plan, type PlanId } from "./landing";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { loadSettings } from "./settings";
 import { getPayment, getStoredSite, savePayment, saveStoredSite, type Payment, type SitePlan } from "./store";
@@ -45,7 +45,7 @@ async function stripe<T>(path: string, init: { method?: string; body?: URLSearch
   return data;
 }
 
-/** Kwota do zapłaty teraz, w groszach: cała cena albo pierwsza rata abonamentu. */
+/** Kwota do zapłaty teraz, w groszach: cała cena albo pierwsza rata. */
 export function amountFor(plan: Plan, billing: Billing): number {
   return Math.round((billing === "abonament" ? plan.monthly : plan.price) * 100);
 }
@@ -60,7 +60,7 @@ export async function createCheckout(opts: { site: Site; email: string; origin: 
   b.set("line_items[0][quantity]", "1");
   b.set("line_items[0][price_data][currency]", "pln");
   b.set("line_items[0][price_data][unit_amount]", String(amountFor(plan, billing)));
-  b.set("line_items[0][price_data][product_data][name]", `${plan.name}${sub ? " - abonament" : ""} - ${site.company.name}`.slice(0, 250));
+  b.set("line_items[0][price_data][product_data][name]", `${plan.name}${sub ? ` - ${RATY} rat` : ""} - ${site.company.name}`.slice(0, 250));
   b.set("customer_email", email);
   b.set("client_reference_id", site.slug);
   for (const [k, v] of Object.entries(meta)) b.set(`metadata[${k}]`, v);
@@ -69,7 +69,7 @@ export async function createCheckout(opts: { site: Site; email: string; origin: 
     for (const [k, v] of Object.entries(meta)) b.set(`subscription_data[metadata][${k}]`, v);
     b.set(
       "custom_text[submit][message]",
-      `Abonament: ${planAmount(plan, "abonament")}, umowa na co najmniej ${MIN_MONTHS} miesięcy. Fakturę za każdy miesiąc wyślemy e-mailem.`,
+      `Zakup na raty: ${planAmount(plan, "abonament")}, razem ${totalInstallments(plan).toLocaleString("pl-PL")} zł. Po ${RATY} ratach płatności same się kończą, strona jest Twoja. Fakturę za każdą ratę wyślemy e-mailem.`,
     );
   } else {
     b.set("customer_creation", "always");
@@ -153,11 +153,11 @@ export async function markPaid(p: PaidInput, origin: string): Promise<string | n
   return p.slug;
 }
 
-/** "Strona z panelem, abonament 249 zł miesięcznie" albo pusty tekst, gdy nie wiemy, co kupiono. */
+/** "Strona z panelem, 12 × 249 zł na raty" albo pusty tekst, gdy nie wiemy, co kupiono. */
 export function planLabel(plan: { id: string; billing: string } | null | undefined): string {
   const p = getPlan(plan?.id);
   if (!p || !plan || !isBilling(plan.billing)) return "";
-  return `${p.name}, ${plan.billing === "abonament" ? `abonament ${planAmount(p, "abonament")}` : planAmount(p, "jednorazowo")}`;
+  return `${p.name}, ${planAmount(p, plan.billing)}`;
 }
 
 const idOf = (v: string | { id?: string } | null | undefined) => (typeof v === "string" ? v : (v?.id ?? null));
@@ -179,7 +179,24 @@ export function sessionToPayment(s: StripeSession): PaidInput {
   };
 }
 
-// ---------- Abonament: kolejne raty i koniec abonamentu (webhook) ----------
+/**
+ * Zakup na raty (Witek 9.12.2026): po 12 ratach płatności same się kończą. Subskrypcję w Stripe ustawiamy tak, żeby
+ * wygasła po 12. racie: koniec = start + 11 miesięcy + 15 dni (przed 13. fakturą), bez proporcjonalnych dopłat.
+ */
+export function installmentsEnd(startSeconds: number): number {
+  const d = new Date(startSeconds * 1000);
+  d.setUTCMonth(d.getUTCMonth() + RATY - 1);
+  return Math.floor(d.getTime() / 1000) + 15 * 86400;
+}
+
+export async function endAfterInstallments(subscriptionId: string, startSeconds = Math.floor(Date.now() / 1000)): Promise<void> {
+  const b = new URLSearchParams();
+  b.set("cancel_at", String(installmentsEnd(startSeconds)));
+  b.set("proration_behavior", "none");
+  await stripe(`/subscriptions/${subscriptionId}`, { method: "POST", body: b });
+}
+
+// ---------- Raty: kolejne raty i koniec płatności (webhook) ----------
 
 type StripeInvoice = {
   id: string;
@@ -240,15 +257,15 @@ export async function recordInvoiceFailed(inv: StripeInvoice, origin: string): P
   ).catch(() => {});
 }
 
-/** Abonament zakończony w Stripe (anulowany albo po nieudanych ratach). Strony nie wyłączamy, decyduje operator. */
+/** Raty zakończone w Stripe (po 12. racie, anulowane albo po nieudanych ratach). Strony nie wyłączamy, decyduje operator. */
 export async function recordSubscriptionEnded(sub: StripeSubscription, origin: string): Promise<void> {
   const slug = sub.metadata?.slug;
   const stored = slug ? await getStoredSite(slug) : null;
   if (!stored?.plan || stored.plan.subscriptionId !== sub.id) return;
   await saveStoredSite({ ...stored, plan: { ...stored.plan, subscriptionStatus: "zakonczony" } });
   await notifyOperators(
-    `Koniec abonamentu: ${stored.site.company.name}`,
-    `Abonament strony ${stored.site.company.name} (${stored.site.slug}) został zakończony w Stripe. Strona nadal działa, zdecyduj, co dalej (umowa była na co najmniej ${MIN_MONTHS} miesięcy).\nKlient: ${stored.ownerEmail}\n\nPłatności: ${origin}/admin/platnosci`,
+    `Koniec rat: ${stored.site.company.name}`,
+    `Płatności ratalne strony ${stored.site.company.name} (${stored.site.slug}) zakończyły się w Stripe. Po ${RATY} opłaconych ratach to normalny koniec. Jeśli rat było mniej, sprawdź zaległość w płatnościach.\nKlient: ${stored.ownerEmail}\n\nPłatności: ${origin}/admin/platnosci`,
   ).catch(() => {});
 }
 

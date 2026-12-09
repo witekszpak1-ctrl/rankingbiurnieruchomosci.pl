@@ -1,4 +1,4 @@
-import { HOSTING_MONTHS, PLANS } from "@/lib/landing";
+import { PLANS, RATY, totalInstallments } from "@/lib/landing";
 import { listOrders, ORDER_KINDS, type SitePlan } from "@/lib/store";
 import { planLabel } from "@/lib/stripe";
 import { formatDate } from "@/lib/text";
@@ -14,13 +14,13 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
   // guest: podgląd strony oglądany bez logowania (np. firma z linku w mailu) - bez płatności i bez historii rozmowy
   const thread = guest ? [] : (await listOrders(site.slug)).slice().reverse();
   const label = (k: string) => ORDER_KINDS.find((x) => x.id === k)?.label ?? k;
-  // Na razie jedna oferta (Witek 9.12.2026): 1 999 zł jednorazowo albo 249 zł miesięcznie, ceny brutto. Kwoty mają być wyraźnie wyróżnione.
+  // Jedna oferta (Witek 9.12.2026): kup jednorazowo 1 999 zł albo na raty 12 × 249 zł, ceny brutto, strona na własność. Nigdy "abonament".
   const p0 = PLANS[0];
   const ceny = (radio: boolean) => (
     <div className="od-ceny">
       {[
-        { v: "jednorazowo", top: "Jednorazowo", kw: zl(p0.price), dol: `brutto, w tym ${HOSTING_MONTHS} mies. utrzymania` },
-        { v: "abonament", top: "Abonament", kw: zl(p0.monthly), dol: "brutto miesięcznie" },
+        { v: "jednorazowo", top: "Kup jednorazowo", kw: zl(p0.price), dol: "brutto, bez dodatkowych opłat miesięcznych" },
+        { v: "abonament", top: "Kup na raty", kw: `${RATY} × ${zl(p0.monthly)}`, dol: `brutto, razem ${zl(totalInstallments(p0))}. Po ${RATY} miesiącach koniec płatności` },
       ].map((c, i) => (
         <label className={`od-cena${i === 0 ? " on" : ""}`} key={c.v}>
           {radio && <input type="radio" name="billing" form="od-form" value={c.v} defaultChecked={i === 0} />}
@@ -29,12 +29,13 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
           <span>{c.dol}</span>
         </label>
       ))}
+      <p className="od-wl">W obu wariantach kupujesz stronę na własność. To nie wynajem ani abonament.</p>
     </div>
   );
   return (
     <OrderDrawer label="Zamów tę stronę">
       <div>
-        <p className="od-kicker">Twoja nowa strona</p>
+        <p className="od-kicker">Twoja nowa strona jest już gotowa!</p>
         <p className="od-ai">
           <b>✦ Przyjazna Google i AI</b>
           Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoją firmę klientom.
