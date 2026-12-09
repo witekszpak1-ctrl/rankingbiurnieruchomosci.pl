@@ -107,9 +107,14 @@ async function analysisFor(k: OldSiteKey): Promise<Analysis | null> {
 const keyQuery = (k: OldSiteKey) => (k.id ? `analiza=${encodeURIComponent(k.id)}` : `slug=${encodeURIComponent(k.slug ?? "")}`);
 
 /** Zrzut starej strony: najpierw zrzut z komputera z oceny wyglądu (/data/wyglad), potem zrzut z pomiaru Google. */
-export async function oldSiteShot(k: OldSiteKey): Promise<{ bytes: Uint8Array; type: string } | null> {
+export async function oldSiteShot(k: OldSiteKey, nowa = false): Promise<{ bytes: Uint8Array; type: string } | null> {
   const a = await analysisFor(k);
   if (!a?.report) return null;
+  if (nowa) {
+    // Zrzut naszej nowej strony z pomiaru Google (lib/nowa-szybkosc.ts).
+    const mm = a.newSpeed?.desktop?.screenshot?.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+    return mm ? { bytes: new Uint8Array(Buffer.from(mm[2], "base64")), type: mm[1] } : null;
+  }
   const host = a.domain.replace(/^www\./, "");
   const own = (await readShot(host)) ?? (await readShot(`www.${host}`));
   if (own) return { bytes: own, type: "image/jpeg" };
