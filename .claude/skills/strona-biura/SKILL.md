@@ -144,3 +144,5 @@ Każda strona i podstrona dema ma boczną zakładkę "Zamów tę stronę" (jak O
 - Link a href="#zamow" w treści dema też otwiera panel.
 - W panelu zaraz pod wstępem karta z logo flyilo i linkiem do naszych przykładów (/#przyklady, nasza domena, więc to nie jest link zewnętrzny) - Witek 9.12. To samo w generatorze (OrderPanel, klasa od-ex).
 - Na samym dole każdej strony (pod stopką) belka flyilo (Witek 9.12): ciemny granat z niebiesko-fioletową poświatą, białe logo, "Ta strona może być Twoja", przyciski "Napisz do nas" (otwiera panel) i "Zobacz nasze portfolio" (/#przyklady). Dema: ten sam zamow.py, generator: components/order/FlyiloBelka.tsx (tylko dopóki strona nie jest kupiona).
+- Belka i panel są też dla gościa bez logowania na stronach /s/ w podglądzie (firma z linku w mailu): panel w wariancie guest, formularz do /api/demo-zamowienie, bez płatności i historii.
+- CENNIK w panelu (Witek 9.12): na razie tylko jeden pakiet - 1 999 zł jednorazowo albo 249 zł brutto / mies. (lib/landing.ts PLANS[0].monthly = 249). Drugiego pakietu w panelu nie pokazujemy.

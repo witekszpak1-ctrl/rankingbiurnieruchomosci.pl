@@ -11,17 +11,19 @@ import OrderDrawer from "./OrderDrawer";
 const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
 
 /** Boczny panel na stronie i w panelu admina: wybór pakietu i płatność, pytania, poprawki i rozmowa z nami. */
-export async function OrderPanel({ site, back, demo, plan }: { site: Site; back: string; demo: boolean; plan?: SitePlan | null }) {
-  const thread = (await listOrders(site.slug)).slice().reverse();
+export async function OrderPanel({ site, back, demo, plan, guest = false }: { site: Site; back: string; demo: boolean; plan?: SitePlan | null; guest?: boolean }) {
+  // guest: podgląd strony oglądany bez logowania (np. firma z linku w mailu) - bez płatności i bez historii rozmowy
+  const thread = guest ? [] : (await listOrders(site.slug)).slice().reverse();
   const label = (k: string) => ORDER_KINDS.find((x) => x.id === k)?.label ?? k;
   const test = paymentSimulation();
-  const plans = PLANS.map((p, i) => (
+  // Na razie w ofercie tylko pakiet podstawowy (Witek 9.12.2026): 1 999 zł albo 249 zł brutto miesięcznie.
+  const plans = PLANS.slice(0, 1).map((p, i) => (
     <label className="od-plan" key={p.id}>
-      {!demo && <input type="radio" name="plan" value={p.id} defaultChecked={i === 0} />}
+      {!demo && !guest && <input type="radio" name="plan" value={p.id} defaultChecked={i === 0} />}
       <span>
         <b>{p.name}</b>
         <em>
-          {zl(p.price)} jednorazowo albo {zl(p.monthly)} / mies.
+          {zl(p.price)} jednorazowo albo {zl(p.monthly)} brutto / mies.
         </em>
         <small>{p.lead}</small>
       </span>
@@ -35,10 +37,10 @@ export async function OrderPanel({ site, back, demo, plan }: { site: Site; back:
           <p className="od-paid">
             <Check /> Strona opłacona{planLabel(plan) ? `: ${planLabel(plan)}` : ""}. Dziękujemy!
           </p>
-        ) : demo ? (
+        ) : demo || guest ? (
           <>
             <div className="od-plans">{plans}</div>
-            <p className="od-note">To strona przykładowa. Darmową stronę dla swojej firmy zamówisz na stronie głównej, wpisując adres obecnej strony.</p>
+            <p className="od-note">{guest ? "Napisz poniżej, że chcesz tę stronę, albo zadaj pytanie. Odezwiemy się na telefon albo e-mail." : "To strona przykładowa. Darmową stronę dla swojej firmy zamówisz na stronie głównej, wpisując adres obecnej strony."}</p>
           </>
         ) : (
           <form className="od-pay" action="/api/platnosc" method="post">
@@ -97,7 +99,7 @@ export async function OrderPanel({ site, back, demo, plan }: { site: Site; back:
         </ul>
       </div>
 
-      <form className="f" action="/api/zamowienie" method="post">
+      <form className="f" action={guest ? "/api/demo-zamowienie" : "/api/zamowienie"} method="post">
         <input type="hidden" name="slug" value={site.slug} />
         <input type="hidden" name="back" value={back} />
         <fieldset className="kinds">
@@ -117,10 +119,17 @@ export async function OrderPanel({ site, back, demo, plan }: { site: Site; back:
           Imię i nazwisko
           <input id="od-name" name="name" autoComplete="name" maxLength={120} />
         </label>
+        {guest && (
+          <label htmlFor="od-phone">
+            Telefon
+            <input id="od-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} />
+          </label>
+        )}
         <label htmlFor="od-email">
           E-mail do odpowiedzi
-          <input id="od-email" name="email" type="email" autoComplete="email" required maxLength={160} />
+          <input id="od-email" name="email" type="email" autoComplete="email" required={!guest} maxLength={160} />
         </label>
+        {guest && <input className="sr-only" name="website" tabIndex={-1} autoComplete="off" aria-hidden />}
         <button className="btn od-btn" type="submit">
           Wyślij
         </button>

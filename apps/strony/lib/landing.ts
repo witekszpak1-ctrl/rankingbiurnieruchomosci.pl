@@ -35,7 +35,7 @@ export const PLANS: Plan[] = [
     name: "Strona z panelem",
     lead: "Strona, która zbiera zgłoszenia, i panel do ich obsługi.",
     price: 1999,
-    monthly: 300,
+    monthly: 249,
     features: ["Nowa strona na Twojej domenie", "Wbudowany CRM: leady i etapy rozmów", "Blog i frazy dla Twojego miasta", "Czat AI na stronie i baza wiedzy", "Poprawki według Twoich uwag przed publikacją"],
   },
   {

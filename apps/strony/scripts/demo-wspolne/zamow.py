@@ -105,8 +105,8 @@ CSS = """<style>
 
 def blok(slug, firma, back):
     plany = "".join(
-        f'<div class="fz-plan"><b>{html.escape(p["name"])}</b><em>{zl(p["price"])} jednorazowo albo {zl(p["monthly"])} / mies.</em><small>{html.escape(p["lead"])}</small></div>'
-        for p in PLANY)
+        f'<div class="fz-plan"><b>{html.escape(p["name"])}</b><em>{zl(p["price"])} jednorazowo albo {zl(p["monthly"])} brutto / mies.</em><small>{html.escape(p["lead"])}</small></div>'
+        for p in PLANY[:1])  # na razie tylko pakiet podstawowy (Witek 9.12.2026)
     cechy = "".join(f"<li>{html.escape(c)}</li>" for c in PLANY[0]["features"])
     rodzaje = [("kupuje", "Kupuję stronę"), ("pytanie", "Mam pytanie"), ("poprawki", "Chcę poprawki"), ("rezygnacja", "Nie jestem zainteresowany")]
     radia = "".join(f'<label><input type="radio" name="kind" value="{k}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (k, t) in enumerate(rodzaje))
