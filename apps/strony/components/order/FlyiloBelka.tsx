@@ -1,30 +1,46 @@
-/** Belka flyilo na dole strony przygotowanej dla firmy (Witek 9.12.2026): logo, "Ta strona może być Twoja", Napisz do nas, portfolio. */
+import { PLANS } from "@/lib/landing";
+import { FlyiloBelkaSkrypt } from "./FlyiloBelkaSkrypt";
+
+const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
+
+/**
+ * Belka flyilo przyklejona do dołu ekranu na stronie przygotowanej dla firmy (Witek 9.12.2026): cienka, z logo,
+ * "Ta strona może być Twoja", cenami (otwierają panel z wybranym wariantem), Napisz do nas i portfolio.
+ */
 export function FlyiloBelka() {
+  const p0 = PLANS[0];
   return (
-    <section className="fzb" aria-label="Strona przygotowana przez flyilo">
+    <div className="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo">
       <div className="fzb-in">
-        <div>
-          <a className="fzb-logo" href="/" aria-label="flyilo - strona główna">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/flyilo-logo-white.svg" alt="flyilo" width={130} height={34} />
-          </a>
-          <h2>
+        <div className="fzb-t">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/flyilo-logo-white.svg" alt="flyilo" width={92} height={24} />
+          <b>
             Ta strona może być <span>Twoja</span>
-          </h2>
-          <p>Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Poprawimy ją według Twoich uwag i opublikujemy na Twojej domenie.</p>
+          </b>
         </div>
-        <div>
-          <div className="fzb-cta">
-            <a className="fzb-a" href="#zamow">
-              Napisz do nas
-            </a>
-            <a className="fzb-b" href="/#przyklady" target="_blank" rel="noopener">
-              Zobacz nasze portfolio
-            </a>
-          </div>
-          <small>Płacisz, gdy strona Ci się spodoba.</small>
+        <div className="fzb-c">
+          <a className="fzb-p" href="#zamow" data-billing="jednorazowo">
+            <small>Jednorazowo</small>
+            <strong>{zl(p0.price)}</strong>
+          </a>
+          <a className="fzb-p" href="#zamow" data-billing="abonament">
+            <small>Abonament</small>
+            <strong>
+              {zl(p0.monthly)}
+              <i>/mies.</i>
+            </strong>
+          </a>
+          <a className="fzb-a" href="#zamow">
+            Napisz do nas
+          </a>
         </div>
+        <a className="fzb-pf" href="/#przyklady" target="_blank" rel="noopener">
+          <span className="fzb-d">Zobacz portfolio</span>
+          <span className="fzb-m">Portfolio</span> ↗
+        </a>
       </div>
-    </section>
+      <FlyiloBelkaSkrypt />
+    </div>
   );
 }
