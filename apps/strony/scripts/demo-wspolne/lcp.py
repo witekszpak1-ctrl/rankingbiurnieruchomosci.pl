@@ -13,7 +13,7 @@ Wywołanie: python3 lcp.py  (każdy build.py dema woła go na końcu, przed zamo
 import pathlib, re
 
 DEMO = pathlib.Path(__file__).resolve().parents[2] / "public/demo"
-SZER = (480, 720, 840, 1080, 1280)  # 840: telefon 412 px x 1,75 (pomiar Google)
+SZER = (240, 360, 480, 720, 840, 1080, 1280)  # 840: telefon 412 px x 1,75 (pomiar Google)
 ZDJ = r'/api/zdjecia/[a-z0-9-]+/[0-9a-f]{20}\.(?:jpg|png|webp|avif)'
 
 
@@ -30,8 +30,20 @@ def img(m: re.Match) -> str:
             return tag[:-1].rstrip("/").rstrip() + ' fetchpriority="low" decoding="async">'
         return tag
     tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", tag)
+    if "data-fb=" in tag:  # logo: małe, bez srcset (Witek 9.12: strony ładowały się wolno)
+        return tag
     hero = 'fetchpriority="high"' in tag
-    sizes = "100vw" if hero else "(max-width: 760px) 100vw, 560px"
+    w = int((re.search(r'\swidth="(\d+)"', tag) or [0, "800"])[1])
+    if hero and w >= 1400:
+        sizes = "100vw"
+    elif w <= 300:
+        sizes = f"{w}px"
+    elif w <= 820:
+        sizes = "(max-width: 760px) 92vw, 380px"
+    elif w <= 1000:
+        sizes = "(max-width: 760px) 92vw, 560px"
+    else:
+        sizes = "(max-width: 760px) 100vw, 820px"
     return tag[:-1].rstrip("/").rstrip() + f' srcset="{srcset(src.group(1))}" sizes="{sizes}">'
 
 

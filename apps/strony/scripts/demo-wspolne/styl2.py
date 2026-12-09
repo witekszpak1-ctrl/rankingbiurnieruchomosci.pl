@@ -404,6 +404,186 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 """
 
+CSS_V = """
+/* warianty układu (Witek 9.12: każda strona inna, wspólna tylko jakość) */
+.pgh{position:absolute;right:20px;top:18px;z-index:2;padding:4px 9px;border-radius:999px;background:rgb(10 10 14/.5);color:#fff;font-size:11.5px}
+.b{border-radius:var(--r-b)}
+.b-k{box-shadow:0 1px 0 rgb(255 255 255/.22) inset,0 -2px 0 rgb(0 0 0/.12) inset,0 10px 22px -10px rgb(var(--br-rgb)/.7),0 2px 4px rgb(0 0 0/.08)}
+.b-o{border-radius:var(--r-b2)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:0 1px 0 rgb(255 255 255/.14) inset,0 12px 24px -12px rgb(0 0 0/.6)}
+.b-ink:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgb(255 255 255/.14) inset,0 18px 30px -12px rgb(0 0 0/.6)}
+.burger{border-radius:var(--r-ic)}
+.ic{border-radius:var(--r-ic);width:60px;height:60px;background:#f4f4f6;border:0;box-shadow:inset 0 0 0 1px rgb(16 16 28/.04)}
+.ic svg{width:26px;height:26px}
+.go{border-radius:var(--r-go)}
+.acc summary .si{border-radius:var(--r-ic)}
+.card,.oc,.fcard,.pp,.fl details,.acc details{box-shadow:0 1px 2px rgb(16 16 28/.04),0 18px 40px -28px rgb(16 16 28/.22)}
+.card.wyr{border:2px solid var(--ink);position:relative;overflow:visible}
+.card.wyr::before{content:attr(data-wyr);position:absolute;top:-14px;left:22px;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font:600 13px/1.2 var(--f-b)}
+.top.fl{top:10px;margin:10px 12px 0;border:1px solid var(--nav-line);border-radius:calc(var(--r-l) - 4px);box-shadow:0 12px 32px -18px rgb(16 16 28/.35)}
+.top.fl .w{min-height:66px}
+body.cieply{--bg:#fbf9f5;--soft:#f4f0e8;--line:#ebe5da;--line-2:#ddd5c7}
+body.chlodny{--soft:#f3f5f9;--line:#e5e9f0}
+body.bialy{--soft:#f7f7f7}
+/* nagłówek: dzielony */
+.hs{padding:12px}
+.hs-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px}
+.hs-t{border-radius:var(--r-l);padding:clamp(28px,5vw,72px);align-content:end;min-height:min(82svh,780px);max-width:none;background:var(--soft);border:1px solid var(--line)}
+.hs-t h1 .hl{color:var(--br-tx)}.hs-t p{color:var(--ink-3)}
+.hs-d .hs-t{background:var(--dk);color:#fff;border-color:transparent}
+.hs-d .hs-t h1{color:#fff}.hs-d .hs-t h1 .hl{color:var(--br-on-dk)}.hs-d .hs-t p{color:rgb(255 255 255/.78)}
+.hs-d .hs-t .lab{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.2);color:#fff;box-shadow:none}
+.hs-d .stats{border-color:rgb(255 255 255/.16)}.hs-d .stats div+div{border-color:rgb(255 255 255/.16)}.hs-d .stats span{color:rgb(255 255 255/.66)}
+.hs-ph{border-radius:var(--r-l);min-height:min(82svh,780px)}
+.hs-ph .hcard{position:absolute;left:18px;right:18px;bottom:18px;justify-self:auto;max-width:400px}
+@media (max-width:920px){.hs{padding:8px}.hs-g{grid-template-columns:minmax(0,1fr);gap:8px}.hs-t{min-height:0;padding:28px 22px 30px}.hs-ph{min-height:0;aspect-ratio:4/3.4}.hs-ph .hcard{display:none}}
+/* nagłówek: wyśrodkowany */
+.hc .hf{align-items:center;text-align:center}
+.hc .hf::before{background:radial-gradient(70% 70% at 50% 50%,rgb(8 9 12/.62),rgb(8 9 12/.38))}
+.hc .hf .w{grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:clamp(90px,12vw,160px)}
+.hc .ht{justify-items:center;max-width:900px}.hc .ht .lab{justify-self:center}.hc .ht p{margin-inline:auto}
+.hc .cta,.hc .hst{justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.chips a{padding:9px 14px;border-radius:var(--r-b2);background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.26);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .2s,transform .2s}
+.chips a:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.szuk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:#fff;color:var(--ink);padding:14px;border-radius:calc(var(--r-l) - 6px);box-shadow:0 30px 60px -24px rgb(0 0 0/.55);width:min(640px,100%);text-align:left}
+.szuk .b{min-height:54px}
+@media (max-width:620px){.szuk{grid-template-columns:minmax(0,1fr)}}
+/* nagłówek: plakat */
+.hpl{padding:clamp(36px,6vw,80px) 0 12px}
+.hpl h1{font-size:clamp(48px,8.6vw,128px);line-height:.95;margin:22px 0 0;max-width:15ch}
+.hpl-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin:clamp(28px,4vw,48px) 0}
+.hpl .ht p{color:var(--ink-3);font-size:clamp(17px,1.5vw,20px)}
+.hpl-ph{border-radius:var(--r-l);aspect-ratio:16/6.4;box-shadow:var(--sh-2)}
+.hpl-ph .hcard{position:absolute;right:18px;bottom:18px;max-width:380px}
+@media (max-width:860px){.hpl-r{grid-template-columns:minmax(0,1fr)}.hpl-ph{aspect-ratio:4/3}.hpl-ph .hcard{display:none}}
+/* nagłówek: mozaika zdjęć */
+.hmz{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px);background:radial-gradient(900px 480px at 0% 0%,var(--br-soft),transparent 70%)}
+.hmz .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hmz .ht{max-width:none}.hmz .ht p{color:var(--ink-3)}.hmz .ht h1 .hl{color:var(--br-tx)}
+.moz{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:min(72svh,640px)}
+.moz .ph{border-radius:var(--r-l);box-shadow:var(--sh-2)}
+.moz .m0{grid-row:1/3}
+.moz.n1{grid-template-columns:1fr}.moz.n2 .m1{grid-row:1/3}
+@media (max-width:900px){.hmz .w{grid-template-columns:minmax(0,1fr)}.moz{height:auto;aspect-ratio:1/0.9}}
+/* nagłówek: pasek zdjęcia i karta */
+.hpa{padding:12px 12px 0}
+.hpa-ph{border-radius:var(--r-l);height:min(60svh,560px)}
+.hpa-c{position:relative;margin-top:-170px;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(26px,4vw,52px);box-shadow:0 40px 80px -40px rgb(16 16 28/.4);
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hpa-c .ht{max-width:none}.hpa-c .ht p{color:var(--ink-3)}.hpa-c h1{font-size:clamp(38px,5vw,70px)}.hpa-c h1 .hl{color:var(--br-tx)}
+.hpa-s{display:grid;gap:0}
+.hpa-s div{display:grid;gap:2px;padding:16px 0;border-top:1px solid var(--line)}
+.hpa-s b{font:var(--wd) clamp(30px,3vw,40px)/1 var(--f-d);letter-spacing:var(--ls)}
+.hpa-s span{color:var(--ink-3);font-size:14.5px}
+@media (max-width:900px){.hpa{padding:8px 8px 0}.hpa-ph{height:42svh}.hpa-c{margin-top:-80px;grid-template-columns:minmax(0,1fr)}}
+/* oferty: rzędy */
+.ofs.ofr{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.or{display:grid;grid-template-columns:280px minmax(0,1fr) auto;gap:24px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);text-decoration:none;
+  box-shadow:0 1px 2px rgb(16 16 28/.04),0 18px 40px -28px rgb(16 16 28/.22);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.or:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--line-2)}
+.or:hover .ph img{transform:scale(1.05)}
+.or .ph{aspect-ratio:4/3;border-radius:calc(var(--r-m) - 6px)}
+.or-t{display:grid;gap:8px}
+.or h3{font-size:clamp(19px,1.7vw,23px)}
+.or .pl{color:var(--ink-3);display:flex;gap:6px;align-items:center;font-size:15px}.or .pl svg{width:16px;height:16px}
+.otag{justify-self:start;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--br-tx)}
+.or-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.or-s span{display:grid;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.or-s small{font-weight:500;font-size:11.5px;color:var(--ink-3)}
+.or-p{display:grid;justify-items:end;gap:12px;padding-right:12px;text-align:right}
+.or-p .pr{font:var(--wd) clamp(22px,2vw,28px)/1.05 var(--f-d);letter-spacing:var(--ls)}
+.or-p .pr small{display:block;font:500 12.5px/1.4 var(--f-b);letter-spacing:0;color:var(--ink-3);margin-top:4px}
+.or[hidden]{display:none}
+@media (max-width:860px){.or{grid-template-columns:minmax(0,1fr);gap:14px}.or-p{justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:space-between;padding:0 8px 6px}}
+/* oferty: duże zdjęcia z opisem na zdjęciu */
+.ofs.ofd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.od2{position:relative;display:block;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3.2;color:#fff;text-decoration:none;isolation:isolate;box-shadow:var(--sh-2);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.od2 .ph{position:absolute;inset:0;z-index:-2}
+.od2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(8 9 12/.78),rgb(8 9 12/.1) 55%)}
+.od2:hover{transform:translateY(-6px);box-shadow:0 2px 6px rgb(16 16 28/.06),0 50px 90px -40px rgb(16 16 28/.5)}
+.od2:hover .ph img{transform:scale(1.05)}
+.od2-t{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.4vw,28px);display:flex;justify-content:space-between;align-items:end;gap:16px}
+.od2 h3{color:#fff;font-size:clamp(20px,2vw,26px)}
+.od2-t p{color:rgb(255 255 255/.8);font-size:15px;margin-top:6px}
+.od2 .pr{font:var(--wd) clamp(20px,2vw,26px)/1 var(--f-d);letter-spacing:var(--ls);white-space:nowrap;padding:10px 14px;border-radius:var(--r-b2);background:rgb(255 255 255/.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.od2[hidden]{display:none}
+@media (max-width:760px){.ofs.ofd{grid-template-columns:minmax(0,1fr)}.od2-t{flex-direction:column;align-items:start}}
+/* oferty: przewijane */
+.ofp-w{position:relative}
+.ofp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,340px);grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 26px;scrollbar-width:none}
+.ofp::-webkit-scrollbar{display:none}
+.ofp .oc{scroll-snap-align:start}
+.ofp-n{display:flex;gap:10px;justify-content:flex-end}
+.ofp-n button{width:52px;height:52px;border-radius:var(--r-ic);border:1px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh-1);transition:transform .2s,background-color .2s,color .2s}
+.ofp-n button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.ofp-n svg{width:20px;height:20px}.ofp-n .pv svg{transform:rotate(180deg)}
+@media (max-width:620px){.ofp{grid-auto-columns:84%}}
+/* usługi: kafle */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bt-a{grid-row:span 2;border-radius:var(--r-l);padding:clamp(26px,3vw,40px);display:grid;gap:18px;align-content:end;background:var(--dk);color:#fff;box-shadow:var(--sh-2)}
+.bt-a h2{color:#fff;font-size:clamp(28px,2.7vw,40px);overflow-wrap:anywhere}.bt-a p{color:rgb(255 255 255/.76)}
+.bt-a .lab{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.2);color:#fff;box-shadow:none}
+.bento .card{min-height:220px}
+.bt-ph .ph{border-radius:var(--r-m);height:100%;min-height:220px;box-shadow:var(--sh-1)}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-a{grid-column:1/-1;grid-row:auto}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bento .card{min-height:0}}
+/* usługi: lista numerowana */
+.ul2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ul2 .head{position:sticky;top:110px;margin:0}
+.ul2 .head .ph{border-radius:var(--r-m);aspect-ratio:4/3;margin-top:10px;box-shadow:var(--sh-2)}
+.ulr{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.ulr li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:start;padding:26px 14px;border-bottom:1px solid var(--line-2);border-radius:var(--r-s);transition:background-color .25s,transform .25s}
+.ulr li:hover{background:#fff;box-shadow:var(--sh-1);transform:translateX(6px)}
+.ulr .n{font:var(--wd) 26px/1 var(--f-d);color:var(--br-tx);letter-spacing:var(--ls)}
+.ulr h3{font-size:clamp(20px,1.9vw,24px)}
+.ulr p{color:var(--ink-3);font-size:16px;margin-top:6px}
+.ulr .ia{width:48px;height:48px;border-radius:var(--r-ic);background:var(--soft);display:inline-flex;align-items:center;justify-content:center;transition:background-color .25s,color .25s}
+.ulr .ia svg{width:22px;height:22px}
+.ulr li:hover .ia{background:var(--br);color:var(--on-br)}
+@media (max-width:900px){.ul2{grid-template-columns:minmax(0,1fr)}.ul2 .head{position:static}.ulr li{grid-template-columns:44px minmax(0,1fr);padding:20px 6px}.ulr .ia{display:none}}
+/* kroki: oś */
+.os{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--stk,4),minmax(0,1fr));gap:20px;position:relative}
+.os::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--br),var(--line-2))}
+.os li{position:relative;display:grid;gap:10px;align-content:start}
+.os .dot{width:56px;height:56px;border-radius:var(--r-ic);background:#fff;border:2px solid var(--br);display:flex;align-items:center;justify-content:center;font:var(--wd) 22px/1 var(--f-d);box-shadow:0 10px 22px -12px rgb(var(--br-rgb)/.7);margin-bottom:8px;transition:transform .3s,background-color .3s,color .3s}
+.os li:hover .dot{transform:translateY(-4px);background:var(--br);color:var(--on-br)}
+.os p{color:var(--ink-3);font-size:15.5px}
+@media (max-width:900px){.os{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:76px}.os::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--br),var(--line-2))}.os .dot{position:absolute;left:-76px;top:0}}
+/* kroki: pion */
+.pion{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.pion .head{position:sticky;top:110px;margin:0}.pion .head .b{justify-self:start}
+.pion ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pion li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;padding:26px;border-radius:var(--r-m);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgb(16 16 28/.04),0 18px 40px -28px rgb(16 16 28/.22);transition:transform .3s,box-shadow .3s}
+.pion li:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
+.pion li b{font:var(--wd) clamp(40px,4vw,56px)/.9 var(--f-d);letter-spacing:var(--ls);color:var(--br-tx)}
+.pion li p{color:var(--ink-3);margin-top:6px}
+@media (max-width:900px){.pion{grid-template-columns:minmax(0,1fr)}.pion .head{position:static}}
+/* o nas: cytat */
+.cyt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0;border-radius:var(--r-l);overflow:hidden;background:var(--dk);color:#fff;box-shadow:var(--sh-2)}
+.cyt-t{padding:clamp(28px,5vw,64px);display:grid;gap:18px;align-content:center}
+.cyt-t h2{color:#fff}.cyt-t .lab{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.2);color:#fff;box-shadow:none}
+.cyt blockquote{margin:0;font:500 clamp(20px,2vw,26px)/1.45 var(--f-d);letter-spacing:-.01em;color:#fff;padding-left:20px;border-left:3px solid var(--br)}
+.cyt-t>p{color:rgb(255 255 255/.72)}
+.cyt>.ph{min-height:420px}
+.cyt .pp{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.14);box-shadow:none}.cyt .pp span{color:rgb(255 255 255/.65)}.cyt .pp a{color:var(--br-on-dk)}
+@media (max-width:900px){.cyt{grid-template-columns:minmax(0,1fr)}.cyt>.ph{min-height:0;aspect-ratio:4/3;order:-1}}
+.fl-c{max-width:860px;margin:0 auto}
+.bandw{padding:0}
+/* kontakt: ciemny */
+.kd{background:var(--dk);color:#fff;border-radius:var(--r-l);margin:0 12px;padding:var(--sec) 0}
+.kd .head h2{color:#fff}.kd .head p{color:rgb(255 255 255/.7)}.kd .head .lab{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.2);color:#fff;box-shadow:none}
+.kd .kt-l .card{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.12);box-shadow:none;color:#fff}.kd .kt-l .card p,.kd .kt-l a{color:rgb(255 255 255/.75)}
+.kd .ic{background:rgb(255 255 255/.1);color:#fff}
+.kd .tel{background:var(--br);color:var(--on-br)}.kd .tel span{color:inherit;opacity:.8}
+.kd .fcard{color:var(--ink)}
+@media (max-width:920px){.kd{margin:0 8px;border-radius:24px}}
+.hs:not(.hs-d) .hs-t h1,.hmz .ht h1,.hpa-c .ht h1{color:var(--ink)}
+.hs:not(.hs-d) .hs-t h1 .hl,.hmz .ht h1 .hl,.hpa-c .ht h1 .hl{color:var(--br-tx)}
+.hs:not(.hs-d) .hs-t .lab,.hmz .ht .lab,.hpa-c .ht .lab{background:#fff;border-color:var(--line);color:var(--ink-2);box-shadow:var(--sh-1);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hs:not(.hs-d) .hs-t p,.hmz .ht p,.hpa-c .ht p{color:var(--ink-3)}
+"""
+
 JS = """<script>
 (function(){var m=document.getElementById('mnav'),o=document.querySelector('.top .burger');
 function s(on){m.classList.toggle('on',on);o.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''}
@@ -411,7 +591,7 @@ if(m&&o){o.addEventListener('click',function(){s(true)});m.querySelector('.x').a
 m.addEventListener('click',function(e){if(e.target.closest('nav a'))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false)})}
 document.querySelectorAll('img[data-fb]').forEach(function(i){function f(){var b=document.createElement('b');b.className='logo-n';b.textContent=i.dataset.fb;i.replaceWith(b)}if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f)});
 var tb=document.querySelectorAll('.tabs button');tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});var k=b.dataset.k;
-document.querySelectorAll('.ofs .oc').forEach(function(c,i){c.hidden=!(k==='*'||c.dataset.k===k)})})});
+document.querySelectorAll('.ofs [data-k]').forEach(function(c,i){c.hidden=!(k==='*'||c.dataset.k===k)})})});var qk=new URLSearchParams(location.search).get('k');if(qk)tb.forEach(function(b){if(b.dataset.k===qk)b.click()});document.querySelectorAll('.ofp-w').forEach(function(w){var t=w.querySelector('.ofp');w.querySelector('.pv').addEventListener('click',function(){t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'})});w.querySelector('.nx').addEventListener('click',function(){t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'})})});
 var r=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){io.observe(e)})})();
 </script>"""
@@ -458,7 +638,12 @@ def zbuduj(C):
     br_tx = C.get("br_tx", br if not jasny(br) else C.get("br_dk", br))
     vars_ = (f":root{{--br:{br};--br-dk:{C.get('br_dk', br)};--br-rgb:{rgb};--on-br:{on_br};--br-tx:{br_tx};--br-on-dk:{C.get('br_on_dk', br)};"
              f"--br-soft:{C.get('br_soft', '#f4f4f6')};--wd:{C.get('wd', 700)};--ls:{C.get('ls', '-.035em')};--logo-h:{C.get('logo_h', 40)}px;{nav_vars}}}")
-    css = fonts(C["fd"], C["fb"]) + CSS + vars_
+    UK = C.get("uklad") or {}
+    KSZ = {"kwadrat": ("14px", "12px", "16px", "14px"), "ostry": ("6px", "6px", "8px", "8px"), "pigulka": ("999px", "999px", "50%", "50%"),
+           "miekki": ("18px", "999px", "20px", "50%")}[UK.get("ksztalt", "kwadrat")]
+    RAD = {"ostry": "--r-s:8px;--r-m:12px;--r-l:16px;", "okragly": "--r-s:16px;--r-m:28px;--r-l:40px;"}.get(UK.get("rogi"), "")
+    vars_ += f":root{{--dk:{nav_bg if ciemne else C.get('dk', '#14151a')};--r-b:{KSZ[0]};--r-b2:{KSZ[1]};--r-ic:{KSZ[2]};--r-go:{KSZ[3]};{RAD}}}"
+    css = fonts(C["fd"], C["fb"]) + CSS + CSS_V + vars_
     NAV = C.get("nav") or [("oferty", "Oferty"), ("uslugi", "Usługi"), ("o-nas", "O nas"), ("pytania", "Pytania"), ("kontakt", "Kontakt")]
     NAV = [(f"{B}#{a}", t) for a, t in NAV]
     nm = esc(C["name"])
@@ -477,11 +662,11 @@ def zbuduj(C):
                 f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="theme-color" content="{nav_bg}">'
                 f'<link rel="canonical" href="https://flyilo.com/demo/{path}">'
                 f'<link rel="preload" href="/demo/fonts/{C["fd"]}-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
-                f'<style>{css}</style></head><body><a class="skip" href="#top">Przejdź do treści</a>')
+                f'<style>{css}</style></head><body class="{UK.get("tlo", "")}"><a class="skip" href="#top">Przejdź do treści</a>')
 
     def top():
         links = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
-        return (f'<header class="top{" glass" if not ciemne else ""}"><div class="w"><a class="logo" href="{B}" aria-label="{nm}, strona główna">{LOGO}</a>'
+        return (f'<header class="top{" glass" if not ciemne else ""}{" fl" if UK.get("menu") == "plywajace" else ""}"><div class="w"><a class="logo" href="{B}" aria-label="{nm}, strona główna">{LOGO}</a>'
                 f'<nav class="nav" aria-label="Menu">{links}</nav>'
                 + dz("b-k", krot=True) +
                 f'<button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav">{I["menu"]}</button></div></header>'
@@ -507,7 +692,8 @@ def zbuduj(C):
         kb = "".join(f'<div class="card"><span class="ic">{I["pin"]}</span><h3>{esc(n)}</h3><p>{t}</p></div>' for n, t in biura)
         if C.get("mail"):
             kb += f'<div class="card"><span class="ic">{I["mail"]}</span><h3>E-mail</h3><p><a href="mailto:{C["mail"]}">{esc(C["mail"])}</a><br>Odpowiadamy w dni robocze.</p></div>'
-        return (f'<section class="sec soft" id="kontakt"><div class="w"><div class="head rv"><span class="lab">Kontakt</span><h2>{C.get("kontakt_h", "Porozmawiajmy o Twojej nieruchomości")}</h2>'
+        ciem_k = UK.get("kontakt") == "ciemny"
+        return ((f'<section class="kd" id="kontakt"><div class="w">' if ciem_k else f'<section class="sec soft" id="kontakt"><div class="w">') + f'<div class="head rv"><span class="lab">Kontakt</span><h2>{C.get("kontakt_h", "Porozmawiajmy o Twojej nieruchomości")}</h2>'
                 f'<p>{esc(C.get("kontakt_p", "Zadzwoń albo zostaw numer, oddzwonimy."))}</p></div><div class="kt">'
                 f'<div class="kt-l rv">' + (f'<a class="tel" href="tel:{TEL}"><span>{esc(C.get("tel_lab", "Telefon do biura"))}</span><b>{TEL_H}</b></a>' if TEL else "") + f'<div class="of2">{kb}</div></div>'
                 f'<div class="fcard rv" id="formularz"><h3>Oddzwonimy</h3><p>Zostaw numer, a powiemy, jak możemy pomóc.</p>{form(src, msg)}</div></div></div></section>')
@@ -543,36 +729,92 @@ def zbuduj(C):
                 f'<div class="of"><p class="pr">{esc(o["price"])}<small>{esc(o.get("note", ""))}</small></p><span class="go">{I["arrow"]}</span></div></div></a>')
 
     H = C["hero"]
+    U = {"hero": "foto" if H.get("foto", True) else "jasny", "oferty": "siatka", "uslugi": "akordeon", "kroki": "karty", "onas": "split",
+         "faq": "boczne", "kontakt": "karty", "kolejnosc": ["oferty", "zalety", "uslugi", "kroki", "onas", "faq", "pas"]}
+    U.update(C.get("uklad") or {})
     stats = C.get("stats") or []
     o0 = OF[H.get("karta", 0)] if OF else None
-    if H.get("foto", True):
-        hc = ""
+    PG = '<small class="pg pgh">Zdjęcie poglądowe</small>'
+    cta2 = lambda cls: f'<a class="b {cls}" href="{H.get("cta2_href", "#oferty" if OF else "#kontakt")}">{esc(H.get("cta2", "Zobacz oferty" if OF else "Zostaw numer"))} {I["arrow"]}</a>'
+    hst = lambda cls: (f'<div class="{cls}">' + "".join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in stats[:3]) + '</div>') if stats else ""
+    himg = lambda w=1600, h=1000: f'<img src="{H["img"]}" alt="{esc(H["alt"])}" width="{w}" height="{h}" fetchpriority="high" decoding="async">'
+
+    def hcard():
         if o0 and o0.get("zdjecia"):
-            hc = (f'<a class="hcard" href="{url(o0)}"><div class="ph"><img src="{o0["zdjecia"][0]}" alt="" width="220" height="220" loading="lazy" decoding="async"></div>'
-                  f'<div><b>{esc(o0["title"])}</b><span>{esc(o0["price"])}, {esc(o0["place"])}</span><em>Zobacz ofertę {I["arrow"]}</em></div></a>')
-        elif H.get("karta_txt"):
-            hc = f'<a class="hcard" href="#kontakt"><div style="padding:8px 4px"><b>{esc(H["karta_txt"][0])}</b><span>{esc(H["karta_txt"][1])}</span><em>Zadzwoń {I["arrow"]}</em></div></a>'
-        hero = (f'<section class="hero"><div class="hf"><img src="{H["img"]}" alt="{esc(H["alt"])}" width="1600" height="1000" fetchpriority="high" decoding="async">'
-                + (f'<small class="pg" style="position:absolute;right:20px;top:18px;padding:4px 9px;border-radius:999px;background:rgb(10 10 14/.5);font-size:11.5px">Zdjęcie poglądowe</small>' if H.get("pogladowe") else "")
-                + f'<div class="w"><div class="ht"><span class="lab">{esc(H["lab"])}</span><h1>{H["h1"]}</h1><p>{esc(H["p"])}</p>'
-                f'<div class="cta">' + dz("b-k") +
-                f'<a class="b b-g" href="{H.get("cta2_href", "#oferty" if OF else "#kontakt")}">{esc(H.get("cta2", "Zobacz oferty" if OF else "Zostaw numer"))} {I["arrow"]}</a></div>'
-                + ('<div class="hst">' + "".join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in stats) + '</div>' if stats else "")
-                + f'</div>{hc}</div></div></section>')
-    else:
+            return (f'<a class="hcard" href="{url(o0)}"><div class="ph"><img src="{o0["zdjecia"][0]}" alt="" width="220" height="220" loading="lazy" decoding="async"></div>'
+                    f'<div><b>{esc(o0["title"])}</b><span>{esc(o0["price"])}, {esc(o0["place"])}</span><em>Zobacz ofertę {I["arrow"]}</em></div></a>')
+        if H.get("karta_txt"):
+            return f'<a class="hcard" href="#kontakt"><div style="padding:8px 4px"><b>{esc(H["karta_txt"][0])}</b><span>{esc(H["karta_txt"][1])}</span><em>Zadzwoń {I["arrow"]}</em></div></a>'
+        return ""
+
+    tekst = lambda: f'<span class="lab">{esc(H["lab"])}</span><h1>{H["h1"]}</h1><p>{esc(H["p"])}</p>'
+    hv = U["hero"]
+    if hv == "foto":
+        hero = (f'<section class="hero"><div class="hf">{himg()}' + (PG if H.get("pogladowe") else "")
+                + f'<div class="w"><div class="ht">{tekst()}<div class="cta">' + dz("b-k") + cta2("b-g") + '</div>' + hst("hst") + f'</div>{hcard()}</div></div></section>')
+    elif hv in ("split", "split-jasny"):
+        ciem = hv == "split"
+        hero = (f'<section class="hs{" hs-d" if ciem else ""}"><div class="hs-g"><div class="hs-t ht">{tekst()}<div class="cta">' + dz("b-k") + cta2("b-g" if ciem else "b-o") + '</div>'
+                + hst("stats") + f'</div><div class="hs-ph ph">{himg(1000, 1200)}' + (PG if H.get("pogladowe") else "") + f'{hcard()}</div></div></section>')
+    elif hv in ("centrum", "szukaj"):
+        sz = ""
+        if hv == "szukaj" and C.get("tabs"):
+            opt = "".join(f'<option value="{esc(k)}">{esc(t)}</option>' for k, t in C["tabs"])
+            sz = (f'<form class="szuk" action="/demo/{key}/oferty.html" method="get" role="search"><label class="fld"><span>Czego szukasz?</span><select name="k">{opt}</select></label>'
+                  f'<button class="b b-k" type="submit">{I["search"]}Pokaż oferty</button></form>')
+        chips = ""
+        if hv == "centrum" and C.get("tabs") and len(OF) > C.get("oferty_max", 12):
+            chips = '<div class="chips">' + "".join(f'<a href="/demo/{key}/oferty.html?k={esc(k)}">{esc(t)}</a>' for k, t in C["tabs"][1:9]) + '</div>'
+        hero = (f'<section class="hero hc"><div class="hf">{himg()}' + (PG if H.get("pogladowe") else "")
+                + f'<div class="w"><div class="ht">{tekst()}' + (sz or ('<div class="cta">' + dz("b-k") + cta2("b-g") + '</div>')) + chips + hst("hst") + '</div></div></div></section>')
+    elif hv == "plakat":
+        hero = (f'<section class="hpl"><div class="w"><span class="lab">{esc(H["lab"])}</span><h1>{H["h1"]}</h1><div class="hpl-r"><div class="ht"><p>{esc(H["p"])}</p>'
+                f'<div class="cta">' + dz("b-k") + cta2("b-o") + '</div></div>' + hst("stats") + '</div>'
+                f'<div class="hpl-ph ph">{himg(1600, 640)}' + (PG if H.get("pogladowe") else "") + f'{hcard()}</div></div></section>')
+    elif hv == "mozaika":
+        fot = [(H["img"], H.get("pogladowe"))] + [(o["zdjecia"][0], o.get("pogladowe")) for o in OF[:2] if o.get("zdjecia")]
+        moz = "".join(f'<div class="ph m{i}"><img src="{p}" alt="" width="{900 if i == 0 else 600}" height="{1100 if i == 0 else 500}"'
+                      + (' fetchpriority="high"' if i == 0 else ' loading="lazy"') + f' decoding="async">' + ('<small class="pg">Zdjęcie poglądowe</small>' if pg else "") + '</div>'
+                      for i, (p, pg) in enumerate(fot))
+        hero = (f'<section class="hmz"><div class="w"><div class="ht">{tekst()}<div class="cta">' + dz("b-k") + cta2("b-o") + '</div>' + hst("stats") + '</div>'
+                f'<div class="moz n{len(fot)}">{moz}</div></div></section>')
+    elif hv == "pasek":
+        hero = (f'<section class="hpa"><div class="hpa-ph ph">{himg(1600, 800)}' + (PG if H.get("pogladowe") else "") + '</div>'
+                f'<div class="w"><div class="hpa-c"><div class="ht">{tekst()}<div class="cta">' + dz("b-k") + cta2("b-o") + '</div></div>' + hst("hpa-s") + '</div></div></section>')
+    else:  # jasny: bez dobrego zdjęcia, karta oferty obok
         pk = ""
         if o0:
             pk = (f'<a class="peek" href="{url(o0)}"><div class="ph"><span class="tag">{esc(H.get("peek_tag", "Najnowsza oferta"))}</span>'
                   f'<img src="{H.get("img") or o0["zdjecia"][0]}" alt="{esc(o0["title"])}" width="900" height="740" fetchpriority="high" decoding="async"></div>'
                   f'<div class="pb"><h3>{esc(o0["title"])}</h3><div class="row"><div><p class="pr">{esc(o0["price"])}</p>'
                   f'<p style="color:var(--ink-3);font-size:15px;margin-top:6px">{esc(o0["place"])}</p></div><span class="go">{I["arrow"]}</span></div></div></a>')
-        hero = (f'<section class="hero2"><div class="w"><div class="ht"><span class="lab">{esc(H["lab"])}</span><h1>{H["h1"]}</h1><p>{esc(H["p"])}</p>'
-                f'<div class="cta">' + dz("b-k") + f'<a class="b b-o" href="#oferty">Zobacz oferty {I["arrow"]}</a></div>'
-                + ('<div class="stats">' + "".join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in stats[:3]) + '</div>' if stats else "")
-                + f'</div><div>{pk}</div></div></section>')
+        hero = (f'<section class="hero2"><div class="w"><div class="ht">{tekst()}<div class="cta">' + dz("b-k") + f'<a class="b b-o" href="#oferty">Zobacz oferty {I["arrow"]}</a></div>'
+                + hst("stats") + f'</div><div>{pk}</div></div></section>')
 
-    body = hero
-    # oferty
+    def k_rzad(o):
+        ph = img(o["zdjecia"][0], f'{o["title"]}, {o["place"]}', lg=o.get("lg"), pg=o.get("pogladowe")) if o.get("zdjecia") else '<div class="ph"></div>'
+        sp = "".join(f'<span><small>{esc(a)}</small>{esc(b)}</span>' for a, b in (o.get("specs") or [])[:3])
+        return (f'<a class="or rv" href="{url(o)}" data-k="{esc(o.get("k", ""))}">{ph}<div class="or-t">'
+                + (f'<span class="otag">{esc(o["tag"])}</span>' if o.get("tag") else "") + f'<h3>{esc(o["title"])}</h3><p class="pl">{I["pin"]}{esc(o["place"])}</p><div class="or-s">{sp}</div></div>'
+                f'<div class="or-p"><p class="pr">{esc(o["price"])}<small>{esc(o.get("note", ""))}</small></p><span class="go">{I["arrow"]}</span></div></a>')
+
+    def k_duza(o):
+        ph = img(o["zdjecia"][0], f'{o["title"]}, {o["place"]}', w=900, h=700, lg=o.get("lg"), pg=o.get("pogladowe")) if o.get("zdjecia") else '<div class="ph"></div>'
+        sp = " · ".join(esc(b) for a, b in (o.get("specs") or [])[:2])
+        return (f'<a class="od2 rv" href="{url(o)}" data-k="{esc(o.get("k", ""))}">{ph}' + (f'<span class="tag">{esc(o["tag"])}</span>' if o.get("tag") else "")
+                + f'<div class="od2-t"><div><h3>{esc(o["title"])}</h3><p>{esc(o["place"])}{(" · " + sp) if sp else ""}</p></div><p class="pr">{esc(o["price"])}</p></div></a>')
+
+    def lista_ofert(lst, wariant, home=True):
+        if wariant == "rzedy":
+            return '<div class="ofs ofr">' + "".join(k_rzad(o) for o in lst) + '</div>'
+        if wariant == "duze":
+            return '<div class="ofs ofd">' + "".join(k_duza(o) for o in lst) + '</div>'
+        if wariant == "przewijane" and home:
+            return ('<div class="ofp-w"><div class="ofs ofp">' + "".join(karta(o) for o in lst) + '</div>'
+                    f'<div class="ofp-n"><button type="button" class="pv" aria-label="Poprzednie oferty">{I["arrow"]}</button><button type="button" class="nx" aria-label="Następne oferty">{I["arrow"]}</button></div></div>')
+        return None
+
+    S = {}
     if OF:
         pokaz = C.get("oferty_max", 12)
         n = len(OF)
@@ -583,52 +825,86 @@ def zbuduj(C):
                 f'<button type="button" data-k="{esc(k)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t) in enumerate(C["tabs"])) + '</div>'
         kol = C.get("oferty_kol", 4 if n >= 4 else (2 if n == 1 else 3))
         more = (f'<div class="more"><a class="b b-o" href="/demo/{key}/oferty.html">Wszystkie oferty ({n}) {I["arrow"]}</a></div>' if n > pokaz else "")
-        body += (f'<section class="sec soft" id="oferty"><div class="w"><div class="oh"><div class="head rv"><span class="lab">{esc(odm(n, f"{n} oferta", f"{n} oferty", f"{n} ofert"))}</span>'
-                 f'<h2>{esc(C.get("oferty_h", "Aktualne oferty"))}</h2><p>{esc(C.get("oferty_p", "Zadzwoń, aby umówić oglądanie albo zapytać o szczegóły."))}</p></div>'
-                 + dz("b-o rv", "Zapytaj o ofertę") + f'</div>{tabs}'
-                 f'<div class="ofs" style="--ofk:{kol}">{"".join(karta(o, lead and i == 0 and not tabs) for i, o in enumerate(OF[:pokaz]))}</div>{more}</div></section>')
-    # zalety z liczbami
+        siatka = lista_ofert(OF[:pokaz], U["oferty"]) or f'<div class="ofs" style="--ofk:{kol}">{"".join(karta(o, lead and i == 0 and not tabs) for i, o in enumerate(OF[:pokaz]))}</div>'
+        S["oferty"] = lambda sf: (f'<section class="sec{sf}" id="oferty"><div class="w"><div class="oh"><div class="head rv"><span class="lab">{esc(odm(n, f"{n} oferta", f"{n} oferty", f"{n} ofert"))}</span>'
+                                  f'<h2>{esc(C.get("oferty_h", "Aktualne oferty"))}</h2><p>{esc(C.get("oferty_p", "Zadzwoń, aby umówić oglądanie albo zapytać o szczegóły."))}</p></div>'
+                                  + dz("b-o rv", "Zapytaj o ofertę") + f'</div>{tabs}{siatka}{more}</div></section>')
     if C.get("zalety"):
         z = C["zalety"]
-        body += (f'<section class="sec" id="zalety"><div class="w"><div class="head c rv"><span class="lab">{esc(C.get("zalety_lab", "Dlaczego my"))}</span><h2>{esc(C.get("zalety_h", "Dlaczego warto z nami"))}</h2>'
-                 + (f'<p>{esc(C["zalety_p"])}</p>' if C.get("zalety_p") else "") + f'</div><div class="g{4 if len(z) >= 4 else 3}">'
-                 + "".join(f'<article class="card rv"><span class="ic">{I[ic]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p>'
-                           + (f'<b class="num">{esc(num)}</b><small>{esc(pod)}</small>' if num else "") + '</article>' for ic, t, d, num, pod in z)
-                 + '</div></div></section>')
-    # usługi
+        S["zalety"] = lambda sf: (f'<section class="sec{sf}" id="zalety"><div class="w"><div class="head c rv"><span class="lab">{esc(C.get("zalety_lab", "Dlaczego my"))}</span><h2>{esc(C.get("zalety_h", "Dlaczego warto z nami"))}</h2>'
+                                  + (f'<p>{esc(C["zalety_p"])}</p>' if C.get("zalety_p") else "") + f'</div><div class="g{4 if len(z) >= 4 else 3}">'
+                                  + "".join(f'<article class="card rv{" wyr" if j == 0 and UK.get("wyroznij") else ""}"' + (f' data-wyr="{esc(UK["wyroznij"])}"' if j == 0 and UK.get("wyroznij") else "")
+                                            + f'><span class="ic">{I[ic]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p>'
+                                            + (f'<b class="num">{esc(num)}</b><small>{esc(pod)}</small>' if num else "") + '</article>' for j, (ic, t, d, num, pod) in enumerate(z))
+                                  + '</div></div></section>')
     if C.get("uslugi"):
-        body += (f'<section class="sec{" soft" if C.get("zalety") else ""}" id="uslugi"><div class="w split">{img(C["uslugi_img"], C.get("uslugi_alt", "Nieruchomość"), w=900, h=1100, pg=C.get("uslugi_pg"))}'
-                 f'<div class="rt rv"><span class="lab">Usługi</span><h2>{esc(C.get("uslugi_h", "W czym pomagamy"))}</h2><p style="color:var(--ink-3);font-size:18px">{esc(C.get("uslugi_p", ""))}</p><div class="acc">'
-                 + "".join(f'<details{" open" if i == 0 else ""}><summary><span class="si">{I[ic]}</span>{esc(t)}<i aria-hidden="true">{I["plus"]}</i></summary><p>{esc(d)}</p></details>'
-                           for i, (ic, t, d) in enumerate(C["uslugi"]))
-                 + '</div></div></div></section>')
-    # kroki
+        us = C["uslugi"]
+        uh = lambda: f'<span class="lab">Usługi</span><h2>{esc(C.get("uslugi_h", "W czym pomagamy"))}</h2>' + (f'<p>{esc(C["uslugi_p"])}</p>' if C.get("uslugi_p") else "")
+        if U["uslugi"] == "kafle":
+            S["uslugi"] = lambda sf: (f'<section class="sec{sf}" id="uslugi"><div class="w"><div class="bento">'
+                                      f'<div class="bt-a rv">{uh()}<div class="cta">' + dz("b-w") + '</div></div>'
+                                      + "".join(f'<article class="card rv"><span class="ic">{I[ic]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for ic, t, d in us)
+                                      + (f'<div class="bt-ph rv">{img(C["uslugi_img"], C.get("uslugi_alt", "Nieruchomość"), w=900, h=700, pg=C.get("uslugi_pg"))}</div>' if C.get("uslugi_img") else "")
+                                      + '</div></div></section>')
+        elif U["uslugi"] == "lista":
+            S["uslugi"] = lambda sf: (f'<section class="sec{sf}" id="uslugi"><div class="w ul2"><div class="head rv">{uh()}'
+                                      + (f'{img(C["uslugi_img"], C.get("uslugi_alt", "Nieruchomość"), w=900, h=700, pg=C.get("uslugi_pg"))}' if C.get("uslugi_img") else "")
+                                      + '</div><ol class="ulr">' + "".join(f'<li class="rv"><span class="n">{i + 1:02d}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div><span class="ia">{I[ic]}</span></li>' for i, (ic, t, d) in enumerate(us))
+                                      + '</ol></div></section>')
+        else:
+            S["uslugi"] = lambda sf: (f'<section class="sec{sf}" id="uslugi"><div class="w split">{img(C["uslugi_img"], C.get("uslugi_alt", "Nieruchomość"), w=900, h=1100, pg=C.get("uslugi_pg"))}'
+                                      f'<div class="rt rv"><span class="lab">Usługi</span><h2>{esc(C.get("uslugi_h", "W czym pomagamy"))}</h2><p style="color:var(--ink-3);font-size:18px">{esc(C.get("uslugi_p", ""))}</p><div class="acc">'
+                                      + "".join(f'<details{" open" if i == 0 else ""}><summary><span class="si">{I[ic]}</span>{esc(t)}<i aria-hidden="true">{I["plus"]}</i></summary><p>{esc(d)}</p></details>'
+                                                for i, (ic, t, d) in enumerate(us))
+                                      + '</div></div></div></section>')
     if C.get("kroki"):
         k = C["kroki"]
-        body += (f'<section class="sec"><div class="w"><div class="head rv"><span class="lab">Jak pracujemy</span><h2>{esc(C.get("kroki_h", "Od pierwszej rozmowy do aktu notarialnego"))}</h2></div>'
-                 f'<div class="steps" style="--stk:{min(len(k), 4)}">' + "".join(f'<div class="step rv"><b>{i + 1:02d}</b><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(k))
-                 + '</div></div></section>')
-    # o nas
+        kh = lambda: f'<span class="lab">Jak pracujemy</span><h2>{esc(C.get("kroki_h", "Od pierwszej rozmowy do aktu notarialnego"))}</h2>'
+        if U["kroki"] == "os":
+            S["kroki"] = lambda sf: (f'<section class="sec{sf}"><div class="w"><div class="head c rv">{kh()}</div><ol class="os" style="--stk:{min(len(k), 4)}">'
+                                     + "".join(f'<li class="rv"><span class="dot">{i + 1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for i, (t, d) in enumerate(k)) + '</ol></div></section>')
+        elif U["kroki"] == "pion":
+            S["kroki"] = lambda sf: (f'<section class="sec{sf}"><div class="w pion"><div class="head rv">{kh()}' + dz("b-k") + '</div><ol>'
+                                     + "".join(f'<li class="rv"><b>{i + 1:02d}</b><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(k)) + '</ol></div></section>')
+        else:
+            S["kroki"] = lambda sf: (f'<section class="sec{sf}"><div class="w"><div class="head rv">{kh()}</div>'
+                                     f'<div class="steps" style="--stk:{min(len(k), 4)}">' + "".join(f'<div class="step rv"><b>{i + 1:02d}</b><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(k))
+                                     + '</div></div></section>')
     A = C.get("about")
     if A:
         ppl = ""
         if A.get("ppl"):
             ppl = '<div class="ppl">' + "".join(f'<div class="pp"><b>{esc(n)}</b><span>{esc(r)}</span>' + (f'<a href="tel:{t}">{I["phone"]}{esc(th)}</a>' if t else "") + '</div>' for n, r, t, th in A["ppl"]) + '</div>'
-        body += (f'<section class="sec{" soft" if C.get("kroki") else ""}" id="o-nas"><div class="w about">{img(A["img"], A.get("alt", "Biuro"), w=900, h=1035, pg=A.get("pg"))}'
-                 f'<div class="rt rv"><span class="lab">O nas</span><h2>{esc(A["h"])}</h2>' + "".join(f'<p>{esc(p)}</p>' for p in A["ps"]) + ppl + '</div></div></section>')
-    # pytania
+        if U["onas"] == "cytat":
+            S["onas"] = lambda sf: (f'<section class="sec{sf}" id="o-nas"><div class="w"><div class="cyt rv"><div class="cyt-t"><span class="lab">O nas</span><h2>{esc(A["h"])}</h2>'
+                                    f'<blockquote>{esc(A["ps"][0])}</blockquote>' + "".join(f'<p>{esc(p)}</p>' for p in A["ps"][1:]) + ppl + '</div>'
+                                    f'{img(A["img"], A.get("alt", "Biuro"), w=900, h=1035, pg=A.get("pg"))}</div></div></section>')
+        else:
+            S["onas"] = lambda sf: (f'<section class="sec{sf}" id="o-nas"><div class="w about">{img(A["img"], A.get("alt", "Biuro"), w=900, h=1035, pg=A.get("pg"))}'
+                                    f'<div class="rt rv"><span class="lab">O nas</span><h2>{esc(A["h"])}</h2>' + "".join(f'<p>{esc(p)}</p>' for p in A["ps"]) + ppl + '</div></div></section>')
     if C.get("faq"):
-        body += (f'<section class="sec" id="pytania"><div class="w faq"><div class="head rv"><span class="lab">Pytania</span><h2>{esc(C.get("faq_h", "Częste pytania"))}</h2>'
-                 f'<p>Nie ma tu Twojego pytania? {"Zadzwoń, odpowiemy od razu." if TEL else "Zostaw numer, oddzwonimy."}</p>' + dz("b-k", krot=True) + '</div><div class="fl rv">'
-                 + "".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}<i aria-hidden="true">{I["plus"]}</i></summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(C["faq"]))
-                 + '</div></div></section>')
-    # pas
+        fq = "".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}<i aria-hidden="true">{I["plus"]}</i></summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(C["faq"]))
+        fp = f'<p>Nie ma tu Twojego pytania? {"Zadzwoń, odpowiemy od razu." if TEL else "Zostaw numer, oddzwonimy."}</p>'
+        if U["faq"] == "srodek":
+            S["faq"] = lambda sf: (f'<section class="sec{sf}" id="pytania"><div class="w"><div class="head c rv"><span class="lab">Pytania</span><h2>{esc(C.get("faq_h", "Częste pytania"))}</h2>{fp}</div>'
+                                   f'<div class="fl fl-c rv">{fq}</div></div></section>')
+        else:
+            S["faq"] = lambda sf: (f'<section class="sec{sf}" id="pytania"><div class="w faq"><div class="head rv"><span class="lab">Pytania</span><h2>{esc(C.get("faq_h", "Częste pytania"))}</h2>'
+                                   + fp + dz("b-k", krot=True) + f'</div><div class="fl rv">{fq}</div></div></section>')
     if C.get("band"):
         bd = C["band"]
-        body += (f'<section class="band rv" id="skup"><img src="{bd["img"]}" alt="" width="1600" height="800" loading="lazy" decoding="async"><div class="w"><div><h2>{esc(bd["h"])}</h2><p>{esc(bd["p"])}</p></div>'
-                 f'<div class="cta">' + (f'<a class="b b-w" href="tel:{TEL}">{I["phone"]}{TEL_H}</a>' if TEL else "") + f'<a class="b {"b-g" if TEL else "b-w"}" href="#formularz">Zostaw numer {I["arrow"]}</a></div></div>'
-                 + ('<small class="pg" style="position:absolute;right:18px;bottom:14px;padding:4px 9px;border-radius:999px;background:rgb(10 10 14/.5);color:#fff;font-size:11.5px;z-index:2">Zdjęcie poglądowe</small>' if bd.get("pg") else "") + '</section>'
-                 '<div style="height:var(--sec)"></div>')
+        S["pas"] = lambda sf: (f'<div class="bandw"><section class="band rv" id="skup"><img src="{bd["img"]}" alt="" width="1600" height="800" loading="lazy" decoding="async"><div class="w"><div><h2>{esc(bd["h"])}</h2><p>{esc(bd["p"])}</p></div>'
+                               f'<div class="cta">' + (f'<a class="b b-w" href="tel:{TEL}">{I["phone"]}{TEL_H}</a>' if TEL else "") + f'<a class="b {"b-g" if TEL else "b-w"}" href="#formularz">Zostaw numer {I["arrow"]}</a></div></div>'
+                               + ('<small class="pg pgh" style="top:auto;bottom:14px">Zdjęcie poglądowe</small>' if bd.get("pg") else "") + '</section></div>')
+    body = hero
+    i = 0
+    for nazwa in U["kolejnosc"]:
+        if nazwa in S:
+            if nazwa == "pas":
+                body += S["pas"]("")
+                continue
+            body += S[nazwa](" soft" if i % 2 == 0 else "")
+            i += 1
     body += kontakt(f"demo-{key}")
     s = strona(f"{key}.html", C["title"], C["desc"], body)
     plik = [DEMO / f"{key}.html"]
@@ -641,7 +917,8 @@ def zbuduj(C):
                 f'<button type="button" data-k="{esc(k)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t) in enumerate(C["tabs"])) + '</div>'
         lst = (f'<div class="w"><nav class="crumbs" aria-label="Ścieżka"><a href="{B}">Strona główna</a><span>/</span><span>Oferty</span></nav>'
                f'<div class="head"><h1 style="font-size:clamp(36px,4.6vw,60px)">Wszystkie oferty</h1><p>{esc(odm(len(OF), "1 oferta", f"{len(OF)} oferty", f"{len(OF)} ofert"))} w naszym biurze.</p></div>{tabs}'
-               f'<div class="ofs" style="--ofk:4;padding-bottom:var(--sec)">{"".join(karta(o).replace(" rv", "") for o in OF)}</div></div>' + kontakt(f"demo-{key}-oferty"))
+               + ((lista_ofert(OF, U["oferty"], home=False) or "").replace(" rv", "") or f'<div class="ofs" style="--ofk:4">{"".join(karta(o).replace(" rv", "") for o in OF)}</div>')
+               + '<div style="height:var(--sec)"></div></div>' + kontakt(f"demo-{key}-oferty"))
         strona(f"{key}/oferty.html", f"Oferty - {C['name']}", f"Wszystkie oferty biura {C['name']}.", lst)
         plik.append(SUB / "oferty.html")
 

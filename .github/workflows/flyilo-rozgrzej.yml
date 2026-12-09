@@ -1,0 +1,39 @@
+name: flyilo-rozgrzej
+
+# Dema flyilo (Witek 9.12: zdjęcia ładowały się wolno). Serwer robi pomniejszone webp (/api/zdjecia ?w=) przy
+# pierwszym wejściu, co trwa. Po wdrożeniu nowych dem ta akcja wchodzi na każdą stronę dema i pobiera każde
+# zdjęcie w każdej szerokości z srcset, więc klient dostaje gotowe pliki z pamięci serwera. Wypisuje czasy.
+on:
+  push:
+    branches: [main]
+    paths: ["apps/strony/public/demo/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flyilo-rozgrzej
+  cancel-in-progress: true
+
+jobs:
+  rozgrzej:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/strony/public/demo
+      - name: Czekam na wdrożenie (ok. 8 min)
+        if: github.event_name == 'push'
+        run: sleep 480
+      - name: Pobieram zdjęcia dem
+        run: |
+          cd apps/strony/public/demo
+          grep -rhoE '/api/zdjecia/[a-z0-9-]+/[0-9a-f]{20}\.(jpg|png|webp)(\?w=[0-9]+)?' --include='*.html' . | sort -u > /tmp/u.txt
+          wc -l < /tmp/u.txt
+          xargs -P 8 -I{} curl -s -o /dev/null -w '%{http_code} %{time_total} %{size_download} {}\n' "https://flyilo.com{}" < /tmp/u.txt > /tmp/t.txt
+          echo "kody:"; cut -d' ' -f1 /tmp/t.txt | sort | uniq -c
+          echo "najwolniejsze (pierwsze wejście):"; sort -k2 -nr /tmp/t.txt | head -15
+          xargs -P 8 -I{} curl -s -o /dev/null -w '%{time_total}\n' "https://flyilo.com{}" < /tmp/u.txt | sort -n | awk '{a[NR]=$1} END {print "drugie wejście: mediana", a[int(NR/2)], "s, max", a[NR], "s"}'
+          for p in alfa konkret realnet; do curl -s -o /dev/null -w "strona $p: %{time_total} s\n" "https://flyilo.com/demo/$p.html"; done

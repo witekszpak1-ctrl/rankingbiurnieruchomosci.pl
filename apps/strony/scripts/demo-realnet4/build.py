@@ -41,7 +41,8 @@ for o in sorted(ns["OF"], key=lambda o: o.get("dodano") or "", reverse=True):
 
 CNT = {k: sum(1 for o in OF if o["k"] == k) for k in TAG}
 C = dict(
-    key="realnet", slug=SLUG, name="REALNET Nieruchomości", tel="+48600785785", tel_h="600 785 785", mail="biuro@realnet.pl",
+    key="realnet",
+    uklad=dict(hero="szukaj", oferty="siatka", uslugi="lista", kroki="pion", onas="cytat", faq="srodek", kontakt="ciemny", ksztalt="miekki", rogi="okragly", menu="plywajace", tlo="chlodny", kolejnosc=["oferty", "zalety", "onas", "uslugi", "kroki", "pas", "faq"]), slug=SLUG, name="REALNET Nieruchomości", tel="+48600785785", tel_h="600 785 785", mail="biuro@realnet.pl",
     logo=FOTO.get("https://nieruchomoscirealnet.pl/themes/nieruchomosci/img/logo.png"), logo_bg="#ffffff", logo_h=46, logo_w=150,
     br="#e85d0c", br_dk="#c44a00", br_tx="#b54300", br_on_dk="#ff8a3d", br_soft="#fff1e6",
     fd="radio-canada-big", fb="inter", wd=700, ls="-.035em",
