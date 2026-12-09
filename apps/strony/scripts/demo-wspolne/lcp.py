@@ -45,14 +45,16 @@ def preload(m: re.Match) -> str:
 
 
 STYL = ('<style id="lcp">@media (max-width:760px){.hero .ln>span,.hero .fade,.hero .rv,.hero .eb'
-        '{animation:none!important;transform:none!important;opacity:1!important}}</style>')
+        '{animation:none!important;transform:none!important;opacity:1!important}'
+        '.hero-ph img{animation:none!important;transform:none!important}}</style>')
 
 n = 0
 for f in DEMO.rglob("*.html"):
     s = f.read_text(encoding="utf-8")
     t = re.sub(r"<img\b[^>]*>", img, s)
     t = re.sub(r'<link rel="preload" as="image"[^>]*>', preload, t)
-    if 'class="hero' in t and 'id="lcp"' not in t:
+    if 'class="hero' in t:
+        t = re.sub(r'<style id="lcp">.*?</style>', "", t)
         t = t.replace("</head>", STYL + "</head>", 1)
     if t != s:
         f.write_text(t, encoding="utf-8")
