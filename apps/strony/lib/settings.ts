@@ -22,6 +22,7 @@ export type KeyName =
   | "SMTP_USER"
   | "SMTP_PASS"
   | "MAIL_FROM"
+  | "STRONY_OPERATORS"
   | "STRIPE_SECRET_KEY"
   | "STRIPE_WEBHOOK_SECRET";
 
@@ -145,6 +146,14 @@ export const KEY_GROUPS: { title: string; keys: KeyDef[] }[] = [
         placeholder: "Strona w 3 godziny <biuro@twojadomena.pl>",
         testable: false,
       },
+      {
+        name: "STRONY_OPERATORS",
+        label: "Twój e-mail (operator)",
+        what: "Na ten adres idą powiadomienia o zgłoszeniach i płatnościach oraz próbne maile do firm. Kilka adresów oddziel przecinkiem. Te adresy mogą też logować się do panelu kodem z maila.",
+        secret: false,
+        placeholder: "ty@twojadomena.pl",
+        testable: false,
+      },
     ],
   },
   {
@@ -255,6 +264,7 @@ export function cleanValue(def: KeyDef, raw: string): { value: string } | { erro
   if (def.name === "SMTP_PORT" && !(/^\d{1,5}$/.test(value) && Number(value) > 0 && Number(value) < 65536)) return { error: "format" };
   if (def.name === "SMTP_USER" && /\s/.test(value)) return { error: "format" };
   if (def.name === "SMTP_HOST") return { value: value.toLowerCase() };
+  if (def.name === "STRONY_OPERATORS" && !value.split(/[,;\s]+/).filter(Boolean).every((e) => /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(e))) return { error: "format" };
   if (def.name === "MAIL_FROM" && !/^([^<>@]{0,80}<)?[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}>?$/i.test(value)) return { error: "format" };
   return { value };
 }

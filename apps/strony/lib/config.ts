@@ -34,7 +34,8 @@ export function keySource(name: string): "panel" | "serwer" | null {
 }
 
 export function operators(): string[] {
-  return env("STRONY_OPERATORS")
+  // Z panelu (/admin/ustawienia) albo ze zmiennej serwera.
+  return key("STRONY_OPERATORS")
     .split(/[,;\s]+/)
     .map((e) => e.toLowerCase())
     .filter((e) => e.includes("@"));
