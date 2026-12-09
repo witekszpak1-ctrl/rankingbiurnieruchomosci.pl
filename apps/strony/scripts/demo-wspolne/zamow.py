@@ -5,6 +5,8 @@ Ta sama zakładka co na stronach z generatora (components/order/OrderPanel.tsx):
 z logo flyilo i linkiem do przykładów (/#przyklady), pakietami i cenami (z lib/landing.ts) i formularzem: Kupuję stronę / Mam pytanie / Chcę poprawki / Nie jestem
 zainteresowany. Formularz idzie do /api/demo-zamowienie (publiczny, bez logowania), powrót z ?zamowienie=ok#zamow.
 
+Na dole każdej strony belka flyilo (Witek 9.12): logo, "Ta strona może być Twoja", Napisz do nas (otwiera panel), Zobacz nasze portfolio (/#przyklady).
+
 Wywołanie: python3 zamow.py  (każdy build.py dema woła go na końcu; skrypt jest idempotentny - podmienia blok między znacznikami)
 """
 import html, pathlib, re
@@ -80,6 +82,20 @@ CSS = """<style>
 .fz-ex span{flex:1;display:grid;gap:2px;padding-left:14px;border-left:1px solid #e2e8f0}
 .fz-ex b{font-size:15px}.fz-ex small{font-size:13px;color:#64748b}
 .fz-ex i{font-style:normal;font-size:20px;color:#2563eb}
+.fzb{position:relative;overflow:hidden;padding:44px 20px 120px;background:radial-gradient(70% 120% at 100% 0%,rgb(37 99 235/.45),transparent 60%),radial-gradient(60% 100% at 0% 100%,rgb(124 58 237/.35),transparent 60%),linear-gradient(135deg,#0f172a,#0b1220);color:#fff;font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.fzb *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+.fzb-in{max-width:1120px;margin:0 auto;display:grid;gap:22px;align-items:center}
+.fzb-logo{display:inline-flex}.fzb-logo img{height:34px;width:auto}
+.fzb h2{margin:10px 0 0;font:800 clamp(26px,5vw,38px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:-.02em}
+.fzb h2 span{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fzb p{margin:8px 0 0;max-width:560px;color:rgb(255 255 255/.75)}
+.fzb-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fzb-cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;font:700 15.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;text-align:center;transition:transform .25s,box-shadow .25s}
+.fzb-a{background:#fff;color:#0b1220;box-shadow:0 14px 30px -14px rgb(96 165 250/.9)}
+.fzb-b{background:rgb(255 255 255/.08);color:#fff;border:1px solid rgb(255 255 255/.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fzb-cta a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
+.fzb small{display:block;margin-top:14px;font-size:12.5px;color:rgb(255 255 255/.5)}
+@media (min-width:860px){.fzb{padding:52px 32px}.fzb-in{grid-template-columns:minmax(0,1fr) auto;gap:40px}.fzb-cta{display:flex}}
 .fz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fz-s{font-size:12.5px;color:#64748b}
 @media (max-width:760px){.fz-tab{top:auto;bottom:150px;padding:12px 7px;font-size:12px;border-radius:0 10px 10px 0}.fz-tab i{width:6px;height:6px}}
@@ -96,6 +112,13 @@ def blok(slug, firma, back):
     radia = "".join(f'<label><input type="radio" name="kind" value="{k}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (k, t) in enumerate(rodzaje))
     return f"""{START}
 {CSS}
+<section class="fzb" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
+  <div><a class="fzb-logo" href="/" aria-label="flyilo - strona główna"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="130" height="34"></a>
+  <h2>Ta strona może być <span>Twoja</span></h2>
+  <p>Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Poprawimy ją według Twoich uwag i opublikujemy na Twojej domenie.</p></div>
+  <div><div class="fzb-cta"><a class="fzb-a" href="#zamow">Napisz do nas</a><a class="fzb-b" href="/#przyklady">Zobacz nasze portfolio</a></div>
+  <small>Płacisz, gdy strona Ci się spodoba.</small></div>
+</div></section>
 <button class="fz-tab" type="button" id="fz-tab" aria-expanded="false" aria-controls="zamow"><i aria-hidden="true"></i>Zamów tę stronę</button>
 <div class="fz-bg" id="fz-bg"></div>
 <aside class="fz" id="zamow" role="dialog" aria-modal="true" aria-label="Zamów tę stronę">
