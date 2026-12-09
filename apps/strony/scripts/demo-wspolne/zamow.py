@@ -23,6 +23,7 @@ FIRMY = {
     "adma": ("adma", "ADMA Będzin"),
     "biuro": ("", "Lumen (demo przykładowe)"),
     "bs": ("b-s-nieruchomosci", "B&S Braniewo"),
+    "helik": ("biuro-obrotu-nieruchomosciami-helik", "Helik Gniezno"),
 }
 START, KONIEC = "<!-- flyilo-zamow -->", "<!-- /flyilo-zamow -->"
 
