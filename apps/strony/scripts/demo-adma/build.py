@@ -63,7 +63,7 @@ for k in ["2", "10", "9", "4", "8", "11", "6", "7"]:
 
 C = dict(
     key="adma", slug=SLUG, name="ADMA Nieruchomości", tel="+48323532073", tel_h="32 353 20 73", mail="biuro@adma.katowice.pl",
-    logo=FOTO.get("https://adma.katowice.pl/uploads/images/gfx/logo.png"), logo_bg="#ffffff", logo_h=54, logo_w=150,
+    logo=FOTO.get("https://adma.katowice.pl/uploads/images/gfx/logo.png"), logo_bg="#e5e0c6", logo_h=54, logo_w=150,
     br="#f2c21b", br_dk="#d9a900", br_tx="#7a5800", br_on_dk="#f7d54a", br_soft="#fdf6d8",
     fd="archivo", fb="inter", wd=800, ls="-.04em",
     title="ADMA Nieruchomości Będzin - działki, domy i mieszkania, licencja 22059",
