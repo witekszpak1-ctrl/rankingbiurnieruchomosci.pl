@@ -47,8 +47,9 @@ export function summarize(a: Analysis, design: number | null = null, shotQuery: 
   const g = areaLevel(r, "google");
   const seo = m?.seo ?? d?.seo ?? null;
   if (g || seo != null) {
-    const l = worse(g ?? "ok", seo != null ? lvl100(seo, 95, 80) : "ok");
-    params.push({ label: "SEO (Google)", value: seo != null ? `${WORD[l]}, ${seo}/100` : WORD[l], level: l });
+    // Wynik Google SEO bywa 100, choć brakuje tytułu albo opisu: wtedy pokazujemy słowo z naszej analizy, nie liczbę.
+    if (g === "zle" || seo == null) params.push({ label: "SEO (Google)", value: WORD[g ?? "ok"], level: g ?? "ok" });
+    else params.push({ label: "SEO (Google)", value: `${seo}/100`, level: lvl100(seo, 95, 80) });
   }
   const ai = areaLevel(r, "ai");
   if (ai) params.push({ label: "Widoczność w AI (GEO)", value: WORD[ai], level: ai });

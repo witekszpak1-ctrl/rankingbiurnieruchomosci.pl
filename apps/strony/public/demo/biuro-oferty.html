@@ -571,6 +571,13 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 .fso li b{white-space:nowrap;font-weight:700}
 .fso .l-zle b{color:#b91c1c}.fso .l-uwaga b{color:#b45309}.fso .l-ok b{color:#15803d}
 .fso a{font-size:14px;font-weight:700;color:#b91c1c!important;text-decoration:underline}
+/* iPhone (Safari z przezroczystym paskiem): panel i tło do samego dołu ekranu, zamknięcie dobrze widoczne (Witek 9.12) */
+.fz,.od{bottom:auto!important;height:100vh;height:100lvh}
+.fz-bg,.od-backdrop{bottom:auto!important;height:100vh;height:100lvh}
+.fz-b{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+.od{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.fz-h,.od-head{position:sticky;top:0;z-index:2;background:#fff}
+.fz-x{width:46px!important;height:46px!important;background:#0b1220!important;color:#fff!important;font-size:26px!important;flex:none}
 </style>
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
   <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em class="fzb-ai">&#10022; Przyjazna Google i AI</em></div></div>
