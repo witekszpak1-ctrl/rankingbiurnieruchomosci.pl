@@ -9,6 +9,8 @@ import { readShot } from "./wyglad";
  * Tylko liczby i oceny z analizy, bez danych osobowych - dlatego endpoint z tym podsumowaniem może być publiczny.
  */
 export type Param = { label: string; value: string; level: FindingLevel };
+/** Kółko oceny w panelu (Witek 9.12.2026: "kółka takie wyraźne"): p = wypełnienie 0-100, text = liczba albo słowo w środku. */
+export type Ring = { label: string; p: number; text: string; level: FindingLevel };
 export type OldSite = {
   domain: string;
   reportUrl: string;
@@ -21,6 +23,12 @@ export type OldSite = {
   short: string;
   params: Param[];
   bad: number;
+  /** Do 4 kółek: telefon, komputer, SEO, AI. */
+  rings: Ring[];
+  /** Ocena całości jednym słowem: "słaba" albo "do poprawy". */
+  grade: string;
+  /** Jedno krótkie zdanie pod kółkami, np. "Strona jest bardzo wolna: ładuje się 7,6 s na telefonie." */
+  verdict: string;
 };
 
 const ORDER: FindingLevel[] = ["ok", "uwaga", "zle"];
@@ -84,6 +92,21 @@ export function summarize(a: Analysis, design: number | null = null, shotQuery: 
   ]
     .filter(Boolean)
     .join(" · ");
+  // Kółka: liczba, gdy jest wynik Google; dla ocen słownych wypełnienie wg poziomu (słabo 25, średnio 55, dobrze 90).
+  const FILL: Record<FindingLevel, number> = { zle: 25, uwaga: 55, ok: 90 };
+  const rings: Ring[] = [];
+  if (m?.performance != null) rings.push({ label: "Telefon", p: m.performance, text: String(m.performance), level: lvl100(m.performance) });
+  if (d?.performance != null) rings.push({ label: "Komputer", p: d.performance, text: String(d.performance), level: lvl100(d.performance) });
+  const seoP = params.find((x) => x.label === "SEO (Google)");
+  if (seoP) {
+    const n = parseInt(seoP.value, 10);
+    rings.push({ label: "SEO", p: Number.isNaN(n) ? FILL[seoP.level] : n, text: Number.isNaN(n) ? seoP.value : String(n), level: seoP.level });
+  }
+  if (ai) rings.push({ label: "AI (GEO)", p: FILL[ai], text: WORD[ai], level: ai });
+  const bad = params.filter((p) => p.level === "zle").length;
+  const grade = verySlow || bad >= 2 ? "słaba" : "do poprawy";
+  const verdict =
+    `Strona jest ${tag}` + (m?.lcpMs != null && m.lcpMs > 2500 ? `: ładuje się ${sec(m.lcpMs)} s na telefonie.` : ".");
   return {
     domain: a.domain,
     reportUrl: `/analiza/${a.id}`,
@@ -92,7 +115,10 @@ export function summarize(a: Analysis, design: number | null = null, shotQuery: 
     tag,
     short: short || params.map((p) => `${p.label.toLowerCase()} ${p.value}`).slice(0, 2).join(" · "),
     params,
-    bad: params.filter((p) => p.level === "zle").length,
+    bad,
+    rings,
+    grade,
+    verdict,
   };
 }
 

@@ -39,11 +39,12 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
     <OrderDrawer label="Zamów tę stronę">
       <div>
         <p className="od-kicker">Twoja nowa strona jest już gotowa!</p>
-        {old && <StaraStrona old={old} />}
-        <p className="od-ai">
-          <b>✦ Przyjazna Google i AI</b>
-          Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoją firmę klientom.
-        </p>
+        {old && (
+          <>
+            <h3 className="fso-h">Analiza Twojej starej strony</h3>
+            <StaraStrona old={old} />
+          </>
+        )}
         {site.status === "kupiona" && !demo ? (
           <p className="od-paid">
             <Check /> Strona opłacona{planLabel(plan) ? `: ${planLabel(plan)}` : ""}. Dziękujemy!
@@ -51,6 +52,9 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
         ) : (
           <>
             {ceny(true)}
+            <a className="btn od-chce" href="#od-form">
+              Chcę tę stronę
+            </a>
             <p className="od-note">
               {demo
                 ? "To strona przykładowa. Darmową stronę dla swojej firmy zamówisz na stronie głównej, wpisując adres obecnej strony."
@@ -58,6 +62,10 @@ export async function OrderPanel({ site, back, demo, plan, guest = false }: { si
             </p>
           </>
         )}
+        <p className="od-ai">
+          <b>✦ Przyjazna Google i AI</b>
+          Zbudowana tak, żeby Google i czaty AI (ChatGPT, Gemini) łatwo ją rozumiały i polecały Twoją firmę klientom.
+        </p>
         <a className="od-ex" href="/#przyklady" target="_blank" rel="noopener">
           <Logo height={28} />
           <span>

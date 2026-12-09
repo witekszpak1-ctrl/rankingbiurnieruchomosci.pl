@@ -1,25 +1,39 @@
 import type { OldSite } from "@/lib/stara-strona";
 
-/** Panel "Zamów tę stronę": zrzut i najważniejsze parametry starej strony firmy z linkiem do raportu (Witek 9.12.2026). */
+const KOLOR = { zle: "#dc2626", uwaga: "#d97706", ok: "#16a34a" } as const;
+
+/**
+ * Panel "Zamów tę stronę": krótka, wyraźna karta analizy starej strony - duże kółka ocen, werdykt jednym zdaniem,
+ * link do pełnego raportu (Witek 9.12.2026: "te kółka takie wyraźne, mniej tekstu, od razu że jest słaba i na dole oferta").
+ * To samo w demach: scripts/demo-wspolne/zamow.py.
+ */
 export function StaraStrona({ old }: { old: OldSite }) {
   return (
-    <div className="fso">
-      <p className="fso-k">Twoja obecna strona: {old.domain}</p>
-      {old.shotUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={old.shotUrl} alt={`Zrzut obecnej strony ${old.domain}`} loading="lazy" width={640} height={400} />
-      )}
-      <p>{old.headline}</p>
-      <ul>
-        {old.params.map((p) => (
-          <li className={`l-${p.level}`} key={p.label}>
-            <span>{p.label}</span>
-            <b>{p.value}</b>
-          </li>
+    <div className="fso fso2">
+      <div className="fso-top">
+        {old.shotUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={old.shotUrl} alt={`Zrzut obecnej strony ${old.domain}`} loading="lazy" width={96} height={64} />
+        )}
+        <span>
+          <small>Twoja obecna strona</small>
+          <b>{old.domain}</b>
+        </span>
+        <em>{old.grade}</em>
+      </div>
+      <div className="fso-rings">
+        {old.rings.map((r) => (
+          <div className="fso-ring" key={r.label}>
+            <i style={{ ["--p" as string]: Math.max(4, Math.min(100, r.p)), ["--c" as string]: KOLOR[r.level] }}>
+              <b className={r.text.length > 3 ? "w" : undefined}>{r.text}</b>
+            </i>
+            <span>{r.label}</span>
+          </div>
         ))}
-      </ul>
+      </div>
+      <p className="fso-v">{old.verdict}</p>
       <a href={old.reportUrl} target="_blank" rel="noopener">
-        Zobacz pełny raport obecnej strony ↗
+        Pełny raport obecnej strony ↗
       </a>
     </div>
   );
