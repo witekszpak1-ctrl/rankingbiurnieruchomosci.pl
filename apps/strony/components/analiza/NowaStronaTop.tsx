@@ -25,7 +25,8 @@ export function NowaStronaTop({ analysisId, url, oldM, oldD, old, neu, measuring
     { label: "Szybkość na telefonie (Google)", old: o100(oldM?.performance), oldT: tone(oldM?.performance), neu: n100(nm?.performance), neuT: tone(nm?.performance) },
     { label: "Szybkość na komputerze (Google)", old: o100(oldD?.performance), oldT: tone(oldD?.performance), neu: n100(nd?.performance), neuT: tone(nd?.performance) },
     { label: "Czas ładowania na telefonie", old: oldM?.lcpMs != null ? sec(oldM.lcpMs) : "brak pomiaru", oldT: toneMs(oldM?.lcpMs), neu: nm?.lcpMs != null ? sec(nm.lcpMs) : pend, neuT: toneMs(nm?.lcpMs) },
-    { label: "SEO (Google)", old: o100(oldM?.seo ?? oldD?.seo), oldT: tone(oldM?.seo ?? oldD?.seo), neu: n100(nm?.seo ?? nd?.seo), neuT: tone(nm?.seo ?? nd?.seo) },
+    // Podgląd jest celowo ukryty przed Google (noindex), więc Google obniża mu SEO. Prawdziwy wynik dopiero po publikacji.
+    { label: "SEO (Google)", old: o100(oldM?.seo ?? oldD?.seo), oldT: tone(oldM?.seo ?? oldD?.seo), neu: "zmierzymy po publikacji*", neuT: "" },
   ];
   const geo = old?.params.find((x) => x.label.startsWith("Widoczność w AI"));
   if (geo) rows.push({ label: "Widoczność w AI (GEO)", old: geo.value, oldT: geo.level, neu: "przygotowana: llms.txt i dane o firmie", neuT: "ok" });
@@ -74,7 +75,7 @@ export function NowaStronaTop({ analysisId, url, oldM, oldD, old, neu, measuring
           ))}
         </tbody>
       </table>
-      <p className="nst-src">Wyniki z Google PageSpeed Insights, ten sam pomiar dla obu stron.</p>
+      <p className="nst-src">Wyniki z Google PageSpeed Insights, ten sam pomiar dla obu stron. * Podgląd nowej strony jest ukryty przed Google, dopóki go nie zatwierdzisz, dlatego jego SEO mierzymy po publikacji.</p>
 
       <div className="nst-ceny">
         <a href={`${url}#zamow`}>
