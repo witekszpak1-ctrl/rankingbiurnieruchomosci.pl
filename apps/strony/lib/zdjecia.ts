@@ -78,6 +78,33 @@ export async function readPhoto(slug: string, file: string): Promise<{ data: Buf
   }
 }
 
+/** Szerokości pomniejszonych zdjęć (srcset w demach, PageSpeed na telefonie). */
+export const PHOTO_WIDTHS = [480, 720, 960, 1280] as const;
+
+/**
+ * Zdjęcie pomniejszone do szerokości w (webp). Robione raz i trzymane obok oryginału jako <skrót>-w<w>.webp.
+ * Gdy oryginał jest węższy, oddajemy oryginał.
+ */
+export async function readPhotoResized(slug: string, file: string, w: number): Promise<{ data: Buffer; type: string } | null> {
+  if (!(PHOTO_WIDTHS as readonly number[]).includes(w)) return readPhoto(slug, file);
+  const orig = await readPhoto(slug, file);
+  if (!orig) return null;
+  const cache = path.join(photoDir(slug), `${file.split(".")[0]}-w${w}.webp`);
+  try {
+    return { data: await readFile(cache), type: "image/webp" };
+  } catch {}
+  try {
+    const { default: sharp } = await import("sharp");
+    const meta = await sharp(orig.data).metadata();
+    if (!meta.width || meta.width <= w) return orig;
+    const data = await sharp(orig.data).resize({ width: w }).webp({ quality: 72 }).toBuffer();
+    await writeFile(cache, data).catch(() => {});
+    return { data, type: "image/webp" };
+  } catch {
+    return orig;
+  }
+}
+
 /**
  * Logo firmy u nas (Witek 9.12: logo z cudzej strony potrafiło się nie wczytać). Pobieramy raz z adresu logo strony,
  * trzymamy w /data/zdjecia/<slug>/logo.<ext>. SVG sprawdzamy, czy to obrazek bez skryptów.

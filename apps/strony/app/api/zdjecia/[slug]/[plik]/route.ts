@@ -1,9 +1,10 @@
-import { readPhoto } from "@/lib/zdjecia";
+import { readPhoto, readPhotoResized } from "@/lib/zdjecia";
 
-/** Zdjęcia ofert i galerii skopiowane ze starej strony klienta (lib/zdjecia.ts). Nazwa pliku to skrót, więc treść się nie zmienia. */
-export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; plik: string }> }) {
+/** ?w=480|720|960|1280 daje pomniejszone webp (srcset w demach). Zdjęcia ofert i galerii skopiowane ze starej strony klienta (lib/zdjecia.ts). Nazwa pliku to skrót, więc treść się nie zmienia. */
+export async function GET(req: Request, { params }: { params: Promise<{ slug: string; plik: string }> }) {
   const { slug, plik } = await params;
-  const p = await readPhoto(slug, plik);
+  const w = Number(new URL(req.url).searchParams.get("w") || 0);
+  const p = w ? await readPhotoResized(slug, plik, w) : await readPhoto(slug, plik);
   if (!p) return new Response("Nie znaleziono", { status: 404 });
   return new Response(new Uint8Array(p.data), {
     headers: { "Content-Type": p.type, "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" },
