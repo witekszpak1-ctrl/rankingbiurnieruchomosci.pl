@@ -153,7 +153,7 @@ export async function markPaid(p: PaidInput, origin: string): Promise<string | n
   return p.slug;
 }
 
-/** "Strona z panelem, abonament 300 zł miesięcznie" albo pusty tekst, gdy nie wiemy, co kupiono. */
+/** "Strona z panelem, abonament 249 zł miesięcznie" albo pusty tekst, gdy nie wiemy, co kupiono. */
 export function planLabel(plan: { id: string; billing: string } | null | undefined): string {
   const p = getPlan(plan?.id);
   if (!p || !plan || !isBilling(plan.billing)) return "";

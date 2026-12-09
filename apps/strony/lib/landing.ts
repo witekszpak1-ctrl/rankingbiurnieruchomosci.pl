@@ -28,14 +28,14 @@ export const MIN_MONTHS = 12;
 /** Przez tyle miesięcy od płatności jednorazowej utrzymujemy stronę z panelem (decyzja właściciela 6.12.2026). */
 export const HOSTING_MONTHS = 12;
 
-/** Cennik (decyzja właściciela 6.12.2026). Kwoty w zł, bez dopisków o VAT, dopóki nie ustalimy, czy to netto, czy brutto. */
+/** Cennik (decyzja właściciela 6.12.2026, abonament 249 zł brutto od 9.12.2026). Kwoty w zł, bez dopisków o VAT, dopóki nie ustalimy, czy to netto, czy brutto. */
 export const PLANS: Plan[] = [
   {
     id: "strona",
     name: "Strona z panelem",
     lead: "Strona, która zbiera zgłoszenia, i panel do ich obsługi.",
     price: 1999,
-    monthly: 300,
+    monthly: 249,
     features: ["Nowa strona na Twojej domenie", "Wbudowany CRM: leady i etapy rozmów", "Blog i frazy dla Twojego miasta", "Czat AI na stronie i baza wiedzy", "Poprawki według Twoich uwag przed publikacją"],
   },
   {
@@ -58,7 +58,7 @@ export function isBilling(v: string | null | undefined): v is Billing {
   return v === "jednorazowo" || v === "abonament";
 }
 
-/** "1999 zł jednorazowo" albo "300 zł miesięcznie". */
+/** "1999 zł jednorazowo" albo "249 zł miesięcznie". */
 export function planAmount(plan: Plan, billing: Billing): string {
   return billing === "abonament" ? `${plan.monthly.toLocaleString("pl-PL")} zł miesięcznie` : `${plan.price.toLocaleString("pl-PL")} zł jednorazowo`;
 }
