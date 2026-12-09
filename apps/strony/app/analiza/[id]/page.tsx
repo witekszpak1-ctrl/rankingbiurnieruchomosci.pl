@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { CRITERIA, CRITERION_LABEL, SCORE_HEX, SCORE_WORD, scoreReport } from "@/lib/analiza/oceny";
 import { OPERATOR } from "@/lib/operator";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
+import { NowaStronaTop } from "@/components/analiza/NowaStronaTop";
+import { measureNewSite, needsMeasure, pageOrigin } from "@/lib/nowa-szybkosc";
+import { summarize } from "@/lib/stara-strona";
 import { Arrow, Check, Doc, Gauge, Globe, Mail, Phone, Spark } from "@/components/Icons";
 import AutoRefresh from "@/components/ui/AutoRefresh";
 import ConsentAll from "@/components/ui/ConsentAll";
@@ -454,10 +458,21 @@ export default async function AnalizaPage({ params, searchParams }: { params: Pr
   const testCode = awaitingCode && mailPreview() ? await lastTestCode(a.contact!.email) : null;
   const url = gen.slug ? siteUrl("", gen.slug) : null;
   const isOwner = Boolean(session && a.contact && session === a.contact.email);
+  // Pomiar Google naszej nowej strony do porównania (raz, przy pierwszym otwarciu raportu po zrobieniu strony).
+  let measuring = gen.status === "gotowa" && !!a.newSpeed && !a.newSpeed.checkedAt && now - a.newSpeed.startedAt < 15 * 60_000;
+  if (needsMeasure(a, now)) {
+    const origin = await pageOrigin();
+    measuring = true;
+    after(() => measureNewSite(a.id, origin));
+  }
 
   return (
     <Shell right={right}>
       {genRunning && !genStale && <AutoRefresh ms={3000} />}
+      {measuring && <AutoRefresh ms={20000} />}
+      {gen.status === "gotowa" && url && (
+        <NowaStronaTop analysisId={a.id} url={url} oldM={r.speed.mobile} oldD={r.speed.desktop} old={summarize(a)} neu={a.newSpeed} measuring={measuring} isOwner={isOwner} />
+      )}
       <span className="ui-kicker">
         <span className="dot" />
         Raport z analizy · {formatDate(new Date(r.checkedAt))}
@@ -484,41 +499,6 @@ export default async function AnalizaPage({ params, searchParams }: { params: Pr
               }}
             />
           </div>
-        </div>
-      )}
-      {gen.status === "gotowa" && url && (
-        <div
-          className="ui-card ui-sec"
-          id="strona"
-          style={{
-            background: "linear-gradient(135deg,#0a0a0a,#1d1a4a)",
-            color: "#fff",
-            borderColor: "transparent",
-          }}
-        >
-          <h2 className="ui-h2" style={{ color: "#fff" }}>
-            Twoja nowa strona jest gotowa
-          </h2>
-          <p style={{ color: "#d9d7f5", marginTop: 6 }}>
-            Podgląd jest bezpłatny. Zobacz stronę i panel admina
-            {isOwner ? "" : " (do panelu zalogujesz się kodem z maila)"}. Jeśli chcesz coś zmienić, napisz w panelu, poprawimy.
-          </p>
-          <p
-            style={{
-              display: "flex",
-              gap: 10,
-              flexWrap: "wrap",
-              marginTop: 16,
-            }}
-          >
-            <a className="ui-btn ui-btn-light" href={url}>
-              Zobacz nową stronę
-              <Arrow />
-            </a>
-            <a className="ui-btn-o ui-btn-ghost" href={`${url}/panel`}>
-              Panel admina
-            </a>
-          </p>
         </div>
       )}
       {gen.status === "blad" && gen.error && !awaitingCode && <p className="ui-msg ui-msg-err ui-sec">{gen.error}</p>}

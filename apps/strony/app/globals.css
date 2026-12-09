@@ -1532,3 +1532,34 @@ textarea.copy {
 .fso li b{white-space:nowrap;font-weight:700}
 .fso .l-zle b{color:#b91c1c}.fso .l-uwaga b{color:#b45309}.fso .l-ok b{color:#15803d}
 .fso a{font-size:14px;font-weight:700;color:#b91c1c!important;text-decoration:underline}
+
+/* Raport analizy: góra z nową stroną, porównaniem i cennikiem (Witek 9.12.2026) */
+.nst{display:grid;gap:16px;padding:26px;border-radius:24px;color:#fff;background:radial-gradient(50% 90% at 0% 100%,rgb(37 99 235/.45),transparent 70%),radial-gradient(50% 90% at 100% 0%,rgb(168 85 247/.45),transparent 70%),linear-gradient(120deg,#0b1220,#1e1b4b 55%,#2e1065);box-shadow:0 24px 60px -30px rgb(15 23 42/.8)}
+.nst h2{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff}
+.nst-ai{justify-self:start;padding:5px 12px;border-radius:999px;background:rgb(34 197 94/.16);border:1px solid rgb(134 239 172/.6);color:#86efac;font-size:13px;font-weight:700}
+.nst-lead{margin:0;color:#e0e7ff;font-size:16px;line-height:1.5}
+.nst-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nst-shots figure{margin:0;display:grid;gap:6px}
+.nst-shots figcaption{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5}
+.nst-shots .is-new figcaption{color:#86efac}
+.nst-shots img,.nst-shot-ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;border:2px solid rgb(248 113 113/.6);background:#fff}
+.nst-shots .is-new img,.nst-shot-ph{border-color:rgb(134 239 172/.7)}
+.nst-shot-ph{display:grid;place-items:center;background:rgb(255 255 255/.06);color:#fff;font-weight:700;text-decoration:none}
+.nst-cmp{width:100%;border-collapse:collapse;font-size:14.5px;background:rgb(255 255 255/.05);border-radius:14px;overflow:hidden}
+.nst-cmp th,.nst-cmp td{padding:10px 12px;text-align:left;border-bottom:1px solid rgb(255 255 255/.1)}
+.nst-cmp thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c7d2fe}
+.nst-cmp tbody th{font-weight:600;color:#e0e7ff}
+.nst-cmp td{font-weight:800}
+.nst-cmp .t-zle{color:#fca5a5}.nst-cmp .t-uwaga{color:#fcd34d}.nst-cmp .t-ok{color:#86efac}
+.nst-src{margin:-8px 0 0;font-size:12.5px;color:#a5b4fc}
+.nst-ceny{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nst-ceny a{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:rgb(255 255 255/.09);border:1px solid rgb(255 255 255/.25);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nst-ceny a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.3)}
+.nst-ceny small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c7d2fe}
+.nst-ceny b{font-size:26px;font-weight:800;line-height:1.15;white-space:nowrap}
+.nst-ceny span{font-size:13px;color:#e0e7ff}
+.nst-wl{margin:0;font-size:13.5px;font-weight:600;color:#bbf7d0}
+.nst-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.nst-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#fff;color:#0b1220;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 26px -12px rgb(147 197 253/.9)}
+.nst-btn-o{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid rgb(255 255 255/.4);color:#fff;font-weight:700;text-decoration:none}
+@media (max-width:640px){.nst{padding:18px;border-radius:18px}.nst-shots,.nst-ceny{grid-template-columns:1fr}.nst-cmp{font-size:13px}.nst-cmp th,.nst-cmp td{padding:8px}}
