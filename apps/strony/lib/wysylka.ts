@@ -6,6 +6,7 @@ import { katalogReady } from "./katalog";
 import { mails, notifyOperators, sendMail } from "./mail";
 import { loadSettings } from "./settings";
 import { trackedLinks } from "./klik";
+import { demoFor } from "./stara-strona";
 import { serverKey } from "./secret";
 import { getAnalysis, getStoredSite, listAnalyses, patchAnalysis } from "./store";
 
@@ -134,10 +135,13 @@ export async function sendSiteToFirm(analysisId: string, origin: string, by: "au
     x.outreach = { sentAt: Date.now(), to, by, error: null, operator };
   });
   if (!first) return { ok: false, why: "Mail do tej firmy już poszedł." };
-  const url = siteUrl(origin, stored.site.slug);
+  // Firma z ręcznie dopracowanym demem (lib/dema.json): w mailu link do dema, panel jak zawsze na /s/<slug>/panel.
+  const demo = demoFor(analysisId);
+  const url = demo ? origin + demo : siteUrl(origin, stored.site.slug);
+  const panel = `${siteUrl(origin, stored.site.slug)}/panel`;
   // Linki w HTML idą przez /k/<token> (lib/klik.ts), żeby było widać kliknięcia z maila.
   const track = await trackedLinks(origin, analysisId);
-  const m = await sendMail(mails.siteForFirm(to, stored.site.company.name, stored.site.company.city, url, stored.site.previewDays, await unsubscribeUrl(origin, to), track));
+  const m = await sendMail(mails.siteForFirm(to, stored.site.company.name, stored.site.company.city, url, stored.site.previewDays, await unsubscribeUrl(origin, to), track, panel));
   if (m.status !== "wyslany") {
     await patchAnalysis(analysisId, (x) => {
       x.outreach = { sentAt: null, to, by, error: m.error ?? "Mail nie wyszedł.", operator };

@@ -1,5 +1,6 @@
 import { originFrom, siteUrl } from "@/lib/config";
 import { readToken, recordClick, type Cel } from "@/lib/klik";
+import { demoFor } from "@/lib/stara-strona";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ t: string }> })
   const slug = id ? await recordClick(id, c).catch(() => null) : null;
   if (c === "o") return new Response(GIF, { headers: { "content-type": "image/gif", "cache-control": "no-store, max-age=0" } });
   const origin = originFrom(req);
-  const to = slug ? siteUrl(origin, slug) + (c === "panel" ? "/panel" : "") : origin;
+  const demo = id && c === "strona" ? demoFor(id) : null;
+  const to = demo ? origin + demo : slug ? siteUrl(origin, slug) + (c === "panel" ? "/panel" : "") : origin;
   return Response.redirect(to, 302);
 }

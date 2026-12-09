@@ -146,10 +146,10 @@ Do panelu logujesz się kodem z maila wysłanym na ten adres. Podgląd jest bezp
   }),
 
   /** Do firmy z bazy (ranking), która stronę dostaje bez zamówienia. Treść do akceptacji Witka (9.12). */
-  siteForFirm: (to: string, name: string, city: string, url: string, days: number, unsubscribe: string, track: { site: string; panel: string; pixel: string } | null = null): Outgoing => ({
+  siteForFirm: (to: string, name: string, city: string, url: string, days: number, unsubscribe: string, track: { site: string; panel: string; pixel: string } | null = null, panel = `${url}/panel`): Outgoing => ({
     to,
     tag: "strona-dla-firmy",
-    html: firmHtml({ name, city, url, panel: `${url}/panel`, days, unsubscribe, track }),
+    html: firmHtml({ name, city, url, panel, days, unsubscribe, track }),
     unsubscribe: unsubscribe.replace("/wypisz?", "/api/wypisz?"),
     subject: `Nowa strona dla ${name} - gotowa do obejrzenia`,
     text: `Dzień dobry,
@@ -160,7 +160,7 @@ Podgląd strony:
 ${url}
 
 Strona ma własny panel: zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail:
-${url}/panel
+${panel}
 
 Podgląd jest bezpłatny przez ${days} dni i do niczego nie zobowiązuje. Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.
 
