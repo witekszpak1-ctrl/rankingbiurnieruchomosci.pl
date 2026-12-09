@@ -507,6 +507,9 @@ select {
 .fzb-cta a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 .fzb small{display:block;margin-top:14px;font-size:12.5px;color:rgb(255 255 255/.5)}
 @media (min-width:860px){.fzb{padding:52px 32px}.fzb-in{grid-template-columns:minmax(0,1fr) auto;gap:40px}.fzb-cta{display:flex}}
+.fzb .fzb-cta a.fzb-a { color: #0b1220 !important; }
+.fzb .fzb-cta a.fzb-b { color: #fff !important; }
+.fzb h2 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important; font-weight: 800 !important; }
 .od-ceny {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
