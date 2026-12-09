@@ -198,8 +198,12 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
         }
       />
       {cookies && tracking && <Consent slug={site.slug} company={c.name} ids={consentIds(tracking)} policyHref={`${base}/polityka-prywatnosci`} />}
-      {manage && site.status !== "kupiona" && <FlyiloBelka />}
-      {manage && <OrderPanel site={site} back={back} demo={demo} plan={access?.entry.stored?.plan} />}
+      {showBar && site.status !== "kupiona" && <FlyiloBelka />}
+      {manage ? (
+        <OrderPanel site={site} back={back} demo={demo} plan={access?.entry.stored?.plan} />
+      ) : (
+        site.status === "podglad" && <OrderPanel site={site} back={back} demo={false} guest />
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </div>
   );

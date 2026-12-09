@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   if (!form) return new Response("Błędny formularz", { status: 400 });
 
   const backRaw = field(form.get("back"), 200).split(/[?#]/)[0];
-  const back = /^\/demo\/[\w./-]+$/.test(backRaw) && !backRaw.includes("..") ? backRaw : "/";
+  const back = /^\/(demo|s)\/[\w./-]+$/.test(backRaw) && !backRaw.includes("..") ? backRaw : "/";
   if (field(form.get("website"), 200)) return seeOther(withQuery(back, { zamowienie: "ok" }, "zamow"));
   if (!hit(`demo-zamowienie:${clientIp(req)}`, 6, 10 * 60_000)) return seeOther(withQuery(back, { zamowienie: "limit" }, "zamow"));
 
