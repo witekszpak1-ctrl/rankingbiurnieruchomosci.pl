@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { after } from "next/server";
 import { NowaStronaTop } from "@/components/analiza/NowaStronaTop";
 import { measureNewSite, needsMeasure, pageOrigin } from "@/lib/nowa-szybkosc";
-import { demoExists, demoNeedsMeasure, demoSpeed, measureDemo } from "@/lib/demo-szybkosc";
+import { demoHash, demoNeedsMeasure, demoSpeed, measureDemo } from "@/lib/demo-szybkosc";
 import { demoFor, summarize } from "@/lib/stara-strona";
 import { Arrow, Check, Doc, Gauge, Globe, Mail, Phone, Spark } from "@/components/Icons";
 import AutoRefresh from "@/components/ui/AutoRefresh";
@@ -467,10 +467,11 @@ export default async function AnalizaPage({ params, searchParams }: { params: Pr
   if (demo) {
     neu = (await demoSpeed(demo)) ?? undefined;
     measuring = !neu?.checkedAt;
-    if (demoNeedsMeasure(neu ?? null, now) && (await demoExists(demo))) {
+    const hash = await demoHash(demo);
+    if (hash && demoNeedsMeasure(neu ?? null, now, hash)) {
       const origin = await pageOrigin();
       measuring = true;
-      after(() => measureDemo(demo, origin).catch(() => {}));
+      after(() => measureDemo(demo, origin, hash).catch(() => {}));
     }
   } else {
     measuring = gen.status === "gotowa" && !!a.newSpeed && !a.newSpeed.checkedAt && now - a.newSpeed.startedAt < 15 * 60_000;
