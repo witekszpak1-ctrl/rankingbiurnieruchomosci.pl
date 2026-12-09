@@ -1,5 +1,5 @@
 import { key, mailReady, operators, smtpConfig } from "./config";
-import { BRAND, PLANS, planAmount, RATY, READY_IN } from "./landing";
+import { BRAND, PLANS, planAmount, READY_IN } from "./landing";
 import { loadSettings } from "./settings";
 import { smtpSend } from "./smtp";
 import { addMail, listMails, type Mail } from "./store";
@@ -26,19 +26,15 @@ function toHtml(text: string): string {
 }
 
 /**
- * Mail do firmy w wersji HTML (Witek 9.12.2026: "ładny, czysty, nowoczesny, z cieniami, boksy"). Ta sama treść co tekst.
+ * Mail do firmy w wersji HTML (Witek 9.12.2026: "ładny, czysty, nowoczesny, z cieniami, boksy"). Ta sama treść co tekst. BEZ CEN (Witek 9.12).
  * Tabele i style w linii (Gmail, Outlook, Apple Mail); cienie i zaokrąglenia tam, gdzie program je obsługuje.
  */
 function firmHtml(o: { name: string; city: string; url: string; panel: string; days: number; unsubscribe: string }): string {
   const e = escapeHtml;
-  const zl = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} zł`;
-  const p0 = PLANS[0];
   const F = "font-family:'Segoe UI',Helvetica,Arial,sans-serif";
   const card = "background:#ffffff;border:1px solid #e6e9f2;border-radius:18px;box-shadow:0 18px 40px -22px rgba(15,23,42,.35)";
   const box = (ico: string, t: string, d: string) =>
     `<td class="c3" width="33%" valign="top" style="padding:6px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f8fc;border:1px solid #e6e9f2;border-radius:14px;box-shadow:0 8px 18px -12px rgba(15,23,42,.25)"><tr><td style="padding:16px 14px;${F}"><div style="font-size:22px;line-height:1">${ico}</div><div style="margin-top:8px;font-size:14px;font-weight:700;color:#0b1220">${t}</div><div style="margin-top:3px;font-size:12.5px;line-height:1.45;color:#5b6274">${d}</div></td></tr></table></td>`;
-  const price = (top: string, big: string, small: string, on: boolean) =>
-    `<td width="50%" valign="top" style="padding:6px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${on ? "#eef4ff" : "#ffffff"};border:2px solid ${on ? "#2563eb" : "#e6e9f2"};border-radius:16px;box-shadow:0 12px 26px -18px rgba(37,99,235,.7)"><tr><td style="padding:16px;${F}"><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b">${top}</div><div style="margin-top:4px;font-size:24px;font-weight:800;color:#0b1220;white-space:nowrap">${big}</div><div style="margin-top:4px;font-size:12.5px;line-height:1.4;color:#475569">${small}</div></td></tr></table></td>`;
   return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Nowa strona dla ${e(o.name)}</title><style>@media (max-width:480px){.c3{display:block!important;width:100%!important;box-sizing:border-box}}</style></head>
 <body style="margin:0;padding:0;background:#eef1f8">
 <div style="display:none;max-height:0;overflow:hidden">Przygotowaliśmy bezpłatnie nową stronę dla ${e(o.name)}. Zobacz podgląd.</div>
@@ -66,10 +62,6 @@ function firmHtml(o: { name: string; city: string; url: string; panel: string; d
   <tr><td style="padding:14px 28px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px"><tr><td style="padding:16px 18px;${F};font-size:14.5px;line-height:1.55;color:#14532d">
     <b style="color:#0b1220">Własny panel strony:</b> zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail.<br><a href="${e(o.panel)}" style="color:#15803d;font-weight:700">Otwórz panel &rarr;</a>
   </td></tr></table></td></tr>
-  <tr><td style="padding:18px 22px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
-    ${price("Kup jednorazowo", zl(p0.price), "brutto, bez dodatkowych opłat miesięcznych", true)}
-    ${price("Kup na raty", `${RATY} &times; ${zl(p0.monthly)}`, `brutto, po ${RATY} miesiącach koniec płatności`, false)}
-  </tr></table></td></tr>
   <tr><td style="padding:14px 28px 28px;${F};font-size:14.5px;line-height:1.6;color:#334155">
     <p style="margin:0 0 12px">Podgląd jest bezpłatny przez ${o.days} dni i do niczego nie zobowiązuje. Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.</p>
     <p style="margin:0">Pozdrawiamy<br><b style="color:#0b1220">Zespół ${e(BRAND.name)}</b></p>
@@ -168,7 +160,7 @@ ${url}
 Strona ma własny panel: zapytania od klientów, oferty, blog i czat AI. Do panelu logują się Państwo kodem wysłanym na ten adres e-mail:
 ${url}/panel
 
-Podgląd jest bezpłatny przez ${days} dni i do niczego nie zobowiązuje. Jeśli strona się spodoba, można ją przejąć za ${planAmount(PLANS[0], "jednorazowo")} albo ${planAmount(PLANS[0], "abonament")} (ceny brutto). Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.
+Podgląd jest bezpłatny przez ${days} dni i do niczego nie zobowiązuje. Chętnie wprowadzimy poprawki - wystarczy odpisać na tego maila.
 
 Pozdrawiamy
 Zespół ${BRAND.name}
