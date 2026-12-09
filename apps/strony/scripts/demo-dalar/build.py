@@ -478,4 +478,5 @@ assert not zew, f"linki zewnętrzne: {zew[:5]}"
 assert all("—" not in f.read_text() and "–" not in f.read_text() for f in pliki), "długi myślnik"
 print(OUT, len(s), "podstron:", len(list(SUB.glob("*.html"))))
 
+import runpy as _r; _r.run_path(str(ROOT.parent / "demo-wspolne/lcp.py"))
 import runpy as _r; _r.run_path(str(ROOT.parent / "demo-wspolne/zamow.py"))

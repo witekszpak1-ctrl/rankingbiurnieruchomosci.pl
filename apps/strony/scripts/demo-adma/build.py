@@ -346,4 +346,5 @@ zew = [m for f in SUB.glob("*.html") for m in re.findall(r'<a [^>]*href="(https?
 assert not zew, f"linki zewnętrzne: {zew[:5]}"
 
 # Zakładka "Zamów tę stronę" na każdej stronie dema (stały element)
+import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/lcp.py"))
 import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/zamow.py"))

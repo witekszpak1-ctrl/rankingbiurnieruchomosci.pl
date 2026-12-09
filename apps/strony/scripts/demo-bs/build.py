@@ -452,4 +452,5 @@ assert not zew, f"linki zewnętrzne: {zew[:5]}"
 assert "—" not in s and "–" not in s, "długi myślnik"
 print(OUT, len(s))
 
+import runpy as _r; _r.run_path(str(ROOT.parent / "demo-wspolne/lcp.py"))
 import runpy as _r; _r.run_path(str(ROOT.parent / "demo-wspolne/zamow.py"))
