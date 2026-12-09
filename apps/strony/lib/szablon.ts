@@ -14,6 +14,23 @@ const hexRgb = (hex: string) => {
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 };
 
+
+/** Żywy odcień koloru marki (HSL): nasycenie min. 62%, jasność 40-54%, opcjonalnie przesunięty odcień. */
+function vivid(hex: string, shift = 0, light?: number, minSat = 0.62): string {
+  const h0 = hex.replace("#", "");
+  const n = parseInt(h0.length === 3 ? h0.replace(/./g, "$&$&") : h0, 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360 + shift) % 360;
+  let l = (mx + mn) / 2;
+  let sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  sat = d < 0.04 ? sat : Math.max(sat, minSat);
+  l = light ?? Math.min(0.54, Math.max(0.4, l));
+  return `hsl(${Math.round(h)} ${Math.round(sat * 100)}% ${Math.round(l * 100)}%)`;
+}
+
 export function szVars(t: Theme): CSSProperties {
   const cream = mix(t.primary, "#faf9f6", 0.95);
   const cream2 = mix(t.primary, "#f2f0eb", 0.9);
@@ -31,7 +48,16 @@ export function szVars(t: Theme): CSSProperties {
   const heroAcc = ensureContrast(mix(em, "#ffffff", 0.12), "#15151a", 6);
   const nav = t.nav ?? "#ffffff";
   const navDark = contrast(nav, "#ffffff") >= 4.5;
+  // gradienty w barwach marki (jak belka flyilo): kolor marki -> sąsiedni odcień
+  const g1 = vivid(t.primary, 0), g2 = vivid(t.primary, 32);
+  const g1l = vivid(t.primary, 0, 0.66, 0.9), g2l = vivid(t.primary, 32, 0.64, 0.92);
   const vars: Record<string, string> = {
+    "--g1": g1,
+    "--g2": g2,
+    "--g1l": g1l,
+    "--g2l": g2l,
+    "--grad": `linear-gradient(120deg, ${g1}, ${g2})`,
+    "--grad-l": `linear-gradient(120deg, ${g1l}, ${g2l})`,
     "--fd": "'Playfair Display Variable', Georgia, serif",
     "--fb": "'Inter Variable', system-ui, sans-serif",
     "--ease": "cubic-bezier(.2,.8,.2,1)",
@@ -62,7 +88,7 @@ export function szVars(t: Theme): CSSProperties {
     "--sh1": "0 1px 2px rgb(var(--shr)/.04),0 10px 24px -10px rgb(var(--shr)/.10),0 30px 60px -36px rgb(var(--shr)/.22)",
     "--sh2": "0 2px 4px rgb(var(--shr)/.05),0 18px 36px -14px rgb(var(--shr)/.16),0 44px 80px -40px rgb(var(--shr)/.34)",
     "--sh-in": "inset 0 3px 10px rgb(var(--shr)/.13),inset 0 -1px 0 rgb(255 255 255/.7),0 2px 6px -2px rgb(var(--shr)/.14)",
-    "--g-dark": `radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, ${gold} 30%, transparent), transparent 55%), radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, ${t.accent} 22%, transparent), transparent 60%), linear-gradient(150deg, ${darkL}, ${dark} 60%, ${mix(dark, "#000000", 0.3)})`,
+    "--g-dark": `radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, ${g2} 55%, transparent), transparent 70%), radial-gradient(60% 110% at 0% 100%, color-mix(in srgb, ${g1} 60%, transparent), transparent 70%), linear-gradient(150deg, ${darkL}, ${dark} 60%, ${mix(dark, "#000000", 0.3)})`,
   };
   return vars as CSSProperties;
 }

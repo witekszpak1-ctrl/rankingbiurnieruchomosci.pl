@@ -479,3 +479,29 @@
 
 .sf.sz .demo-bar a.btn-admin{color:#0b1220}
 .sf.sz .demo-bar a.lnk{color:#e5e7eb}
+
+/* === 9.12 Witek: żywe kolory z gradientami jak belka flyilo + przyklejone menu-pigułka === */
+.sf.sz .z-nav{top:10px;margin:10px 10px 0;border-radius:999px;box-shadow:0 18px 40px -22px rgb(var(--shr)/.55),inset 0 0 0 1px rgb(255 255 255/.08)}
+.sf.sz .z-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.95}
+.sf.sz .z-nav .z-w{height:70px;padding:0 14px 0 22px}
+.sf.sz .z-nav.z-sh{box-shadow:0 22px 44px -20px rgb(var(--shr)/.6)}
+.sf.sz .z-hero{margin-top:-80px}
+.sf.sz .z-hero .z-w{padding-top:120px}
+@media (min-width:1024px){.sf.sz .z-nav{margin:12px auto 0;max-width:1240px;top:12px}.sf.sz .z-nav .z-w{height:76px}.sf.sz .z-hero{margin-top:-88px}.sf.sz .z-hero .z-w{padding-top:180px}}
+.sf.sz .z-b-red,.sf.sz .z-b-ink{background:var(--grad);color:#fff;text-shadow:0 1px 1px rgb(0 0 0/.18);box-shadow:0 16px 32px -14px color-mix(in srgb,var(--g1) 75%,transparent),inset 0 1px 0 rgb(255 255 255/.25)}
+.sf.sz .z-b-red:hover,.sf.sz .z-b-ink:hover{background:var(--grad);filter:saturate(1.15) brightness(1.05);box-shadow:inset 0 3px 10px rgb(0 0 0/.22),0 6px 14px -8px color-mix(in srgb,var(--g1) 60%,transparent)}
+.sf.sz h2 em,.sf.sz h3 em,.sf.sz .z-step .z-k,.sf.sz .z-card .z-num b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.sf.sz .z-hero h1 em,.sf.sz .z-glass b em,.sf.sz .z-talk h2 em,.sf.sz footer .z-brand em{background:var(--grad-l);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.sf.sz .z-eb{color:var(--g1)}
+.sf.sz .z-eb::before{background:var(--grad)!important;height:2px}
+.sf.sz .z-chip .z-ic,.sf.sz .z-card .z-ic{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--g1) 80%,transparent)}
+.sf.sz .z-offer .z-spec .z-pr b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sf.sz .z-offer{position:relative}
+.sf.sz .z-offer::before,.sf.sz .z-chip::before,.sf.sz .z-post::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad);z-index:2}
+.sf.sz .z-chip{position:relative;overflow:hidden}
+.sf.sz .z-post{position:relative}
+.sf.sz #oferty,.sf.sz #poradnik,.sf.sz #jak-dzialamy{background:radial-gradient(50% 40% at 100% 0%,color-mix(in srgb,var(--g2) 13%,transparent),transparent 70%),radial-gradient(45% 40% at 0% 100%,color-mix(in srgb,var(--g1) 11%,transparent),transparent 70%),var(--cream-2)}
+.sf.sz #uslugi,.sf.sz #faq{background:radial-gradient(40% 35% at 0% 0%,color-mix(in srgb,var(--g1) 9%,transparent),transparent 70%),radial-gradient(40% 35% at 100% 100%,color-mix(in srgb,var(--g2) 9%,transparent),transparent 70%)}
+.sf.sz .z-hero-ph::after{background:linear-gradient(180deg,rgb(var(--dkr)/.6) 0%,rgb(var(--dkr)/.46) 35%,rgb(var(--dkr)/.72) 65%,rgb(var(--dkr)/.92) 100%),radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--g2) 35%,transparent),transparent 70%)}
+.sf.sz .z-dock{background:rgb(var(--dkr)/.9)}
+.sf.sz .z-hero h1 em{text-shadow:none;filter:drop-shadow(0 2px 10px rgb(0 0 0/.35))}
