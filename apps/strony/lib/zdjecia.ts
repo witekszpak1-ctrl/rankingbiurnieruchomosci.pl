@@ -79,7 +79,7 @@ export async function readPhoto(slug: string, file: string): Promise<{ data: Buf
 }
 
 /** Szerokości pomniejszonych zdjęć (srcset w demach, PageSpeed na telefonie). */
-export const PHOTO_WIDTHS = [480, 720, 840, 960, 1080, 1280] as const;
+export const PHOTO_WIDTHS = [240, 360, 480, 720, 840, 960, 1080, 1280] as const;
 
 /**
  * Zdjęcie pomniejszone do szerokości w (webp). Robione raz i trzymane obok oryginału jako <skrót>-w<w>.webp.

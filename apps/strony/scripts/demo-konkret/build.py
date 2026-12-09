@@ -66,17 +66,18 @@ for oid in KOLEJ + [k for k in PELNE if k not in KOLEJ]:
                    k="rent" if najem else "sale", specs=sp, dl=dl, zdjecia=zd, desc=styl2.akapity(o["opis"])))
 
 C = dict(
-    key="konkret", slug=SLUG, name="Biuro Konkret", tel="+48501120170", tel_h="501 120 170", mail="biurokonkret@biurokonkret.com",
+    key="konkret",
+    uklad=dict(hero="split-jasny", oferty="duze", uslugi="akordeon", kroki="karty", faq="srodek", kontakt="karty", ksztalt="kwadrat", tlo="cieply", wyroznij="Prowadzi biuro", kolejnosc=["oferty", "zalety", "uslugi", "kroki", "pas", "faq"]), slug=SLUG, name="Biuro Konkret", tel="+48501120170", tel_h="501 120 170", mail="biurokonkret@biurokonkret.com",
     logo=FOTO.get("https://biurokonkret.com/grafika/logo-header.png"), logo_bg="#ffffff", logo_h=46, logo_w=150,
     br="#e01b22", br_dk="#b5121a", br_tx="#c4141b", br_on_dk="#ff5a5f", br_soft="#fdeceb",
-    fd="inter-tight", fb="inter", wd=800, ls="-.045em",
+    fd="playfair-display", fb="inter", wd=600, ls="-.02em",
     title="Biuro Konkret Bielsko-Biała - nieruchomości na sprzedaż i wynajem, na zamówienie",
     desc="Biuro nieruchomości w centrum Bielska-Białej. Mieszkania i domy na sprzedaż i wynajem, szukanie na zamówienie, najem okazjonalny. Zadzwoń: 501 120 170.",
     hero=dict(img=Z + "ab17513d89b9da024325.webp", alt="Beskidy nad Bielskiem-Białą", pogladowe=True, lab="Bielsko-Biała i Beskidy",
               h1='Nieruchomości <span class="hl">na indywidualne zamówienie</span>',
               p="Biuro nieruchomości w centrum Bielska-Białej. Sprzedajemy i wynajmujemy, a czego nie ma w ofercie, znajdziemy dla Ciebie."),
     stats=[(str(len(OF)), "aktualnych ofert"), ("2657", "nr licencji pośrednika"), ("3", "licencje i certyfikaty w zespole")],
-    oferty=OF, oferty_max=7, oferty_h="Aktualne oferty",
+    oferty=OF, oferty_max=6, oferty_h="Aktualne oferty",
     oferty_p="Mieszkania w odnowionej kamienicy przy Sukienniczej, domy pod Bielskiem i mieszkania na wynajem.",
     tabs=[("*", "Wszystkie"), ("sale", "Sprzedaż"), ("rent", "Wynajem")],
     zalety=[("star", "Agnieszka Kowalska", "Prowadzi biuro. Pośrednik, zarządca nieruchomości i certyfikowany doradca rynku nieruchomości.", "nr 2657", "licencja pośrednika"),

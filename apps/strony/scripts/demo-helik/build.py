@@ -9,7 +9,8 @@ import styl2
 SLUG = "biuro-obrotu-nieruchomosciami-helik"
 Z = f"/api/zdjecia/{SLUG}/"
 C = dict(
-    key="helik", slug=SLUG, name="Helik Nieruchomości", tel="+48662042226", tel_h="662 042 226", mail=None,
+    key="helik",
+    uklad=dict(hero="plakat", uslugi="akordeon", kroki="pion", onas="split", faq="srodek", kontakt="ciemny", ksztalt="kwadrat", tlo="chlodny", wyroznij="Najczęściej wybierane", kolejnosc=["zalety", "pas", "uslugi", "kroki", "onas", "faq"]), slug=SLUG, name="Helik Nieruchomości", tel="+48662042226", tel_h="662 042 226", mail=None,
     logo=None, logo_txt="Helik", logo_bg="#1b2a47",
     br="#f25c05", br_dk="#d24e02", br_tx="#c44a03", br_on_dk="#ff8a3d", br_soft="#fdeee4",
     fd="sora", fb="dm-sans", wd=700, ls="-.04em",

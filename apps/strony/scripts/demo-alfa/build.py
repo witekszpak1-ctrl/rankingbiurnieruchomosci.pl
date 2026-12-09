@@ -30,10 +30,11 @@ OFERTY = [
 ]
 
 C = dict(
-    key="alfa", slug=SLUG, name="Alfa Nieruchomości", tel="+48746671172", tel_h="74 667 11 72", mail="alfaswidnica@gmail.com",
+    key="alfa",
+    uklad=dict(hero="foto", oferty="przewijane", uslugi="lista", kroki="karty", onas="cytat", faq="boczne", kontakt="ciemny", ksztalt="ostry", rogi="ostry", tlo="bialy", kolejnosc=["oferty", "uslugi", "kroki", "zalety", "onas", "pas", "faq"]), slug=SLUG, name="Alfa Nieruchomości", tel="+48746671172", tel_h="74 667 11 72", mail="alfaswidnica@gmail.com",
     logo=Z + "d7fe438b9a4e4a180023.jpg", logo_bg="#000000", logo_h=30, logo_w=190,
     br="#e30613", br_dk="#b0000e", br_tx="#c00010", br_on_dk="#ff3b45", br_soft="#fdecec",
-    fd="bricolage-grotesque", fb="manrope", wd=800, ls="-.04em",
+    fd="inter-tight", fb="inter", wd=800, ls="-.045em",
     title="Alfa Nieruchomości Świdnica - sprzedaż, kupno, wynajem, kredyt i wycena",
     desc="Biuro nieruchomości w Świdnicy przy pl. św. Małgorzaty. Sprzedaż, kupno, wynajem, kredyt i wycena w jednym biurze. Zadzwoń: 74 667 11 72.",
     hero=dict(img=Z + "fe8c48fbb86a685b2c07.webp", alt="Rynek w Świdnicy", pogladowe=True, lab="Biuro nieruchomości w Świdnicy",

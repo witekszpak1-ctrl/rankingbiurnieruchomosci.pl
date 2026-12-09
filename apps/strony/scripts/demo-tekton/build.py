@@ -34,7 +34,8 @@ for i, x in enumerate(json.loads((ROOT / "oferty.json").read_text()), 1):
 MIASTA = sorted({o["k"] for o in OF}, key=lambda m: -sum(1 for o in OF if o["k"] == m))[:7]
 
 C = dict(
-    key="tekton", slug=SLUG, name="Tekton Property", tel="+48793992240", tel_h="793 992 240", mail=None,
+    key="tekton",
+    uklad=dict(hero="centrum", oferty="siatka", uslugi="kafle", kroki="karty", onas="split", faq="boczne", kontakt="ciemny", ksztalt="pigulka", rogi="okragly", menu="plywajace", tlo="chlodny", kolejnosc=["oferty", "uslugi", "zalety", "kroki", "onas", "faq", "pas"]), slug=SLUG, name="Tekton Property", tel="+48793992240", tel_h="793 992 240", mail=None,
     logo=None, logo_txt="TEKTON PROPERTY", logo_bg="#1e1f24",
     br="#e5005a", br_dk="#c4004d", br_on_dk="#ff4d8f", br_soft="#fde6ef",
     fd="archivo", fb="instrument-sans", wd=800, ls="-.035em",

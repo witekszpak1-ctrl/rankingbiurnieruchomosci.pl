@@ -22,7 +22,8 @@ SUR = [
 OF = [dict(id=str(i), title=t, place=p, specs=sp, price=c, note="", tag=tag, zdjecia=[Z + f], pogladowe=True,
            desc=[d, "Pełny opis i zdjęcia przekażemy w rozmowie. Chętnie pokażemy nieruchomość na miejscu."]) for i, (t, p, sp, c, tag, f, d) in enumerate(SUR, 1)]
 C = dict(
-    key="dalar", slug=SLUG, name="DALAR Nieruchomości", tel=None, tel_h=None, mail=None,
+    key="dalar",
+    uklad=dict(hero="mozaika", oferty="duze", uslugi="kafle", kroki="os", onas="split", faq="boczne", kontakt="karty", ksztalt="miekki", rogi="okragly", menu="plywajace", tlo="cieply", kolejnosc=["oferty", "zalety", "uslugi", "kroki", "onas", "pas", "faq"]), slug=SLUG, name="DALAR Nieruchomości", tel=None, tel_h=None, mail=None,
     logo=None, logo_txt="DALAR", logo_bg="#24402f",
     br="#e5402a", br_dk="#c8321e", br_on_dk="#ff7a63", br_soft="#fbeee6",
     fd="bricolage-grotesque", fb="manrope", wd=700, ls="-.035em",

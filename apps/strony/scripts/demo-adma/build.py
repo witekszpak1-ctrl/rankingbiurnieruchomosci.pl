@@ -62,10 +62,11 @@ for k in ["2", "10", "9", "4", "8", "11", "6", "7"]:
                    specs=sp, dl=dl + [("Symbol", d.get("Id oferty", k))], zdjecia=zd, desc=opis(o["opis"])))
 
 C = dict(
-    key="adma", slug=SLUG, name="ADMA Nieruchomości", tel="+48323532073", tel_h="32 353 20 73", mail="biuro@adma.katowice.pl",
+    key="adma",
+    uklad=dict(hero="pasek", oferty="rzedy", uslugi="kafle", kroki="os", faq="boczne", kontakt="karty", ksztalt="kwadrat", rogi="ostry", tlo="bialy", wyroznij="Od 2009 roku", kolejnosc=["oferty", "zalety", "uslugi", "kroki", "faq", "pas"]), slug=SLUG, name="ADMA Nieruchomości", tel="+48323532073", tel_h="32 353 20 73", mail="biuro@adma.katowice.pl",
     logo=FOTO.get("https://adma.katowice.pl/uploads/images/gfx/logo.png"), logo_bg="#e5e0c6", logo_h=54, logo_w=150,
     br="#f2c21b", br_dk="#d9a900", br_tx="#7a5800", br_on_dk="#f7d54a", br_soft="#fdf6d8",
-    fd="archivo", fb="inter", wd=800, ls="-.04em",
+    fd="dm-sans", fb="inter", wd=700, ls="-.04em",
     title="ADMA Nieruchomości Będzin - działki, domy i mieszkania, licencja 22059",
     desc="Licencjonowane biuro nieruchomości w Będzinie od 2009 roku. Działki budowlane, domy i mieszkania, sprawdzony stan prawny i pomoc w kredycie. Zadzwoń: 32 353 20 73.",
     hero=dict(img=Z + "2fde367427e4ab516abf.webp", alt="Dom jednorodzinny pod Będzinem", pogladowe=True, lab="Będzin i województwo śląskie",

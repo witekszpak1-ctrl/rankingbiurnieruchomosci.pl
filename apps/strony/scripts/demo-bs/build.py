@@ -9,10 +9,11 @@ import styl2
 SLUG = "b-s-nieruchomosci"
 Z = f"/api/zdjecia/{SLUG}/"
 C = dict(
-    key="bs", slug=SLUG, name="B&S Nieruchomości", tel="+48500255124", tel_h="500 255 124", mail="kontakt@bsnieruchomosci.pl",
+    key="bs",
+    uklad=dict(hero="split", oferty="siatka", uslugi="lista", kroki="os", onas="cytat", faq="srodek", kontakt="karty", ksztalt="ostry", rogi="ostry", tlo="cieply", kolejnosc=["oferty", "uslugi", "onas", "kroki", "zalety", "faq", "pas"]), slug=SLUG, name="B&S Nieruchomości", tel="+48500255124", tel_h="500 255 124", mail="kontakt@bsnieruchomosci.pl",
     logo=f"/api/logo/{SLUG}", logo_bg="#141416", logo_h=44, logo_w=115,
     br="#e0b23a", br_dk="#c99a22", br_tx="#8f6a10", br_on_dk="#f0c75a", br_soft="#fbf3df",
-    fd="inter-tight", fb="inter", wd=700, ls="-.04em",
+    fd="fraunces", fb="inter", wd=600, ls="-.025em",
     title="B&S Nieruchomości Braniewo - sprzedaż, kupno i wynajem nieruchomości",
     desc="Biuro nieruchomości w Braniewie. Domy, mieszkania, działki, gospodarstwa i lokale w powiecie braniewskim i elbląskim. Zadzwoń: 500 255 124.",
     hero=dict(img=Z + "0d897bdf17949b03d7f0.jpg", alt="Dom jednorodzinny w okolicy Braniewa", lab="Braniewo, Frombork i okolice",
