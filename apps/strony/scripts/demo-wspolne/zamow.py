@@ -25,6 +25,7 @@ FIRMY = {
     "bs": ("b-s-nieruchomosci", "B&S Braniewo"),
     "helik": ("biuro-obrotu-nieruchomosciami-helik", "Helik Gniezno"),
     "dalar": ("dalar-nieruchomosci", "DALAR Góra Kalwaria"),
+    "tekton": ("tekton-property", "Tekton Property"),
 }
 START, KONIEC = "<!-- flyilo-zamow -->", "<!-- /flyilo-zamow -->"
 
