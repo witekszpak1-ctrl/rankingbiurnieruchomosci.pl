@@ -46,7 +46,10 @@ export default function OrderDrawer({ label, children }: { label: string; childr
     <>
       <button className="od-tab" type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="zamow">
         <span className="dot" aria-hidden />
-        {label}
+        <span className="od-tt">
+          {label}
+          <small>Przyjazna Google i AI</small>
+        </span>
       </button>
       {open && <button className="od-backdrop" type="button" aria-label="Zamknij panel" onClick={() => setOpen(false)} />}
       <aside id="zamow" className={`od${open ? " od-open" : ""}`} aria-label={label}>
