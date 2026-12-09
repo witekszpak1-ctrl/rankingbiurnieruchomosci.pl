@@ -6,6 +6,7 @@ import { SiteFrame } from "@/components/site/SiteFrame";
 import { areaText, dealLabel, getListing, idFromPath, kindLabel, listingPath, priceText, publicListings } from "@/lib/oferty";
 import { formState, type SearchParams } from "@/lib/page";
 import { getSite, siteBase, telHref } from "@/lib/sites";
+import { cleanOfferTitle } from "@/lib/szablon";
 
 type Props = { params: Promise<{ slug: string; oferta: string }> };
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [site, l] = await Promise.all([getSite(slug), load(slug, oferta)]);
   if (!site || !l) return {};
   return {
-    title: `${l.title} | ${site.company.name}`,
+    title: `${cleanOfferTitle(l.title, site.company.name)} | ${site.company.name}`,
     description: `${kindLabel(l.kind)}, ${dealLabel(l.deal).toLowerCase()}${l.place ? `, ${l.place}` : ""}. ${priceText(l)}.`,
     openGraph: l.photos[0] && /^https:/.test(l.photos[0]) ? { images: [l.photos[0]] } : undefined,
   };
@@ -37,74 +38,102 @@ export default async function OfferPage({ params, searchParams }: Props & { sear
   const others = (await publicListings(slug)).filter((x) => x.id !== l.id && x.status === "aktywna").slice(0, 3);
   const [main, ...rest] = l.photos;
   const c = site.company;
+  const title = cleanOfferTitle(l.title, c.name);
   return (
     <SiteFrame site={site} base={base} back={back}>
-      <section className="of-page">
-        <div className="wrap">
-          <nav className="crumbs" aria-label="Okruszki">
-            <a href={`${base}/`}>Strona główna</a>
-            <span aria-hidden="true">/</span>
-            <a href={`${base}/oferty`}>Oferty</a>
-          </nav>
-          <h1 style={{ marginTop: 12 }}>{l.title}</h1>
-          <div className="of-facts">
-            <span>{kindLabel(l.kind)}</span>
-            <span>{dealLabel(l.deal)}</span>
-            {l.area && <span>{areaText(l)}</span>}
-            {l.rooms && <span>{l.rooms} pok.</span>}
-            {l.place && <span>{l.place}</span>}
-            {l.status === "sprzedana" && <b>{l.deal === "wynajem" ? "Wynajęte" : "Sprzedane"}</b>}
+      <section className="z-page">
+        <div className="z-w">
+          <div className="z-op-head">
+            <nav className="z-crumbs" aria-label="Okruszki">
+              <a href={`${base}/`}>Strona główna</a>
+              <span aria-hidden="true">/</span>
+              <a href={`${base}/oferty`}>Oferty</a>
+            </nav>
+            <span className="z-eb">
+              {kindLabel(l.kind)} · {dealLabel(l.deal)}
+              {l.status === "sprzedana" ? ` · ${l.deal === "wynajem" ? "Wynajęte" : "Sprzedane"}` : ""}
+            </span>
+            <h1>{title}</h1>
+            {l.place && <p className="z-loc">{l.place}</p>}
           </div>
           {main && (
-            <div className="of-gal">
+            <div className={`z-gal${rest.length >= 2 ? "" : " z-gal-1"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="of-main" src={main} alt={l.title} />
+              <img src={main} alt={title} fetchPriority="high" />
               {rest.slice(0, 2).map((p) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="of-side" key={p} src={p} alt="" loading="lazy" />
-              ))}
-            </div>
-          )}
-          {rest.length > 2 && (
-            <div className="of-more">
-              {rest.slice(2).map((p) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={p} src={p} alt="" loading="lazy" />
               ))}
             </div>
           )}
-          <div className="of-cols">
-            <div>
+          <div className="z-op-grid">
+            <div className="z-op-main">
+              <div className="z-kv">
+                <div>
+                  <small>Cena</small>
+                  <b>{priceText(l)}</b>
+                </div>
+                {l.area ? (
+                  <div>
+                    <small>Powierzchnia</small>
+                    <b>{areaText(l)}</b>
+                  </div>
+                ) : null}
+                {l.rooms ? (
+                  <div>
+                    <small>Pokoje</small>
+                    <b>{l.rooms}</b>
+                  </div>
+                ) : null}
+                <div>
+                  <small>Rodzaj</small>
+                  <b>{kindLabel(l.kind)}</b>
+                </div>
+              </div>
               <h2>Opis</h2>
-              <div className="of-desc">{l.description || "Szczegóły tej oferty przekażemy telefonicznie."}</div>
-            </div>
-            <aside className="of-aside" id="f-oferta">
-              <div className="muted">Cena</div>
-              <div className="of-price">{priceText(l)}</div>
-              {l.price && l.area && l.deal === "sprzedaz" ? <div className="muted">{Math.round(l.price / l.area).toLocaleString("pl-PL")} zł/m²</div> : null}
-              {c.phone && (
-                <p style={{ margin: "18px 0 12px" }}>
-                  <a className="sbtn sbtn-main" href={telHref(c.phone)} style={{ width: "100%", justifyContent: "center" }}>
-                    Zadzwoń: {c.phone}
-                  </a>
-                </p>
+              <div className="z-opis">
+                {(l.description || "Szczegóły tej oferty przekażemy telefonicznie.")
+                  .split(/\n\s*\n/)
+                  .map((p) => p.trim())
+                  .filter(Boolean)
+                  .map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+              </div>
+              {rest.length > 2 && (
+                <>
+                  <h2>Zdjęcia</h2>
+                  <div className="z-galeria">
+                    {rest.slice(2).map((p) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={p} src={p} alt="" loading="lazy" />
+                    ))}
+                  </div>
+                </>
               )}
-              <p style={{ margin: "0 0 8px" }}>Albo zostaw numer, oddzwonimy w sprawie tej oferty:</p>
+            </div>
+            <aside className="z-side" id="f-oferta">
+              <div className="z-cena">{priceText(l)}</div>
+              {l.price && l.area && l.deal === "sprzedaz" ? <div className="z-m2">{Math.round(l.price / l.area).toLocaleString("pl-PL")} zł/m²</div> : null}
+              {c.phone && (
+                <a className="z-b z-b-red z-b-full" href={telHref(c.phone)} style={{ marginTop: 20 }}>
+                  Zadzwoń: {c.phone}
+                </a>
+              )}
+              <p className="z-sym">Albo zostaw numer, oddzwonimy w sprawie tej oferty:</p>
               <PhoneForm site={site} back={back} source="oferta" state={formState(await searchParams)} button="Proszę o kontakt" policy={`${base}/polityka-prywatnosci`} />
             </aside>
           </div>
         </div>
       </section>
       {others.length > 0 && (
-        <section className="sec sec-alt">
-          <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">Oferty</span>
-              <h2>
-                Zobacz <em>też</em>
-              </h2>
-            </div>
-            <OfferCards listings={others} base={base} />
+        <section className="z-offers">
+          <div className="z-w">
+            <span className="z-eb">Oferty</span>
+            <h2 className="z-h2">
+              Zobacz <em>też</em>
+            </h2>
+            <OfferCards listings={others} base={base} site={site} />
           </div>
         </section>
       )}

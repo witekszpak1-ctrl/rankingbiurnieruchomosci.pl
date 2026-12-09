@@ -21,14 +21,14 @@ export default async function BlogIndex({ params }: Props) {
   const posts = postsFor(site);
   return (
     <SiteFrame site={site} base={base} back={`${base}/blog`}>
-      <section className="sec sec-page">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">Poradnik</span>
+      <section className="z-page">
+        <div className="z-w">
+          <div className="z-sub-head">
+            <span className="z-eb">Poradnik</span>
             <h1>
               Praktycznie o <em>nieruchomościach</em>
             </h1>
-            <p>Wskazówki dla sprzedających i kupujących, napisane prostym językiem.</p>
+            <p className="z-lead">Wskazówki dla sprzedających i kupujących, napisane prostym językiem.</p>
           </div>
           <PostGrid posts={posts} base={base} site={site} />
         </div>

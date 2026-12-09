@@ -1,11 +1,15 @@
 import { siteAccess } from "@/lib/panel";
-import { telHref, waHref } from "@/lib/sites";
+import { telHref } from "@/lib/sites";
 import { consentIds, needsConsent } from "@/lib/tracking";
 import type { Site } from "@/lib/types";
 import ChatWidget from "../chat/ChatWidget";
 import { OrderPanel } from "../order/OrderPanel";
 import { FlyiloBelka } from "../order/FlyiloBelka";
-import { Arrow, Mail, Menu, Phone, Pin, Whatsapp } from "../Icons";
+import { Phone, Plus } from "../Icons";
+import { navIsDark, szVars } from "@/lib/szablon";
+import { Emph } from "./Emph";
+import { SzSkrypt } from "./SzSkrypt";
+import "../../app/szablon.css";
 import { SECTION_IDS } from "./Blocks";
 import Consent from "./Consent";
 import { DemoBar } from "./DemoBar";
@@ -13,8 +17,8 @@ import { DemoBar } from "./DemoBar";
 export const WA_TEXT = "Dzień dobry, piszę ze strony internetowej.";
 
 /**
- * Wspólna ramka publicznych podstron: pasek podglądu, pływające menu w kształcie pigułki, stopka,
- * przyklejone przyciski kontaktu na telefonie, czat AI i panel zamówienia.
+ * Wspólna ramka publicznych podstron w stylu dem (Witek 9.12.2026): menu w kolorze tła logo, pełnoekranowe menu na telefonie,
+ * ciemna stopka z gradientem marki, dolny pasek z przyciskami na telefonie, czat AI i panel zamówienia.
  * Pasek podglądu i panel zamówienia widzi właściciel (i każdy na stronach demo), zwykły gość strony klienta już nie.
  */
 export async function SiteFrame({ site, base, back, children }: { site: Site; base: string; back: string; children: React.ReactNode }) {
@@ -37,155 +41,141 @@ export async function SiteFrame({ site, base, back, children }: { site: Site; ba
     address: { "@type": "PostalAddress", streetAddress: c.address ? c.address.split(",")[0] : undefined, addressLocality: c.city || undefined, addressCountry: "PL" },
     description: site.seo.description,
   };
+  const links = nav.filter((n) => n.id !== "kontakt").slice(0, 5);
+  const href = (id: string) => (id === "oferty" ? `${base}/oferty` : `${base}/#${id}`);
+  const logo = (h: number) =>
+    c.logoUrl ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={c.logoUrl} alt={c.name} referrerPolicy="no-referrer" height={h} />
+    ) : (
+      <span className="z-logo-t">{c.name}</span>
+    );
   return (
-    <div className="sf">
+    <div className="sf sz" data-nav={navIsDark(site.theme) ? "dark" : "light"} style={szVars(site.theme)}>
       {showBar && <DemoBar base={base} active="strona" demo={demo} paid={site.status === "kupiona"} />}
-      <header className="nav" data-dluga-nazwa={c.name.length > 26 ? "" : undefined}>
-        <div className="nav-in">
-          <a className="logo" href={`${base}/`}>
-            {c.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="logo-img" src={c.logoUrl} alt="" referrerPolicy="no-referrer" />
-            ) : (
-              <span className="logo-mark">{c.logoText}</span>
-            )}
-            <span className="logo-name">{c.name}</span>
+      <header className="z-nav" id="z-nav">
+        <div className="z-w">
+          <a className="z-logo" href={`${base}/`} aria-label={`${c.name} - strona główna`}>
+            {logo(62)}
           </a>
-          <nav className="nav-links" aria-label="Menu">
-            {nav.slice(0, 5).map((n) => (
-              <a key={n.id} href={n.id === "oferty" ? `${base}/oferty` : `${base}/#${n.id}`}>
-                {n.label}
-              </a>
+          <ul>
+            {links.map((n) => (
+              <li key={n.id}>
+                <a href={href(n.id)}>{n.label}</a>
+              </li>
             ))}
-          </nav>
-          <div className="nav-cta">
-            {c.phone && (
-              <a className="nav-phone" href={telHref(c.phone)} aria-label={`Zadzwoń: ${c.phone}`}>
-                <Phone />
-                <span>{c.phone}</span>
-              </a>
-            )}
-            {c.whatsapp ? (
-              <a className="nav-wa" href={waHref(c.whatsapp, WA_TEXT)} rel="noopener" target="_blank" aria-label="Napisz na WhatsApp">
-                <Whatsapp />
-                <span>WhatsApp</span>
-              </a>
-            ) : (
-              <a className="nav-wa nav-wa-alt" href={`${base}/#f-hero`}>
-                <Arrow />
-                <span>{ctaLabel}</span>
-              </a>
-            )}
-            <details className="nav-burger">
-              <summary aria-label="Otwórz menu">
-                <Menu />
-              </summary>
-              <div className="nav-mobile">
-                {nav.map((n) => (
-                  <a key={n.id} href={n.id === "oferty" ? `${base}/oferty` : `${base}/#${n.id}`}>
-                    {n.label}
-                  </a>
-                ))}
-                {c.phone && (
-                  <a href={telHref(c.phone)}>
-                    <Phone /> {c.phone}
-                  </a>
-                )}
-              </div>
-            </details>
-          </div>
+            <li>
+              <a href={`${base}/#kontakt`}>Kontakt</a>
+            </li>
+          </ul>
+          {c.phone && (
+            <a className="z-b z-b-red" href={telHref(c.phone)}>
+              <Phone /> Zadzwoń
+            </a>
+          )}
+          <button className="z-burger" id="z-burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="z-menu">
+            <span />
+            <span />
+          </button>
         </div>
       </header>
+      <div className="z-menu" id="z-menu" role="dialog" aria-label="Menu">
+        <div className="z-top">
+          <span className="z-logo">{logo(56)}</span>
+          <button className="z-x" id="z-close" type="button" aria-label="Zamknij menu">
+            <Plus />
+          </button>
+        </div>
+        <nav>
+          {nav.map((n) => (
+            <a key={n.id} href={href(n.id)}>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        {c.phone && (
+          <div className="z-bottom">
+            <a className="z-b z-b-red z-b-full" href={telHref(c.phone)}>
+              Zadzwoń: {c.phone}
+            </a>
+          </div>
+        )}
+      </div>
 
       <main>{children}</main>
 
-      <footer className="foot">
-        <div className="wrap">
-          <div className="foot-grid">
+      <footer>
+        <div className="z-w">
+          <p className="z-brand">
+            <Emph text={c.name.split(" ").length > 1 ? `${c.name.split(" ").slice(0, -1).join(" ")} *${c.name.split(" ").slice(-1)[0]}*` : c.name} />
+          </p>
+          <div className="z-cols">
             <div>
-              <div className="logo logo-light">
-                {c.logoUrl && site.theme.design?.chrome === "ciemny" ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="logo-img" src={c.logoUrl} alt="" referrerPolicy="no-referrer" loading="lazy" />
-                ) : (
-                  <span className="logo-mark">{c.logoText}</span>
-                )}
-                <span className="logo-name">{c.name}</span>
-              </div>
-              <p className="foot-about">{site.seo.description}</p>
+              <h4>Na stronie</h4>
+              <ul>
+                {nav.map((n) => (
+                  <li key={n.id}>
+                    <a href={href(n.id)}>{n.label}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
-              <h3>Kontakt</h3>
+              <h4>Kontakt</h4>
               <ul>
                 {c.phone && (
                   <li>
-                    <Phone />
                     <a href={telHref(c.phone)}>{c.phone}</a>
                   </li>
                 )}
                 {c.email && (
                   <li>
-                    <Mail />
                     <a href={`mailto:${c.email}`}>{c.email}</a>
                   </li>
                 )}
-                {c.address && (
+                {c.address && <li>{c.address}</li>}
+                {c.hours && <li>{c.hours}</li>}
+              </ul>
+            </div>
+            <div>
+              <h4>Informacje</h4>
+              <ul>
+                <li>
+                  <a href={`${base}/polityka-prywatnosci`}>Polityka prywatności</a>
+                </li>
+                {cookies && (
                   <li>
-                    <Pin />
-                    <span>{c.address}</span>
+                    <button type="button" className="foot-cookies" data-cookie-settings="">
+                      Ustawienia cookies
+                    </button>
+                  </li>
+                )}
+                {site.industry === "nieruchomosci" && (
+                  <li>
+                    <a href={`${base}/blog`}>Poradnik</a>
                   </li>
                 )}
               </ul>
             </div>
-            <div>
-              <h3>Na stronie</h3>
-              <ul>
-                {nav.map((n) => (
-                  <li key={n.id}>
-                    <a href={n.id === "oferty" ? `${base}/oferty` : `${base}/#${n.id}`}>{n.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
-          <div className="foot-bottom">
+          <div className="z-copy">
             <span>{site.status === "podglad" ? "Strona w wersji podglądu, niewidoczna w Google." : `© ${new Date().getFullYear()} ${c.name}`}</span>
-            <span>
-              {c.hours}
-              {c.hours ? " · " : ""}
-              <a className="foot-cookies" href={`${base}/polityka-prywatnosci`}>
-                Polityka prywatności
-              </a>
-              {cookies && (
-                <>
-                  {" · "}
-                  <button type="button" className="foot-cookies" data-cookie-settings="">
-                    Ustawienia cookies
-                  </button>
-                </>
-              )}
-            </span>
+            <span>Strona: flyilo</span>
           </div>
         </div>
       </footer>
 
-      <div className="mab">
-        {c.whatsapp ? (
-          <a className="mab-wa" href={waHref(c.whatsapp, WA_TEXT)} rel="noopener" target="_blank">
-            <Whatsapp />
-            WhatsApp
-          </a>
-        ) : c.phone ? (
-          <a className="mab-wa mab-call" href={telHref(c.phone)}>
-            <Phone />
-            Zadzwoń
+      <div className="z-dock" id="z-dock">
+        {c.phone ? (
+          <a className="z-b z-b-red" href={telHref(c.phone)}>
+            <Phone /> Zadzwoń
           </a>
         ) : null}
-        <a className="mab-go" href={`${base}/#f-hero`}>
+        <a className="z-b z-b-glass" href={`${base}/#f-hero`}>
           {ctaLabel}
-          <Arrow />
         </a>
       </div>
+      <SzSkrypt />
 
       <ChatWidget
         slug={site.slug}
