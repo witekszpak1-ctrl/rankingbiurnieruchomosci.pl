@@ -5,6 +5,7 @@ import { planLabel } from "@/lib/stripe";
 import { formatDate } from "@/lib/text";
 import type { Site } from "@/lib/types";
 import { Check } from "../Icons";
+import { Logo } from "../Logo";
 import OrderDrawer from "./OrderDrawer";
 
 const zl = (n: number) => `${n.toLocaleString("pl-PL")} zł`;
@@ -78,6 +79,14 @@ export async function OrderPanel({ site, back, demo, plan }: { site: Site; back:
             </small>
           </form>
         )}
+        <a className="od-ex" href="/#przyklady">
+          <Logo height={28} />
+          <span>
+            <b>Zobacz nasze strony</b>
+            <small>Przykłady stron, które zrobiliśmy</small>
+          </span>
+          <i aria-hidden>→</i>
+        </a>
         <ul className="od-list">
           {PLANS[0].features.map((f) => (
             <li key={f}>

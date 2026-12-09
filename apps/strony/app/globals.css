@@ -492,6 +492,44 @@ select {
 .od-open {
   display: flex;
 }
+.od-ex {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #0b1220;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -14px rgba(11, 18, 32, 0.35);
+}
+.od-ex:hover {
+  box-shadow: inset 0 2px 8px rgba(11, 18, 32, 0.12);
+}
+.od-ex svg {
+  flex: none;
+}
+.od-ex span {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid #e2e8f0;
+}
+.od-ex b {
+  font-size: 15px;
+}
+.od-ex small {
+  font-size: 13px;
+  color: #64748b;
+}
+.od-ex i {
+  font-style: normal;
+  font-size: 20px;
+  color: #2563eb;
+}
 .od-head {
   padding: 16px 20px;
   background: #0b1220;

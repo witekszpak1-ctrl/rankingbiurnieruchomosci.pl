@@ -2,7 +2,7 @@
 """Zakładka "Zamów tę stronę" na KAŻDYM demie dla firm (public/demo/**/*.html). Stały element (Witek 9.12.2026).
 
 Ta sama zakładka co na stronach z generatora (components/order/OrderPanel.tsx): boczny przycisk, wysuwany panel
-z pakietami i cenami (z lib/landing.ts) i formularzem: Kupuję stronę / Mam pytanie / Chcę poprawki / Nie jestem
+z logo flyilo i linkiem do przykładów (/#przyklady), pakietami i cenami (z lib/landing.ts) i formularzem: Kupuję stronę / Mam pytanie / Chcę poprawki / Nie jestem
 zainteresowany. Formularz idzie do /api/demo-zamowienie (publiczny, bez logowania), powrót z ?zamowienie=ok#zamow.
 
 Wywołanie: python3 zamow.py  (każdy build.py dema woła go na końcu; skrypt jest idempotentny - podmienia blok między znacznikami)
@@ -74,6 +74,12 @@ CSS = """<style>
 .fz-btn:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 .fz-m{padding:12px 14px;border-radius:12px;font-size:14.5px}
 .fz-ok{background:#dcfce7;color:#14532d}.fz-err{background:#fee2e2;color:#7f1d1d}
+.fz-ex{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:#0b1220;text-decoration:none;box-shadow:0 8px 20px -14px rgb(11 18 32/.35);transition:box-shadow .25s,transform .25s}
+.fz-ex:hover{transform:translateY(1px);box-shadow:inset 0 2px 8px rgb(11 18 32/.12)}
+.fz-ex img{flex:none;height:30px;width:auto}
+.fz-ex span{flex:1;display:grid;gap:2px;padding-left:14px;border-left:1px solid #e2e8f0}
+.fz-ex b{font-size:15px}.fz-ex small{font-size:13px;color:#64748b}
+.fz-ex i{font-style:normal;font-size:20px;color:#2563eb}
 .fz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fz-s{font-size:12.5px;color:#64748b}
 @media (max-width:760px){.fz-tab{top:auto;bottom:150px;padding:12px 7px;font-size:12px;border-radius:0 10px 10px 0}.fz-tab i{width:6px;height:6px}}
@@ -100,6 +106,7 @@ def blok(slug, firma, back):
     <div class="fz-m fz-err" id="fz-limit" role="alert" hidden>Wysłano już kilka wiadomości. Spróbuj za kilka minut.</div>
     <div><p class="fz-k">Twoja nowa strona</p><h3 style="margin-top:6px">Ta strona może być Twoja</h3>
     <p style="margin-top:8px">Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Wprowadzimy poprawki według Twoich uwag i opublikujemy na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p></div>
+    <a class="fz-ex" href="/#przyklady"><img src="/brand/flyilo-logo.svg" alt="flyilo" width="114" height="30"><span><b>Zobacz nasze strony</b><small>Przykłady stron, które zrobiliśmy</small></span><i aria-hidden="true">&rarr;</i></a>
     <div class="fz-plans">{plany}</div>
     <ul>{cechy}</ul>
     <p class="fz-s">Cena jednorazowa obejmuje {MIES} miesięcy utrzymania strony i panelu.</p>
