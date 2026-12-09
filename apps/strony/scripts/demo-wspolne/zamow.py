@@ -22,6 +22,7 @@ FIRMY = {
     "konkret": ("domy-2", "Biuro Konkret Bielsko-Biała"),
     "adma": ("adma", "ADMA Będzin"),
     "biuro": ("", "Lumen (demo przykładowe)"),
+    "bs": ("b-s-nieruchomosci", "B&S Braniewo"),
 }
 START, KONIEC = "<!-- flyilo-zamow -->", "<!-- /flyilo-zamow -->"
 
