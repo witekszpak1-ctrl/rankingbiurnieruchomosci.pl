@@ -8,7 +8,7 @@ import { listListings } from "@/lib/oferty";
 import { productionList } from "@/lib/produkcja";
 import { listStoredSites } from "@/lib/store";
 import { aiPhoto } from "@/lib/obrazy-ai";
-import { makeSitesForProspects, worstProspects } from "@/lib/baza-strony";
+import { makeSitesForProspects, stopSites, worstProspects } from "@/lib/baza-strony";
 import { getAnalysis } from "@/lib/store";
 import { loadBaza } from "@/lib/baza";
 
@@ -101,6 +101,8 @@ export async function POST(req: Request) {
     return Response.json({ obrazy: Object.fromEntries(wynik) });
   }
   // "Zrób stronę" dla wskazanych firm z bazy - tylko na wyraźne polecenie Witka (akcja flyilo-stan "zrob:<id,id>").
+  const stop = (new URL(req.url).searchParams.get("stop") ?? "").split(",").filter((x) => /^[\w-]{1,64}$/.test(x));
+  if (stop.length) return Response.json({ zatrzymane: await stopSites(stop) });
   const zrob = (new URL(req.url).searchParams.get("zrob") ?? "").split(",").filter((x) => /^[\w-]{1,64}$/.test(x));
   if (zrob.length) {
     const r = await makeSitesForProspects(zrob, originFrom(req));

@@ -3,7 +3,7 @@ import { runAnalysis } from "./analiza/run";
 import { scoreSite } from "./analiza/oceny";
 import { loadBaza, patchProspects, type Prospect } from "./baza";
 import { prepareProspect, runGeneration } from "./jobs";
-import { createAnalysis, getAnalysis } from "./store";
+import { createAnalysis, getAnalysis, patchAnalysis } from "./store";
 import { loadRatings } from "./wyglad";
 
 export const MAX_SITES = 10;
@@ -36,7 +36,7 @@ export async function worstProspects(n: number) {
  */
 export async function makeSitesForProspects(ids: string[], origin: string): Promise<{ started: string[]; refused: string[] }> {
   const all = (await loadBaza()).items.filter((p) => ids.includes(p.brandId)).slice(0, MAX_SITES);
-  const todo: { analysisId: string; url: string; host: string; name: string; email: string; analyse: boolean }[] = [];
+  const todo: { brandId: string; analysisId: string; url: string; host: string; name: string; email: string; analyse: boolean }[] = [];
   const refused: string[] = [];
   for (const p of all) {
     if (!p.email) {
@@ -50,7 +50,7 @@ export async function makeSitesForProspects(ids: string[], origin: string): Prom
         x.analysisId = a.id;
         x.status = "strona";
       });
-      todo.push({ analysisId: a.id, url: p.url, host: p.host, name: p.name, email: p.email, analyse: true });
+      todo.push({ brandId: p.brandId, analysisId: a.id, url: p.url, host: p.host, name: p.name, email: p.email, analyse: true });
     } else if (prev && prev.status === "gotowa") {
       const why = await prepareProspect(prev.id, p.name, p.email);
       if (why) {
@@ -60,18 +60,26 @@ export async function makeSitesForProspects(ids: string[], origin: string): Prom
       await patchProspects([p.brandId], (x) => {
         x.status = "strona";
       });
-      todo.push({ analysisId: prev.id, url: p.url ?? "", host: p.host ?? "", name: p.name, email: p.email, analyse: false });
+      todo.push({ brandId: p.brandId, analysisId: prev.id, url: p.url ?? "", host: p.host ?? "", name: p.name, email: p.email, analyse: false });
     } else refused.push(`${p.name}: ${prev ? "analiza jeszcze trwa" : "bez strony"}`);
   }
   if (todo.length)
     after(async () => {
       for (const t of todo) {
         try {
+          // Zatrzymane przez Witka (stopSites): firma nie ma już statusu "strona", więc jej nie robimy.
+          if ((await loadBaza()).items.find((x) => x.brandId === t.brandId)?.status !== "strona") continue;
           if (t.analyse) {
             await runAnalysis(t.analysisId, t.url, t.host);
             const why = await prepareProspect(t.analysisId, t.name, t.email);
             if (why) {
               console.error(`[baza] strona ${t.host}: ${why}`);
+              continue;
+            }
+            if ((await loadBaza()).items.find((x) => x.brandId === t.brandId)?.status !== "strona") {
+              await patchAnalysis(t.analysisId, (x) => {
+                x.gen.status = "brak";
+              });
               continue;
             }
           }
@@ -82,4 +90,30 @@ export async function makeSitesForProspects(ids: string[], origin: string): Prom
       }
     });
   return { started: todo.map((t) => t.name), refused };
+}
+
+/** Zatrzymanie zleconych stron (Witek 9.12: "zatrzymaj to tworzenie"): firmy wracają do "po analizie", niezaczęte strony nie ruszą. */
+export async function stopSites(ids: string[]): Promise<number> {
+  const items = (await loadBaza()).items.filter((p) => ids.includes(p.brandId) && p.status === "strona");
+  for (const p of items) {
+    const a = p.analysisId ? await getAnalysis(p.analysisId) : null;
+    if (a && a.gen.status !== "gotowa")
+      await patchAnalysis(a.id, (x) => {
+        if (x.status === "czeka" || x.status === "trwa") {
+          x.status = "blad";
+          x.error = "Zatrzymane przez operatora.";
+        }
+        if (x.gen.status === "czeka" || x.gen.status === "trwa") {
+          x.gen.status = "blad";
+          x.gen.error = "Zatrzymane przez operatora.";
+        }
+      });
+  }
+  await patchProspects(
+    items.map((p) => p.brandId),
+    (x) => {
+      x.status = "analiza";
+    },
+  );
+  return items.length;
 }
