@@ -17,7 +17,9 @@ export default function BazaWTle({ messages }: { messages: Record<string, string
     const onSubmit = async (e: SubmitEvent) => {
       const btn = e.submitter as HTMLButtonElement | null;
       const form = e.target as HTMLFormElement;
-      if (!btn || !/^(strona|analizuj):/.test(btn.value) || !form.action.endsWith("/api/admin/baza")) return;
+      // getAttribute, nie form.action: przyciski w formularzu mają name="action", więc form.action to przycisk, a nie adres.
+      const action = form.getAttribute("action") ?? "";
+      if (!btn || !/^(strona|analizuj):/.test(btn.value) || !action.endsWith("/api/admin/baza")) return;
       e.preventDefault();
       const data = new FormData(form);
       data.delete("id");
@@ -27,7 +29,7 @@ export default function BazaWTle({ messages }: { messages: Record<string, string
       const label = btn.textContent;
       btn.textContent = "Chwila…";
       try {
-        const r = await fetch(form.action, { method: "POST", body: data, headers: { "x-w-tle": "1" } });
+        const r = await fetch(action, { method: "POST", body: data, headers: { "x-w-tle": "1" } });
         const j = (await r.json()) as { info?: string; powod?: string };
         const ok = j.info && j.info in DONE;
         const text = ok ? DONE[j.info!] : j.powod || messages[j.info ?? ""] || "Nie udało się.";
