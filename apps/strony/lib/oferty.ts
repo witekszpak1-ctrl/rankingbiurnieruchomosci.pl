@@ -155,7 +155,7 @@ export async function removePhoto(url: string): Promise<void> {
 // ---------- Wyświetlanie ----------
 
 const zl = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 0 });
-export const priceText = (l: Pick<Listing, "price" | "deal">) => (l.price ? `${zl.format(l.price)} zł${l.deal === "wynajem" ? " / mies." : ""}` : "Cena do uzgodnienia");
+export const priceText = (l: Pick<Listing, "price" | "deal">) => (l.price ? `${zl.format(l.price)} zł${l.deal === "wynajem" && l.price < 60000 ? " / mies." : ""}` : "Cena do uzgodnienia");
 export const areaText = (l: Pick<Listing, "area">) => (l.area ? `${l.area.toLocaleString("pl-PL")} m²` : "");
 export const kindLabel = (k: ListingKind) => KINDS.find((x) => x.id === k)?.label ?? "Oferta";
 export const dealLabel = (d: ListingDeal) => DEALS.find((x) => x.id === d)?.label ?? "";

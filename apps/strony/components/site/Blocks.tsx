@@ -230,14 +230,17 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         </section>
       );
     }
-    case "galeria":
+    case "galeria": {
       if (!b.photos.length) return null;
+      // 1 duże + pełne rzędy: 9, 5 albo tyle, ile jest (bez pustego miejsca na końcu siatki)
+      const uniq = [...new Map(b.photos.map((p) => [p.src, p])).values()];
+      const n = uniq.length >= 9 ? 9 : uniq.length >= 5 ? 5 : uniq.length;
       return (
         <section id="galeria" style={{ paddingTop: 0 }}>
           <div className="z-w">
             <Head kicker="Galeria" title={b.title} />
-            <div className="z-galeria">
-              {[...new Map(b.photos.map((p) => [p.src, p])).values()].slice(0, 7).map((p) => (
+            <div className={`z-galeria${n % 2 ? " z-g-big" : ""}`}>
+              {uniq.slice(0, n).map((p) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={p.src} src={p.src} alt={p.alt} loading="lazy" decoding="async" className="z-rv" />
               ))}
@@ -245,6 +248,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           </div>
         </section>
       );
+    }
     case "formularz": {
       const k = `formularz${"abc"[ctx.formIndex(b)] ?? ""}`;
       return (
