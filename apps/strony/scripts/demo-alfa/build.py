@@ -105,3 +105,6 @@ assert "{{" not in s, s[s.find("{{"):s.find("{{") + 40]
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(s)
 print(OUT, len(s))
+
+# Zakładka "Zamów tę stronę" na każdej stronie dema (stały element)
+import runpy as _r; _r.run_path(str(pathlib.Path(__file__).resolve().parent.parent / "demo-wspolne/zamow.py"))

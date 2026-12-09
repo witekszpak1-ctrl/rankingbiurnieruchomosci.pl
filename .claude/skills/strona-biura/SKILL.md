@@ -135,3 +135,10 @@ Zmiany UX względem Konkret (każda do ponownego użycia):
 - pasek akcji na telefonie (Zadzwoń + akcja strony), chowa się przy przewijaniu w dół, wraca w górę;
 - sekcja "Sprzedaj" z listą korzyści i krótkim formularzem (rodzaj nieruchomości + imię + telefon), osobny boks "Szukasz czegoś, czego nie ma na liście?";
 - dostępność: :focus-visible, etykiety pól, aria-pressed na przełącznikach, aria-live przy liczniku, prefers-reduced-motion.
+
+## 11. Zakładka "Zamów tę stronę" na KAŻDYM demie (Witek 9.12.2026, stały element)
+
+Każda strona i podstrona dema ma boczną zakładkę "Zamów tę stronę" (jak OrderPanel na stronach z generatora): wysuwany panel z pakietami i cenami (z lib/landing.ts), listą funkcji i formularzem Kupuję stronę / Mam pytanie / Chcę poprawki / Nie jestem zainteresowany (telefon albo e-mail).
+- Kod: scripts/demo-wspolne/zamow.py - dokleja blok do wszystkich public/demo/**/*.html (idempotentnie, między znacznikami). Każdy build.py dema woła go na końcu. NOWE demo = dopisz firmę do słownika FIRMY (klucz = nazwa pliku/katalogu, slug strony w bazie, nazwa).
+- Formularz: /api/demo-zamowienie (publiczny, limit 6/10 min, powrót tylko na /demo, ?zamowienie=ok#zamow otwiera panel z potwierdzeniem). Zapis w zamówieniach strony (gdy slug jest w bazie) + mail do operatorów.
+- Link a href="#zamow" w treści dema też otwiera panel.

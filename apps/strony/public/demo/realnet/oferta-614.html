@@ -381,5 +381,84 @@ footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 })();
 </script>
 <script>(function(){var Z=["https://biurorealnet.pl/katalog/foto/614l_dom_busko_zdroj_broninaD2_036i.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_198.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_200.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_201.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_bronina_parter.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_bronina_pietro.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaT454.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaT508.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaT148.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaT138.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaT132.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaT205.jpg", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_206.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_204.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_185.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_179.JPG", "https://biurorealnet.pl/katalog/foto/614_dom_busko_zdroj_broninaD1_180.JPG"],i=0,lb=document.getElementById("lb"),im=lb.querySelector("img"),lc=lb.querySelector(".lc");function sh(n){i=(n+Z.length)%Z.length;im.src=Z[i];lc.textContent=(i+1)+" / "+Z.length}document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){sh(+b.dataset.i);lb.classList.add("open");document.body.style.overflow="hidden"})});function cl(){lb.classList.remove("open");document.body.style.overflow=""}lb.querySelector(".lx").onclick=cl;lb.querySelector(".lp").onclick=function(){sh(i-1)};lb.querySelector(".ln").onclick=function(){sh(i+1)};lb.addEventListener("click",function(e){if(e.target===lb)cl()});addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")cl();if(e.key==="ArrowLeft")sh(i-1);if(e.key==="ArrowRight")sh(i+1)});var x0;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sh(i+(dx<0?1:-1))})})();</script>
+<!-- flyilo-zamow -->
+<style>
+.fz-tab{position:fixed;right:0;top:38%;z-index:85;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;gap:8px;padding:18px 11px;border:0;border-radius:0 12px 12px 0;background:#0b1220;color:#fff;font:700 14.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px -10px rgb(0 0 0/.55)}
+.fz-tab i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94/.6);animation:fzp 2.2s infinite}
+@keyframes fzp{70%{box-shadow:0 0 0 8px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
+.fz-bg{position:fixed;inset:0;z-index:96;background:rgb(8 12 20/.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.fz{position:fixed;top:0;right:0;bottom:0;z-index:97;width:min(440px,100%);display:flex;flex-direction:column;background:#fff;color:#0b1220;font:400 15.5px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:-30px 0 60px -20px rgb(0 0 0/.35);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.fz-on .fz{transform:none;visibility:visible}.fz-on .fz-bg{opacity:1;visibility:visible}
+.fz *{box-sizing:border-box;font-family:inherit;letter-spacing:normal;text-transform:none}
+.fz-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e5e7eb}
+.fz-h b{font-size:17px;font-weight:700}
+.fz-x{width:40px;height:40px;border:0;border-radius:50%;background:#f1f5f9;color:#0b1220;font-size:24px;line-height:1;cursor:pointer}
+.fz-b{flex:1;overflow-y:auto;padding:20px;display:grid;gap:18px;align-content:start}
+.fz-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2563eb}
+.fz h3{margin:0;font-size:22px;line-height:1.25;font-weight:700;color:#0b1220}
+.fz p{margin:0;color:#475569}
+.fz-plans{display:grid;gap:10px}
+.fz-plan{padding:14px 16px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
+.fz-plan:first-child{border-color:#2563eb;background:#eff6ff}
+.fz-plan b{display:block;font-size:16px}
+.fz-plan em{display:block;margin-top:2px;font-style:normal;font-weight:600;color:#1d4ed8}
+.fz-plan small{display:block;margin-top:4px;color:#64748b;font-size:13.5px}
+.fz ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.fz li{display:flex;gap:8px;font-size:14.5px;color:#334155}
+.fz li::before{content:"✓";color:#16a34a;font-weight:700}
+.fz form{display:grid;gap:10px;margin:0}
+.fz fieldset{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+.fz fieldset label{position:relative;cursor:pointer}
+.fz fieldset input{position:absolute;opacity:0}
+.fz fieldset span{display:inline-block;padding:9px 13px;border:1px solid #cbd5e1;border-radius:999px;font-size:14px;font-weight:500;background:#fff}
+.fz fieldset input:checked+span{background:#0b1220;border-color:#0b1220;color:#fff}
+.fz fieldset input:focus-visible+span{outline:3px solid #2563eb;outline-offset:2px}
+.fz .fz-f{display:grid;gap:4px;font-size:13px;font-weight:600;color:#334155}
+.fz .fz-f input,.fz .fz-f textarea{width:100%;padding:11px 13px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:16px;font-weight:400;color:#0b1220}
+.fz .fz-f textarea{min-height:90px;resize:vertical}
+.fz .fz-f input:focus,.fz .fz-f textarea:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 3px rgb(37 99 235/.15)}
+.fz-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fz-btn{min-height:50px;border:0;border-radius:999px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 24px -12px rgb(37 99 235/.8)}
+.fz-btn:hover{box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
+.fz-m{padding:12px 14px;border-radius:12px;font-size:14.5px}
+.fz-ok{background:#dcfce7;color:#14532d}.fz-err{background:#fee2e2;color:#7f1d1d}
+.fz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fz-s{font-size:12.5px;color:#64748b}
+@media (max-width:760px){.fz-tab{top:auto;bottom:150px;padding:12px 7px;font-size:12px;border-radius:0 10px 10px 0}.fz-tab i{width:6px;height:6px}}
+@media (prefers-reduced-motion:reduce){.fz,.fz-bg{transition:none}.fz-tab i{animation:none}}
+</style>
+<button class="fz-tab" type="button" id="fz-tab" aria-expanded="false" aria-controls="zamow"><i aria-hidden="true"></i>Zamów tę stronę</button>
+<div class="fz-bg" id="fz-bg"></div>
+<aside class="fz" id="zamow" role="dialog" aria-modal="true" aria-label="Zamów tę stronę">
+  <div class="fz-h"><b>Zamów tę stronę</b><button class="fz-x" type="button" id="fz-x" aria-label="Zamknij panel">&times;</button></div>
+  <div class="fz-b">
+    <div class="fz-m fz-ok" id="fz-ok" role="status" hidden>Dziękujemy, wiadomość dotarła. Odezwiemy się na podany telefon albo e-mail.</div>
+    <div class="fz-m fz-err" id="fz-err" role="alert" hidden>Podaj telefon albo poprawny e-mail. Przy pytaniu i poprawkach napisz kilka słów.</div>
+    <div class="fz-m fz-err" id="fz-limit" role="alert" hidden>Wysłano już kilka wiadomości. Spróbuj za kilka minut.</div>
+    <div><p class="fz-k">Twoja nowa strona</p><h3 style="margin-top:6px">Ta strona może być Twoja</h3>
+    <p style="margin-top:8px">Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Wprowadzimy poprawki według Twoich uwag i opublikujemy na Twojej domenie. Płacisz, gdy strona Ci się spodoba.</p></div>
+    <div class="fz-plans"><div class="fz-plan"><b>Strona z panelem</b><em>1 999 zł jednorazowo albo 300 zł / mies.</em><small>Strona, która zbiera zgłoszenia, i panel do ich obsługi.</small></div><div class="fz-plan"><b>Strona z automatyzacjami</b><em>3 999 zł jednorazowo albo 500 zł / mies.</em><small>Pakiet Strona z panelem plus automatyzacje i wdrożenia dopasowane do Twojej firmy.</small></div></div>
+    <ul><li>Nowa strona na Twojej domenie</li><li>Wbudowany CRM: leady i etapy rozmów</li><li>Blog i frazy dla Twojego miasta</li><li>Czat AI na stronie i baza wiedzy</li><li>Poprawki według Twoich uwag przed publikacją</li></ul>
+    <p class="fz-s">Cena jednorazowa obejmuje 12 miesięcy utrzymania strony i panelu.</p>
+    <form action="/api/demo-zamowienie" method="post">
+      <input type="hidden" name="slug" value="biuro-nieruchomosci-realnet-marek-ciszew"><input type="hidden" name="firma" value="REALNET Busko-Zdrój"><input type="hidden" name="back" value="/demo/realnet/oferta-614.html">
+      <input class="fz-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset><legend class="fz-hp">Czego dotyczy wiadomość</legend><label><input type="radio" name="kind" value="kupuje" checked><span>Kupuję stronę</span></label><label><input type="radio" name="kind" value="pytanie"><span>Mam pytanie</span></label><label><input type="radio" name="kind" value="poprawki"><span>Chcę poprawki</span></label><label><input type="radio" name="kind" value="rezygnacja"><span>Nie jestem zainteresowany</span></label></fieldset>
+      <label class="fz-f">Uwagi, pytanie albo lista poprawek<textarea name="message" maxlength="3000" placeholder="Np. zmieńcie zdjęcie w nagłówku, dodajcie zakładkę z ofertami najmu"></textarea></label>
+      <label class="fz-f">Imię i nazwisko<input name="name" autocomplete="name" maxlength="120"></label>
+      <div class="fz-2"><label class="fz-f">Telefon<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40"></label>
+      <label class="fz-f">E-mail<input name="email" type="email" autocomplete="email" maxlength="160"></label></div>
+      <button class="fz-btn" type="submit">Wyślij</button>
+      <p class="fz-s">Wystarczy telefon albo e-mail. Odpowiadamy w dni robocze.</p>
+    </form>
+  </div>
+</aside>
+<script>(function(){var d=document.documentElement,t=document.getElementById('fz-tab'),f=document.getElementById('zamow');
+function o(v){d.classList.toggle('fz-on',v);t.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':'';if(v)setTimeout(function(){document.getElementById('fz-x').focus()},50)}
+t.onclick=function(){o(true)};document.getElementById('fz-x').onclick=function(){o(false)};document.getElementById('fz-bg').onclick=function(){o(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('fz-on'))o(false)});
+document.querySelectorAll('a[href="#zamow"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();o(true)},true)});
+var q=new URLSearchParams(location.search).get('zamowienie');if(q||location.hash==='#zamow'){var m={ok:'fz-ok',blad:'fz-err',limit:'fz-limit'}[q];if(m)document.getElementById(m).hidden=false;o(true)}})();</script>
+<!-- /flyilo-zamow -->
 </body>
 </html>
