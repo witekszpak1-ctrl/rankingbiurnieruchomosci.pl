@@ -5,6 +5,9 @@ Zdjęcia z /api/zdjecia/<slug>/<plik> dostają srcset z pomniejszonymi wersjami 
 app/api/zdjecia - webp robione raz na serwerze). Zdjęcie nagłówka (fetchpriority="high") ma sizes=100vw,
 a jego <link rel="preload"> dostaje imagesrcset, żeby telefon pobrał małą wersję od razu.
 
+Na telefonie tekst nagłówka (.hero) pokazuje się od razu, bez wjazdu i przenikania: animacja zaczynająca od
+niewidocznego tekstu przesuwa w Google moment "największy element widoczny" (LCP) o jej czas.
+
 Wywołanie: python3 lcp.py  (każdy build.py dema woła go na końcu, przed zamow.py; idempotentny).
 """
 import pathlib, re
@@ -40,11 +43,16 @@ def preload(m: re.Match) -> str:
     return tag[:-1].rstrip("/").rstrip() + f' imagesrcset="{srcset(src.group(1))}" imagesizes="100vw">'
 
 
+STYL = ('<style id="lcp">@media (max-width:760px){.hero .ln>span,.hero .fade,.hero .rv,.hero .eb'
+        '{animation:none!important;transform:none!important;opacity:1!important}}</style>')
+
 n = 0
 for f in DEMO.rglob("*.html"):
     s = f.read_text(encoding="utf-8")
     t = re.sub(r"<img\b[^>]*>", img, s)
     t = re.sub(r'<link rel="preload" as="image"[^>]*>', preload, t)
+    if 'class="hero' in t and 'id="lcp"' not in t:
+        t = t.replace("</head>", STYL + "</head>", 1)
     if t != s:
         f.write_text(t, encoding="utf-8")
         n += 1
