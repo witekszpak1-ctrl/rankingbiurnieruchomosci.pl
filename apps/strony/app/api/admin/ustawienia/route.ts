@@ -1,6 +1,7 @@
 import { isOperator, sessionEmail } from "@/lib/auth";
 import { sameOrigin, seeOther, withQuery } from "@/lib/http";
-import { mailReady } from "@/lib/config";
+import { mailReady, operators } from "@/lib/config";
+import { unsubscribeUrl } from "@/lib/wysylka";
 import { mails, sendMail } from "@/lib/mail";
 import { cleanValue, keyDef, loadSettings, saveKey, testKey } from "@/lib/settings";
 
@@ -18,11 +19,19 @@ export async function POST(req: Request) {
 
   if (action === "sprawdz") return back(`test-${await testKey(def.name)}`);
   if (action === "probny") {
-    // Próbny mail tylko na adres zalogowanego operatora.
+    // Próbny mail tylko do operatora: adres z sesji, a przy logowaniu hasłem ("admin witek") adresy z pola "Twój e-mail (operator)".
+    // Treść jak mail do firmy (z linkiem do dema), z dopiskiem [PRÓBA] - do żadnej firmy nic nie idzie (Witek 9.12.2026).
     await loadSettings();
     if (!mailReady()) return back("mail-testowy");
-    const m = await sendMail(mails.test(email));
-    return back(`mail-${m.status}`);
+    const to = email.includes("@") ? [email] : operators();
+    if (!to.length) return back("mail-brak");
+    let status = "wyslany";
+    for (const t of to) {
+      const f = mails.siteForFirm(t, "Twoja firma (mail próbny)", "", "https://flyilo.com/demo/alfa.html", 14, await unsubscribeUrl("https://flyilo.com", t));
+      const m = await sendMail({ ...f, subject: `[PRÓBA] ${f.subject}`, tag: "probny" });
+      if (m.status !== "wyslany") status = m.status;
+    }
+    return back(`mail-${status}`);
   }
   if (action === "usun") {
     const err = await saveKey(def.name, null, email);
