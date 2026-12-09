@@ -28,10 +28,20 @@ export function StaraStrona({ old }: { old: OldSite }) {
 /** Belka na komputerze: krótkie podsumowanie starej strony z linkiem do raportu. */
 export function StaraStronaBelka({ old }: { old: OldSite }) {
   return (
-    <a className="fzb-r" href={old.reportUrl} target="_blank" rel="noopener">
-      <small>Obecna strona</small>
-      <b>{old.short}</b>
-      <span>Zobacz raport ↗</span>
+    <a className="fzb-r" href={old.reportUrl} target="_blank" rel="noopener" title="Raport Twojej obecnej strony">
+      {old.shotUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={old.shotUrl} alt="" width={68} height={46} loading="lazy" />
+      )}
+      <span className="fzb-r-t">
+        <small>Twoja obecna strona</small>
+        <b>
+          {old.domain}: <i>{old.tag}</i>
+        </b>
+        <span>
+          {old.short} · <u>raport ↗</u>
+        </span>
+      </span>
     </a>
   );
 }

@@ -23,9 +23,7 @@ export async function FlyiloBelka({ slug }: { slug: string }) {
             <b>
               Twoja nowa strona jest <span>już gotowa!</span>
             </b>
-            <em>
-              ✦ Przyjazna Google i AI<span className="fzb-d"> - gotowa, by polecał ją ChatGPT</span>
-            </em>
+            <em className="fzb-ai">✦ Przyjazna Google i AI</em>
           </div>
         </div>
         {old && <StaraStronaBelka old={old} />}

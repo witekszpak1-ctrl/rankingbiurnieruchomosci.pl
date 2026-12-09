@@ -15,6 +15,8 @@ export type OldSite = {
   shotUrl: string | null;
   /** Jedno zdanie do panelu, np. "Twoja obecna strona ładuje się wolno, więc klienci odchodzą, zanim zobaczą ofertę." */
   headline: string;
+  /** Ocena jednym-dwoma słowami do belki, np. "bardzo wolna". */
+  tag: string;
   /** Krótki tekst do belki na komputerze, np. "Telefon 34/100 · 7,2 s · AI słabo". */
   short: string;
   params: Param[];
@@ -65,10 +67,19 @@ export function summarize(a: Analysis, design: number | null = null, shotQuery: 
       : ai === "zle" || ai === "uwaga"
         ? "Twoja obecna strona jest słabo widoczna dla czatów AI i Google, więc trafia do niej mniej klientów."
         : "Nowa strona jest szybsza i lepiej przygotowana pod Google i czaty AI niż obecna.";
+  const verySlow = (m?.performance != null && m.performance < 50) || (m?.lcpMs != null && m.lcpMs > 4000);
+  const tag = verySlow
+    ? "bardzo wolna"
+    : (m?.performance != null && m.performance < 70) || (m?.lcpMs != null && m.lcpMs > 2500)
+      ? "wolna"
+      : old
+        ? "przestarzała"
+        : ai === "zle"
+          ? "niewidoczna dla AI"
+          : "do poprawy";
   const short = [
-    m?.performance != null ? `telefon ${m.performance}/100` : null,
+    m?.performance != null ? `Google ${m.performance}/100` : null,
     m?.lcpMs != null ? `${sec(m.lcpMs)} s` : null,
-    ai ? `AI ${WORD[ai]}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -77,6 +88,7 @@ export function summarize(a: Analysis, design: number | null = null, shotQuery: 
     reportUrl: `/analiza/${a.id}`,
     shotUrl: shotQuery ? `/api/stara-strona/zrzut?${shotQuery}` : null,
     headline,
+    tag,
     short: short || params.map((p) => `${p.label.toLowerCase()} ${p.value}`).slice(0, 2).join(" · "),
     params,
     bad: params.filter((p) => p.level === "zle").length,
