@@ -27,7 +27,8 @@ export function szVars(t: Theme): CSSProperties {
   // wyróżnienia: akcent tylko gdy sam jest wyraźny na jasnym tle, inaczej kolor marki (bez przyciemnionych "brudnych" odcieni)
   const em = t.accent !== t.primary && contrast(t.accent, cream) >= 3.2 ? t.accent : ensureContrast(t.primary, cream, 3.2);
   const emD = ensureContrast(t.primary, cream, 4.6);
-  const heroAcc = ensureContrast(mix(t.accent, "#ffffff", 0.15), "#15151a", 6);
+  // akcent na ciemnym zdjęciu: ten sam kolor co wyróżnienia (marka), rozjaśniony do czytelności
+  const heroAcc = ensureContrast(mix(em, "#ffffff", 0.12), "#15151a", 6);
   const nav = t.nav ?? "#ffffff";
   const navDark = contrast(nav, "#ffffff") >= 4.5;
   const vars: Record<string, string> = {

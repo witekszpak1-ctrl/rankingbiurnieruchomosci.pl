@@ -15,6 +15,13 @@ import { LeadForm, PhoneForm, type FormState } from "./LeadForm";
  */
 
 /** Kotwice sekcji, z których korzysta menu w nagłówku. */
+function ofertyPl(n: number) {
+  const d = n % 10, s = n % 100;
+  if (n === 1) return "aktualna oferta";
+  if (d >= 2 && d <= 4 && (s < 12 || s > 14)) return "aktualne oferty";
+  return "aktualnych ofert";
+}
+
 export const SECTION_IDS: Partial<Record<Block["type"], { id: string; label: string }>> = {
   oferty: { id: "oferty", label: "Oferty" },
   uslugi: { id: "uslugi", label: "Usługi" },
@@ -122,7 +129,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
                     <div>
                       <small>Oferty</small>
                       <b>{offers}</b>
-                      <span>aktualnych ogłoszeń</span>
+                      <span>{ofertyPl(offers)}</span>
                     </div>
                   )}
                   {hl.slice(0, offers > 0 ? 2 : 3).map((h) => (
