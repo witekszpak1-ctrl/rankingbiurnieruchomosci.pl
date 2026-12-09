@@ -516,6 +516,13 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
 .od-chce,.fz-chce{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#16a34a,#15803d)!important;color:#fff!important;font-size:17px;font-weight:800;text-decoration:none!important;box-shadow:0 14px 26px -14px rgb(22 163 74/.9);transition:box-shadow .2s,transform .2s}
 .od-chce:hover,.fz-chce:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 @media (max-width:400px){.fso-ring i{width:64px;height:64px}.fso-ring i::before{inset:7px}.fso-ring b{font-size:20px}.fso-ring b.w{font-size:12.5px}}
+.fso-neu{display:grid;gap:10px;margin-top:2px;padding:12px;border-radius:14px;border:2px solid #86efac;background:linear-gradient(180deg,#f0fdf4,#fff)}
+.fso-neu .fso-top em{background:#16a34a;box-shadow:0 8px 16px -10px rgb(22 163 74/.9)}
+.fso-neu .fso-top b{font-size:13px;font-weight:600;color:#166534;white-space:normal}
+.fso-ring b.w{font-size:11px!important;letter-spacing:-.03em;white-space:nowrap}.fso-ring i:has(b.w)::before{inset:6px}
+.fso-rap{display:block;margin:8px 0 0;padding:12px 0 4px;text-align:center;font-size:13.5px;font-weight:600;color:#64748b!important;text-decoration:underline}
+.fso-rap[hidden]{display:none!important}
+@media (max-width:400px){.fso-ring b.w{font-size:10px!important}.fso-ring i:has(b.w)::before{inset:5px}}
 </style>
 <div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
   <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><div class="fzb-h"><b>Twoja nowa strona jest <span>już gotowa!</span></b><em class="fzb-ai">&#10022; Przyjazna Google i AI</em></div></div>
@@ -551,6 +558,7 @@ $$(".fld input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld").cla
       <button class="fz-btn" type="submit">Wyślij</button>
       <p class="fz-s">Wystarczy telefon albo e-mail. Odpowiadamy w dni robocze.</p>
     </form>
+    <a class="fso-rap" id="fz-rap" href="#" target="_blank" rel="noopener" hidden>Pełny raport obecnej strony &#8599;</a>
   </div>
 </aside>
 <script>(function(){var d=document.documentElement,t=document.getElementById('fz-tab'),f=document.getElementById('zamow');
@@ -571,7 +579,7 @@ function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;',
 fetch('/api/stara-strona?analiza='+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(o){if(!o)return;
 var b=document.getElementById('fzb-r');if(b&&o.short){b.href=o.reportUrl;var im=b.querySelector('img');if(o.shotUrl){im.src=o.shotUrl;im.hidden=false}b.querySelector('b').innerHTML=e(o.domain)+': <i>'+e(o.tag)+'</i>';b.querySelector('.fzb-r-t>span').innerHTML=e(o.short)+' &middot; <u>raport &#8599;</u>';b.hidden=false;dispatchEvent(new Event('resize'))}
 var p=document.getElementById('fz-old');if(!p)return;
-var K={zle:'#dc2626',uwaga:'#d97706',ok:'#16a34a'};p.innerHTML='<div class="fso-top">'+(o.shotUrl?'<img src="'+e(o.shotUrl)+'" alt="Zrzut obecnej strony '+e(o.domain)+'" loading="lazy" width="96" height="64">':'')+'<span><small>Twoja obecna strona</small><b>'+e(o.domain)+'</b></span><em>'+e(o.grade)+'</em></div>'+'<div class="fso-rings">'+(o.rings||[]).map(function(r){var t=String(r.text);return '<div class="fso-ring"><i style="--p:'+Math.max(4,Math.min(100,+r.p||0))+';--c:'+(K[r.level]||'#64748b')+'"><b'+(t.length>3?' class="w"':'')+'>'+e(t)+'</b></i><span>'+e(r.label)+'</span></div>'}).join('')+'</div>'+'<p class="fso-v">'+e(o.verdict)+'</p><a href="'+e(o.reportUrl)+'" target="_blank" rel="noopener">Pełny raport obecnej strony &#8599;</a>';document.getElementById('fz-old-h').hidden=false;p.hidden=false}).catch(function(){})})();</script>
+var K={zle:'#dc2626',uwaga:'#d97706',ok:'#16a34a'};function kol(a){return '<div class="fso-rings">'+a.map(function(r){var t=String(r.text);return '<div class="fso-ring"><i style="--p:'+Math.max(4,Math.min(100,+r.p||0))+';--c:'+(K[r.level]||'#64748b')+'"><b'+(t.length>3?' class="w"':'')+'>'+e(t)+'</b></i><span>'+e(r.label)+'</span></div>'}).join('')+'</div>'}p.innerHTML='<div class="fso-top">'+(o.shotUrl?'<img src="'+e(o.shotUrl)+'" alt="Zrzut obecnej strony '+e(o.domain)+'" loading="lazy" width="96" height="64">':'')+'<span><small>Twoja obecna strona</small><b>'+e(o.domain)+'</b></span><em>'+e(o.grade)+'</em></div>'+kol(o.rings||[])+'<p class="fso-v">'+e(o.verdict)+'</p>'+(o.neu?'<div class="fso-neu"><div class="fso-top"><span><small>Twoja nowa strona</small><b>Wyniki z tego samego pomiaru Google</b></span><em>gotowa</em></div>'+kol(o.neu)+'</div>':'');var rp=document.getElementById('fz-rap');rp.href=o.reportUrl;rp.textContent='Pełny raport obecnej strony '+o.domain+' ↗';rp.hidden=false;document.getElementById('fz-old-h').hidden=false;p.hidden=false}).catch(function(){})})();</script>
 <!-- /flyilo-zamow -->
 </body>
 </html>

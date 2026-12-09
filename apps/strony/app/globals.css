@@ -1592,3 +1592,10 @@ textarea.copy {
 .od-chce,.fz-chce{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#16a34a,#15803d)!important;color:#fff!important;font-size:17px;font-weight:800;text-decoration:none!important;box-shadow:0 14px 26px -14px rgb(22 163 74/.9);transition:box-shadow .2s,transform .2s}
 .od-chce:hover,.fz-chce:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
 @media (max-width:400px){.fso-ring i{width:64px;height:64px}.fso-ring i::before{inset:7px}.fso-ring b{font-size:20px}.fso-ring b.w{font-size:12.5px}}
+.fso-neu{display:grid;gap:10px;margin-top:2px;padding:12px;border-radius:14px;border:2px solid #86efac;background:linear-gradient(180deg,#f0fdf4,#fff)}
+.fso-neu .fso-top em{background:#16a34a;box-shadow:0 8px 16px -10px rgb(22 163 74/.9)}
+.fso-neu .fso-top b{font-size:13px;font-weight:600;color:#166534;white-space:normal}
+.fso-ring b.w{font-size:11px!important;letter-spacing:-.03em;white-space:nowrap}.fso-ring i:has(b.w)::before{inset:6px}
+.fso-rap{display:block;margin:8px 0 0;padding:12px 0 4px;text-align:center;font-size:13.5px;font-weight:600;color:#64748b!important;text-decoration:underline}
+.fso-rap[hidden]{display:none!important}
+@media (max-width:400px){.fso-ring b.w{font-size:10px!important}.fso-ring i:has(b.w)::before{inset:5px}}

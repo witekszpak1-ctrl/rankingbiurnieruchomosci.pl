@@ -19,7 +19,7 @@ type LhAudit = {
 
 type Lh = {
   lighthouseResult?: {
-    categories?: Record<string, { score?: number | null; auditRefs?: { id: string; group?: string }[] }>;
+    categories?: Record<string, { score?: number | null; auditRefs?: { id: string; group?: string; weight?: number }[] }>;
     audits?: Record<string, LhAudit>;
   };
   error?: { message?: string };
@@ -58,6 +58,22 @@ export function speedTips(lh: Lh["lighthouseResult"], max = 6): SpeedTip[] {
     .sort((x, y) => y.rank - x.rank)
     .slice(0, max)
     .map(({ rank: _rank, ...t }) => t);
+}
+
+/**
+ * Wynik SEO z tych samych audytów Google, ale bez "is-crawlable" (blokada indeksowania). Podgląd naszej nowej strony
+ * ma noindex, więc Google odejmuje za to punkty; po publikacji na domenie firmy blokady nie ma (Witek 9.12.2026).
+ */
+function seoBezBlokady(refs: { id: string; weight?: number }[] | undefined, au: Record<string, { score?: number | null }>): number | null {
+  let w = 0;
+  let sum = 0;
+  for (const r of refs ?? []) {
+    const sc = au[r.id]?.score;
+    if (r.id === "is-crawlable" || !r.weight || typeof sc !== "number") continue;
+    w += r.weight;
+    sum += r.weight * sc;
+  }
+  return w ? Math.round((sum / w) * 100) : null;
 }
 
 const pct = (v: number | null | undefined) => (typeof v === "number" ? Math.round(v * 100) : null);
@@ -111,6 +127,7 @@ export async function pagespeed(url: string, strategy: "mobile" | "desktop"): Pr
     strategy,
     performance: pct(cat.performance?.score),
     seo: pct(cat.seo?.score),
+    seoPub: seoBezBlokady(cat.seo?.auditRefs, au),
     accessibility: pct(cat.accessibility?.score),
     bestPractices: pct(cat["best-practices"]?.score),
     lcpMs: num(au["largest-contentful-paint"]?.numericValue),
