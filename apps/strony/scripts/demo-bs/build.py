@@ -2,11 +2,11 @@
 """Demo B&S Nieruchomości, Braniewo (public/demo/bs.html + public/demo/bs/oferta-1.html).
 
 Styl 5 "Czysty produkt" (9.12.2026, po uwagach Witka "mało profesjonalne"):
-- paleta 60/30/10: Chalk White (tło) / Onyx (tekst, ciemne pasy, stopka) / czerwień B&S (tylko przyciski i znaczniki),
+- paleta 60/30/10: Chalk White (tło) / Onyx (tekst, ciemne pasy, stopka) / złoto z logo B&S (przyciski, znaczniki, ikony na onyksie),
 - jeden krój grotesk: Inter Tight 700 na nagłówki (ciasny tracking), Inter na tekst,
 - zasady Hallmark: tokeny w :root, bez "eyebrow", bez kursywy w nagłówkach, jeden styl głównego przycisku,
   focus-visible, prefers-reduced-motion, overflow-x: clip, liczby tylko prawdziwe,
-- kontrast: przycisk nigdy w kolorze menu (menu jasne, "Zadzwoń" onyks), ikony białe na czerwonym kafelku.
+- kontrast: menu onyks z złotym logo (logo PNG przezroczyste), "Zadzwoń" złoty, ikony złote na onyksie.
 Dane: flyilo-stan.sh 1 strona:b-s-nieruchomosci. Zero linków zewnętrznych, oferta ma własną podstronę.
 
 Użycie: python3 build.py
@@ -81,7 +81,7 @@ FONTS = "".join(
 CSS = FONTS + """
 :root{
   --chalk:#f4f2ee;--paper:#fff;--onyx:#141416;--onyx-2:#202024;--ink:#141416;--ink-2:#4b4b52;--ink-3:#6b6b73;
-  --line:#e3dfd7;--line-dk:#33333a;--red:#b3262b;--red-dk:#931d22;--red-hi:#ff6b6f;--red-tint:#f8e7e6;
+  --line:#e3dfd7;--line-dk:#33333a;--gold:#e0b23a;--gold-hi:#f2c94c;--gold-dk:#c99a22;--gold-ink:#7a5a0c;
   --on-dk:#f4f2ee;--on-dk-2:#b9b9c0;
   --f-d:"IT","Inter Tight",system-ui,sans-serif;--f-b:"IN","Inter",system-ui,sans-serif;
   --r-s:12px;--r-m:20px;--r-l:28px;
@@ -100,12 +100,12 @@ h1{font-size:clamp(40px,5.6vw,76px)}
 h2{font-size:clamp(32px,4.4vw,54px)}
 h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
 p{margin:0}
-.hl{color:var(--red)}
+.hl{background:linear-gradient(transparent 68%,var(--gold-hi) 68%,var(--gold-hi) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .w{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 .sec{padding:var(--sec) 0}
 .head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,56px);max-width:720px}
 .head p{color:var(--ink-2);font-size:19px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--gold-dk);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:200;background:var(--paper);padding:10px 14px}
 
 /* przyciski: jeden główny styl (czerwona pigułka), drugi onyks */
@@ -113,8 +113,8 @@ p{margin:0}
   font:600 16px/1 var(--f-b);text-decoration:none;cursor:pointer;white-space:nowrap;
   transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease}
 .b svg{width:18px;height:18px;flex:none}
-.b-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -12px rgb(179 38 43/.8)}
-.b-red:hover{background:var(--red-dk);transform:translateY(-2px)}
+.b-gold{background:var(--gold);color:var(--onyx);box-shadow:inset 0 -2px 0 rgb(0 0 0/.12),0 12px 26px -14px rgb(160 115 10/.9)}
+.b-gold:hover{background:var(--gold-hi);transform:translateY(-2px)}
 .b-dk{background:var(--onyx);color:#fff}
 .b-dk:hover{background:#000;transform:translateY(-2px)}
 .b-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -124,28 +124,28 @@ p{margin:0}
 .b:active{transform:translateY(1px)}
 
 /* nagłówek: jasny, przyklejony, logo widoczne, "Zadzwoń" onyks (kontrast do menu) */
-.top{position:sticky;top:0;z-index:60;background:rgb(255 255 255/.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:60;background:var(--onyx);border-bottom:1px solid #000}
 .top .w{display:flex;align-items:center;gap:28px;min-height:76px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo img{height:46px;width:auto}
-.logo b{font:700 19px/1.1 var(--f-d);letter-spacing:-.02em}
+.logo b{font:700 19px/1.1 var(--f-d);letter-spacing:-.02em;color:var(--gold-hi)}
 .logo-t{display:none}
 .nav{display:flex;gap:6px;margin-left:auto}
-.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15.5px;color:var(--ink-2);transition:background-color .2s,color .2s}
-.nav a:hover{background:var(--chalk);color:var(--ink)}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15.5px;color:var(--on-dk-2);transition:background-color .2s,color .2s}
+.nav a:hover{background:var(--onyx-2);color:#fff}
 .top .b{min-height:46px;padding:0 20px;font-size:15px}
-.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:999px;border:1.5px solid var(--line-dk);background:var(--onyx-2);color:#fff;cursor:pointer;align-items:center;justify-content:center}
 .burger svg{width:22px;height:22px}
 .mnav{display:none}
 @media (max-width:900px){
-  .nav,.top .b-dk{display:none}
+  .nav,.top .b-gold{display:none}
   .burger{display:inline-flex}
   .top .w{min-height:68px}
   .logo img{height:40px}
-  .mnav{position:fixed;inset:68px 0 auto 0;z-index:59;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--sh-2);padding:12px var(--pad) 24px}
+  .mnav{position:fixed;inset:68px 0 auto 0;z-index:59;background:var(--onyx);border-bottom:1px solid #000;box-shadow:var(--sh-2);padding:12px var(--pad) 24px}
   .mnav.on{display:grid}
-  .mnav a{padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font:600 20px/1.2 var(--f-d);letter-spacing:-.02em}
-  .mnav .b{margin-top:18px;border-bottom:0;font:600 16px/1 var(--f-b)}
+  .mnav a{color:#fff;padding:16px 4px;border-bottom:1px solid var(--line-dk);text-decoration:none;font:600 20px/1.2 var(--f-d);letter-spacing:-.02em}
+  .mnav .b{margin-top:18px;border-bottom:0;font:600 16px/1 var(--f-b);color:var(--onyx)}
 }
 
 /* hero */
@@ -157,10 +157,10 @@ p{margin:0}
 .hero-ph{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5;background:var(--line);box-shadow:var(--sh-2)}
 .hero-ph img{width:100%;height:100%;object-fit:cover}
 .hero-ph figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgb(255 255 255/.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-weight:600;font-size:15px}
-.hero-ph figcaption svg{width:18px;height:18px;color:var(--red)}
+.hero-ph figcaption svg{width:18px;height:18px;color:var(--onyx)}
 .who{display:flex;align-items:center;gap:14px;color:var(--ink-2);font-size:15.5px}
 .who i{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:var(--onyx);color:#fff;font:700 15px/1 var(--f-d);font-style:normal;flex:none}
-.who i+i{margin-left:-20px;background:var(--red);box-shadow:0 0 0 3px var(--chalk)}
+.who i+i{margin-left:-20px;background:var(--gold);color:var(--onyx);box-shadow:0 0 0 3px var(--chalk)}
 .who b{color:var(--ink);font-weight:600}
 @media (max-width:900px){
   .hero{padding-top:28px}
@@ -176,7 +176,7 @@ p{margin:0}
 .facts ul{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .facts li{display:flex;gap:14px;align-items:flex-start;padding:28px clamp(16px,2.4vw,32px);font-weight:500;font-size:16.5px;line-height:1.4}
 .facts li+li{border-left:1px solid var(--line)}
-.facts svg{width:24px;height:24px;flex:none;color:var(--red)}
+.facts svg{width:28px;height:28px;flex:none;padding:5px;border-radius:50%;background:var(--onyx);color:var(--gold-hi)}
 @media (max-width:800px){.facts ul{grid-template-columns:minmax(0,1fr)}.facts li+li{border-left:0;border-top:1px solid var(--line)}.facts li{padding:20px 0}}
 
 /* usługi */
@@ -184,7 +184,7 @@ p{margin:0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);padding:30px;display:grid;gap:14px;align-content:start;box-shadow:var(--sh-1);transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
 .card p{color:var(--ink-2);font-size:16px}
-.ic{width:52px;height:52px;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--onyx);color:var(--gold-hi);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
 .ic svg{width:26px;height:26px}
 @media (max-width:980px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.grid3{grid-template-columns:minmax(0,1fr);gap:12px}.card{grid-template-columns:48px minmax(0,1fr);column-gap:16px;row-gap:6px;padding:20px}.card .ic{grid-row:span 2;width:48px;height:48px;margin:0}.card p{font-size:15.5px}}
@@ -194,11 +194,11 @@ p{margin:0}
 .of-ph{position:relative;min-height:380px;background:var(--line)}
 .of-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .of:hover .of-ph img{transform:scale(1.03)}
-.tag{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:14px}
+.tag{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;background:var(--gold);color:var(--onyx);font-weight:600;font-size:14px}
 .of-t{padding:clamp(28px,4vw,48px);display:grid;gap:18px;align-content:center}
 .meta{display:flex;flex-wrap:wrap;gap:10px}
 .meta span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--chalk);font-weight:500;font-size:15px}
-.meta svg{width:17px;height:17px;color:var(--red)}
+.meta svg{width:17px;height:17px;color:var(--onyx)}
 .price{font:700 28px/1.1 var(--f-d);letter-spacing:-.02em}
 .price small{display:block;font:400 15px/1.4 var(--f-b);color:var(--ink-3);letter-spacing:0;margin-top:6px}
 @media (max-width:860px){.of{grid-template-columns:minmax(0,1fr)}.of-ph{min-height:0;aspect-ratio:4/3}}
@@ -218,9 +218,9 @@ p{margin:0}
 .dark .head p{color:var(--on-dk-2)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:k}
 .step{border-top:2px solid var(--line-dk);padding-top:26px;display:grid;gap:12px;align-content:start}
-.step::before{counter-increment:k;content:counter(k,decimal-leading-zero);font:700 52px/1 var(--f-d);letter-spacing:-.04em;color:var(--red-hi)}
+.step::before{counter-increment:k;content:counter(k,decimal-leading-zero);font:700 52px/1 var(--f-d);letter-spacing:-.04em;color:var(--gold-hi)}
 .step p{color:var(--on-dk-2);font-size:16px}
-.step:first-child{border-top-color:var(--red-hi)}
+.step:first-child{border-top-color:var(--gold-hi)}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}}
 @media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
@@ -235,9 +235,9 @@ p{margin:0}
 .pp{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;display:grid;gap:4px;box-shadow:var(--sh-1)}
 .pp b{font:700 19px/1.2 var(--f-d);letter-spacing:-.02em}
 .pp span{color:var(--ink-3);font-size:15px}
-.pp a{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;color:var(--red)}
+.pp a{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px;color:var(--onyx)}
 .pp a svg{width:17px;height:17px}
-.pp a:hover{text-decoration:underline}
+.pp a:hover{text-decoration-color:var(--onyx)}
 @media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.about figure{aspect-ratio:4/3}}
 @media (max-width:520px){.ppl{grid-template-columns:minmax(0,1fr)}}
 
@@ -257,10 +257,10 @@ details p{padding:0 56px 24px 0;color:var(--ink-2)}
 .contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:start}
 .contact-t{display:grid;gap:22px}
 .bigtel{display:inline-block;font:700 clamp(46px,8.4vw,108px)/.95 var(--f-d);letter-spacing:-.05em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.bigtel:hover{color:var(--red)}
+.bigtel{background:linear-gradient(transparent 78%,var(--gold-hi) 78%);}.bigtel:hover{background:linear-gradient(transparent 0,var(--gold-hi) 0)}
 .cl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .cl li{display:flex;gap:12px;align-items:center;color:var(--ink-2)}
-.cl svg{width:20px;height:20px;color:var(--red);flex:none}
+.cl svg{width:20px;height:20px;color:var(--onyx);flex:none}
 .cl a{color:var(--ink);font-weight:500}
 @media (max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
 
@@ -321,7 +321,7 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 
 def head(title, desc, path):
     return (f'<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="theme-color" content="#ffffff">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="theme-color" content="#141416">'
             f'<link rel="canonical" href="https://flyilo.com/demo/{path}">'
             f'<link rel="preload" href="/demo/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
             f'<style>{CSS}</style></head><body><a class="skip" href="#top">Przejdź do treści</a>')
@@ -336,9 +336,9 @@ def top():
     return (f'<header class="top"><div class="w"><a class="logo" href="/demo/bs.html" aria-label="B&amp;S Nieruchomości, strona główna">'
             f'<img src="/api/logo/{SLUG}" alt="B&amp;S Nieruchomości" width="120" height="46" data-fb="B&amp;S Nieruchomości"></a>'
             f'<nav class="nav" aria-label="Menu">{links}</nav>'
-            f'<a class="b b-dk" href="tel:{TEL}">{I["phone"]}Zadzwoń</a>'
+            f'<a class="b b-gold" href="tel:{TEL}">{I["phone"]}Zadzwoń</a>'
             f'<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-m=\'{I["menu"]}\' data-x=\'{I["x"]}\'>{I["menu"]}</button></div>'
-            f'<nav class="mnav" id="mnav" aria-label="Menu na telefonie">{links}<a class="b b-red" href="tel:{TEL}">{I["phone"]}Zadzwoń {TEL_H}</a></nav></header>')
+            f'<nav class="mnav" id="mnav" aria-label="Menu na telefonie">{links}<a class="b b-gold" href="tel:{TEL}">{I["phone"]}Zadzwoń {TEL_H}</a></nav></header>')
 
 
 def form(src, btn="Proszę o telefon"):
@@ -348,7 +348,7 @@ def form(src, btn="Proszę o telefon"):
             f'<option>Szukam działki</option><option>Wynajem</option><option>Grunt rolny lub gospodarstwo</option><option>Lokal użytkowy</option></select></label>'
             f'<div class="row2"><label class="fld"><span>Imię</span><input name="name" autocomplete="name" maxlength="120" placeholder="Anna"></label>'
             f'<label class="fld"><span>Telefon</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="600 100 200"></label></div>'
-            f'<button class="b b-red" type="submit">{btn} {I["arrow"]}</button></form>'
+            f'<button class="b b-gold" type="submit">{btn} {I["arrow"]}</button></form>'
             f'<p class="rodo">Wysyłając formularz, zgadzasz się na kontakt w sprawie zapytania. Administratorem danych jest Bogdanowicz &amp; Semkiw s.c., '
             f'szczegóły w <a href="/s/{SLUG}/polityka-prywatnosci">polityce prywatności</a>.</p>')
 
@@ -384,7 +384,7 @@ body = (
     f'<section class="hero"><div class="w"><div class="hero-t">'
     f'<h1>Sprzedaj lub kup nieruchomość <span class="hl">w Braniewie</span></h1>'
     f'<p>Domy, mieszkania, działki i gospodarstwa w powiecie braniewskim i elbląskim. Rozmawiasz bezpośrednio z właścicielami biura.</p>'
-    f'<div class="hero-cta"><a class="b b-red" href="#kontakt">Zostaw numer {I["arrow"]}</a><a class="b b-ghost" href="tel:{TEL}">{I["phone"]}{TEL_H}</a></div>'
+    f'<div class="hero-cta"><a class="b b-gold" href="#kontakt">Zostaw numer {I["arrow"]}</a><a class="b b-ghost" href="tel:{TEL}">{I["phone"]}{TEL_H}</a></div>'
     f'<div class="who"><i>P</i><i>M</i><span><b>Patryk i Magda</b>, wspólnicy biura, odbierają telefon osobiście.</span></div></div>'
     f'<figure class="hero-ph" style="margin:0"><img src="{Z}0d897bdf17949b03d7f0.jpg" alt="Dom jednorodzinny w okolicy Braniewa" width="960" height="1200" fetchpriority="high">'
     f'<figcaption>{I["pin"]}Braniewo, Frombork i okolice</figcaption></figure></div></section>'
@@ -441,7 +441,7 @@ pod = (
     f'<div class="meta"><span>{I["pin"]}{o["miejsce"]}</span><span>{I["area"]}{o["metraz"]}</span><span>{o["typ"]}</span></div>'
     f'<p>Mieszkanie o powierzchni {o["metraz"]} w Braniewie, wykończone w wysokim standardzie. Pełny opis, zdjęcia wszystkich pomieszczeń i cenę '
     f'przekażemy telefonicznie lub mailowo. Chętnie pokażemy mieszkanie na miejscu.</p>'
-    f'<div class="hero-cta"><a class="b b-red" href="tel:{TEL}">{I["phone"]}Zadzwoń {TEL_H}</a><a class="b b-ghost" href="mailto:{MAIL}?subject=Mieszkanie%2077%2C52%20m2%20Braniewo">{I["mail"]}Napisz</a></div></div></div>'
+    f'<div class="hero-cta"><a class="b b-gold" href="tel:{TEL}">{I["phone"]}Zadzwoń {TEL_H}</a><a class="b b-ghost" href="mailto:{MAIL}?subject=Mieszkanie%2077%2C52%20m2%20Braniewo">{I["mail"]}Napisz</a></div></div></div>'
     f'<aside class="fcard"><p class="price" style="margin:0">Cena na zapytanie</p><h3>Umów oglądanie</h3><p>Zostaw numer, oddzwonimy i ustalimy termin.</p>{form("demo-bs-oferta-1", "Umów oglądanie")}</aside></div></div></section>'
 )
 strona("bs/oferta-1.html", f'{o["tytul"]}, {o["miejsce"]}, {o["metraz"]} | B&S Nieruchomości',
