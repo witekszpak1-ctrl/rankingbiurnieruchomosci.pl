@@ -383,6 +383,32 @@ footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <script>(function(){var Z=["https://biurorealnet.pl/katalog/foto/578l_dzialka_pinczow_nidaD019.jpg", "https://biurorealnet.pl/katalog/foto/578_dzialka_pinczow_nidaG00.jpg", "https://biurorealnet.pl/katalog/foto/578_dzialka_pinczow_nidaG01.jpg"],i=0,lb=document.getElementById("lb"),im=lb.querySelector("img"),lc=lb.querySelector(".lc");function sh(n){i=(n+Z.length)%Z.length;im.src=Z[i];lc.textContent=(i+1)+" / "+Z.length}document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){sh(+b.dataset.i);lb.classList.add("open");document.body.style.overflow="hidden"})});function cl(){lb.classList.remove("open");document.body.style.overflow=""}lb.querySelector(".lx").onclick=cl;lb.querySelector(".lp").onclick=function(){sh(i-1)};lb.querySelector(".ln").onclick=function(){sh(i+1)};lb.addEventListener("click",function(e){if(e.target===lb)cl()});addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")cl();if(e.key==="ArrowLeft")sh(i-1);if(e.key==="ArrowRight")sh(i+1)});var x0;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sh(i+(dx<0?1:-1))})})();</script>
 <!-- flyilo-zamow -->
 <style>
+.fzb{position:fixed;left:0;right:0;bottom:0;z-index:84;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:radial-gradient(40% 160% at 0% 100%,rgb(37 99 235/.55),transparent 70%),radial-gradient(45% 180% at 100% 0%,rgb(168 85 247/.5),transparent 70%),linear-gradient(100deg,#0b1220,#1e1b4b 55%,#2e1065);color:#fff;border-top:1px solid rgb(255 255 255/.14);box-shadow:0 -16px 40px -20px rgb(15 23 42/.7);font:400 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.fzb *{box-sizing:border-box;letter-spacing:normal;text-transform:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.fzb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.fzb-t{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+.fzb-t img{flex:none;height:24px;width:auto}
+.fzb-t b{font-size:18px;font-weight:800;line-height:1.2;color:#fff;letter-spacing:-.01em;padding-left:14px;border-left:1px solid rgb(255 255 255/.22)}
+.fzb-t b span{background:linear-gradient(90deg,#93c5fd,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fzb-c{display:flex;align-items:center;gap:8px}
+.fzb a{text-decoration:none!important;transition:transform .2s,box-shadow .2s,background .2s}
+.fzb a.fzb-p{display:grid;justify-items:start;gap:1px;padding:6px 16px;border-radius:14px;background:rgb(255 255 255/.09);border:1px solid rgb(255 255 255/.24);color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fzb-p small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.68)}
+.fzb-p strong{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap}
+.fzb-p strong i{font-style:normal;font-size:12px;font-weight:600;opacity:.75}
+.fzb a.fzb-a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#0b1220!important;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -12px rgb(147 197 253/.9)}
+.fzb a.fzb-pf{color:#fff!important;font-size:14px;font-weight:600;white-space:nowrap;opacity:.85;border-bottom:1px solid rgb(255 255 255/.35)}
+.fzb a.fzb-p:hover,.fzb a.fzb-a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
+.fzb a.fzb-pf:hover{opacity:1}
+.fzb-m{display:none}
+@media (max-width:860px){.fzb{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.fzb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
+.fzb-t{gap:9px}.fzb-t img{height:17px}.fzb-t b{font-size:14.5px;padding-left:9px}
+.fzb-c{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:6px}
+.fzb a.fzb-p{justify-items:center;padding:5px 6px;border-radius:12px}
+.fzb-p small{font-size:9.5px;letter-spacing:.06em}.fzb-p strong{font-size:15px}
+.fzb a.fzb-a{min-height:44px;padding:0 8px;font-size:14px}
+.fzb a.fzb-pf{grid-column:2;grid-row:1;font-size:13px}.fzb-d{display:none}.fzb-m{display:inline}}
 .fz-tab{position:fixed;right:0;top:38%;z-index:85;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;gap:8px;padding:18px 11px;border:0;border-radius:0 12px 12px 0;background:#0b1220;color:#fff;font:700 14.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px -10px rgb(0 0 0/.55)}
 .fz-tab i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94/.6);animation:fzp 2.2s infinite}
 @keyframes fzp{70%{box-shadow:0 0 0 8px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
@@ -435,33 +461,16 @@ footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .fz-ex span{flex:1;display:grid;gap:2px;padding-left:14px;border-left:1px solid #e2e8f0}
 .fz-ex b{font-size:15px}.fz-ex small{font-size:13px;color:#64748b}
 .fz-ex i{font-style:normal;font-size:20px;color:#2563eb}
-.fzb{position:relative;overflow:hidden;padding:44px 20px 120px;background:radial-gradient(70% 120% at 100% 0%,rgb(37 99 235/.45),transparent 60%),radial-gradient(60% 100% at 0% 100%,rgb(124 58 237/.35),transparent 60%),linear-gradient(135deg,#0f172a,#0b1220);color:#fff;font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
-.fzb *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
-.fzb-in{max-width:1120px;margin:0 auto;display:grid;gap:22px;align-items:center}
-.fzb-logo{display:inline-flex}.fzb-logo img{height:34px;width:auto}
-.fzb h2{margin:10px 0 0;font:800 clamp(26px,5vw,38px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:-.02em}
-.fzb h2 span{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fzb p{margin:8px 0 0;max-width:560px;color:rgb(255 255 255/.75)}
-.fzb-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.fzb-cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;font:700 15.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;text-align:center;transition:transform .25s,box-shadow .25s}
-.fzb-a{background:#fff;color:#0b1220;box-shadow:0 14px 30px -14px rgb(96 165 250/.9)}
-.fzb-b{background:rgb(255 255 255/.08);color:#fff;border:1px solid rgb(255 255 255/.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.fzb-cta a:hover{transform:translateY(1px);box-shadow:inset 0 3px 10px rgb(0 0 0/.25)}
-.fzb small{display:block;margin-top:14px;font-size:12.5px;color:rgb(255 255 255/.5)}
-@media (min-width:860px){.fzb{padding:52px 32px}.fzb-in{grid-template-columns:minmax(0,1fr) auto;gap:40px}.fzb-cta{display:flex}}
-.fzb .fzb-cta a.fzb-a{color:#0b1220!important}.fzb .fzb-cta a.fzb-b{color:#fff!important}.fzb h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
 .fz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fz-s{font-size:12.5px;color:#64748b}
-@media (max-width:760px){.fz-tab{top:auto;bottom:150px;padding:12px 7px;font-size:12px;border-radius:0 10px 10px 0}.fz-tab i{width:6px;height:6px}}
+@media (max-width:760px){.fz-tab{top:auto;bottom:70px;padding:12px 7px;font-size:12px;border-radius:0 10px 10px 0}.fz-tab i{width:6px;height:6px}}
 @media (prefers-reduced-motion:reduce){.fz,.fz-bg{transition:none}.fz-tab i{animation:none}}
 </style>
-<section class="fzb" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
-  <div><a class="fzb-logo" href="/" aria-label="flyilo - strona główna"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="130" height="34"></a>
-  <h2>Ta strona może być <span>Twoja</span></h2>
-  <p>Przygotowaliśmy ją z treści i ofert z Twojej obecnej strony. Poprawimy ją według Twoich uwag i opublikujemy na Twojej domenie.</p></div>
-  <div><div class="fzb-cta"><a class="fzb-a" href="#zamow">Napisz do nas</a><a class="fzb-b" href="/#przyklady" target="_blank" rel="noopener">Zobacz nasze portfolio</a></div>
-  <small>Płacisz, gdy strona Ci się spodoba.</small></div>
-</div></section>
+<div class="fzb" id="fzb" role="region" aria-label="Strona przygotowana przez flyilo"><div class="fzb-in">
+  <div class="fzb-t"><img src="/brand/flyilo-logo-white.svg" alt="flyilo" width="92" height="24"><b>Ta strona może być <span>Twoja</span></b></div>
+  <div class="fzb-c"><a class="fzb-p" href="#zamow" data-billing="jednorazowo"><small>Jednorazowo</small><strong>1 999 zł</strong></a><a class="fzb-p" href="#zamow" data-billing="abonament"><small>Abonament</small><strong>249 zł<i>/mies.</i></strong></a><a class="fzb-a" href="#zamow">Napisz do nas</a></div>
+  <a class="fzb-pf" href="/#przyklady" target="_blank" rel="noopener"><span class="fzb-d">Zobacz portfolio</span><span class="fzb-m">Portfolio</span> &#8599;</a>
+</div></div>
 <button class="fz-tab" type="button" id="fz-tab" aria-expanded="false" aria-controls="zamow"><i aria-hidden="true"></i>Zamów tę stronę</button>
 <div class="fz-bg" id="fz-bg"></div>
 <aside class="fz" id="zamow" role="dialog" aria-modal="true" aria-label="Zamów tę stronę">
@@ -494,6 +503,13 @@ t.onclick=function(){o(true)};document.getElementById('fz-x').onclick=function()
 addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('fz-on'))o(false)});
 document.querySelectorAll('a[href="#zamow"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();o(true)},true)});
 var q=new URLSearchParams(location.search).get('zamowienie');if(q||location.hash==='#zamow'){var m={ok:'fz-ok',blad:'fz-err',limit:'fz-limit'}[q];if(m)document.getElementById(m).hidden=false;o(true)}})();</script>
+<script>(function(){var b=document.getElementById('fzb');if(!b||b.dataset.ok)return;b.dataset.ok=1;var d=document.documentElement;
+function przesun(x){document.querySelectorAll('body *').forEach(function(e){if(b.contains(e)||e.closest('#zamow,.fz,.od'))return;var s=getComputedStyle(e);if(s.position!=='fixed')return;
+if(e.dataset.fzbB===undefined){var bt=parseFloat(s.bottom),r=e.getBoundingClientRect();if(isNaN(bt)||r.height===0)return;e.dataset.fzbB=(bt>160||r.height>innerHeight*.5)?'x':bt}
+if(e.dataset.fzbB!=='x')e.style.setProperty('bottom',(parseFloat(e.dataset.fzbB)+x)+'px','important')})}
+function h(){var x=b.offsetHeight;d.style.setProperty('--fzb-h',x+'px');document.body.style.paddingBottom=x+'px';przesun(x)}
+h();addEventListener('resize',h);addEventListener('load',h);setTimeout(h,1500);setTimeout(h,4000);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#fzb [data-billing]');if(!a)return;var r=document.querySelector('input[name="billing"][value="'+a.dataset.billing+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}},true)})();</script>
 <!-- /flyilo-zamow -->
 </body>
 </html>
