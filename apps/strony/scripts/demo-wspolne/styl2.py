@@ -455,7 +455,13 @@ def zbuduj(C):
     nm = esc(C["name"])
     LOGO = (f'<img src="{C["logo"]}" alt="{nm}" width="{C.get("logo_w", 120)}" height="{C.get("logo_h", 40)}" data-fb="{nm}"'
             f'{(" style=" + chr(34) + C["logo_css"] + chr(34)) if C.get("logo_css") else ""}>') if C.get("logo") else f'<b class="logo-n">{esc(C.get("logo_txt", C["name"]))}</b>'
-    TEL, TEL_H = C["tel"], C["tel_h"]
+    TEL, TEL_H = C.get("tel"), C.get("tel_h")
+
+    def dz(cls, txt=None, krot=False):
+        """Przycisk telefonu; firma bez telefonu na stronie -> przycisk do formularza (bez zmyślania numeru)."""
+        if TEL:
+            return f'<a class="b {cls}" href="tel:{TEL}">{I["phone"]}{"Zadzwoń" if krot else (txt or "Zadzwoń: " + TEL_H)}</a>'
+        return f'<a class="b {cls}" href="#formularz">{I["chat"]}Zostaw numer</a>'
 
     def head(title, desc, path):
         return (f'<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -468,11 +474,11 @@ def zbuduj(C):
         links = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
         return (f'<header class="top{" glass" if not ciemne else ""}"><div class="w"><a class="logo" href="{B}" aria-label="{nm}, strona główna">{LOGO}</a>'
                 f'<nav class="nav" aria-label="Menu">{links}</nav>'
-                f'<a class="b b-k" href="tel:{TEL}">{I["phone"]}Zadzwoń</a>'
+                + dz("b-k", krot=True) +
                 f'<button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav">{I["menu"]}</button></div></header>'
                 f'<div class="drawer" id="mnav" role="dialog" aria-label="Menu"><div class="dt"><span class="logo">{LOGO}</span>'
                 f'<button class="burger x" type="button" aria-label="Zamknij menu">{I["x"]}</button></div>'
-                f'<nav>{links}</nav><a class="b b-k" href="tel:{TEL}">{I["phone"]}Zadzwoń {TEL_H}</a></div>')
+                f'<nav>{links}</nav>' + dz("b-k", f"Zadzwoń {TEL_H}") + '</div>')
 
     def form(src, msg=""):
         opts = C.get("lead_opts") or ["Chcę sprzedać nieruchomość", "Chcę kupić nieruchomość", "Pytam o ofertę", "Wynajem", "Inna sprawa"]
@@ -494,11 +500,11 @@ def zbuduj(C):
             kb += f'<div class="card"><span class="ic">{I["mail"]}</span><h3>E-mail</h3><p><a href="mailto:{C["mail"]}">{esc(C["mail"])}</a><br>Odpowiadamy w dni robocze.</p></div>'
         return (f'<section class="sec soft" id="kontakt"><div class="w"><div class="head rv"><span class="lab">Kontakt</span><h2>{C.get("kontakt_h", "Porozmawiajmy o Twojej nieruchomości")}</h2>'
                 f'<p>{esc(C.get("kontakt_p", "Zadzwoń albo zostaw numer, oddzwonimy."))}</p></div><div class="kt">'
-                f'<div class="kt-l rv"><a class="tel" href="tel:{TEL}"><span>{esc(C.get("tel_lab", "Telefon do biura"))}</span><b>{TEL_H}</b></a><div class="of2">{kb}</div></div>'
+                f'<div class="kt-l rv">' + (f'<a class="tel" href="tel:{TEL}"><span>{esc(C.get("tel_lab", "Telefon do biura"))}</span><b>{TEL_H}</b></a>' if TEL else "") + f'<div class="of2">{kb}</div></div>'
                 f'<div class="fcard rv" id="formularz"><h3>Oddzwonimy</h3><p>Zostaw numer, a powiemy, jak możemy pomóc.</p>{form(src, msg)}</div></div></div></section>')
 
     def foot():
-        kontakty = f'<li><a href="tel:{TEL}">{TEL_H}</a></li>' + (f'<li><a href="mailto:{C["mail"]}">{esc(C["mail"])}</a></li>' if C.get("mail") else "")
+        kontakty = (f'<li><a href="tel:{TEL}">{TEL_H}</a></li>' if TEL else "") + (f'<li><a href="mailto:{C["mail"]}">{esc(C["mail"])}</a></li>' if C.get("mail") else "")
         return (f'<footer class="foot"><div class="w"><div><span class="fb">{nm}</span><p>{esc(C.get("stopka", ""))}</p></div>'
                 f'<div><h4>Strona</h4><ul>{"".join(f"<li><a href=\"{h}\">{t}</a></li>" for h, t in NAV)}</ul></div>'
                 f'<div><h4>Kontakt</h4><ul>{kontakty}<li><a href="/s/{SLUG}/polityka-prywatnosci">Polityka prywatności</a></li></ul></div>'
@@ -540,7 +546,7 @@ def zbuduj(C):
         hero = (f'<section class="hero"><div class="hf"><img src="{H["img"]}" alt="{esc(H["alt"])}" width="1600" height="1000" fetchpriority="high" decoding="async">'
                 + (f'<small class="pg" style="position:absolute;right:20px;top:18px;padding:4px 9px;border-radius:999px;background:rgb(10 10 14/.5);font-size:11.5px">Zdjęcie poglądowe</small>' if H.get("pogladowe") else "")
                 + f'<div class="w"><div class="ht"><span class="lab">{esc(H["lab"])}</span><h1>{H["h1"]}</h1><p>{esc(H["p"])}</p>'
-                f'<div class="cta"><a class="b b-k" href="tel:{TEL}">{I["phone"]}Zadzwoń: {TEL_H}</a>'
+                f'<div class="cta">' + dz("b-k") +
                 f'<a class="b b-g" href="{H.get("cta2_href", "#oferty" if OF else "#kontakt")}">{esc(H.get("cta2", "Zobacz oferty" if OF else "Zostaw numer"))} {I["arrow"]}</a></div>'
                 + ('<div class="hst">' + "".join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in stats) + '</div>' if stats else "")
                 + f'</div>{hc}</div></div></section>')
@@ -552,7 +558,7 @@ def zbuduj(C):
                   f'<div class="pb"><h3>{esc(o0["title"])}</h3><div class="row"><div><p class="pr">{esc(o0["price"])}</p>'
                   f'<p style="color:var(--ink-3);font-size:15px;margin-top:6px">{esc(o0["place"])}</p></div><span class="go">{I["arrow"]}</span></div></div></a>')
         hero = (f'<section class="hero2"><div class="w"><div class="ht"><span class="lab">{esc(H["lab"])}</span><h1>{H["h1"]}</h1><p>{esc(H["p"])}</p>'
-                f'<div class="cta"><a class="b b-k" href="tel:{TEL}">{I["phone"]}Zadzwoń: {TEL_H}</a><a class="b b-o" href="#oferty">Zobacz oferty {I["arrow"]}</a></div>'
+                f'<div class="cta">' + dz("b-k") + f'<a class="b b-o" href="#oferty">Zobacz oferty {I["arrow"]}</a></div>'
                 + ('<div class="stats">' + "".join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in stats[:3]) + '</div>' if stats else "")
                 + f'</div><div>{pk}</div></div></section>')
 
@@ -563,15 +569,15 @@ def zbuduj(C):
         n = len(OF)
         lead = C.get("lead", True)
         tabs = ""
-        if C.get("tabs"):
+        if C.get("tabs") and C.get("tabs_home"):
             tabs = '<div class="tabs rv" role="group" aria-label="Filtr ofert">' + "".join(
                 f'<button type="button" data-k="{esc(k)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t) in enumerate(C["tabs"])) + '</div>'
         kol = C.get("oferty_kol", 4 if n >= 4 else (2 if n == 1 else 3))
         more = (f'<div class="more"><a class="b b-o" href="/demo/{key}/oferty.html">Wszystkie oferty ({n}) {I["arrow"]}</a></div>' if n > pokaz else "")
         body += (f'<section class="sec soft" id="oferty"><div class="w"><div class="oh"><div class="head rv"><span class="lab">{esc(odm(n, f"{n} oferta", f"{n} oferty", f"{n} ofert"))}</span>'
                  f'<h2>{esc(C.get("oferty_h", "Aktualne oferty"))}</h2><p>{esc(C.get("oferty_p", "Zadzwoń, aby umówić oglądanie albo zapytać o szczegóły."))}</p></div>'
-                 f'<a class="b b-o rv" href="tel:{TEL}">{I["phone"]}Zapytaj o ofertę</a></div>{tabs}'
-                 f'<div class="ofs" style="--ofk:{kol}">{"".join(karta(o, lead and i == 0 and not C.get("tabs")) for i, o in enumerate(OF[:pokaz]))}</div>{more}</div></section>')
+                 + dz("b-o rv", "Zapytaj o ofertę") + f'</div>{tabs}'
+                 f'<div class="ofs" style="--ofk:{kol}">{"".join(karta(o, lead and i == 0 and not tabs) for i, o in enumerate(OF[:pokaz]))}</div>{more}</div></section>')
     # zalety z liczbami
     if C.get("zalety"):
         z = C["zalety"]
@@ -604,14 +610,14 @@ def zbuduj(C):
     # pytania
     if C.get("faq"):
         body += (f'<section class="sec" id="pytania"><div class="w faq"><div class="head rv"><span class="lab">Pytania</span><h2>{esc(C.get("faq_h", "Częste pytania"))}</h2>'
-                 f'<p>Nie ma tu Twojego pytania? Zadzwoń, odpowiemy od razu.</p><a class="b b-k" href="tel:{TEL}">{I["phone"]}Zadzwoń</a></div><div class="fl rv">'
+                 f'<p>Nie ma tu Twojego pytania? {"Zadzwoń, odpowiemy od razu." if TEL else "Zostaw numer, oddzwonimy."}</p>' + dz("b-k", krot=True) + '</div><div class="fl rv">'
                  + "".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}<i aria-hidden="true">{I["plus"]}</i></summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(C["faq"]))
                  + '</div></div></section>')
     # pas
     if C.get("band"):
         bd = C["band"]
-        body += (f'<section class="band rv"><img src="{bd["img"]}" alt="" width="1600" height="800" loading="lazy" decoding="async"><div class="w"><div><h2>{esc(bd["h"])}</h2><p>{esc(bd["p"])}</p></div>'
-                 f'<div class="cta"><a class="b b-w" href="tel:{TEL}">{I["phone"]}{TEL_H}</a><a class="b b-g" href="#formularz">Zostaw numer {I["arrow"]}</a></div></div></section>'
+        body += (f'<section class="band rv" id="skup"><img src="{bd["img"]}" alt="" width="1600" height="800" loading="lazy" decoding="async"><div class="w"><div><h2>{esc(bd["h"])}</h2><p>{esc(bd["p"])}</p></div>'
+                 f'<div class="cta">' + (f'<a class="b b-w" href="tel:{TEL}">{I["phone"]}{TEL_H}</a>' if TEL else "") + f'<a class="b {"b-g" if TEL else "b-w"}" href="#formularz">Zostaw numer {I["arrow"]}</a></div></div></section>'
                  '<div style="height:var(--sec)"></div>')
     body += kontakt(f"demo-{key}")
     s = strona(f"{key}.html", C["title"], C["desc"], body)
@@ -641,9 +647,9 @@ def zbuduj(C):
                + (f'<p class="lic">{esc(C["lic"])}</p>' if C.get("lic") else "") + '</div></div>'
                f'<aside class="fx"><div class="fcard"><p class="pr">{esc(o["price"])}<small>{esc(o.get("note", ""))}</small></p>'
                f'<dl>{"".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in dl)}</dl>'
-               f'<a class="b b-k" href="tel:{TEL}">{I["phone"]}Zadzwoń: {TEL_H}</a><a class="b b-o" href="#formularz">Poproś o telefon</a></div></aside></div></div>'
+               + dz("b-k") + '<a class="b b-o" href="#formularz">Poproś o telefon</a></div></aside></div></div>'
                + kontakt(f'demo-{key}-oferta-{o["id"]}', f'Oferta: {o["title"]}'))
-        strona(f'{key}/oferta-{o["id"]}.html', f'{o["title"]} - {o["price"]} - {C["name"]}', f'{o["title"]}, {o["place"]}. {C["name"]}, tel. {TEL_H}.', pod)
+        strona(f'{key}/oferta-{o["id"]}.html', f'{o["title"]} - {o["price"]} - {C["name"]}', f'{o["title"]}, {o["place"]}. {C["name"]}' + (f', tel. {TEL_H}.' if TEL else "."), pod)
         plik.append(SUB / f'oferta-{o["id"]}.html')
 
     for f in plik:
