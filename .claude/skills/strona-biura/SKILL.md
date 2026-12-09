@@ -142,3 +142,4 @@ Każda strona i podstrona dema ma boczną zakładkę "Zamów tę stronę" (jak O
 - Kod: scripts/demo-wspolne/zamow.py - dokleja blok do wszystkich public/demo/**/*.html (idempotentnie, między znacznikami). Każdy build.py dema woła go na końcu. NOWE demo = dopisz firmę do słownika FIRMY (klucz = nazwa pliku/katalogu, slug strony w bazie, nazwa).
 - Formularz: /api/demo-zamowienie (publiczny, limit 6/10 min, powrót tylko na /demo, ?zamowienie=ok#zamow otwiera panel z potwierdzeniem). Zapis w zamówieniach strony (gdy slug jest w bazie) + mail do operatorów.
 - Link a href="#zamow" w treści dema też otwiera panel.
+- W panelu zaraz pod wstępem karta z logo flyilo i linkiem do naszych przykładów (/#przyklady, nasza domena, więc to nie jest link zewnętrzny) - Witek 9.12. To samo w generatorze (OrderPanel, klasa od-ex).
