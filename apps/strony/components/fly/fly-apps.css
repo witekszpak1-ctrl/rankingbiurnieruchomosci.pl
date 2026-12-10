@@ -1107,3 +1107,28 @@
     transform: none !important;
   }
 }
+
+/* Zakończenie strony realizacji: zdanie i jeden przycisk */
+.fl .fl-ap-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.fl .fl-ap-end .fl-lead {
+  margin-top: 10px;
+}
+.fl .fl-ap-hero-sub + .fl-lead {
+  margin-top: 0;
+}
+.fl .fl-ap-win {
+  width: 100%;
+}
+.fl .fl-ap-st-copy .fl-checks {
+  display: grid;
+  gap: 8px;
+}
+.fl .fl-ap-qs {
+  align-content: end;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Check } from "@/components/Icons";
 
 export type ShotTab = { key: string; title: string; note?: string; text?: string; points?: string[]; src: string; alt: string; url: string };
 
@@ -48,7 +49,10 @@ export function ShotTabs({ tabs, tag, label }: { tabs: ShotTab[]; tag: string; l
             {cur.points && (
               <ul className="fl-checks">
                 {cur.points.map((p) => (
-                  <li key={p}>{p}</li>
+                  <li key={p}>
+                    <Check />
+                    {p}
+                  </li>
                 ))}
               </ul>
             )}

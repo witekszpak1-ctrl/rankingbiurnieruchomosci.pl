@@ -4,12 +4,12 @@ import { useState } from "react";
 import type { Work, WorkGroup } from "@/lib/realizacje";
 
 /** Siatka realizacji z filtrem (aplikacje, strony 3D, strony). Bez JavaScriptu widać wszystkie karty. */
-export function WorkGrid({ works, groups, all }: { works: Work[]; groups: { key: WorkGroup; label: string }[]; all: string }) {
+export function WorkGrid({ works, groups, all, label }: { works: Work[]; groups: { key: WorkGroup; label: string }[]; all: string; label: string }) {
   const [group, setGroup] = useState<WorkGroup | null>(null);
   const shown = groups.filter((g) => works.some((w) => w.group === g.key));
   return (
     <>
-      <div className="fl-ap-filter" role="group" aria-label="Filtr realizacji">
+      <div className="fl-ap-filter" role="group" aria-label={label}>
         <button type="button" aria-pressed={group === null} onClick={() => setGroup(null)}>
           {all} <small>{works.length}</small>
         </button>
@@ -21,10 +21,14 @@ export function WorkGrid({ works, groups, all }: { works: Work[]; groups: { key:
       </div>
       <div className="fl-ap-works">
         {works.map((w) => (
-          <article key={w.key} className="fl-card fl-card--hover fl-ap-work" hidden={group !== null && w.group !== group}>
+          <article key={w.key} className="fl-card fl-card--white fl-card--hover fl-ap-work" hidden={group !== null && w.group !== group}>
             <div className="fl-ap-work-img">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={w.img} srcSet={`${w.img.replace(".webp", "-1280.webp")} 1280w, ${w.img} 2560w`} sizes="(max-width: 760px) 94vw, 560px" alt={w.alt} width={2560} height={1600} loading="lazy" decoding="async" />
+              {w.single ? (
+                <img src={w.img} alt={w.alt} width={w.single.width} height={w.single.height} loading="lazy" decoding="async" />
+              ) : (
+                <img src={w.img.replace(".webp", "-1280.webp")} srcSet={`${w.img.replace(".webp", "-1280.webp")} 1280w, ${w.img} 2560w`} sizes="(max-width: 760px) 94vw, 400px" alt={w.alt} width={2560} height={1600} loading="lazy" decoding="async" />
+              )}
               {w.badge && <span className="fl-tag">{w.badge}</span>}
             </div>
             <div className="fl-ap-work-txt">

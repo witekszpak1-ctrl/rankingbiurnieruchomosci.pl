@@ -10,25 +10,15 @@ export type Work = {
   group: WorkGroup;
   name: string;
   text: string;
-  /** Ścieżka do zrzutu 2560 px; wersja 1280 px ma końcówkę -1280.webp. */
+  /** Ścieżka do zrzutu 2560 px; wersja 1280 px ma końcówkę -1280.webp. Gdy jest tylko jeden plik: single. */
   img: string;
+  single?: { width: number; height: number };
   alt: string;
   badge?: "dane przykładowe" | "strona pokazowa";
   link?: { href: string; label: string; external?: boolean };
 };
 
-export const WORK_GROUPS: { key: WorkGroup; label: string }[] = [
-  { key: "aplikacje", label: "Aplikacje" },
-  { key: "strony-3d", label: "Strony 3D" },
-  { key: "strony", label: "Strony" },
-];
-
-export const WORKS_HEAD = {
-  label: "Realizacje",
-  h1: "Zobacz, co już *zbudowaliśmy*",
-  lead: "Pokazujemy tylko prawdziwe prace. Zrzuty systemów są na danych przykładowych, a strony pokazowe wyraźnie oznaczamy.",
-  all: "Wszystkie",
-};
+export const WORK_GROUPS: WorkGroup[] = ["aplikacje", "strony-3d", "strony"];
 
 export const WORKS: Work[] = [
   {
@@ -50,6 +40,16 @@ export const WORKS: Work[] = [
     alt: "Strona oferty dla klienta: termin, liczba gości i cena",
     badge: "dane przykładowe",
     link: { href: "/aplikacje#oferty", label: "Zobacz generator" },
+  },
+  {
+    key: "lodziarnia",
+    group: "strony-3d",
+    name: "Lodziarnia",
+    text: "Cztery smaki lodów zmieniają się razem z przewijaniem strony, a niżej jest zwykła strona z jednym przyciskiem.",
+    img: "/landing/demo-lody-720.webp",
+    single: { width: 720, height: 450 },
+    alt: "Strona pokazowa lodziarni: kubełek lodów na jednolitym tle",
+    badge: "strona pokazowa",
   },
   ...REALIZATIONS.map(
     (r): Work => ({
