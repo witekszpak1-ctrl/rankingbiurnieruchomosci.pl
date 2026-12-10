@@ -28,7 +28,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
 
   const products = [
     { key: "apps", ...t.products.apps, img: "/landing/app-crm-pulpit-1280.webp", price: `${t.products.from} ${zl(OFFER.appsFrom, lang)}`, to: href(lang, "aplikacje"), tag: c.tags.sample, w: 1280, h: 800 },
-    { key: "s3d", ...t.products.s3d, img: "/landing/demo-lody-720.webp", price: t.products.askPrice, to: href(lang, "strony-3d", "zapytaj"), tag: c.tags.demo, w: 720, h: 450 },
+    { key: "s3d", ...t.products.s3d, img: "/landing/s3d/demo-lody-1280.webp", price: t.products.askPrice, to: href(lang, "strony-3d"), tag: c.tags.demo, w: 1280, h: 720 },
     { key: "sites", ...t.products.sites, text: fill(t.products.sites.text, { ready: OFFER.siteReady }), img: "/landing/strona-demo-1280.webp", price: `${t.products.from} ${zl(OFFER.siteFrom, lang)}`, to: href(lang, "strony"), tag: c.tags.demo, w: 1280, h: 800 },
   ];
 
@@ -36,7 +36,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
     { name: t.work.crm.name, text: t.work.crm.text, img: "/landing/app-crm-leady-1280.webp", kind: t.work.kinds.app, tag: c.tags.sample, alt: APPS_CRM.chip, url: null as string | null, host: null as string | null, w: 1280, h: 800 },
     { name: t.work.offer.name, text: t.work.offer.text, img: "/landing/app-oferta-start-1280.webp", kind: t.work.kinds.app, tag: c.tags.sample, alt: APPS_OFFER.chip, url: null, host: null, w: 1280, h: 800 },
     ...REALIZATIONS.map((r) => ({ name: r.name, text: r.text, img: r.img.replace(/\.webp$/, "-1280.webp"), kind: t.work.kinds.site, tag: null as string | null, alt: `${r.name}: ${r.text}`, url: r.url, host: r.host, w: 1280, h: 800 })),
-    { name: t.work.s3d.name, text: t.work.s3d.text, img: "/landing/demo-lody-720.webp", kind: t.work.kinds.s3d, tag: c.tags.demo, alt: t.products.s3d.alt, url: null, host: null, w: 720, h: 450 },
+    { name: t.work.s3d.name, text: t.work.s3d.text, img: "/landing/s3d/demo-lody-1280.webp", kind: t.work.kinds.s3d, tag: c.tags.demo, alt: t.products.s3d.alt, url: null, host: null, w: 1280, h: 720 },
   ];
 
   return (
@@ -158,7 +158,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
             <div className="fl-row">
               <h3 className="fl-h3">{t.products.s3d.name}</h3>
               <p className="fl-row-price">{t.products.askPrice}</p>
-              <a className="fl-link" href={href(lang, "strony-3d", "zapytaj")} aria-label={`${t.products.s3d.name}: ${t.pricing.details}`}>
+              <a className="fl-link" href={href(lang, "strony-3d")} aria-label={`${t.products.s3d.name}: ${t.pricing.details}`}>
                 {t.pricing.details}
                 <Arrow />
               </a>
