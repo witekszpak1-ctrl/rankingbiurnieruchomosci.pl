@@ -22,11 +22,12 @@ export default async function Realizacje({ params }: Props) {
   const ask = href(lang, "home", "zapytaj");
   const apps = href(lang, "aplikacje");
   // Linki do sekcji podstrony aplikacji dostają przedrostek języka.
-  const works = WORKS.map((w) => (w.link && w.link.href.startsWith("/aplikacje") ? { ...w, link: { ...w.link, href: w.link.href.replace("/aplikacje", apps) } } : w));
+  const local = (to: string) => (to.startsWith("/aplikacje") ? to.replace("/aplikacje", apps) : to === "/strony-3d" ? href(lang, "strony-3d") : to);
+  const works = WORKS.map((w) => (w.link && !w.link.external ? { ...w, link: { ...w.link, href: local(w.link.href) } } : w));
 
   return (
-    <FlyShell lang={lang} active="realizacje" route="realizacje" cta={ask}>
-      <section className="fl-hero">
+    <FlyShell lang={lang} tone="lime" active="realizacje" route="realizacje" cta={ask}>
+      <section className="fl-hero fl-sec--lime fl-gridbg">
         <div className="fl-wrap">
           <div className="fl-hero-copy">
             <span className="fl-eyebrow fl-eyebrow--pill">{t.hero.eyebrow}</span>
