@@ -174,7 +174,7 @@
 }
 @media (min-width: 900px) {
   .fl-h1 {
-    font-size: 56px;
+    font-size: clamp(42px, 4.3vw, 56px);
     line-height: 1.07;
   }
   .fl-h2 {
