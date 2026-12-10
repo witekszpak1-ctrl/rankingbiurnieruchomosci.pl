@@ -130,7 +130,8 @@ export function ShotFrame({ src, alt, url }: { src: string; alt: string; url: st
 }
 
 /** Wspólne menu strony głównej i podstron (np. /aplikacje). Linki z "/" działają z każdej podstrony. */
-export function SiteHeader({ active }: { active?: "aplikacje" }) {
+/** Nagłówek starego wyglądu. base = adres strony z darmową analizą (dawna strona główna), do której prowadzą kotwice menu. */
+export function SiteHeader({ active, base = "/pl/strony" }: { active?: "aplikacje"; base?: string }) {
   return (
     <header className="lp-h">
       <div className="lp-wrap lp-h-in">
@@ -138,11 +139,11 @@ export function SiteHeader({ active }: { active?: "aplikacje" }) {
           <Logo height={30} />
         </a>
         <nav className="lp-nav" aria-label="Menu">
-          <a href="/#jak">Jak to działa</a>
-          <a href="/#co-dostajesz">Co dostajesz</a>
-          <a href="/#przyklady">Przykłady</a>
-          <a href="/#cena">Cena</a>
-          <a href="/#faq">Pytania</a>
+          <a href={`${base}#jak`}>Jak to działa</a>
+          <a href={`${base}#co-dostajesz`}>Co dostajesz</a>
+          <a href={`${base}#przyklady`}>Przykłady</a>
+          <a href={`${base}#cena`}>Cena</a>
+          <a href={`${base}#faq`}>Pytania</a>
           <a href="/aplikacje" aria-current={active === "aplikacje" ? "page" : undefined}>
             Aplikacje na zamówienie
           </a>
@@ -150,7 +151,7 @@ export function SiteHeader({ active }: { active?: "aplikacje" }) {
         <a className="lp-h-login" href="/logowanie">
           Zaloguj się
         </a>
-        <a className="lp-btn lp-btn-sm" href="/#start">
+        <a className="lp-btn lp-btn-sm" href={`${base}#start`}>
           Sprawdź stronę
           <Arrow />
         </a>
@@ -180,7 +181,7 @@ export function Landing({ industry, examples, state, back }: { industry: Industr
 
   return (
     <div className="lp">
-      <SiteHeader />
+      <SiteHeader base={back} />
 
       <main>
         <section className="lp-hero" id="start">

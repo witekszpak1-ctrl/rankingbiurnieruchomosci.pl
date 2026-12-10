@@ -61,3 +61,15 @@ export function StickyCta({ to, label }: { to: string; label: string }) {
     </div>
   );
 }
+
+/**
+ * Stare linki do sekcji dawnej strony głównej (np. /#start z raportu analizy, /#przyklady z panelu zamówienia).
+ * Dawna strona główna jest dziś pod /pl/strony, więc wejście na nową z taką kotwicą przenosi tam, do tej samej sekcji.
+ */
+export function OldAnchors({ to }: { to: string }) {
+  useEffect(() => {
+    const old = ["#start", "#jak", "#hero", "#ai", "#liczby", "#co-dostajesz", "#przyklady", "#cena", "#faq", "#final"];
+    if (old.includes(window.location.hash)) window.location.replace(to + window.location.search + window.location.hash);
+  }, [to]);
+  return null;
+}

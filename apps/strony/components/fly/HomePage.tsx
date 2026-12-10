@@ -2,9 +2,10 @@ import { APPS_CRM, APPS_FAQ, APPS_OFFER } from "@/lib/aplikacje";
 import { dict } from "@/lib/i18n";
 import { COMMON_FAQ, REALIZATIONS } from "@/lib/landing";
 import { APPS_AMOUNTS, APPS_MONTHS, OFFER, appsMonthly, fill, zl } from "@/lib/oferta";
-import { href, type Lang } from "@/lib/trasy";
+import { ROUTES, href, type Lang } from "@/lib/trasy";
 import { Arrow, Check } from "../Icons";
 import { AskForm, type AskState } from "./AskForm";
+import { OldAnchors } from "./FlyClient";
 import { Cta, FlyShell } from "./FlyShell";
 import { Faq, Marked, SecHead, Shot, Stats, Steps } from "./Parts";
 
@@ -40,6 +41,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
 
   return (
     <FlyShell lang={lang} route="home">
+      {ROUTES.strony[lang] !== null && <OldAnchors to={href(lang, "strony")} />}
       <section className="fl-hero">
         <div className="fl-wrap fl-hero-in">
           <div className="fl-hero-copy">
@@ -129,9 +131,9 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
         </div>
       </section>
 
-      <section className="fl-sec fl-sec--dark fl-gridbg" id="jak" aria-labelledby="jak-h">
+      <section className="fl-sec fl-sec--dark fl-gridbg" id="kroki" aria-labelledby="kroki-h">
         <div className="fl-wrap">
-          <SecHead eyebrow={t.steps.eyebrow} title={t.steps.title} id="jak-h" />
+          <SecHead eyebrow={t.steps.eyebrow} title={t.steps.title} id="kroki-h" />
           <Steps items={t.steps.items} />
         </div>
       </section>
