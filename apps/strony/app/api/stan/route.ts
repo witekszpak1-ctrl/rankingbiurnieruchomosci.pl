@@ -1,5 +1,6 @@
 import { key, mailReady, originFrom, siteUrl, smtpConfig } from "@/lib/config";
 import { loadSettings } from "@/lib/settings";
+import { inboxState, listInMails } from "@/lib/poczta-odbior";
 import { listMails } from "@/lib/store";
 import { cannotSend, outreachConfig, sendSiteToFirm, unsubscribeUrl } from "@/lib/wysylka";
 import { listAnalyses, getStoredSite } from "@/lib/store";
@@ -105,7 +106,13 @@ export async function GET(req: Request) {
       // Ostatnie błędy wysyłki (bez adresów: maskujemy wszystko, co wygląda na e-mail).
       bledy: (await listMails(50)).filter((m) => m.status === "blad").slice(0, 5).map((m) => ({ kiedy: m.createdAt, tag: m.tag, blad: (m.error ?? "").replace(/[^\s<>"']+@[^\s<>"']+/g, "<adres>").slice(0, 400) })),
       smtp: (() => { const c = smtpConfig(); return c ? { host: c.host, port: c.port, login: c.user.replace(/^[^@]+/, "***") } : null; })(),
-      gotowa: mailReady(), domenaNadawcy: key("MAIL_FROM").split("@")[1]?.replace(/>.*$/, "") ?? null, automat: (await outreachConfig()).auto, maile: byTag },
+      gotowa: mailReady(), domenaNadawcy: key("MAIL_FROM").split("@")[1]?.replace(/>.*$/, "") ?? null, automat: (await outreachConfig()).auto, maile: byTag,
+      // Poczta przychodząca (IMAP): stan pobierania i ostatnie maile bez treści (temat, domena nadawcy, firma).
+      odebrane: await (async () => {
+        const st = await inboxState();
+        const list = await listInMails(300);
+        return { ...st, ile: list.length, nowe: list.filter((m) => !m.readAt).length, ostatnie: list.slice(0, 15).map((m) => ({ kiedy: m.date, temat: m.subject, od: m.from.split("@")[1] ?? "", firma: m.firm?.name ?? null })) };
+      })() },
     produkcja: await productionList(days),
     strony: await Promise.all(
       sites.map(async (s) => ({

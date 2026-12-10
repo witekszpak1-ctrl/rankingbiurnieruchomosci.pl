@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Odbiór poczty (IMAP): pakiety Node ładowane wprost z node_modules, bez pakowania przez bundler.
+  serverExternalPackages: ["imapflow", "mailparser"],
   // Dema dla firm: dawniej /makiety, teraz /demo (Witek 9.12.2026).
   async redirects() {
     return [{ source: "/makiety/:path*", destination: "/demo/:path*", permanent: true }];
