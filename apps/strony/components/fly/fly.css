@@ -1732,3 +1732,24 @@
   color: var(--fl-ink);
   font-family: var(--fl-head);
 }
+
+/* Cennik pakietów: nazwa pakietu jako pasek na górze karty (jasne karty czarny pasek, wyróżniona karta limonkowy). */
+.fl-packs .fl-price {
+  overflow: hidden;
+}
+.fl-packs .fl-price-name {
+  margin: -24px -22px 10px;
+  padding: 15px 22px;
+  background: var(--fl-ink);
+  color: var(--fl-white);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.fl-packs .fl-price--hot .fl-price-name {
+  background: var(--fl-lime);
+  color: var(--fl-ink);
+}
+.fl-packs .fl-price-amount--above {
+  font-size: clamp(24px, 2vw, 28px);
+}

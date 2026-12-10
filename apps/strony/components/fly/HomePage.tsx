@@ -2,7 +2,7 @@ import { APPS_CRM, APPS_FAQ, APPS_OFFER } from "@/lib/aplikacje";
 import { dict } from "@/lib/i18n";
 import { COMMON_FAQ, REALIZATIONS } from "@/lib/landing";
 import { APPS_AMOUNTS, APPS_MONTHS, OFFER, appsMonthly, fill, zl } from "@/lib/oferta";
-import { APPS_PACKAGES, APPS_PACKAGES_TEXT, APPS_TOP_AMOUNT } from "@/lib/pakiety";
+import { APPS_PACKAGES, APPS_PACKAGES_TEXT } from "@/lib/pakiety";
 import { href, type Lang } from "@/lib/trasy";
 import { Arrow, Check } from "../Icons";
 import { AskForm, type AskState } from "./AskForm";
@@ -83,7 +83,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
             {APPS_PACKAGES.map((p) => (
               <article className={`fl-price${p.hot ? " fl-price--hot" : ""}`} key={p.key}>
                 <h3 className="fl-price-name">{p.name}</h3>
-                <b className={`fl-price-amount${p.amount === null ? " fl-price-amount--above" : ""}`}>{p.amount === null ? `${pk.above} ${zl(APPS_TOP_AMOUNT, lang)}` : zl(p.amount, lang)}</b>
+                <b className={`fl-price-amount${p.amount === null ? " fl-price-amount--above" : ""}`}>{p.amount === null ? pk.agreed : zl(p.amount, lang)}</b>
                 <span className="fl-price-alt">{p.amount === null ? pk.custom : fill(pk.monthly, { n: APPS_MONTHS, m: zl(appsMonthly(p.amount), lang) })}</span>
                 <p>{p.lead}</p>
                 <ul className="fl-price-list">

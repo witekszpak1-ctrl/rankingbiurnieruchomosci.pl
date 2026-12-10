@@ -65,7 +65,8 @@ export const APPS_TOP_AMOUNT = AMOUNTS[AMOUNTS.length - 1];
 /** Zdania wspólne cennika pakietów. {n} = liczba rat, {m} = kwota raty, {c} = najwyższy próg. */
 export const APPS_PACKAGES_TEXT = {
   monthly: "lub {n} rat po {m}",
-  above: "Powyżej",
+  /** Cena pakietu bez kwoty (Enterprise & SaaS), decyzja Witka 10.12.2026. */
+  agreed: "Do uzgodnienia",
   custom: "Wycena indywidualna",
   talk: "Porozmawiajmy o projekcie",
   promise: "0 zł z góry. Płacisz dopiero po akceptacji gotowego rozwiązania.",
