@@ -30,6 +30,11 @@ export const common = {
     name: "Imię",
     company: "Firma",
     email: "E-mail",
+    /** Podpowiedź w polu opisu, gdy formularz stoi na podstronie konkretnego produktu. */
+    placeholders: {
+      "strona-3d": "Np. Prowadzimy lodziarnię i chcemy stronę, która pokaże nasze smaki tak, żeby klient je zapamiętał.",
+      strona: "Np. Mamy starą stronę, z której nikt nie pisze. Chcemy nową, która zbiera zgłoszenia od klientów.",
+    },
     phone: "Telefon",
     phonePlaceholder: "np. 600 100 200",
     optional: "opcjonalnie",
