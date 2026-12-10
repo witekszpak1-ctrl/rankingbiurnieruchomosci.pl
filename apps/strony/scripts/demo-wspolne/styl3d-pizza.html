@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{tytul}}</title>
+<meta name="description" content="{{opis}}">
+{{robots}}<meta name="theme-color" content="#0d0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=JetBrains+Mono:wght@400;500&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* styl "3D pizza" (flyilo): szablon scripts/demo-wspolne/styl3d-pizza.html, tresc w scripts/demo-<nazwa>/tresc.json. Tego pliku nie edytuj recznie.
+     plan: dark editorial page. A pinned scroll story with one cut-out pizza: giant words cross behind it, ingredients orbit it, the oven heats up. Red and cream sections break the dark. Serif for headlines, a wide grotesque for the giant words, mono for measurements. */
+  --coal:#0d0a08; --cream:#f0e6d4; --flour:#faf5ea; --pomodoro:#c7361c; --ember:#e8641c; --ash:#9a8d7c; --ink:#1d1611;
+  --serif:"Libre Bodoni","Bodoni 72",Didot,Georgia,serif;
+  --wide:"Anybody","Arial Black",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(18px,3.4vw,48px); --bar:58px; --out:cubic-bezier(.16,1,.3,1);
+}
+html{color-scheme:dark;background:var(--coal);scroll-behavior:smooth;scrollbar-color:var(--pomodoro) var(--coal)}
+body{margin:0;background:var(--coal);color:var(--cream);font-family:var(--serif);font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--pomodoro);color:var(--flour)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+h1,h2,h3,p{margin:0} h1,h2,h3{font-weight:400;text-wrap:balance} em{font-style:italic}
+.mono{font-family:var(--mono);font-size:.72rem;line-height:1.7;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;z-index:50;inset:0 0 auto 0;height:var(--bar);box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);background:var(--coal)}
+.logo{font-weight:500;letter-spacing:.42em;color:var(--cream);text-decoration:none}
+.bar nav{display:flex;gap:clamp(16px,2.6vw,34px)}
+.bar nav a{display:block;padding:15px 0;color:var(--ash);text-decoration:none;transition:color .2s}
+.bar nav a:hover{color:var(--cream)}
+@media (max-width:700px){.bar{gap:14px}.logo{letter-spacing:.2em}.bar nav{gap:14px}.bar .mono,.bar.mono{font-size:.66rem;letter-spacing:.1em}}
+</style>
+<header class="bar">
+<a class="logo mono" href="#top">{{nazwa}}</a>
+<nav class="mono" aria-label="Sekcje"><a href="#menu">Menu</a><a href="#ciasto">Ciasto</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+
+<style>
+.story{position:relative;height:560vh;height:560lvh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--d:min(74vh,46vw)}
+.ember{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 95% at 50% 112%,#c44d1c 0%,#6a230e 36%,rgba(13,10,8,0) 74%)}
+.sparks{position:absolute;inset:0;width:100%;height:100%}
+.giant{position:absolute;left:50%;top:50%;translate:-50% -50%;visibility:hidden;font-family:var(--wide);font-weight:900;font-stretch:150%;font-size:min(30vw,58vh);line-height:.8;letter-spacing:-.02em;white-space:nowrap;user-select:none}
+.g1{color:var(--cream)} .g2{color:var(--pomodoro)} .g3{color:var(--flour)}
+.pz{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);transform:translate3d(52%,2%,0) scale(.92)}
+.pz i{position:absolute;inset:-5%;border-radius:50%;translate:2% 5%;background:radial-gradient(closest-side,rgba(0,0,0,.62) 76%,rgba(0,0,0,0))}
+.spin{position:absolute;inset:0}
+.pz img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.spin img+img{visibility:hidden;opacity:0}
+.orbit img{position:absolute;left:50%;top:50%;visibility:hidden;user-select:none;pointer-events:none}
+.hero{position:absolute;left:var(--pad);top:50%;translate:0 -50%;max-width:min(50vw,760px)}
+.hero h1{font-size:clamp(2.7rem,6.3vw,6rem);line-height:.98;letter-spacing:-.02em}
+.hero em{color:var(--pomodoro)}
+.lead{position:absolute;left:var(--pad);bottom:var(--pad);color:var(--ash);max-width:44ch}
+.cue{position:absolute;right:var(--pad);bottom:var(--pad);display:flex;align-items:center;gap:.7em;color:var(--ash)}
+.cue svg{animation:nudge 1.6s var(--out) infinite alternate}
+@keyframes nudge{to{transform:translateY(5px)}}
+.chap{position:absolute;max-width:min(30ch,78vw);opacity:0;visibility:hidden}
+.chap h2{font-size:clamp(1.55rem,2.7vw,2.5rem);line-height:1.08;margin-bottom:.6em}
+.chap p{color:var(--ash)}
+.c1{left:var(--pad);bottom:var(--pad)}
+.c2{right:calc(var(--pad) + 86px);bottom:var(--pad);text-align:right}
+.c3{left:var(--pad);bottom:var(--pad);max-width:300px}
+.c3 p{color:var(--cream)}
+.gauge{position:absolute;right:var(--pad);top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:flex-end;gap:12px;color:var(--ash)}
+.g-row{display:flex;align-items:flex-end;gap:12px}
+.now{writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;color:var(--cream)}
+.gauge i{position:relative;display:block;width:2px;height:min(34vh,260px);background:rgba(240,230,212,.16)}
+.gauge b{position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(.04);background:linear-gradient(to top,var(--cream),var(--ember))}
+@media (max-width:700px){
+  .stage{--d:86vw}
+  .pz{transform:translate3d(20%,20%,0) scale(1)}
+  .hero{top:calc(var(--bar) + 26px);translate:none;max-width:92vw}
+  .hero h1{font-size:clamp(2.5rem,12.4vw,3.7rem)}
+  .lead{max-width:56vw}
+  .c2{right:auto;left:var(--pad);text-align:left}
+  .c3{bottom:auto;top:calc(var(--bar) + 24px);max-width:78vw}
+  .gauge i{height:22vh}
+}
+</style>
+<section id="top" class="story" aria-label="Jak powstaje nasza pizza">
+<div class="stage">
+<div class="ember"></div>
+<canvas class="sparks" aria-hidden="true"></canvas>
+<span class="giant g1" aria-hidden="true">{{napis1}}</span>
+<span class="giant g2" aria-hidden="true">{{napis2}}</span>
+<div class="pz"><i></i><div class="spin">{{pizze_gora}}</div></div>
+<div class="orbit" aria-hidden="true">
+<img src="{{zasoby}}i00.webp" alt="" data-o="193,.68,.2,1.25,1">
+<img src="{{zasoby}}i01.webp" alt="" data-o="265,.63,.15,.8,-1">
+<img src="{{zasoby}}i02.webp" alt="" data-o="301,.71,.21,1.4,1">
+<img src="{{zasoby}}i07.webp" alt="" data-o="121,.69,.2,1,-1">
+<img src="{{zasoby}}i06.webp" alt="" data-o="85,.64,.16,.7,1">
+<img src="{{zasoby}}i08.webp" alt="" data-o="157,.71,.22,1.3,-1">
+<img src="{{zasoby}}i14.webp" alt="" data-o="229,.62,.15,.9,1">
+</div>
+<span class="giant g3" aria-hidden="true">{{napis3}}</span>
+<div class="hero"><h1>{{gora_naglowek}}</h1></div>
+<p class="lead mono">{{gora_podpis}}</p>
+<p class="cue mono" aria-hidden="true">Przewiń <svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1v12M1.5 8.5 6 13l4.5-4.5"/></svg></p>
+<div class="chap c1"><h2>{{r1_naglowek}}</h2><p class="mono">{{r1_podpis}}</p></div>
+<div class="chap c2"><h2>{{r2_naglowek}}</h2><p class="mono">{{r2_podpis}}</p></div>
+<div class="chap c3"><h2>{{r3_naglowek}}</h2><p class="mono">{{r3_podpis}}</p></div>
+<div class="gauge mono" aria-hidden="true"><span class="deg">{{temp_od}}°C</span><div class="g-row"><span class="now">{{pizza1_nazwa}}</span><i><b></b></i></div></div>
+</div>
+</section>
+
+<style>
+.ask{position:relative;z-index:2;display:grid;align-content:center;gap:clamp(18px,3vw,36px);min-height:88vh;box-sizing:border-box;padding:var(--pad);background:var(--pomodoro);color:var(--flour)}
+.ask h2,.visit h2{font-size:clamp(3.2rem,11vw,6rem);line-height:.95;letter-spacing:-.025em}
+</style>
+<section class="ask">
+<h2>{{pytanie_naglowek}}</h2>
+<p class="mono">{{pytanie_podpis}}</p>
+</section>
+
+<style>
+.menu{position:relative;z-index:2;background:var(--coal);padding:clamp(64px,10vw,140px) var(--pad)}
+.menu-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(240,230,212,.2)}
+.menu-head h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1}
+.menu-head p,.pizzas p,.note{color:var(--ash)}
+.pizzas{list-style:none;margin:0;padding:0}
+.pizzas li{display:grid;grid-template-columns:2.6rem auto 1fr auto;align-items:center;gap:clamp(10px,2vw,28px);padding:clamp(16px,2.3vw,28px) 0;border-bottom:1px solid rgba(240,230,212,.14)}
+.pizzas .no{color:var(--ash)}
+.pizzas li>div{transition:transform .5s var(--out)}
+.pizzas h3{font-size:clamp(2rem,6.2vw,5rem);line-height:1;letter-spacing:-.015em;transition:color .3s}
+.pizzas p{margin-top:.7em}
+.pizzas .thumb{width:clamp(60px,9.5vw,132px);height:auto;transition:transform .7s var(--out)}
+.price{font-style:italic;font-weight:400;font-size:clamp(1.5rem,3vw,2.6rem);line-height:1;white-space:nowrap}
+.price small{font-family:var(--mono);font-style:normal;font-size:.72rem;letter-spacing:.12em;color:var(--ash)}
+.note{margin-top:22px}
+.pizzas h3{font-size:clamp(1.7rem,5.6vw,4.6rem)}
+@media (hover:hover){
+  .pizzas li:hover .thumb{transform:rotate(55deg) scale(1.16)}
+  .pizzas li:hover>div{transform:translateX(16px)}
+  .pizzas li:hover h3{color:var(--flour)}
+}
+@media (max-width:700px){.pizzas li{grid-template-columns:1.5rem auto 1fr auto}}
+</style>
+<section id="menu" class="menu">
+<div class="menu-head"><h2>{{karta_tytul}}</h2><p class="mono">{{karta_podpis}}</p></div>
+<ol class="pizzas">
+{{karta_pozycje}}
+</ol>
+<p class="note mono">{{karta_uwaga}}</p>
+</section>
+
+<style>
+.manifest{position:relative;z-index:2;overflow:hidden;background:var(--cream);color:var(--ink);padding:clamp(96px,14vw,210px) var(--pad)}
+.manifest>:not(.float){position:relative;z-index:1}
+.manifest h2{max-width:13ch;font-size:clamp(2.7rem,7.4vw,6rem);line-height:.98;letter-spacing:-.025em}
+.say{max-width:33ch;margin:clamp(28px,5vw,64px) 0 0 clamp(0px,17vw,290px);font-style:italic;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.4}
+.card{width:min(340px,100%);margin:clamp(44px,7vw,96px) 0 0 auto;padding:4px 18px;box-sizing:border-box;border:1px solid rgba(29,22,17,.32);background:var(--cream)}
+.card div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed rgba(29,22,17,.28)}
+.card div:last-child{border:0}
+.card dd{margin:0;font-weight:500}
+.float{position:absolute;height:auto;pointer-events:none;user-select:none}
+.f1{right:7%;top:9%;width:clamp(120px,17vw,260px)}
+.f2{right:31%;top:41%;width:clamp(80px,10vw,150px)}
+.f3{left:5%;bottom:9%;width:clamp(110px,14vw,210px)}
+.f4{right:44%;bottom:14%;width:clamp(70px,8vw,120px)}
+.f5{left:44%;top:6%;width:clamp(64px,7vw,104px)}
+@media (max-width:700px){.f1{right:-3%;top:-26px;width:96px}.f2,.f5{display:none}.f3{left:-5%;bottom:3%}.f4{right:6%;bottom:36%}.card{margin-right:0}}
+</style>
+<section class="manifest">
+<img class="float f1" src="{{zasoby}}i04.webp" alt="" loading="lazy" data-p=".16,14">
+<img class="float f2" src="{{zasoby}}i05.webp" alt="" loading="lazy" data-p="-.1,-22">
+<img class="float f3" src="{{zasoby}}i12.webp" alt="" loading="lazy" data-p=".22,-10">
+<img class="float f4" src="{{zasoby}}i11.webp" alt="" loading="lazy" data-p="-.18,30">
+<img class="float f5" src="{{zasoby}}i13.webp" alt="" loading="lazy" data-p=".3,-40">
+<h2>{{manifest_naglowek}}</h2>
+<p class="say">{{manifest_tekst}}</p>
+<dl class="card mono">
+{{manifest_tabela}}
+</dl>
+</section>
+
+<style>
+.dough{position:relative;z-index:2;height:300vh;height:300lvh;background:var(--coal)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.num{position:absolute;left:50%;top:36%;translate:-50% -50%;font-family:var(--wide);font-weight:900;font-stretch:150%;font-size:min(26vw,50vh);line-height:.8;letter-spacing:-.02em;white-space:nowrap;color:var(--cream);user-select:none}
+.num i{font-style:normal;margin-left:.42em}
+/* a steel baking tray seen from above and in front: a rounded sheet tilted back in perspective */
+.tray{position:absolute;left:50%;top:80%;width:min(84vw,760px);aspect-ratio:1.9;translate:-50% -50%;transform:perspective(900px) rotateX(64deg);border-radius:6% / 11%;
+  background:radial-gradient(closest-side at 50% 50%,rgba(250,245,234,.2),rgba(250,245,234,0) 62%),linear-gradient(165deg,#535255,#2a292b 52%,#1b1a1c);
+  box-shadow:inset 0 0 0 5px #636265,inset 0 0 0 9px #1d1c1e,inset 0 22px 44px rgba(0,0,0,.5),0 34px 70px rgba(0,0,0,.65)}
+.tray i{position:absolute;left:50%;top:50%;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,.55) 55%,rgba(0,0,0,0))}
+.ball{position:absolute;left:50%;top:0;width:min(44vh,58vw);height:auto;margin-left:calc(min(44vh,58vw)/-2);transform:translate3d(0,34vh,0);transform-origin:50% 92%;user-select:none;-webkit-user-drag:none}
+.cap{position:absolute;left:var(--pad);top:57%;max-width:13ch;font-size:clamp(1.3rem,2vw,2rem);line-height:1.1}
+.side{position:absolute;right:var(--pad);bottom:var(--pad);max-width:30ch;text-align:right;color:var(--ash)}
+@media (max-width:700px){.side{right:auto;left:var(--pad);bottom:auto;top:calc(var(--bar) + 18px);text-align:left}.num{top:31%;font-size:30vw}.num i{margin-left:.08em}.tray{top:74%}.cap{max-width:none;top:auto;bottom:var(--pad)}}
+</style>
+<section id="ciasto" class="dough" aria-label="Ciasto">
+<div class="pin">
+<span class="num" aria-hidden="true">{{ciasto_liczba}}<i>{{ciasto_jednostka}}</i></span>
+<div class="tray" aria-hidden="true"><i></i></div>
+<img class="ball" src="{{zasoby}}dough.webp" alt="Kula surowego ciasta na pizzę ląduje na blasze" width="1100" height="835" loading="lazy">
+<p class="cap">{{ciasto_haslo}}</p>
+<p class="side mono">{{ciasto_bok}}</p>
+</div>
+</section>
+
+<style>
+.seq{position:relative;z-index:2;height:380vh;height:380lvh;background:var(--coal)}
+.seq-h{position:absolute;left:var(--pad);top:calc(var(--bar) + var(--pad)*.7);font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1}
+.count{position:absolute;right:var(--pad);top:calc(var(--bar) + var(--pad)*.7 + 8px);color:var(--ash)}
+.count b{font-weight:500;color:var(--cream)}
+.track{position:absolute;left:0;top:54%;translate:0 -50%;display:flex;gap:clamp(48px,9vw,150px);padding:0 max(var(--pad),14vw)}
+.track figure{flex:none;width:min(60vw,54vh,520px);margin:0}
+.ph{position:relative;aspect-ratio:1}
+.ph img{position:absolute;height:auto;user-select:none;-webkit-user-drag:none}
+.track figcaption{display:grid;gap:6px;margin-top:20px}
+.track figcaption b{font-weight:500;color:var(--ember)}
+.track figcaption span{font-style:italic;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.3}
+@media (prefers-reduced-motion:reduce){
+  .seq{height:auto;padding:calc(var(--bar) + 20px) 0 60px}
+  .seq .pin{position:static;height:auto;overflow:visible}
+  .seq-h,.count{position:static;margin:0 var(--pad) 24px}
+  .track{position:static;translate:none;overflow-x:auto;padding-bottom:16px}
+}
+</style>
+<section class="seq" aria-label="Od kuli do pizzy">
+<div class="pin">
+<h2 class="seq-h">{{sekwencja_naglowek}}</h2>
+<p class="count mono" aria-hidden="true">Kadr <b>01</b> / 04</p>
+<div class="track">
+<figure><div class="ph"><img src="{{zasoby}}dough.webp" alt="Kula ciasta" loading="lazy" style="left:6%;top:16%;width:88%"></div><figcaption><b class="mono">{{k1_etykieta}}</b><span>{{k1_opis}}</span></figcaption></figure>
+<figure><div class="ph"><img src="{{zasoby}}i00.webp" alt="" loading="lazy" style="left:4%;top:6%;width:44%"><img src="{{zasoby}}i08.webp" alt="Pomidory San Marzano" loading="lazy" style="left:42%;top:20%;width:52%"><img src="{{zasoby}}i02.webp" alt="" loading="lazy" style="left:12%;top:50%;width:42%"></div><figcaption><b class="mono">{{k2_etykieta}}</b><span>{{k2_opis}}</span></figcaption></figure>
+<figure><div class="ph"><img src="{{zasoby}}i07.webp" alt="Mozzarella i bazylia" loading="lazy" style="left:20%;top:22%;width:58%"><img src="{{zasoby}}i01.webp" alt="" loading="lazy" style="left:60%;top:4%;width:34%"><img src="{{zasoby}}i06.webp" alt="" loading="lazy" style="left:2%;top:58%;width:38%"></div><figcaption><b class="mono">{{k3_etykieta}}</b><span>{{k3_opis}}</span></figcaption></figure>
+<figure><div class="ph"><img src="{{zasoby}}{{pizza1_zdjecie}}" alt="Gotowa pizza" loading="lazy" style="left:0;top:0;width:100%"></div><figcaption><b class="mono">{{k4_etykieta}}</b><span>{{k4_opis}}</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.visit{position:relative;z-index:2;background:var(--pomodoro);color:var(--flour);padding:clamp(84px,12vw,170px) var(--pad) clamp(48px,7vw,92px)}
+.visit :focus-visible{outline-color:var(--flour)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(30px,5vw,60px) 0 18px}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:19px 26px;border:1.5px solid var(--coal);border-radius:0;cursor:pointer;font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,transform .2s var(--out)}
+.btn:active{transform:scale(.97)}
+.solid{background:var(--coal);color:var(--flour)}
+.solid:hover{background:#000}
+.line{background:transparent;color:var(--flour);border-color:var(--flour)}
+.line:hover{background:var(--flour);color:var(--pomodoro)}
+.demo-note{min-height:1.7em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(18px,3vw,44px);margin-top:clamp(36px,6vw,80px);padding-top:22px;border-top:1px solid rgba(250,245,234,.4)}
+.facts dl,.facts address{margin:0;font-style:normal}
+.facts dl div{display:flex;justify-content:space-between;gap:16px;max-width:260px}
+.facts dd{margin:0}
+</style>
+<section id="kontakt" class="visit">
+<h2>{{kontakt_naglowek}}</h2>
+<div class="cta">
+{{kontakt_przyciski}}
+</div>
+<p class="demo-note mono" role="status"></p>
+<div class="facts mono">
+<dl>{{kontakt_godziny}}</dl>
+<address>{{kontakt_adres}}</address>
+<p>{{kontakt_uwaga}}</p>
+</div>
+</section>
+
+<style>
+.more{position:relative;z-index:2;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:92vh;box-sizing:border-box;padding:clamp(84px,12vw,160px) var(--pad) 0;background:var(--coal)}
+.more h2{position:relative;z-index:2;font-style:italic;font-size:clamp(3.4rem,13vw,6rem);line-height:.95;letter-spacing:-.025em}
+.pie{position:absolute;right:-11vw;top:50%;translate:0 -50%;width:min(80vh,66vw);aspect-ratio:1}
+.pie img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.rest{-webkit-mask-image:conic-gradient(from 247.5deg,transparent 0 45deg,#000 45deg);mask-image:conic-gradient(from 247.5deg,transparent 0 45deg,#000 45deg)}
+.slice{-webkit-mask-image:conic-gradient(from 247.5deg,#000 0 45deg,transparent 45deg);mask-image:conic-gradient(from 247.5deg,#000 0 45deg,transparent 45deg)}
+.foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:22px 0;border-top:1px solid rgba(240,230,212,.18);color:var(--ash)}
+.foot a{color:var(--cream)}
+@media (max-width:700px){.pie{right:-34vw;top:56%;width:118vw}}
+</style>
+<section class="more">
+<h2>{{koniec_haslo}}</h2>
+<div class="pie" aria-hidden="true"><img class="rest" src="{{zasoby}}{{koniec_pizza}}" alt="" loading="lazy"><img class="slice" src="{{zasoby}}{{koniec_pizza}}" alt="" loading="lazy"></div>
+<footer class="foot mono">
+<span>{{nazwa}}</span>
+<span>{{koniec_dopisek}}</span>
+<a href="#top">Na górę</a>
+</footer>
+</section>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const story = $('.story'), stage = $('.stage'), pz = $('.pz'), spin = $('.spin'), pies = $$('.spin img'), ember = $('.ember');
+  const NAMES = {{js_nazwy}}, SWAPS = {{js_zmiany}}, now = $('.now');
+  const giants = [[$('.g1'), .16, .42, .95], [$('.g2'), .40, .68, .95], [$('.g3'), .66, .94, .7]];
+  const chaps = [[$('.c1'), .17, .38], [$('.c2'), .43, .65], [$('.c3'), .70, .91]];
+  const hero = $('.hero'), lead = $('.lead'), cue = $('.cue'), deg = $('.deg'), bar = $('.gauge b');
+  const orbit = $$('.orbit img').map((el, k) => {
+    const [a, r, size, depth, dir] = el.dataset.o.split(',').map(Number);
+    return { el, a: a * Math.PI / 180, r, size, depth, dir, ph: k * 1.9, sp: .5 + (k % 4) * .11 };
+  });
+  const dough = $('.dough'), ball = $('.ball'), num = $('.num'), cap = $('.cap'), tray = $('.tray'), shade = $('.tray i'), TILT = 'perspective(900px) rotateX(64deg)';
+  const seq = $('.seq'), track = $('.track'), countB = $('.count b');
+  const more = $('.more'), slice = $('.slice');
+  const manifest = $('.manifest'), floats = $$('.float').map(el => { const [sp, rot] = el.dataset.p.split(',').map(Number); return { el, sp, rot }; });
+
+  const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+  const norm = (x, a, b) => clamp((x - a) / (b - a));
+  const ease = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  const prog = el => clamp((scrollY - el.offsetTop) / Math.max(1, el.offsetHeight - H));
+
+  let W = 1, H = 1, D = 1, small = false, heroX = 0, heroY = 0, heroS = 1, kx = 1, ky = 1, ballTop = 0, ballRest = 0;
+  function measure() {
+    W = stage.clientWidth; H = stage.clientHeight; small = W < 700;
+    D = small ? W * .86 : Math.min(H * .74, W * .46);
+    stage.style.setProperty('--d', D + 'px');
+    heroX = small ? W * .2 : Math.min(W * .25, W / 2 - D * .42); heroY = small ? H * .17 : H * .02; heroS = small ? 1 : .92;
+    kx = small ? Math.min(1, W * .43 / (D * .7)) : Math.min(1.3, (W * .5 - 150) / (D * .7));   // the orbit is an ellipse fitted to the screen
+    ky = Math.min(1, (H * .5 - 100) / (D * .7));
+    for (const o of orbit) o.el.style.width = o.size * D + 'px';
+    const bh = ball.offsetWidth * .759; ballTop = Math.max(64, H * .09); ballRest = tray.offsetTop + 8 - bh * .93;   // where the dough starts and where it comes to rest on the tray
+    sparks.width = Math.round(W * dpr); sparks.height = Math.round(H * dpr);
+  }
+
+  // embers rising while the oven is hot
+  const sparks = $('.sparks'), ctx = sparks.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const bits = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), v: .06 + Math.random() * .16, s: .6 + Math.random() * 1.8, w: Math.random() * 6.28 }));
+  function drawSparks(t, dt, heat) {
+    ctx.clearRect(0, 0, sparks.width, sparks.height);
+    if (heat <= .02) return;
+    ctx.globalCompositeOperation = 'lighter';
+    for (const b of bits) {
+      b.y -= b.v * dt; if (b.y < -.05) { b.y = 1.05; b.x = Math.random(); }
+      const x = (b.x + Math.sin(t * 1.3 + b.w) * .012) * sparks.width, y = b.y * sparks.height;
+      const a = heat * (.35 + .65 * Math.abs(Math.sin(t * 3 + b.w))) * clamp(b.y * 1.6);
+      ctx.fillStyle = `rgba(255,${130 + Math.round(b.s * 40)},60,${a})`;
+      ctx.beginPath(); ctx.arc(x, y, b.s * dpr, 0, 6.283); ctx.fill();
+    }
+  }
+
+  let s = 0, last = performance.now(), raf = 0;
+  const vis = new Map();
+  const show = (el, on) => { if (vis.get(el) !== on) { vis.set(el, on); el.style.visibility = on ? 'visible' : 'hidden'; } };
+
+  function render(t, dt) {
+    const still = calm.matches;
+    const target = prog(story); s = still ? target : s + (target - s) * (1 - Math.exp(-dt * 9)); if (Math.abs(target - s) < .0003) s = target;
+    const inStory = scrollY < story.offsetTop + story.offsetHeight;
+    if (inStory) {
+      // the pizza: slides to the centre, turns with the scroll, grows as the oven heats up
+      const toC = ease(norm(s, .06, .22)), fire = ease(norm(s, .66, .9)), end = ease(norm(s, .9, 1));
+      const x = lerp(heroX, 0, toC), y = lerp(heroY, 0, toC), sc = lerp(heroS, 1, toC) * (1 + .5 * fire + 1.1 * end);
+      pz.style.transform = `translate3d(${x}px,${y}px,0) scale(${sc})`;
+      // the pizza changes three times: the next one fades in over the current one, which lets go only at the very end,
+      // so the pizza never turns see-through in between
+      let cur = 0, turn = 0;
+      const deal = SWAPS.map(a => norm(s, a, a + .15));
+      pies.forEach((img, k) => {
+        const fadeIn = k ? ease(deal[k - 1]) : 1, letGo = k < deal.length ? 1 - ease(norm(deal[k], .6, 1)) : 1, o = fadeIn * letGo;
+        show(img, o > 0); img.style.opacity = o;
+        if (k) { turn += fadeIn; if (deal[k - 1] >= .5) cur = k; }
+      });
+      spin.style.transform = still ? '' : `rotate(${s * 240 + turn * 24}deg)`;
+      if (now.textContent !== NAMES[cur]) now.textContent = NAMES[cur];
+      for (const [el, a, b, reach] of giants) {
+        const p = norm(s, a, b), on = p > 0 && p < 1 && !still;
+        show(el, on); if (!on) continue;
+        el.style.transform = `translate3d(${lerp(reach, -reach, p) * W}px,0,0)`;
+        el.style.opacity = Math.min(1, p * 9, (1 - p) * 9);
+      }
+      const h = 1 - norm(s, .04, .13);
+      for (const el of [hero, lead, cue]) { el.style.opacity = h; show(el, h > 0); }
+      hero.style.transform = still ? '' : `translate3d(0,${(h - 1) * 60}px,0)`;
+      for (const [el, a, b] of chaps) {
+        const o = Math.min(norm(s, a, a + .035), 1 - norm(s, b - .035, b));
+        show(el, o > 0); el.style.opacity = o; el.style.transform = still ? '' : `translate3d(0,${(1 - o) * 18}px,0)`;
+      }
+      // ingredients fly in, circle the pizza, then scatter
+      const p2 = norm(s, .38, .70), arrive = 1 - Math.pow(1 - norm(p2, 0, .32), 3), leave = Math.pow(norm(p2, .72, 1), 2);
+      for (const o of orbit) {
+        const on = p2 > 0 && p2 < 1; show(o.el, on); if (!on) continue;
+        const ang = o.a + (still ? 0 : p2 * .6 + Math.sin(t * o.sp + o.ph) * .03);
+        const rr = o.r * D * (1 + (1 - arrive) * 1.5 * o.depth + leave * 2.4 * o.depth);
+        const ox = Math.cos(ang) * rr * kx, oy = Math.sin(ang) * rr * ky + (still ? 0 : Math.sin(t * o.sp * 1.3 + o.ph) * D * .008);
+        const w = o.size * D;
+        o.el.style.transform = `translate3d(${ox - w / 2}px,${oy - w / 2}px,0) rotate(${still ? 0 : o.a * 20 + p2 * 150 * o.dir}deg)`;
+        o.el.style.opacity = Math.min(1, arrive * 1.4) * (1 - leave);
+      }
+      ember.style.opacity = fire;
+      drawSparks(t, dt, still ? 0 : fire * (1 - end * .6));
+      const temp = Math.round({{temp_od}} + {{temp_roznica}} * ease(norm(s, .08, .74)));
+      deg.textContent = temp + '°C'; bar.style.transform = `scaleY(${Math.max(.04, temp / {{temp_do}})})`;
+    }
+    // manifest: cut-out ingredients drift at their own speeds
+    const mid = scrollY + H / 2 - (manifest.offsetTop + manifest.offsetHeight / 2);
+    if (!still && Math.abs(mid) < manifest.offsetHeight) for (const f of floats) f.el.style.transform = `translate3d(0,${-mid * f.sp}px,0) rotate(${mid / H * f.rot}deg)`;
+    // dough: the ball slides down in front of the giant numeral, stretches a little on the way and settles on the tray
+    const d = prog(dough);
+    if (still) { ball.style.transform = `translate3d(0,${ballRest}px,0)`; shade.style.opacity = 1; }
+    else {
+      const fall = ease(norm(d, .04, .6)), land = norm(d, .6, .86);
+      const s1 = Math.sin(Math.PI * fall), s2 = Math.sin(Math.PI * Math.min(1, land * 1.3)) * (1 - land * .5), settle = ease(land);
+      const sy = 1 + .08 * s1 - .13 * s2 - .07 * settle, sx = 1 - .04 * s1 + .08 * s2 + .06 * settle;
+      ball.style.transform = `translate3d(0,${lerp(ballTop, ballRest, fall)}px,0) rotate(${lerp(-9, 0, fall)}deg) scale(${sx},${sy})`;
+      tray.style.transform = `translate3d(0,${(1 - ease(norm(d, .05, .44))) * H * .34}px,0) ${TILT}`;
+      shade.style.opacity = ease(norm(d, .4, .64)); shade.style.transform = `scale(${lerp(.5, 1, ease(norm(d, .4, .68)))})`;
+    }
+    num.style.opacity = lerp(.25, 1, norm(d, 0, .3)); cap.style.opacity = norm(d, .72, .92);
+    // sequence: vertical scroll moves the strip sideways
+    if (!still) {
+      const q = prog(seq), run = Math.max(0, track.scrollWidth - W);
+      track.style.transform = `translate3d(${-run * q}px,0,0)`;
+      countB.textContent = '0' + (1 + Math.round(q * 3));
+    }
+    // the last slice slides out as the closing section comes up
+    const f = clamp((scrollY + H - more.offsetTop) / more.offsetHeight);
+    slice.style.transform = still ? 'translate3d(-9%,0,0)' : `translate3d(${-ease(f) * 15}%,${-ease(f) * 1}%,0) rotate(${-ease(f) * 5}deg)`;
+  }
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, .064); last = now;
+    render(now / 1000, dt);
+    raf = calm.matches ? 0 : requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', () => { measure(); kick(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
+  calm.addEventListener('change', () => location.reload());
+
+  // demo buttons say what they would do on a real site
+  const note = $('.demo-note');
+  for (const b of $$('[data-demo]')) b.addEventListener('click', () => { note.textContent = 'To strona pokazowa. Na Twojej stronie ten przycisk otwiera ' + b.dataset.demo + '.'; });
+
+  measure(); s = prog(story); render(0, 0); kick();
+  document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
+})();
+</script>
+</body>
+</html>

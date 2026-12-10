@@ -1,0 +1,98 @@
+{
+  "_jak_edytowac": "To jest cała treść strony flyilo.com/demo/pizzeria (styl 3D pizza). Zmień tekst tutaj, potem uruchom: python3 apps/strony/scripts/demo-pizzeria/build.py. *gwiazdki* = kursywa w kolorze, \\n = nowa linia. Zdjęcia leżą w apps/strony/public/demo/pizzeria/.",
+  "plik": "pizzeria.html",
+  "zasoby": "pizzeria/",
+  "tytul": "Twoja Pizzeria - strona pokazowa flyilo",
+  "opis": "Strona pokazowa pizzerii w stylu 3D pizza: pizza obraca się i zmienia przy przewijaniu, składniki krążą wokół niej, ciasto zjeżdża na blachę. Karta, kontakt i rezerwacja na jednej stronie.",
+  "indeksowanie": false,
+  "nazwa": "Twoja Pizzeria",
+
+  "gora": {
+    "naglowek": "Dwa dni ciasta.\n*Półtorej minuty*\nognia.",
+    "podpis": "Pizza neapolitańska z pieca opalanego drewnem",
+    "wielkie_napisy": ["MĄKA", "POMIDOR", "480°C"],
+    "pizze": [
+      { "nazwa": "Margherita", "zdjecie": "p-margherita.webp" },
+      { "nazwa": "Diavola", "zdjecie": "p-diavola.webp" },
+      { "nazwa": "Prosciutto e rucola", "zdjecie": "p-prosciutto.webp" },
+      { "nazwa": "Funghi", "zdjecie": "p-funghi.webp" }
+    ],
+    "rozdzialy": [
+      { "naglowek": "Mąka, woda, sól.\n*Reszta to czekanie.*", "podpis": "Ciasto dojrzewa 48 godzin" },
+      { "naglowek": "San Marzano,\n*zgniatane ręcznie.*", "podpis": "Fior di latte · bazylia · oliwa" },
+      { "naglowek": "*Półtorej minuty*\ni gotowe.", "podpis": "Piec opalany drewnem · 90 sekund" }
+    ],
+    "piec": { "od": 20, "do": 480 }
+  },
+
+  "pytanie": {
+    "naglowek": "Co dziś *jemy?*",
+    "podpis": "Karta · 06 pizz · ciasto 48 h · piec 480°C"
+  },
+
+  "karta": {
+    "tytul": "Karta",
+    "podpis": "Wszystkie 32 cm",
+    "waluta": "zł",
+    "pozycje": [
+      { "nazwa": "Marinara", "sklad": "San Marzano · czosnek · oregano · oliwa", "cena": "28", "zdjecie": "t-marinara.webp" },
+      { "nazwa": "Margherita", "sklad": "Fior di latte · bazylia · oliwa", "cena": "34", "zdjecie": "t-margherita.webp" },
+      { "nazwa": "Diavola", "sklad": "Salami piccante · fior di latte · chili", "cena": "39", "zdjecie": "t-diavola.webp" },
+      { "nazwa": "Prosciutto e rucola", "sklad": "Szynka dojrzewająca · rukola · parmezan", "cena": "44", "zdjecie": "t-prosciutto.webp" },
+      { "nazwa": "Funghi", "sklad": "Pieczarki · fior di latte · tymianek", "cena": "38", "zdjecie": "t-funghi.webp" },
+      { "nazwa": "Quattro formaggi", "sklad": "Mozzarella · gorgonzola · fontina · parmezan", "cena": "42", "zdjecie": "t-formaggi.webp" }
+    ],
+    "uwaga": "Ciasto dojrzewa 48 godzin · pieczemy w piecu opalanym drewnem · wersja wegańska na życzenie"
+  },
+
+  "manifest": {
+    "naglowek": "Cztery składniki. *Zero skrótów.*",
+    "tekst": "Mąka, woda, sól i drożdże. Pomidory od jednego rolnika, mozzarella od drugiego. Niczego nie dosładzamy i niczego nie przyspieszamy.",
+    "tabela": [
+      ["Ciasto nr", "048"],
+      ["Dojrzewanie", "48 h"],
+      ["Nawodnienie", "68%"],
+      ["Piec", "480°C"],
+      ["Wypiek", "90 s"]
+    ]
+  },
+
+  "ciasto": {
+    "liczba": "48",
+    "jednostka": "h",
+    "haslo": "Dobrego ciasta *nie da się popędzić.*",
+    "bok": ["Mąka typ 00", "Nawodnienie 68%", "48 godzin w chłodzie"]
+  },
+
+  "sekwencja": {
+    "naglowek": "Od kuli *do pizzy*",
+    "kadry": [
+      { "etykieta": "Godzina 0", "opis": "Kula ciasta trafia do skrzynki i do chłodu." },
+      { "etykieta": "Godzina 47", "opis": "Pomidory zgniatamy ręcznie. Sól i nic więcej." },
+      { "etykieta": "Godzina 48", "opis": "Fior di latte, bazylia i oliwa." },
+      { "etykieta": "90 sekund później", "opis": "Prosto z pieca na stół." }
+    ]
+  },
+
+  "kontakt": {
+    "naglowek": "Stolik *na dziś?*",
+    "przyciski": [
+      { "tekst": "Zarezerwuj stolik", "pokaz": "rezerwację", "link": "" },
+      { "tekst": "Jak dojechać", "pokaz": "mapę z dojazdem", "link": "" }
+    ],
+    "godziny": [
+      ["Wt - Czw", "17:00 - 23:00"],
+      ["Pt - Sob", "17:00 - 01:00"],
+      ["Niedziela", "13:00 - 22:00"],
+      ["Poniedziałek", "Zamknięte"]
+    ],
+    "adres": ["ul. Przykładowa 12", "Twoje miasto", "tel. 000 000 000"],
+    "uwaga": "Po 21:00 stolików dla dwóch osób nie rezerwujemy. Zapraszamy do baru, zwykle coś się zwalnia."
+  },
+
+  "koniec": {
+    "haslo": "Dokładka?",
+    "pizza": "p-diavola.webp",
+    "dopisek": "Strona pokazowa flyilo · zdjęcia i treści są przykładowe"
+  }
+}

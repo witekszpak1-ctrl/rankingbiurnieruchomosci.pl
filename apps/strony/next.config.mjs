@@ -7,6 +7,10 @@ const nextConfig = {
   async redirects() {
     return [{ source: "/makiety/:path*", destination: "/demo/:path*", permanent: true }];
   },
+  // Dema w stylu 3D pod krótkim adresem: /demo/pizzeria pokazuje public/demo/pizzeria.html (Witek 10.12.2026).
+  async rewrites() {
+    return [{ source: "/demo/pizzeria", destination: "/demo/pizzeria.html" }];
+  },
   async headers() {
     return [
       // Podgląd strony klienta i jego panel: poza wyszukiwarką, panel nigdy w publicznej pamięci podręcznej.
