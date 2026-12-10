@@ -2,12 +2,12 @@
 export const home = {
   meta: {
     title: "flyilo - aplikacje dla firm i strony 3D. Płacisz, gdy Ci pasuje",
-    description: "Budujemy aplikacje dla firm, strony 3D i strony z panelem. Najpierw tworzymy, potem decydujesz, czy kupujesz. Bez przedpłat, zadatków i umów na start.",
+    description: "Budujemy aplikacje dla firm i strony 3D. Najpierw gotowa aplikacja, potem decyzja o zakupie. Bez przedpłat, zadatków i umów na start.",
   },
   hero: {
     eyebrow: "Aplikacje i strony dla firm",
-    /** Fragment w *gwiazdkach* dostaje limonkowe podświetlenie. */
-    title: "Najpierw tworzymy. Potem decydujesz, *czy kupujesz.*",
+    /** Fragment w *gwiazdkach* dostaje podświetlenie, \n zaczyna nową linię. */
+    title: "Najpierw gotowa aplikacja.\nPotem decyzja *o zakupie.*",
     lead: "Budujemy aplikacje dla firm i strony 3D. Zapłacisz dopiero, gdy efekt będzie Ci pasować.",
     second: "Zobacz realizacje",
     checks: ["Bez przedpłat i zadatków", "Bez umów na start", "Płacisz, gdy Ci pasuje"],
@@ -22,12 +22,11 @@ export const home = {
   ],
   /** Krótka odpowiedź zwykłym tekstem: czytają ją wyszukiwarki i asystenci AI. {apps} i {site} to ceny z lib/. */
   answer:
-    "flyilo buduje aplikacje dla firm, strony 3D i strony z panelem dla małych i średnich firm w Polsce. Aplikacje kosztują od {apps}, strona z panelem od {site}. Nie bierzemy przedpłat: płacisz dopiero po akceptacji gotowej pracy.",
+    "flyilo buduje aplikacje dla firm i strony 3D dla małych i średnich firm w Polsce. Aplikacje kosztują od {apps}, strony 3D od {s3d}. Nie bierzemy przedpłat: płacisz dopiero po akceptacji gotowej pracy.",
   products: {
     eyebrow: "Co robimy",
-    title: "Trzy drogi. Jedna zasada: płacisz po akceptacji.",
+    title: "Dwie drogi. Jedna zasada: płacisz po akceptacji.",
     from: "od",
-    askPrice: "Cenę podajemy po rozmowie",
     more: "Zobacz szczegóły",
     apps: {
       name: "Aplikacje dla firm",
@@ -38,11 +37,6 @@ export const home = {
       name: "Strony 3D",
       text: "Strona, która porusza się razem z przewijaniem i zostaje w pamięci.",
       alt: "Strona pokazowa lodziarni: kubełek lodów pistacjowych na ciemnozielonym tle",
-    },
-    sites: {
-      name: "Strona z panelem",
-      text: "Strona firmowa z panelem do zgłoszeń, blogiem i rozmową na stronie. Gotowa {ready} po darmowej analizie obecnej strony.",
-      alt: "Przykładowa strona firmy z formularzem zgłoszenia",
     },
   },
   work: {
@@ -68,13 +62,7 @@ export const home = {
   pricing: {
     eyebrow: "Cennik",
     title: "Płacisz za gotową aplikację, nie za obietnicę.",
-    text: "Aplikacje kosztują od {a} do {c}. Dokładną cenę znasz, zanim zaczniemy pracę.",
-    monthly: "albo {n} opłat po {m}",
-    above: "Powyżej {c} wycena indywidualna po rozmowie. Płacisz jednorazowo albo w {n} miesięcznych opłatach, zawsze dopiero po akceptacji gotowej pracy.",
-    other: "Strony",
-    or: "albo",
-    site: "{price} albo {n} x {monthly}",
-    sitePro: "Z automatyzacjami: {price} albo {n} x {monthly}",
+    text: "Aplikacje kosztują od {a} do {c}. Panel, CRM i sztuczna inteligencja są w każdej. Pakiety różnią się liczbą dedykowanych modułów i zakresem automatyzacji.",
     details: "Szczegóły",
   },
   ask: {

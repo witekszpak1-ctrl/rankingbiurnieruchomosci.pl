@@ -10,7 +10,6 @@ export const common = {
     lang: "Język strony",
     apps: "Aplikacje",
     s3d: "Strony 3D",
-    sites: "Strona z panelem",
     work: "Realizacje",
     pricing: "Cennik",
   },
@@ -20,7 +19,6 @@ export const common = {
   products: {
     aplikacja: "Aplikacja dla firmy",
     "strona-3d": "Strona 3D",
-    strona: "Strona z panelem",
     "nie-wiem": "Jeszcze nie wiem",
   },
   form: {
@@ -33,7 +31,6 @@ export const common = {
     /** Podpowiedź w polu opisu, gdy formularz stoi na podstronie konkretnego produktu. */
     placeholders: {
       "strona-3d": "Np. Prowadzimy lodziarnię i chcemy stronę, która pokaże nasze smaki tak, żeby klient je zapamiętał.",
-      strona: "Np. Mamy starą stronę, z której nikt nie pisze. Chcemy nową, która zbiera zgłoszenia od klientów.",
     },
     phone: "Telefon",
     phonePlaceholder: "np. 600 100 200",
@@ -49,7 +46,7 @@ export const common = {
     again: "Wyślij kolejne zapytanie",
   },
   foot: {
-    lead: "Najpierw tworzymy. Potem decydujesz, czy kupujesz. Bez przedpłat, zadatków i umów na start.",
+    lead: "Najpierw gotowa aplikacja. Potem decyzja o zakupie. Bez przedpłat, zadatków i umów na start.",
     products: "Produkty",
     info: "Informacje",
     problems: "Problemy, które rozwiązujemy",
