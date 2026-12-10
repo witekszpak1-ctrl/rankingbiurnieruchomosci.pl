@@ -35,10 +35,10 @@ export const ROUTES: Record<RouteKey, Record<Lang, string | null>> = {
 export const NEW_PAGE: Record<RouteKey, boolean> = {
   home: true,
   strony: true,
-  aplikacje: false,
-  problemy: false,
+  aplikacje: true,
+  problemy: true,
   "strony-3d": true,
-  realizacje: false,
+  realizacje: true,
 };
 
 /**

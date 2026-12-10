@@ -7,7 +7,7 @@ import type { QualifyQuestion } from "@/lib/aplikacje";
  * Ładna lista rozwijana do pytań kwalifikacyjnych (/aplikacje). Wybór idzie do formularza ukrytymi polami
  * o tej samej nazwie, więc API dostaje to samo co z kafelków. Obsługa: klik, Enter/spacja, strzałki, Esc.
  */
-export function QSelect({ q }: { q: QualifyQuestion }) {
+export function QSelect({ q, k = "lp", btn = "lp-btn lp-btn-sm" }: { q: QualifyQuestion; k?: string; btn?: string }) {
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [hi, setHi] = useState(0);
@@ -54,28 +54,28 @@ export function QSelect({ q }: { q: QualifyQuestion }) {
   const value = picked[0] ?? null;
 
   return (
-    <div className={`lp-qs${open ? " is-open" : ""}`} ref={box}>
-      <span className="lp-qs-label" id={`${id}-l`}>
+    <div className={`${k}-qs${open ? " is-open" : ""}`} ref={box}>
+      <span className={`${k}-qs-label`} id={`${id}-l`}>
         {label}
         {q.multi && <small> (kilka odpowiedzi)</small>}
       </span>
       <button
         type="button"
-        className={`lp-qs-btn${value ? " has" : ""}`}
+        className={`${k}-qs-btn${value ? " has" : ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-labelledby={`${id}-l`}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onKey}
       >
-        <span className="lp-qs-val">{value ?? "Wybierz"}</span>
-        {picked.length > 1 && <span className="lp-qs-more">+{picked.length - 1}</span>}
-        <svg className="lp-qs-chev" viewBox="0 0 20 20" aria-hidden="true">
+        <span className={`${k}-qs-val`}>{value ?? "Wybierz"}</span>
+        {picked.length > 1 && <span className={`${k}-qs-more`}>+{picked.length - 1}</span>}
+        <svg className={`${k}-qs-chev`} viewBox="0 0 20 20" aria-hidden="true">
           <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
       {open && (
-        <ul className="lp-qs-list" role="listbox" aria-multiselectable={q.multi || undefined} aria-labelledby={`${id}-l`} ref={list}>
+        <ul className={`${k}-qs-list`} role="listbox" aria-multiselectable={q.multi || undefined} aria-labelledby={`${id}-l`} ref={list}>
           {q.options.map((o, i) => {
             const on = picked.includes(o);
             return (
@@ -88,7 +88,7 @@ export function QSelect({ q }: { q: QualifyQuestion }) {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(o)}
               >
-                <span className={`lp-qs-mark${q.multi ? " sq" : ""}`} aria-hidden="true">
+                <span className={`${k}-qs-mark${q.multi ? " sq" : ""}`} aria-hidden="true">
                   {on && (
                     <svg viewBox="0 0 16 16">
                       <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -100,8 +100,8 @@ export function QSelect({ q }: { q: QualifyQuestion }) {
             );
           })}
           {q.multi && (
-            <li className="lp-qs-done" role="presentation">
-              <button type="button" className="lp-btn lp-btn-sm" onClick={() => setOpen(false)}>
+            <li className={`${k}-qs-done`} role="presentation">
+              <button type="button" className={btn} onClick={() => setOpen(false)}>
                 Gotowe
               </button>
             </li>
