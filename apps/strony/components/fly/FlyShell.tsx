@@ -28,9 +28,10 @@ export function Cta({ lang, to = "#zapytaj", className = "", lime }: { lang: Lan
  * i dolny pasek z jednym przyciskiem na telefonie.
  * - active: podświetlona pozycja menu,
  * - route: klucz tej strony w lib/trasy.ts (przełącznik języka prowadzi do tej samej strony w innym języku),
- * - cta: dokąd prowadzi główny przycisk (domyślnie formularz #zapytaj na tej samej stronie).
+ * - cta: dokąd prowadzi główny przycisk (domyślnie formularz #zapytaj na tej samej stronie),
+ * - tone "lime": nagłówek na limonkowym tle (strona z limonkowym pierwszym ekranem), pasek obietnicy wtedy czarny.
  */
-export function FlyShell({ lang, active, route, cta = "#zapytaj", children }: { lang: Lang; active?: FlyActive; route: RouteKey; cta?: string; children: React.ReactNode }) {
+export function FlyShell({ lang, active, route, cta = "#zapytaj", tone, children }: { lang: Lang; active?: FlyActive; route: RouteKey; cta?: string; tone?: "lime"; children: React.ReactNode }) {
   const t = dict(lang).common;
   const nav: { key: FlyActive; label: string; to: string }[] = [
     { key: "aplikacje", label: t.nav.apps, to: href(lang, "aplikacje") },
@@ -48,8 +49,8 @@ export function FlyShell({ lang, active, route, cta = "#zapytaj", children }: { 
 
   return (
     <div className="fl">
-      <p className="fl-bar">{t.bar}</p>
-      <header className="fl-top">
+      <p className={`fl-bar${tone === "lime" ? " fl-bar--dark" : ""}`}>{t.bar}</p>
+      <header className={`fl-top${tone === "lime" ? " fl-top--lime" : ""}`}>
         <div className="fl-wrap fl-top-in">
           <a className="fl-logo" href={href(lang, "home")} aria-label={t.nav.home}>
             <Logo height={30} />
