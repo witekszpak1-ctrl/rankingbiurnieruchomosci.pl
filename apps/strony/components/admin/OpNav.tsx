@@ -13,7 +13,7 @@ function closeMenu() {
 }
 
 /** Menu boczne panelu operatora. Liczniki (pytania bez odpowiedzi, nowi klienci) liczy layout po stronie serwera. */
-export default function OpNav({ counts }: { counts: { questions: number; newProspects: number; inquiries: number; mailErrors: number; production: number } }) {
+export default function OpNav({ counts }: { counts: { questions: number; newProspects: number; inquiries: number; mailErrors: number; production: number; inbox?: number } }) {
   const path = usePathname();
   const groups: { title: string; items: Item[] }[] = [
     {
@@ -33,7 +33,7 @@ export default function OpNav({ counts }: { counts: { questions: number; newPros
         { href: "/admin/produkcja", label: "W produkcji", icon: <IcBolt />, badge: counts.production || undefined, title: counts.production ? `Robi się teraz: ${counts.production}` : undefined },
         { href: "/admin/strony", label: "Strony klientów", icon: <IcGlobe /> },
         { href: "/admin/platnosci", label: "Płatności", icon: <IcCard /> },
-        { href: "/admin/poczta", label: "Poczta", icon: <IcMail />, badge: counts.mailErrors || undefined, alert: counts.mailErrors > 0 },
+        { href: "/admin/poczta", label: "Poczta", icon: <IcMail />, badge: counts.mailErrors || counts.inbox || undefined, alert: counts.mailErrors > 0, title: counts.mailErrors ? `Błędy wysyłki: ${counts.mailErrors}` : counts.inbox ? `Nowe maile: ${counts.inbox}` : undefined },
       ],
     },
     {

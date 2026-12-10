@@ -51,6 +51,19 @@ export function smtpConfig(): SmtpConfig | null {
   return { host, user, pass, port: Number.isInteger(port) && port > 0 && port < 65536 ? port : 465 };
 }
 
+/**
+ * Poczta przychodząca (IMAP): domyślnie ta sama skrzynka co wysyłka (serwer, login i hasło SMTP), port 993 (TLS).
+ * IMAP_HOST i IMAP_PORT tylko, gdy dostawca ma osobny serwer odbioru.
+ */
+export function imapConfig(): { host: string; port: number; user: string; pass: string } | null {
+  const host = key("IMAP_HOST") || key("SMTP_HOST");
+  const user = key("SMTP_USER");
+  const pass = key("SMTP_PASS");
+  if (!host || !user || !pass) return null;
+  const port = Number(key("IMAP_PORT") || 993);
+  return { host, user, pass, port: Number.isInteger(port) && port > 0 && port < 65536 ? port : 993 };
+}
+
 export const mailReady = () => Boolean(smtpConfig() && key("MAIL_FROM"));
 export const aiReady = () => Boolean(key("ANTHROPIC_API_KEY"));
 export const stripeReady = () => Boolean(key("STRIPE_SECRET_KEY"));

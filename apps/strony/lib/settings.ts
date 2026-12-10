@@ -22,6 +22,8 @@ export type KeyName =
   | "SMTP_USER"
   | "SMTP_PASS"
   | "MAIL_FROM"
+  | "IMAP_HOST"
+  | "IMAP_PORT"
   | "STRONY_OPERATORS"
   | "STRIPE_SECRET_KEY"
   | "STRIPE_WEBHOOK_SECRET";
@@ -147,6 +149,22 @@ export const KEY_GROUPS: { title: string; keys: KeyDef[] }[] = [
         testable: false,
       },
       {
+        name: "IMAP_HOST",
+        label: "Serwer poczty przychodzącej (IMAP)",
+        what: "Odbiór maili do zakładki Poczta (odpowiedzi firm). Bez wpisu używamy serwera SMTP; login i hasło są te same co przy wysyłce.",
+        secret: false,
+        placeholder: "jak serwer SMTP",
+        testable: false,
+      },
+      {
+        name: "IMAP_PORT",
+        label: "Port IMAP",
+        what: "Zwykle 993 (SSL/TLS). Bez wpisu używamy 993.",
+        secret: false,
+        placeholder: "993",
+        testable: false,
+      },
+      {
         name: "STRONY_OPERATORS",
         label: "Twój e-mail (operator)",
         what: "Na ten adres idą powiadomienia o zgłoszeniach i płatnościach oraz próbne maile do firm. Kilka adresów oddziel przecinkiem. Te adresy mogą też logować się do panelu kodem z maila.",
@@ -260,10 +278,10 @@ export function cleanValue(def: KeyDef, raw: string): { value: string } | { erro
   if (!value) return { error: "pusty" };
   if (value.length > 400) return { error: "dlugi" };
   if (def.prefixes && !def.prefixes.some((p) => value.startsWith(p))) return { error: "format" };
-  if (def.name === "SMTP_HOST" && !/^([a-z0-9-]+\.)+[a-z]{2,}$|^\d{1,3}(\.\d{1,3}){3}$/i.test(value)) return { error: "format" };
-  if (def.name === "SMTP_PORT" && !(/^\d{1,5}$/.test(value) && Number(value) > 0 && Number(value) < 65536)) return { error: "format" };
+  if ((def.name === "SMTP_HOST" || def.name === "IMAP_HOST") && !/^([a-z0-9-]+\.)+[a-z]{2,}$|^\d{1,3}(\.\d{1,3}){3}$/i.test(value)) return { error: "format" };
+  if ((def.name === "SMTP_PORT" || def.name === "IMAP_PORT") && !(/^\d{1,5}$/.test(value) && Number(value) > 0 && Number(value) < 65536)) return { error: "format" };
   if (def.name === "SMTP_USER" && /\s/.test(value)) return { error: "format" };
-  if (def.name === "SMTP_HOST") return { value: value.toLowerCase() };
+  if (def.name === "SMTP_HOST" || def.name === "IMAP_HOST") return { value: value.toLowerCase() };
   if (def.name === "STRONY_OPERATORS" && !value.split(/[,;\s]+/).filter(Boolean).every((e) => /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(e))) return { error: "format" };
   if (def.name === "MAIL_FROM" && !/^([^<>@]{0,80}<)?[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}>?$/i.test(value)) return { error: "format" };
   return { value };

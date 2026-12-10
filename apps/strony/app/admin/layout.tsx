@@ -1,4 +1,5 @@
 import { runningCount } from "@/lib/produkcja";
+import { countUnread } from "@/lib/poczta-odbior";
 import type { Metadata } from "next";
 import { Logo } from "@/components/Logo";
 import { redirect } from "next/navigation";
@@ -22,13 +23,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await loadSettings();
   const day = Date.now() - 24 * 3600_000;
   const week = Date.now() - 7 * 24 * 3600_000;
-  const [orders, newProspects, mails, inquiries, production] = await Promise.all([listOrders(), countAnalyses(day), listMails(200), listInquiries(), runningCount().catch(() => 0)]);
+  const [orders, newProspects, mails, inquiries, production, inbox] = await Promise.all([listOrders(), countAnalyses(day), listMails(200), listInquiries(), runningCount().catch(() => 0), countUnread().catch(() => 0)]);
   const counts = {
     questions: orders.filter((o) => (o.status ?? "nowe") === "nowe").length,
     newProspects,
     inquiries: inquiries.filter((q) => (q.status ?? "nowe") === "nowe").length,
     mailErrors: mails.filter((m) => m.status === "blad" && m.createdAt > week).length,
     production,
+    inbox,
   };
   const me = (email ?? "").split("@")[0];
   return (

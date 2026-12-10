@@ -9,7 +9,7 @@ import { Pool } from "pg";
  * Każdy rekord ma rodzaj (kind), identyfikator, opcjonalnie stronę (slug) i treść w JSON.
  */
 
-export type Kind = "lead" | "order" | "file" | "chat" | "analysis" | "site" | "code" | "mail" | "payment" | "setting" | "inquiry" | "upload" | "prospect" | "listing" | "contact" | "suppression";
+export type Kind = "lead" | "order" | "file" | "chat" | "analysis" | "site" | "code" | "mail" | "payment" | "setting" | "inquiry" | "upload" | "prospect" | "listing" | "contact" | "suppression" | "inmail";
 
 export type Row<T = unknown> = { kind: Kind; id: string; slug: string | null; data: T; createdAt: number };
 
@@ -25,7 +25,7 @@ interface Backend {
 }
 
 /** Ile rekordów danego rodzaju trzymamy w pliku (baza nie ma limitu). Najstarsze wypadają pierwsze. */
-const FILE_CAP: Partial<Record<Kind, number>> = { chat: 3000, mail: 2000, code: 500 };
+const FILE_CAP: Partial<Record<Kind, number>> = { chat: 3000, mail: 2000, code: 500, inmail: 3000 };
 const DEFAULT_CAP = 5000;
 
 // ---------- Postgres ----------
