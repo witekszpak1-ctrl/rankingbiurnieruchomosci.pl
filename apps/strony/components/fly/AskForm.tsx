@@ -3,7 +3,7 @@ import { OPERATOR } from "@/lib/operator";
 import type { Lang } from "@/lib/trasy";
 import { Arrow, Check } from "../Icons";
 
-export const ASK_PRODUCTS = ["aplikacja", "strona-3d", "strona", "nie-wiem"] as const;
+export const ASK_PRODUCTS = ["aplikacja", "strona-3d", "nie-wiem"] as const;
 export type AskProduct = (typeof ASK_PRODUCTS)[number];
 export type AskState = { status: string | null };
 
@@ -63,7 +63,7 @@ export function AskForm({ lang, product, back, state, children }: { lang: Lang; 
       </fieldset>
       <label className="fl-form-full">
         {t.message}
-        <textarea name="message" maxLength={4000} rows={5} placeholder={(product === "strona-3d" || product === "strona" ? t.placeholders[product] : null) ?? t.placeholder} required={!children} minLength={children ? undefined : 10} />
+        <textarea name="message" maxLength={4000} rows={5} placeholder={(product === "strona-3d" ? t.placeholders[product] : null) ?? t.placeholder} required={!children} minLength={children ? undefined : 10} />
       </label>
       {children}
       <label>
