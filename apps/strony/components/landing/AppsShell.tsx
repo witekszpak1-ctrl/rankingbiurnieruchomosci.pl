@@ -51,7 +51,7 @@ export function AppsShell({ children }: { children: React.ReactNode }) {
                 <a href="/aplikacje/problemy">Problemy, które rozwiązujemy</a>
               </li>
               <li>
-                <a href="/">Nowa strona z panelem</a>
+                <a href="/pl/strony">Nowa strona z panelem</a>
               </li>
             </ul>
           </div>
