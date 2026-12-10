@@ -6,8 +6,9 @@ import { createPublicKey, verify, type JsonWebKey } from "node:crypto";
  * repozytorium, pliku i gałęzi przyszła. Token żyje kilka minut, więc nie ma czego wykraść na stałe.
  */
 const ISSUER = "https://token.actions.githubusercontent.com";
-const REPO = "witekszpak1-ctrl/rankingbiurnieruchomosci.pl";
-const WORKFLOW = `${REPO}/.github/workflows/flyilo-stan.yml@refs/heads/main`;
+// Od 10.12.2026 flyilo ma własne repo (witekszpak1-ctrl/flyilo). Stare repo zostaje na czas przejścia.
+const REPOS = ["witekszpak1-ctrl/flyilo", "witekszpak1-ctrl/rankingbiurnieruchomosci.pl"];
+const WORKFLOWS = REPOS.map((r) => `${r}/.github/workflows/flyilo-stan.yml@refs/heads/main`);
 export const AUDIENCE = "flyilo";
 
 let jwks: { at: number; keys: (JsonWebKey & { kid?: string })[] } | null = null;
@@ -37,7 +38,7 @@ export async function fromOurWorkflow(req: Request): Promise<boolean> {
     const c = JSON.parse(b64(m[2]).toString("utf8")) as { iss: string; aud: string | string[]; exp: number; nbf?: number; repository: string; job_workflow_ref?: string; workflow_ref?: string; ref: string };
     const now = Date.now() / 1000;
     const aud = Array.isArray(c.aud) ? c.aud : [c.aud];
-    return c.iss === ISSUER && aud.includes(AUDIENCE) && c.exp > now && (c.nbf ?? 0) <= now + 60 && c.repository === REPO && c.ref === "refs/heads/main" && c.workflow_ref === WORKFLOW;
+    return c.iss === ISSUER && aud.includes(AUDIENCE) && c.exp > now && (c.nbf ?? 0) <= now + 60 && REPOS.includes(c.repository) && c.ref === "refs/heads/main" && WORKFLOWS.includes(c.workflow_ref ?? "");
   } catch {
     return false;
   }
