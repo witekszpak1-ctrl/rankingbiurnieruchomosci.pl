@@ -10,7 +10,8 @@ export function priceAmount(price: string): number {
   return Number(price.replace(/[^\d]/g, ""));
 }
 
-const zl = (n: number) => `${n.toLocaleString("pl-PL").replace(/ | /g, " ")} zł`;
+/** Kwota jak w cenniku: "1 000 zł" (toLocaleString po polsku nie rozdziela czterech cyfr). */
+const zl = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, " ")} zł`;
 
 /** Płatność w miesięcznych opłatach: liczba opłat i dopłata do ceny jednorazowej. Dłuższego okresu nie ma. */
 export const APPS_INSTALLMENTS = { months: 12, surcharge: 0.2 };
