@@ -1,5 +1,7 @@
 import { AskForm, Cta, FlyShell, SecHead, Stats, Steps, type AskState } from "@/components/fly";
 import { dict } from "@/lib/i18n";
+import { fill, zl } from "@/lib/oferta";
+import { S3D_FROM } from "@/lib/strony3d";
 import { href, type Lang } from "@/lib/trasy";
 import { Arrow, Check } from "../Icons";
 import { Scena } from "./Scena";
@@ -9,6 +11,7 @@ import "./strony3d.css";
 export function Strony3D({ lang, state }: { lang: Lang; state: AskState }) {
   const t = dict(lang).s3d;
   const c = dict(lang).common;
+  const from = { from: zl(S3D_FROM, lang) };
   return (
     <FlyShell lang={lang} active="strony-3d" route="strony-3d">
       <Scena t={t.scene} hint={t.hero.hint}>
@@ -32,7 +35,7 @@ export function Strony3D({ lang, state }: { lang: Lang; state: AskState }) {
         </ul>
       </Scena>
 
-      <Stats items={t.stats} />
+      <Stats items={t.stats.map((x) => ({ ...x, value: fill(x.value, from) }))} />
 
       <section className="fl-sec" aria-labelledby="czym-h">
         <div className="fl-wrap">
@@ -40,7 +43,7 @@ export function Strony3D({ lang, state }: { lang: Lang; state: AskState }) {
           <div className="s3d-promise">
             {t.what.text.map((p) => (
               <p className="fl-lead" key={p}>
-                {p}
+                {fill(p, from)}
               </p>
             ))}
           </div>
@@ -85,7 +88,7 @@ export function Strony3D({ lang, state }: { lang: Lang; state: AskState }) {
           <div className="fl-card fl-card--dark s3d-price">
             <span className="fl-eyebrow">{t.price.eyebrow}</span>
             <h2 className="fl-h2" id="cena-h">
-              {t.price.title}
+              {fill(t.price.title, from)}
             </h2>
             <p className="fl-lead">{t.price.text}</p>
             <p className="s3d-price-promise">{t.price.promise}</p>

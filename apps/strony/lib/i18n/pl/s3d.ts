@@ -2,7 +2,8 @@
 export const s3d = {
   meta: {
     title: "Strony 3D, które poruszają się z przewijaniem | flyilo",
-    description: "Strona 3D: film z Twoim produktem przesuwa się razem z przewijaniem. Najpierw ją tworzymy, płacisz dopiero, gdy Ci pasuje. Bez przedpłat i zadatków.",
+    /** {from} to cena z lib/strony3d.ts. */
+    description: "Strona 3D: film z Twoim produktem przesuwa się razem z przewijaniem. Od {from}. Najpierw ją tworzymy, płacisz dopiero, gdy Ci pasuje. Bez przedpłat i zadatków.",
   },
   hero: {
     eyebrow: "Strony 3D",
@@ -28,14 +29,14 @@ export const s3d = {
   stats: [
     { value: "0 zł", label: "przedpłat i zadatków" },
     { value: "0", label: "umów na start" },
-    { value: "Cena", label: "podana przed startem" },
+    { value: "od {from}", label: "cena podana przed startem" },
   ],
   what: {
     eyebrow: "W skrócie",
     title: "Czym jest strona 3D",
     text: [
       "Strona 3D to strona, na której film z Twoim produktem przesuwa się razem z przewijaniem, a niżej jest zwykła strona z jednym przyciskiem działania.",
-      "Robimy ją dla firm, które sprzedają coś, co warto pokazać. Cenę znasz przed startem, a płacisz dopiero, gdy gotowa strona Ci pasuje.",
+      "Robimy ją dla firm, które sprzedają coś, co warto pokazać. Strona 3D kosztuje od {from}. Bez przedpłaty: płacisz dopiero, gdy gotowa strona Ci pasuje.",
     ],
   },
   demos: {
@@ -75,8 +76,8 @@ export const s3d = {
   },
   price: {
     eyebrow: "Cena i obietnica",
-    title: "Cenę znasz, zanim zaczniemy",
-    text: "Cenę strony 3D podajemy po krótkiej rozmowie, zawsze przed startem prac. Bez przedpłat, zadatków i umów na start.",
+    title: "Strona 3D od {from}",
+    text: "Dokładną cenę i termin podajemy przed startem prac. Bez przedpłat, zadatków i umów na start.",
     promise: "Płacisz dopiero, gdy gotowa strona Ci pasuje. Jeśli nie pasuje, nic nie płacisz.",
   },
   form: {
