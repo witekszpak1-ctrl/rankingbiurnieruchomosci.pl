@@ -15,7 +15,7 @@ function transcript(turns: Turn[]): string {
  * Czat "Opisz problem, powiemy jak pomożemy" na /aplikacje. Odpowiada asystent AI z bazy wiedzy (/api/aplikacje/czat).
  * Rozmowa zapisuje się w sessionStorage, a formularz na dole strony dołącza ją do zapytania (ChatCarry).
  */
-export function AppsChat({ suggestions }: { suggestions: string[] }) {
+export function AppsChat({ suggestions, k = "lp", btn = "lp-btn", ask = "#zapytaj" }: { suggestions: string[]; k?: string; btn?: string; ask?: string }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,30 +59,30 @@ export function AppsChat({ suggestions }: { suggestions: string[] }) {
   }
 
   return (
-    <div className="lp-chat">
-      <div className="lp-chat-top">
-        <span className="lp-chat-dot" aria-hidden="true" />
+    <div className={`${k}-chat`}>
+      <div className={`${k}-chat-top`}>
+        <span className={`${k}-chat-dot`} aria-hidden="true" />
         <b>Asystent flyilo</b>
         <small>odpowiada od razu</small>
         {turns.length > 0 && (
-          <button type="button" className="lp-chat-new" onClick={() => save([])}>
+          <button type="button" className={`${k}-chat-new`} onClick={() => save([])}>
             Nowa rozmowa
           </button>
         )}
       </div>
-      <div className="lp-chat-log" ref={logRef} aria-live="polite">
-        <div className="lp-msg lp-msg-a">
+      <div className={`${k}-chat-log`} ref={logRef} aria-live="polite">
+        <div className={`${k}-msg ${k}-msg-a`}>
           Opisz, co w Twojej firmie zabiera najwięcej czasu albo co Cię irytuje. Powiem, jak to rozwiążemy, ile czasu zwykle oszczędza i od czego zacząć.
         </div>
         {turns.map((t, i) => (
-          <div key={i} className={`lp-msg ${t.role === "user" ? "lp-msg-u" : "lp-msg-a"}`}>
+          <div key={i} className={`${k}-msg ${k}-msg-${t.role === "user" ? "u" : "a"}`}>
             {t.content}
           </div>
         ))}
-        {busy && <div className="lp-msg lp-msg-a lp-msg-typing">Piszę odpowiedź…</div>}
+        {busy && <div className={`${k}-msg ${k}-msg-a ${k}-msg-typing`}>Piszę odpowiedź…</div>}
       </div>
       {turns.length === 0 && (
-        <div className="lp-chat-sugg">
+        <div className={`${k}-chat-sugg`}>
           {suggestions.map((s) => (
             <button type="button" key={s} onClick={() => send(s)}>
               {s}
@@ -91,12 +91,12 @@ export function AppsChat({ suggestions }: { suggestions: string[] }) {
         </div>
       )}
       {turns.some((t) => t.role === "assistant") && !busy && (
-        <a className="lp-chat-cta" href="#zapytaj">
+        <a className={`${k}-chat-cta`} href={ask}>
           Wyślij zapytanie z tą rozmową →
         </a>
       )}
       <form
-        className="lp-chat-form"
+        className={`${k}-chat-form`}
         onSubmit={(e) => {
           e.preventDefault();
           send(text);
@@ -106,7 +106,7 @@ export function AppsChat({ suggestions }: { suggestions: string[] }) {
           Twoje pytanie
         </label>
         <input id="lp-chat-in" value={text} onChange={(e) => setText(e.target.value)} placeholder="Np. oferty robimy ręcznie w Wordzie i trwa to godzinę..." maxLength={800} autoComplete="off" />
-        <button className="lp-btn" type="submit" disabled={busy || !text.trim()}>
+        <button className={btn} type="submit" disabled={busy || !text.trim()}>
           Wyślij
         </button>
       </form>
@@ -115,7 +115,7 @@ export function AppsChat({ suggestions }: { suggestions: string[] }) {
 }
 
 /** Ukryte pole formularza zapytania z rozmową z czatu (jeśli była) i krótka informacja dla klienta. */
-export function ChatCarry() {
+export function ChatCarry({ className = "lp-ask-full lp-ask-carry" }: { className?: string } = {}) {
   const [value, setValue] = useState("");
   useEffect(() => {
     const read = () => {
@@ -132,7 +132,7 @@ export function ChatCarry() {
   }, []);
   if (!value) return null;
   return (
-    <p className="lp-ask-full lp-ask-carry">
+    <p className={className}>
       <input type="hidden" name="rozmowa" value={value} />
       Dołączymy Twoją rozmowę z asystentem, żeby nie trzeba było pisać tego samego drugi raz.
     </p>

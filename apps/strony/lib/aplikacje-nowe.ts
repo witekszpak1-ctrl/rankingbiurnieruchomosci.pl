@@ -36,7 +36,7 @@ export const APPS_HERO_NEW = {
   cta2: "Zobacz przykłady",
   checks: ["Bez przedpłat i zadatków", "Bez umów na start", "Płacisz, gdy aplikacja Ci pasuje"],
   card: { amount: zl(0), title: "Do zapłaty dziś", text: "Płacisz, gdy aplikacja Ci pasuje" },
-  shot: { src: "/landing/app-crm-leady-dark.webp", alt: "System sprzedaży: zapytania klientów na tablicy etapów, dane przykładowe", host: "crm.twojafirma.pl" },
+  shot: { src: "/landing/app-crm-leady.webp", alt: "System sprzedaży: zapytania klientów na tablicy etapów, dane przykładowe", host: "crm.twojafirma.pl" },
 };
 
 /** Czarny pasek liczb pod pierwszym ekranem. */
