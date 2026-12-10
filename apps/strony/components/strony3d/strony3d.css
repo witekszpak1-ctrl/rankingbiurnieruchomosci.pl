@@ -1,0 +1,421 @@
+/* Podstrona stron 3D: scena pierwszego ekranu (klasa .s3d) i karta dema. Reszta wyglądu pochodzi z systemu components/fly/fly.css.
+   --a rozłożenie okna na warstwy (0-1), --h znikanie tekstu startowego na telefonie, --e podpis końcowy: ustawia je Scena.tsx. */
+.s3d {
+  --s3-lime: var(--fl-lime, #c2f900);
+  --s3-ink: var(--fl-ink, #0a0a0b);
+  --s3-olive: var(--fl-olive, #1d2600);
+  --a: 0;
+  --h: 0;
+  --e: 0;
+  --w: min(86vw, 400px);
+  position: relative;
+  background: var(--s3-lime);
+  color: var(--s3-ink);
+}
+.s3d[data-live] {
+  height: 360svh;
+}
+.s3d-stage {
+  position: relative;
+  overflow: hidden;
+}
+.s3d[data-live] .s3d-stage {
+  position: sticky;
+  top: var(--top, 0px);
+  height: calc(100svh - var(--top, 0px));
+}
+/* Siatka cienkich linii: ozdoba limonkowego pola, pod tekstem prawie niewidoczna. */
+.s3d-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(10 10 11 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(10 10 11 / 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  pointer-events: none;
+}
+.s3d-in {
+  position: relative;
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: grid;
+  gap: 36px;
+  justify-items: center;
+}
+.s3d-copy {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+.s3d-eyebrow {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--s3-ink);
+  color: var(--s3-lime);
+  font: 700 11px/1 "Inter Variable", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.s3d-h1 {
+  margin: 14px 0 0;
+  font: 700 32px/1.08 "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.s3d-mark {
+  display: inline-block;
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.2em;
+  background: var(--s3-ink);
+  color: var(--s3-lime);
+}
+.s3d-lead {
+  margin: 14px 0 0;
+  max-width: 30em;
+  font: 500 16px/1.5 "Inter Variable", system-ui, sans-serif;
+  color: var(--s3-olive);
+}
+.s3d-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.s3d-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 500 14px/1.4 "Inter Variable", system-ui, sans-serif;
+  color: var(--s3-olive);
+}
+.s3d-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.s3d-checks li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--s3-ink);
+  clip-path: polygon(12% 52%, 0 66%, 38% 100%, 100% 22%, 86% 10%, 36% 70%);
+}
+
+/* Okno przeglądarki z trzema warstwami */
+.s3d-box {
+  perspective: 1500px;
+  width: var(--w);
+}
+.s3d-dev {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1008 / 660;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--a) * 56deg)) rotateZ(calc(var(--a) * -34deg)) scale(calc(1 - var(--a) * 0.14));
+  will-change: transform;
+}
+.s3d-l {
+  position: absolute;
+  inset: calc(var(--w) * 0.088) calc(var(--w) * 0.012) calc(var(--w) * 0.012);
+  border-radius: calc(var(--w) * 0.014);
+  transform: translateZ(calc(var(--a) * var(--z, 0px)));
+  will-change: transform;
+}
+.s3d-l0 {
+  inset: 0;
+  border-radius: calc(var(--w) * 0.026);
+  background: var(--s3-ink);
+  box-shadow: 0 18px 44px rgb(10 10 11 / 0.2), 0 2px 6px rgb(10 10 11 / 0.16);
+}
+.s3d-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--w) * 0.012);
+  height: calc(var(--w) * 0.088);
+  padding: 0 calc(var(--w) * 0.03);
+}
+.s3d-bar i {
+  width: calc(var(--w) * 0.018);
+  height: calc(var(--w) * 0.018);
+  border-radius: 50%;
+  background: #3d4045;
+}
+.s3d-bar i:first-child {
+  background: var(--s3-lime);
+}
+.s3d-bar span {
+  margin-left: calc(var(--w) * 0.02);
+  font: 600 calc(var(--w) * 0.024) / 1 "Inter Variable", system-ui, sans-serif;
+  color: #c9cbd0;
+}
+.s3d-l1 {
+  --z: calc(var(--w) * 0.17);
+  overflow: hidden;
+  background: #12291c;
+  box-shadow: 0 calc(var(--a) * 22px) calc(var(--a) * 40px) rgb(10 10 11 / calc(var(--a) * 0.3));
+}
+.s3d-l1 img,
+.s3d-l1 canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s3d-l1 canvas {
+  opacity: 0;
+}
+.s3d-l1 canvas[data-on] {
+  opacity: 1;
+}
+.s3d-l2,
+.s3d-l3 {
+  outline: 1.5px dashed rgb(10 10 11 / calc(var(--a) * 0.55));
+  background: rgb(255 255 255 / calc(var(--a) * 0.1));
+}
+.s3d-l2 {
+  --z: calc(var(--w) * 0.34);
+}
+.s3d-l3 {
+  --z: calc(var(--w) * 0.51);
+}
+.s3d-l2 p {
+  position: absolute;
+  left: 7%;
+  top: 26%;
+  margin: 0;
+  font: 700 calc(var(--w) * 0.066) / 1 "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.35);
+}
+.s3d-l2 p span {
+  color: var(--s3-lime);
+}
+.s3d-pill {
+  position: absolute;
+  left: 7%;
+  bottom: 16%;
+  padding: calc(var(--w) * 0.02) calc(var(--w) * 0.036);
+  border-radius: 999px;
+  background: var(--s3-lime);
+  color: var(--s3-ink);
+  font: 700 calc(var(--w) * 0.026) / 1 "Inter Variable", system-ui, sans-serif;
+  box-shadow: 0 calc(var(--a) * 8px) calc(var(--a) * 18px) rgb(10 10 11 / calc(var(--a) * 0.3));
+}
+.s3d-n {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--s3-ink);
+  color: var(--s3-lime);
+  font: 700 max(12px, calc(var(--w) * 0.034)) / 1 "Inter Variable", system-ui, sans-serif;
+  font-style: normal;
+}
+.s3d-l > .s3d-n {
+  position: absolute;
+  right: calc(var(--w) * -0.02);
+  top: calc(var(--w) * -0.02);
+  opacity: var(--a);
+  box-shadow: 0 0 0 2px var(--s3-lime);
+}
+.s3d-legend {
+  display: none;
+}
+.s3d[data-live] .s3d-legend {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 7svh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: var(--a);
+  transform: translateY(calc((1 - var(--a)) * 12px));
+  pointer-events: none;
+}
+.s3d-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: var(--s3-ink);
+  color: #fff;
+  font: 600 14px/1 "Inter Variable", system-ui, sans-serif;
+  white-space: nowrap;
+}
+.s3d-legend .s3d-n {
+  background: var(--s3-lime);
+  color: var(--s3-ink);
+  font-size: 12px;
+}
+.s3d-end,
+.s3d-hint {
+  display: none;
+}
+.s3d[data-live] .s3d-end {
+  display: block;
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 9svh;
+  margin: 0;
+  text-align: center;
+  font: 700 19px/1.3 "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  opacity: var(--e);
+  transform: translateY(calc((1 - var(--e)) * 12px));
+}
+.s3d[data-live] .s3d-hint {
+  display: flex;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 13px/1 "Inter Variable", system-ui, sans-serif;
+  color: var(--s3-olive);
+  opacity: calc(1 - var(--h) * 1.6);
+}
+.s3d-hint::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  animation: s3d-nudge 1.6s ease-in-out infinite;
+}
+@keyframes s3d-nudge {
+  50% {
+    transform: rotate(45deg) translate(2px, 2px);
+  }
+}
+
+/* Telefon z działającą sceną: tekst na górze znika przy przewijaniu, okno wjeżdża na środek ekranu. */
+@media (max-width: 899px) {
+  .s3d[data-live] .s3d-in {
+    display: block;
+  }
+  .s3d[data-live] .s3d-copy {
+    opacity: calc(1 - var(--h));
+    transform: translateY(calc(var(--h) * -28px));
+  }
+  .s3d[data-live] .s3d-box {
+    position: absolute;
+    left: 50%;
+    top: calc(94% - var(--h) * 48%);
+    transform: translate(-50%, -50%);
+  }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .s3d[data-live] .s3d-checks {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  .s3d {
+    --w: min(44vw, 540px, 80svh);
+  }
+  .s3d-in {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    gap: 48px;
+    padding: 40px 32px 72px;
+    min-height: min(100svh, 760px);
+  }
+  .s3d-h1 {
+    font-size: 52px;
+    line-height: 1.06;
+    text-wrap: wrap;
+  }
+  .s3d-lead {
+    font-size: 17px;
+    margin-top: 20px;
+  }
+  .s3d-cta {
+    margin-top: 28px;
+  }
+  .s3d-box {
+    justify-self: end;
+    margin-right: calc(var(--a) * 3vw);
+    transform: translateY(calc(var(--a) * 9svh));
+  }
+  .s3d[data-live] .s3d-legend {
+    left: auto;
+    right: 32px;
+    width: var(--w);
+    bottom: 6svh;
+  }
+  .s3d[data-live] .s3d-end {
+    left: auto;
+    right: 32px;
+    bottom: 7svh;
+    width: var(--w);
+    font-size: 20px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .s3d-h1 {
+    font-size: 44px;
+  }
+}
+
+.s3d-price {
+  display: grid;
+  gap: 16px;
+  padding: 32px 24px;
+}
+.s3d-price > * {
+  margin: 0;
+  max-width: 720px;
+}
+.s3d-price .fl-eyebrow {
+  color: var(--fl-ash, #c9cbd0);
+}
+.s3d-price .s3d-price-promise {
+  font: 700 20px/1.3 "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  color: var(--s3-lime);
+}
+@media (min-width: 900px) {
+  .s3d-price {
+    padding: 56px;
+  }
+  .s3d-price .fl-eyebrow {
+  color: var(--fl-ash, #c9cbd0);
+}
+.s3d-price .s3d-price-promise {
+    font-size: 24px;
+  }
+}
+.s3d-promise {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+.s3d-promise p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s3d-hint::after {
+    animation: none;
+  }
+}

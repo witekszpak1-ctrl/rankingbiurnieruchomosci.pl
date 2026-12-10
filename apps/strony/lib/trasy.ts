@@ -37,7 +37,7 @@ export const NEW_PAGE: Record<RouteKey, boolean> = {
   strony: true,
   aplikacje: false,
   problemy: false,
-  "strony-3d": false,
+  "strony-3d": true,
   realizacje: false,
 };
 
