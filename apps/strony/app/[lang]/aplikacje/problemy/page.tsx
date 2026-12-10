@@ -67,7 +67,7 @@ export default async function Problemy({ params }: Props) {
   const name = (title: string) => (title.startsWith("Problemy ogólne") ? t.list.everyone : title);
 
   return (
-    <FlyShell lang={lang} tone="lime" active="aplikacje" route="problemy" cta={ask}>
+    <FlyShell lang={lang} tone="lime" active="problemy" route="problemy" cta={ask}>
       <section className="fl-hero fl-sec--lime fl-gridbg">
         <div className="fl-wrap">
           <div className="fl-hero-copy">

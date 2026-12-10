@@ -1,6 +1,6 @@
 /** Teksty wspólne stron sprzedażowych: pasek obietnicy, nagłówek, stopka, formularz, etykiety. */
 export const common = {
-  bar: "0 zł z góry. Płacisz dopiero, gdy Ci pasuje.",
+  bar: "Najpierw gotowa aplikacja. Potem decyzja o zakupie.",
   cta: "Opisz, czego potrzebujesz",
   login: "Zaloguj się",
   nav: {
@@ -9,6 +9,7 @@ export const common = {
     menu: "Menu",
     lang: "Język strony",
     apps: "Aplikacje",
+    problems: "Znajdź swój problem",
     s3d: "Strony 3D",
     work: "Realizacje",
     pricing: "Cennik",
