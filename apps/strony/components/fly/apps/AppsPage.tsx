@@ -24,8 +24,8 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
   const back = href(lang, "aplikacje");
 
   return (
-    <FlyShell lang={lang} active="aplikacje" route="aplikacje">
-      <section className="fl-hero" id="start">
+    <FlyShell lang={lang} tone="lime" active="aplikacje" route="aplikacje">
+      <section className="fl-hero fl-sec--lime fl-gridbg" id="start">
         <div className="fl-wrap fl-hero-in">
           <div className="fl-hero-copy">
             <span className="fl-eyebrow fl-eyebrow--pill">{h.label}</span>

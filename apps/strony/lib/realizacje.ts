@@ -46,10 +46,11 @@ export const WORKS: Work[] = [
     group: "strony-3d",
     name: "Lodziarnia",
     text: "Cztery smaki lodów zmieniają się razem z przewijaniem strony, a niżej jest zwykła strona z jednym przyciskiem.",
-    img: "/landing/demo-lody-720.webp",
-    single: { width: 720, height: 450 },
+    img: "/landing/s3d/demo-lody-1280.webp",
+    single: { width: 1280, height: 720 },
     alt: "Strona pokazowa lodziarni: kubełek lodów na jednolitym tle",
     badge: "strona pokazowa",
+    link: { href: "/strony-3d", label: "Zobacz strony 3D" },
   },
   ...REALIZATIONS.map(
     (r): Work => ({
