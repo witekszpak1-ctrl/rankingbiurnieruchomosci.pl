@@ -5,7 +5,7 @@ import { allProblems } from "@/lib/aplikacje-wiedza";
 import { dict } from "@/lib/i18n";
 import { APPS_MONTHS, appsMonthly, fill, zl } from "@/lib/oferta";
 import { OPERATOR } from "@/lib/operator";
-import { APPS_PACKAGES, APPS_PACKAGES_TEXT, APPS_TOP_AMOUNT } from "@/lib/pakiety";
+import { APPS_PACKAGES, APPS_PACKAGES_TEXT } from "@/lib/pakiety";
 import { href, type Lang } from "@/lib/trasy";
 import { Arrow, Check } from "@/components/Icons";
 import type { AskState } from "../AskForm";
@@ -29,7 +29,7 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
   /** Cena i linia pod ceną dla pakietu: kwota i 12 rat albo "Powyżej ..." i wycena indywidualna. */
   const priced = APPS_PACKAGES.map((x) => ({
     ...x,
-    price: x.amount === null ? `${p.above} ${zl(APPS_TOP_AMOUNT, lang)}` : zl(x.amount, lang),
+    price: x.amount === null ? p.agreed : zl(x.amount, lang),
     alt: x.amount === null ? p.custom : fill(p.monthly, { n: APPS_MONTHS, m: zl(appsMonthly(x.amount), lang) }),
   }));
   const packages = Object.fromEntries(priced.map((x) => [x.key, { name: x.name, price: x.price, alt: x.alt }])) as Record<PackageKey, ConfigPackage>;
