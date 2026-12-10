@@ -36,7 +36,6 @@ export function FlyShell({ lang, active, route, cta = "#zapytaj", tone, children
   const nav: { key: FlyActive; label: string; to: string }[] = [
     { key: "aplikacje", label: t.nav.apps, to: href(lang, "aplikacje") },
     { key: "strony-3d", label: t.nav.s3d, to: href(lang, "strony-3d") },
-    ...(ROUTES.strony[lang] !== null ? [{ key: "strony" as const, label: t.nav.sites, to: href(lang, "strony") }] : []),
     { key: "realizacje", label: t.nav.work, to: href(lang, "realizacje") },
     { key: "cennik", label: t.nav.pricing, to: href(lang, "home", "cennik") },
   ];
@@ -101,11 +100,6 @@ export function FlyShell({ lang, active, route, cta = "#zapytaj", tone, children
               <li>
                 <a href={href(lang, "strony-3d")}>{t.nav.s3d}</a>
               </li>
-              {ROUTES.strony[lang] !== null && (
-                <li>
-                  <a href={href(lang, "strony")}>{t.nav.sites}</a>
-                </li>
-              )}
               <li>
                 <a href={href(lang, "realizacje")}>{t.nav.work}</a>
               </li>

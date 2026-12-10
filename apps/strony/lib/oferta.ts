@@ -1,10 +1,11 @@
 import { APPS_PRICES } from "./aplikacje";
 import { PLANS, RATY, READY_IN } from "./landing";
+import { S3D_FROM } from "./strony3d";
 import type { Lang } from "./trasy";
 
 /**
  * Kwoty na stronie głównej (przebudowa 12.2026). Żadna kwota nie jest wpisana w komponent: wszystko wynika z cenników
- * w lib/aplikacje.ts (APPS_PRICES) i lib/landing.ts (PLANS, RATY). Strony 3D nie mają jeszcze ceny (decyzja Witka).
+ * w lib/aplikacje.ts (APPS_PRICES) i lib/landing.ts (PLANS, RATY). Strony 3D: od S3D_FROM z lib/strony3d.ts.
  */
 
 /** Aplikacje: płatność w 12 miesięcznych opłatach z dopłatą 20% (instrukcja przebudowy, decyzja 5). */
@@ -27,6 +28,7 @@ export function appsMonthly(price: number): number {
 }
 
 export const OFFER = {
+  s3dFrom: S3D_FROM,
   appsFrom: APPS_AMOUNTS[0],
   siteFrom: PLANS[0].price,
   site: PLANS[0],

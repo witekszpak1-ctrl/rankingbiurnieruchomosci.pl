@@ -1644,3 +1644,91 @@
 .fl-rows--after {
   margin-top: 40px;
 }
+
+/* Cennik pakietów: cztery karty z listą punktów. */
+.fl-packs {
+  align-items: stretch;
+}
+.fl-packs .fl-price {
+  padding: 24px 22px;
+}
+.fl-packs .fl-price-amount {
+  font-size: clamp(30px, 2.5vw, 34px);
+}
+.fl-packs .fl-price-amount {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+.fl-packs .fl-price-amount--above {
+  font-size: clamp(20px, 1.65vw, 23px);
+  letter-spacing: -0.02em;
+}
+.fl-packs .fl-link,
+.fl-packs .fl-btn {
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.fl-packs .fl-btn {
+  align-self: stretch;
+  justify-content: center;
+  padding-inline: 12px;
+}
+@media (min-width: 1020px) and (max-width: 1179px) {
+  .fl-packs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1180px) {
+  .fl-packs .fl-price > p:not(.fl-price-who) {
+    min-height: 4.9em;
+  }
+}
+.fl-h1-line {
+  display: block;
+}
+.fl-price-list {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--fl-line);
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.fl-price-list li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.fl-price-list svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+.fl-price--hot .fl-price-list {
+  border-color: rgb(255 255 255 / 0.16);
+}
+.fl-price--hot .fl-price-list svg {
+  color: var(--fl-lime);
+}
+.fl .fl-price p.fl-price-who {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fl-ink);
+}
+.fl .fl-price--hot p.fl-price-who {
+  color: var(--fl-white);
+}
+.fl-price > .fl-price-who + a {
+  margin-top: 6px;
+}
+.fl-price-note b {
+  color: var(--fl-ink);
+  font-family: var(--fl-head);
+}
