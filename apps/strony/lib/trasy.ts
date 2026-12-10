@@ -43,9 +43,9 @@ export const NEW_PAGE: Record<RouteKey, boolean> = {
 
 /**
  * Stare adresy bez przedrostka, które przekierowują do wersji z przedrostkiem (język z ciasteczka albo z przeglądarki).
- * Klucz trafia tu dopiero po akceptacji nowej strony przez Witka. Pusta lista = stare adresy działają jak dotąd.
+ * Klucz trafia tu, gdy nowa strona jest gotowa. Usunięcie klucza przywraca stary adres (np. bez "home" pod "/" wraca dawna strona główna).
  */
-export const REDIRECT_OLD: readonly RouteKey[] = [];
+export const REDIRECT_OLD: readonly RouteKey[] = ["home", "strony"];
 
 const OLD_PATH: Record<RouteKey, string> = {
   home: "/",

@@ -59,7 +59,9 @@ function languageRoute(req: NextRequest, headers: Headers): NextResponse | null 
     return NextResponse.next({ request: { headers } });
   }
 
-  const key = oldRoute(pathname);
+  let key = oldRoute(pathname);
+  // Powrót ze starego formularza darmowej analizy (/?zgloszenie=...&f=...) należy do dawnej strony głównej, dziś /pl/strony.
+  if (key === "home" && (req.nextUrl.searchParams.has("zgloszenie") || req.nextUrl.searchParams.has("f"))) key = "strony";
   if (key) {
     const lang = pickLang(req.cookies.get(LANG_COOKIE)?.value, req.headers.get("accept-language"));
     const slug = ROUTES[key][lang] ?? ROUTES[key].pl ?? "";
