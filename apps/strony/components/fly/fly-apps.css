@@ -1495,3 +1495,84 @@
     transform: none !important;
   }
 }
+
+/* Konfigurator w krokach: numer kroku, wybór branży, moduły polecane dla branży. */
+.fl .fl-ap-cfg legend,
+.fl .fl-ap-cfg-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--fl-head);
+  font-weight: 700;
+  font-size: 17px;
+}
+.fl .fl-ap-cfg-step {
+  margin-bottom: 2px;
+}
+.fl .fl-ap-cfg legend i,
+.fl .fl-ap-cfg-step i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fl-ink);
+  color: var(--fl-lime);
+  font-style: normal;
+  font-size: 14px;
+}
+.fl .fl-ap-cfg-list {
+  gap: 26px;
+}
+.fl .fl-ap-cfg-base {
+  margin-bottom: 12px;
+}
+.fl .fl-ap-cfg-other {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  max-width: 360px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fl .fl-ap-cfg-other input {
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1.5px solid #b9bbc1;
+  border-radius: var(--fl-r-sm, 10px);
+  font-size: 16px;
+}
+.fl .fl-ap-cfg-other input:focus {
+  outline: none;
+  border-color: var(--fl-ink);
+  box-shadow: 0 0 0 4px var(--fl-lime);
+}
+.fl .fl-ap-cfg-hint {
+  margin: 0 0 10px;
+  color: var(--fl-text);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.fl .fl-ap-cfg-mod > span {
+  display: grid;
+  gap: 2px;
+}
+.fl .fl-ap-cfg-mod small {
+  justify-self: start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fl-olive, #4b5a00);
+}
+.fl .fl-ap-cfg-mod--sug {
+  border-color: var(--fl-ink);
+  box-shadow: inset 4px 0 0 var(--fl-lime);
+}
+.fl .fl-ap-cfg-mod--sug:has(input:checked) {
+  box-shadow: none;
+}
+.fl .fl-ap-cfg-mod:has(input:checked) small {
+  color: var(--fl-ink);
+}

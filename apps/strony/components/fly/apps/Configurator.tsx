@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { APPS_CONFIG, CONFIG_MODULES, SIZE_LABEL, chosenLabel, pickPackage, type PackageKey } from "@/lib/aplikacje-moduly";
+import { APPS_CONFIG, CONFIG_INDUSTRIES, CONFIG_MODULES, SIZE_LABEL, chosenLabel, pickPackage, type PackageKey } from "@/lib/aplikacje-moduly";
 import { Arrow, Check } from "@/components/Icons";
 import { ChatCarry } from "@/components/landing/AppsChat";
 
@@ -14,6 +14,10 @@ export type ConfigForm = { name: string; company: string; email: string; phone: 
  */
 export function Configurator({ lang, back, status, packages, form }: { lang: string; back: string; status: string | null; packages: Record<PackageKey, ConfigPackage>; form: ConfigForm }) {
   const [picked, setPicked] = useState<string[]>([]);
+  const [industry, setIndustry] = useState("");
+  const suggest = CONFIG_INDUSTRIES.find((i) => i.key === industry)?.suggest ?? [];
+  /** Polecane dla branży idą na początek listy, reszta w stałej kolejności. */
+  const modules = [...CONFIG_MODULES.filter((m) => suggest.includes(m.key)), ...CONFIG_MODULES.filter((m) => !suggest.includes(m.key))];
   const t = APPS_CONFIG;
   const pack = packages[pickPackage(picked)];
   const toggle = (key: string) => setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
@@ -32,24 +36,51 @@ export function Configurator({ lang, back, status, packages, form }: { lang: str
       <input type="hidden" name="konfigurator" value="1" />
 
       <div className="fl-ap-cfg-list">
-        <div className="fl-ap-cfg-base">
-          <Check />
-          <span>
-            <b>{t.base.title}</b>
-            <small>{t.base.text}</small>
-          </span>
-          <em>{t.base.tag}</em>
-        </div>
         <fieldset>
-          <legend>{t.pick}</legend>
+          <legend>
+            <i>1</i>
+            {t.steps.industry}
+          </legend>
+          <div className="fl-pick">
+            {CONFIG_INDUSTRIES.map((i) => (
+              <label key={i.key}>
+                <input type="radio" name="branza" value={i.key} checked={industry === i.key} onChange={() => setIndustry(i.key)} />
+                {i.name}
+              </label>
+            ))}
+          </div>
+          {industry === "inna" && (
+            <label className="fl-ap-cfg-other">
+              {t.otherIndustry}
+              <input name="branza_inna" maxLength={80} autoComplete="off" />
+            </label>
+          )}
+        </fieldset>
+        <fieldset>
+          <legend>
+            <i>2</i>
+            {t.steps.modules}
+          </legend>
+          <div className="fl-ap-cfg-base">
+            <Check />
+            <span>
+              <b>{t.base.title}</b>
+              <small>{t.base.text}</small>
+            </span>
+            <em>{t.base.tag}</em>
+          </div>
+          {suggest.length > 0 && <p className="fl-ap-cfg-hint">{t.suggestedNote}</p>}
           <div className="fl-ap-cfg-mods">
-            {CONFIG_MODULES.map((m) => (
-              <label key={m.key} className="fl-ap-cfg-mod">
+            {modules.map((m) => (
+              <label key={m.key} className={`fl-ap-cfg-mod${suggest.includes(m.key) ? " fl-ap-cfg-mod--sug" : ""}`}>
                 <input type="checkbox" name="modul" value={m.key} checked={picked.includes(m.key)} onChange={() => toggle(m.key)} />
                 <i aria-hidden="true">
                   <Check />
                 </i>
-                <span>{m.name}</span>
+                <span>
+                  {m.name}
+                  {suggest.includes(m.key) && <small>{t.suggested}</small>}
+                </span>
                 <em>{SIZE_LABEL[m.size]}</em>
               </label>
             ))}
@@ -76,7 +107,10 @@ export function Configurator({ lang, back, status, packages, form }: { lang: str
               {form.limit}
             </div>
           )}
-          <b>{t.contact}</b>
+          <b className="fl-ap-cfg-step">
+            <i>3</i>
+            {t.steps.contact}
+          </b>
           <label>
             {form.name}
             <input name="name" required maxLength={120} autoComplete="given-name" />

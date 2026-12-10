@@ -1,18 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { APPS_CATALOG, APPS_STANDARD, CONFIG_MODULES, chosenLabel, configText, pickPackage } from "../lib/aplikacje-moduly";
+import { APPS_CATALOG, APPS_STANDARD, CONFIG_INDUSTRIES, CONFIG_MODULES, chosenLabel, configText, pickPackage } from "../lib/aplikacje-moduly";
 
 describe("konfigurator aplikacji", () => {
-  it("dobiera pakiet z punktów: do 2 Start, do 5 Pro, do 10 Advanced, wyżej wycena indywidualna", () => {
+  it("dobiera pakiet z punktów: do 3 Start, do 6 Pro, do 12 Advanced, wyżej wycena indywidualna", () => {
     expect(pickPackage([])).toBe("start");
-    expect(pickPackage(["oferty-ai", "kalkulator"])).toBe("start");
-    expect(pickPackage(["rezerwacje"])).toBe("start");
-    expect(pickPackage(["oferty-ai", "rezerwacje"])).toBe("pro");
-    expect(pickPackage(["projekty", "rezerwacje"])).toBe("pro");
-    expect(pickPackage(["projekty", "telefon-ai"])).toBe("advanced");
-    expect(pickPackage(["projekty", "telefon-ai", "automatyzacja", "oferty-ai"])).toBe("advanced");
-    expect(pickPackage(["projekty", "telefon-ai", "automatyzacja", "rezerwacje"])).toBe("enterprise");
+    expect(pickPackage(["oferty-ai", "kalkulator", "follow-up"])).toBe("start");
+    expect(pickPackage(["oferty-ai", "rezerwacje"])).toBe("start");
+    expect(pickPackage(["rezerwacje", "portal"])).toBe("pro");
+    expect(pickPackage(["projekty", "telefon-ai"])).toBe("pro");
+    expect(pickPackage(["projekty", "telefon-ai", "oferty-ai"])).toBe("advanced");
+    expect(pickPackage(["projekty", "telefon-ai", "automatyzacja", "rezerwacje", "oferty-ai"])).toBe("advanced");
+    expect(pickPackage(["projekty", "telefon-ai", "automatyzacja", "rezerwacje", "portal"])).toBe("enterprise");
     expect(pickPackage(["saas"])).toBe("enterprise");
     expect(pickPackage(["nie-ma-takiego"])).toBe("start");
+  });
+  it("branże: polecane moduły są z listy, do zapytania trafia tylko branża z listy", () => {
+    const keys = CONFIG_MODULES.map((m) => m.key);
+    for (const i of CONFIG_INDUSTRIES) for (const k of i.suggest) expect(keys).toContain(k);
+    expect(CONFIG_INDUSTRIES.at(-1)?.key).toBe("inna");
+    expect(configText([], (k) => k, "budownictwo")).toContain("Branża: Budownictwo i remonty");
+    expect(configText([], (k) => k, "inna", "szkoła tańca")).toContain("Branża: inna (szkoła tańca)");
+    expect(configText([], (k) => k, "<b>")).not.toContain("Branża");
   });
   it("odmienia liczbę wybranych modułów", () => {
     expect(chosenLabel(0)).toBe("Wybrano 0 modułów dodatkowych");

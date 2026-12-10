@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const story = field(form.get("message"), 4000);
   const qualify = qualifyText((n) => form.getAll(n).map((v) => field(v, 120)));
   // Konfigurator na podstronie aplikacji: do zapytania trafiają tylko moduły z naszej listy i dobrany do nich pakiet.
-  const config = form.has("konfigurator") ? configText(form.getAll("modul").map((v) => field(v, 40)), (key) => APPS_PACKAGES.find((p) => p.key === key)?.name ?? key) : "";
+  const config = form.has("konfigurator") ? configText(form.getAll("modul").map((v) => field(v, 40)), (key) => APPS_PACKAGES.find((p) => p.key === key)?.name ?? key, field(form.get("branza"), 20), field(form.get("branza_inna"), 80)) : "";
   const chat = field(form.get("rozmowa"), 6000);
   const name = field(form.get("name"), 120);
   const company = field(form.get("company"), 160);
