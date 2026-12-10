@@ -3,9 +3,9 @@ import { APPS_CATALOG, APPS_CONFIG, APPS_SLOGAN, type PackageKey } from "@/lib/a
 import { APPS_ANSWER, APPS_HERO_NEW, APPS_PRICING_NEW, APPS_STATS, APPS_STEPS_NEW } from "@/lib/aplikacje-nowe";
 import { allProblems } from "@/lib/aplikacje-wiedza";
 import { dict } from "@/lib/i18n";
-import { appsMonthly, fill, zl } from "@/lib/oferta";
+import { APPS_MONTHS, appsMonthly, fill, zl } from "@/lib/oferta";
 import { OPERATOR } from "@/lib/operator";
-import { APPS_PACKAGES } from "@/lib/pakiety";
+import { APPS_PACKAGES, APPS_PACKAGES_TEXT, APPS_TOP_AMOUNT } from "@/lib/pakiety";
 import { href, type Lang } from "@/lib/trasy";
 import { Arrow, Check } from "@/components/Icons";
 import type { AskState } from "../AskForm";
@@ -25,13 +25,12 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
   const c = all.common;
   const h = APPS_HERO_NEW;
   const back = href(lang, "aplikacje");
-  const p = t.plans;
-  const top = Math.max(...APPS_PACKAGES.map((x) => x.amount ?? 0));
+  const p = APPS_PACKAGES_TEXT;
   /** Cena i linia pod ceną dla pakietu: kwota i 12 rat albo "Powyżej ..." i wycena indywidualna. */
   const priced = APPS_PACKAGES.map((x) => ({
     ...x,
-    price: x.amount === null ? fill(p.above, { amount: zl(top, lang) }) : zl(x.amount, lang),
-    alt: x.amount === null ? p.custom : fill(p.monthly, { amount: zl(appsMonthly(x.amount), lang) }),
+    price: x.amount === null ? `${p.above} ${zl(APPS_TOP_AMOUNT, lang)}` : zl(x.amount, lang),
+    alt: x.amount === null ? p.custom : fill(p.monthly, { n: APPS_MONTHS, m: zl(appsMonthly(x.amount), lang) }),
   }));
   const packages = Object.fromEntries(priced.map((x) => [x.key, { name: x.name, price: x.price, alt: x.alt }])) as Record<PackageKey, ConfigPackage>;
   const [noteStart, noteEnd = ""] = c.form.note.split("{operator}");
@@ -147,14 +146,14 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
       <section className="fl-sec" id="cena" aria-labelledby="cena-h">
         <div className="fl-wrap">
           <SecHead eyebrow={APPS_PRICING_NEW.eyebrow} title={APPS_PRICING_NEW.title} text={APPS_PRICING_NEW.text} id="cena-h" />
-          <div className="fl-grid-2 fl-ap-plans">
+          <div className="fl-grid-4 fl-packs">
             {priced.map((x) => (
-              <article className={`fl-price${x.key === "pro" ? " fl-price--hot" : ""}`} key={x.key}>
+              <article className={`fl-price${x.hot ? " fl-price--hot" : ""}`} key={x.key}>
                 <h3 className="fl-price-name">{x.name}</h3>
-                <b className="fl-price-amount">{x.price}</b>
+                <b className={`fl-price-amount${x.amount === null ? " fl-price-amount--above" : ""}`}>{x.price}</b>
                 <span className="fl-price-alt">{x.alt}</span>
                 <p>{x.lead}</p>
-                <ul>
+                <ul className="fl-price-list">
                   {x.points.map((pt) => (
                     <li key={pt}>
                       <Check />
@@ -162,15 +161,17 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
                     </li>
                   ))}
                 </ul>
-                <p className="fl-price-for">{x.forWho}</p>
-                <a className={x.key === "pro" ? "fl-btn fl-btn--lime" : "fl-link"} href="#zapytaj">
+                <p className="fl-price-who">{x.forWho}</p>
+                <a className={x.hot ? "fl-btn fl-btn--lime" : "fl-link"} href="#zapytaj" aria-label={`${x.name}: ${x.cta === "talk" ? p.talk : c.cta}`}>
                   {x.cta === "talk" ? p.talk : c.cta}
                   <Arrow />
                 </a>
               </article>
             ))}
           </div>
-          <p className="fl-ap-zero">{p.zero}</p>
+          <p className="fl-price-note">
+            <b>{p.promise}</b>
+          </p>
         </div>
       </section>
 

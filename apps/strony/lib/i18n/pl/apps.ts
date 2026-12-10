@@ -18,13 +18,6 @@ export const apps = {
     moreText: "Opisz go własnymi słowami, a powiemy, jak go zrobimy i ile to będzie kosztować.",
   },
   standard: { eyebrow: "Twój własny system" },
-  plans: {
-    monthly: "lub 12 rat po {amount}",
-    above: "Powyżej {amount}",
-    custom: "Wycena indywidualna",
-    talk: "Porozmawiajmy o projekcie",
-    zero: "0 zł z góry. Płacisz dopiero po akceptacji gotowego rozwiązania.",
-  },
   vs: { eyebrow: "Dlaczego taniej", title: "Ta sama aplikacja. *Za ułamek ceny.*" },
   steps: { eyebrow: "Jak to działa", title: "Od pomysłu *do działającej aplikacji*", text: "Cztery kroki. Ryzyko jest po naszej stronie, nie po Twojej." },
   faq: { eyebrow: "Pytania", title: "Najczęstsze pytania" },
