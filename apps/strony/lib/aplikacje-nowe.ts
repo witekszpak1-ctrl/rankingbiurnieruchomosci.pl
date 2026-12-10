@@ -29,7 +29,7 @@ export const APPS_PRICE_CARDS = APPS_PRICES.map((p) => ({ ...p, amount: priceAmo
 
 export const APPS_HERO_NEW = {
   label: "Aplikacje na zamówienie",
-  h1: "Najpierw tworzymy. Potem decydujesz, *czy kupujesz.*",
+  h1: "Najpierw gotowa aplikacja. Potem *decyzja o zakupie.*",
   sub: APPS_HERO.h1Sub,
   lead: APPS_HERO.lead,
   cta: "Opisz, czego potrzebujesz",

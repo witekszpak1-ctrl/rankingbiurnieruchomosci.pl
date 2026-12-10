@@ -1,6 +1,7 @@
 import { APP_BEFORE_AFTER, APP_IDEAS, APPS_CHAT_SUGG, APPS_CRM, APPS_CRM_SLIDES, APPS_MODULES, APPS_OFFER, APPS_OFFER_TABS, APPS_PROBLEMS, QUALIFY } from "@/lib/aplikacje";
+import { APPS_CATALOG, APPS_STANDARD } from "@/lib/aplikacje-moduly";
 import { APPS_PRICING_NEW, APPS_VS_NEW } from "@/lib/aplikacje-nowe";
-import { Book, Camera, Chart, ChatIcon, Clock, Doc, Inbox, Key, Layout, Ruler, Spark, Users } from "@/components/Icons";
+import { Book, Camera, Chart, ChatIcon, Clock, Doc, Gauge, Globe, Inbox, Key, Layout, Pen, Phone, Ruler, Shield, Spark, Tag, Users } from "@/components/Icons";
 import { AppsChat } from "@/components/landing/AppsChat";
 import { QSelect } from "@/components/landing/QSelect";
 import { ShotTabs } from "./ShotTabs";
@@ -170,6 +171,71 @@ export function MoreIdeas({ ask, btn, title, text, cta }: { ask: string; btn: st
       <a className={btn} href={ask}>
         {cta}
       </a>
+    </div>
+  );
+}
+
+const STD_ICON: Record<string, React.ReactNode> = {
+  dashboard: <Gauge />,
+  ai: <Spark />,
+  crm: <Users />,
+  www: <Globe />,
+  oferty: <Tag />,
+  blog: <Pen />,
+  statystyki: <Chart />,
+  uzytkownicy: <Shield />,
+  powiadomienia: <Clock />,
+  mobilny: <Phone />,
+};
+
+/** Dziesięć rzeczy, które ma każda aplikacja niezależnie od pakietu. */
+export function Standard() {
+  return (
+    <>
+      <div className="fl-ap-std-head">
+        <h3 className="fl-h3">{APPS_STANDARD.title}</h3>
+        <p>{APPS_STANDARD.text}</p>
+      </div>
+      <div className="fl-ap-std">
+        {APPS_STANDARD.items.map((it) => (
+          <article className="fl-card fl-card--hover fl-ap-std-item" key={it.key}>
+            <span className="fl-ap-ic" aria-hidden="true">
+              {STD_ICON[it.key]}
+            </span>
+            <b>{it.title}</b>
+            <span>{it.text}</span>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Katalog dodatkowych modułów: pięć grup, każda jako tabela "moduł - co robi" (na ciemnym tle). */
+export function Catalog() {
+  return (
+    <div className="fl-ap-cat">
+      {APPS_CATALOG.groups.map((g) => (
+        <div className="fl-ap-cat-group" key={g.title}>
+          <table>
+            <caption>{g.title}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{APPS_CATALOG.cols.name}</th>
+                <th scope="col">{APPS_CATALOG.cols.what}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.items.map(([name, what]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
     </div>
   );
 }

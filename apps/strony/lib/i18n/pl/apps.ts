@@ -17,18 +17,8 @@ export const apps = {
     moreTitle: "Masz inny pomysł?",
     moreText: "Opisz go własnymi słowami, a powiemy, jak go zrobimy i ile to będzie kosztować.",
   },
-  modules: {
-    eyebrow: "Moduły",
-    title: "Co może mieć *Twoja aplikacja*",
-    text: "Wszystko to działa już w naszych systemach. Wybierasz to, czego potrzebujesz, a my dopasowujemy to do Twojej firmy.",
-  },
+  standard: { eyebrow: "Twój własny system" },
   vs: { eyebrow: "Dlaczego taniej", title: "Ta sama aplikacja. *Za ułamek ceny.*" },
   steps: { eyebrow: "Jak to działa", title: "Od pomysłu *do działającej aplikacji*", text: "Cztery kroki. Ryzyko jest po naszej stronie, nie po Twojej." },
   faq: { eyebrow: "Pytania", title: "Najczęstsze pytania" },
-  ask: {
-    eyebrow: "Niczym nie ryzykujesz",
-    title: "Powiedz nam, czego potrzebujesz",
-    text: "Zaznacz kilka odpowiedzi, to zajmie minutę. Dopytamy o szczegóły i podamy cenę. Zapłacisz dopiero, gdy aplikacja będzie Ci pasować.",
-    carry: "Dołączymy Twoją rozmowę z asystentem, żeby nie trzeba było pisać tego samego drugi raz.",
-  },
 };
