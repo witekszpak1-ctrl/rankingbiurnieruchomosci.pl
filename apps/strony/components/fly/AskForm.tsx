@@ -63,7 +63,7 @@ export function AskForm({ lang, product, back, state, children }: { lang: Lang; 
       </fieldset>
       <label className="fl-form-full">
         {t.message}
-        <textarea name="message" maxLength={4000} rows={5} placeholder={t.placeholder} required={!children} minLength={children ? undefined : 10} />
+        <textarea name="message" maxLength={4000} rows={5} placeholder={(product === "strona-3d" || product === "strona" ? t.placeholders[product] : null) ?? t.placeholder} required={!children} minLength={children ? undefined : 10} />
       </label>
       {children}
       <label>
