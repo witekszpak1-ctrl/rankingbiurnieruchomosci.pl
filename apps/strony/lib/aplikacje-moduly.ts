@@ -99,11 +99,21 @@ export const SIZE_LABEL: Record<ModuleSize, string> = { maly: "Mały", sredni: "
 /** Wewnętrzne punkty pracy. Klient ich nie widzi, służą tylko do doboru pakietu. */
 const SIZE_POINTS: Record<ModuleSize, number> = { maly: 1, sredni: 2, duzy: 3, indywidualny: Infinity };
 
-/** Ile punktów mieści pakiet. Powyżej najwyższego progu wycena indywidualna. */
+/** Ile punktów mieści pakiet (Start 3 moduły, Pro 4-6, Advanced 7-12). Powyżej najwyższego progu wycena indywidualna. */
 const PACKAGE_LIMIT: [PackageKey, number][] = [
-  ["start", 2],
-  ["pro", 5],
-  ["advanced", 10],
+  ["start", 3],
+  ["pro", 6],
+  ["advanced", 12],
+];
+
+/** Branże do wyboru na początku konfiguratora. suggest = moduły, które oznaczamy jako polecane (nic nie zaznaczamy za klienta). */
+export const CONFIG_INDUSTRIES: { key: string; name: string; suggest: string[] }[] = [
+  { key: "nieruchomosci", name: "Nieruchomości", suggest: ["oferty-ai", "follow-up", "portal"] },
+  { key: "budownictwo", name: "Budownictwo i remonty", suggest: ["kalkulator", "oferty-ai", "projekty"] },
+  { key: "gastronomia", name: "Gastronomia i catering", suggest: ["rezerwacje", "kalkulator", "social"] },
+  { key: "uslugi", name: "Usługi dla klientów", suggest: ["rezerwacje", "follow-up", "social"] },
+  { key: "handel", name: "Handel i e-commerce", suggest: ["faktury", "social", "follow-up"] },
+  { key: "inna", name: "Inna", suggest: [] },
 ];
 
 export const CONFIG_MODULES: { key: string; name: string; size: ModuleSize }[] = [
@@ -127,11 +137,13 @@ export const APPS_CONFIG = {
   title: "Zbuduj swoją aplikację",
   text: "Podstawowy system jest zawsze w cenie. Wybierz dodatkowe funkcje dla Twojej firmy.",
   base: { title: "Kompletna baza biznesowa", text: "CRM, dashboard, AI, blog, oferty, użytkownicy i integracja WWW.", tag: "W cenie" },
-  pick: "Dodatkowe moduły",
+  steps: { industry: "Twoja branża", modules: "Dodatkowe moduły", contact: "Gdzie wysłać konfigurację?" },
+  otherIndustry: "Jaka to branża?",
+  suggested: "Polecane",
+  suggestedNote: "Moduły oznaczone jako polecane najczęściej przydają się w Twojej branży. Wybór należy do Ciebie.",
   noDeposit: "0 zł zaliczki",
   submit: "Przygotuj moją konfigurację",
   note: "Przykładowy konfigurator. Ostateczna cena zależy od zakresu i złożoności modułów.",
-  contact: "Gdzie wysłać konfigurację?",
   more: "Coś jeszcze? Opisz własnymi słowami",
   error: "Podaj imię i poprawny adres e-mail.",
 };
@@ -149,9 +161,11 @@ export function chosenLabel(n: number): string {
   return `Wybrano ${n} ${few ? "moduły dodatkowe" : "modułów dodatkowych"}`;
 }
 
-/** Zapis konfiguracji do treści zapytania (tylko moduły z listy, nic z formularza nie trafia tu dosłownie). */
-export function configText(keys: readonly string[], packageName: (key: PackageKey) => string): string {
+/** Zapis konfiguracji do treści zapytania (branża i moduły tylko z naszych list, własna nazwa branży już oczyszczona przez trasę). */
+export function configText(keys: readonly string[], packageName: (key: PackageKey) => string, industryKey = "", otherIndustry = ""): string {
   const chosen = CONFIG_MODULES.filter((m) => keys.includes(m.key));
   const list = chosen.length ? chosen.map((m) => `- ${m.name} (${SIZE_LABEL[m.size].toLowerCase()})`).join("\n") : "- sama baza, bez dodatkowych modułów";
-  return `Konfigurator aplikacji\nPakiet z konfiguratora: ${packageName(pickPackage(keys))}\nModuły:\n${list}`;
+  const industry = CONFIG_INDUSTRIES.find((i) => i.key === industryKey);
+  const industryLine = industry ? `Branża: ${industry.key === "inna" && otherIndustry ? `inna (${otherIndustry})` : industry.name}\n` : "";
+  return `Konfigurator aplikacji\n${industryLine}Pakiet z konfiguratora: ${packageName(pickPackage(keys))}\nModuły:\n${list}`;
 }
