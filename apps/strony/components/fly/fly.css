@@ -1617,3 +1617,30 @@
   background: var(--fl-card);
   box-shadow: inset 4px 0 0 var(--fl-ink);
 }
+
+/* Cennik: druga linia ceny (opłaty miesięczne), zdanie pod kartami i wiersze pozostałych produktów. */
+.fl-price-amount {
+  white-space: nowrap;
+}
+.fl-price-alt {
+  margin-top: -6px;
+  font-family: var(--fl-head);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--fl-text);
+}
+.fl-price--hot .fl-price-alt {
+  color: var(--fl-ash);
+}
+.fl-price .fl-btn {
+  align-self: flex-start;
+}
+.fl-price-note {
+  margin-top: 20px;
+  max-width: 720px;
+  color: var(--fl-text);
+  font-size: 0.95em;
+}
+.fl-rows--after {
+  margin-top: 40px;
+}
