@@ -1385,3 +1385,30 @@
 .fl-ask-chat .fl-link {
   color: var(--fl-lime);
 }
+
+/* ===== Limonkowy pierwszy ekran (wariant B z makiety) ===== */
+/* Nagłówek na limonce (FlyShell tone="lime"), pasek obietnicy wtedy czarny z limonkowym tekstem. */
+.fl-bar--dark {
+  background: var(--fl-ink);
+  color: var(--fl-lime);
+}
+.fl-top--lime {
+  background: var(--fl-lime);
+  border-bottom-color: rgb(10 10 11 / 0.14);
+}
+.fl-top--lime .fl-langs {
+  background: rgb(10 10 11 / 0.08);
+}
+.fl-top--lime .fl-langs a:not([aria-current="true"]) {
+  color: var(--fl-olive);
+}
+.fl-hero.fl-sec--lime .fl-btn--ghost:hover {
+  background: var(--fl-ink);
+  color: var(--fl-lime);
+}
+.fl-hero.fl-sec--lime .fl-shot-frame img {
+  background: var(--fl-ink);
+}
+.fl .fl-eyebrow.fl-eyebrow--pill {
+  color: var(--fl-lime);
+}

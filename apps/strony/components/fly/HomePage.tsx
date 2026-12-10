@@ -40,9 +40,9 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
   ];
 
   return (
-    <FlyShell lang={lang} route="home">
+    <FlyShell lang={lang} route="home" tone="lime">
       {ROUTES.strony[lang] !== null && <OldAnchors to={href(lang, "strony")} />}
-      <section className="fl-hero">
+      <section className="fl-hero fl-sec--lime fl-gridbg">
         <div className="fl-wrap fl-hero-in">
           <div className="fl-hero-copy">
             <span className="fl-eyebrow fl-eyebrow--pill">{t.hero.eyebrow}</span>
@@ -65,7 +65,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
               ))}
             </ul>
           </div>
-          <Shot lang={lang} src="/landing/app-crm-leady.webp" alt={t.hero.shotAlt} host={t.hero.shotHost} pay priority />
+          <Shot lang={lang} src="/landing/app-crm-leady-dark.webp" alt={t.hero.shotAlt} host={t.hero.shotHost} pay priority />
         </div>
       </section>
 
