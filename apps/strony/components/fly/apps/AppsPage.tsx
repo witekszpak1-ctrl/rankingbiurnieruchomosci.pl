@@ -1,20 +1,23 @@
 import { APPS_FAQ, APPS_OFFER, APPS_PROBLEMS_HEAD } from "@/lib/aplikacje";
-import { APPS_ANSWER, APPS_HERO_NEW, APPS_PRICE_CARDS, APPS_PRICING_NEW, APPS_STATS, APPS_STEPS_NEW } from "@/lib/aplikacje-nowe";
+import { APPS_CATALOG, APPS_CONFIG, APPS_SLOGAN, type PackageKey } from "@/lib/aplikacje-moduly";
+import { APPS_ANSWER, APPS_HERO_NEW, APPS_PRICING_NEW, APPS_STATS, APPS_STEPS_NEW } from "@/lib/aplikacje-nowe";
 import { allProblems } from "@/lib/aplikacje-wiedza";
 import { dict } from "@/lib/i18n";
-import { fill } from "@/lib/oferta";
+import { appsMonthly, fill, zl } from "@/lib/oferta";
+import { OPERATOR } from "@/lib/operator";
+import { APPS_PACKAGES } from "@/lib/pakiety";
 import { href, type Lang } from "@/lib/trasy";
 import { Arrow, Check } from "@/components/Icons";
-import { ChatCarry } from "@/components/landing/AppsChat";
-import { AskForm, type AskState } from "../AskForm";
+import type { AskState } from "../AskForm";
 import { Cta, FlyShell } from "../FlyShell";
 import { Faq, Marked, SecHead, Shot, Stats, Steps } from "../Parts";
-import { CrmTabs, Help, Ideas, Modules, MoreIdeas, OfferTabs, PayLines, QualifyFields, Versus } from "./AppsSections";
+import { Catalog, CrmTabs, Help, Ideas, MoreIdeas, OfferTabs, Standard, Versus } from "./AppsSections";
+import { Configurator, type ConfigPackage } from "./Configurator";
 import "../fly-apps.css";
 
 /**
  * Podstrona aplikacji (/pl/aplikacje) w nowym wyglądzie. Kolejność: pierwszy ekran ze zrzutem, pasek liczb, realizacja
- * systemu sprzedaży, problemy i rozmowa, przykłady, generator ofert, moduły, porównanie, kroki, cennik, pytania, formularz.
+ * systemu sprzedaży, problemy i rozmowa, przykłady, generator ofert, standard każdej aplikacji, katalog modułów, porównanie, kroki, cennik 4 pakietów, pytania, konfigurator.
  */
 export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
   const all = dict(lang);
@@ -22,6 +25,16 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
   const c = all.common;
   const h = APPS_HERO_NEW;
   const back = href(lang, "aplikacje");
+  const p = t.plans;
+  const top = Math.max(...APPS_PACKAGES.map((x) => x.amount ?? 0));
+  /** Cena i linia pod ceną dla pakietu: kwota i 12 rat albo "Powyżej ..." i wycena indywidualna. */
+  const priced = APPS_PACKAGES.map((x) => ({
+    ...x,
+    price: x.amount === null ? fill(p.above, { amount: zl(top, lang) }) : zl(x.amount, lang),
+    alt: x.amount === null ? p.custom : fill(p.monthly, { amount: zl(appsMonthly(x.amount), lang) }),
+  }));
+  const packages = Object.fromEntries(priced.map((x) => [x.key, { name: x.name, price: x.price, alt: x.alt }])) as Record<PackageKey, ConfigPackage>;
+  const [noteStart, noteEnd = ""] = c.form.note.split("{operator}");
 
   return (
     <FlyShell lang={lang} tone="lime" active="aplikacje" route="aplikacje">
@@ -97,10 +110,23 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
         </div>
       </section>
 
+      <section className="fl-sec" id="standard" aria-labelledby="standard-h">
+        <div className="fl-wrap">
+          <SecHead eyebrow={t.standard.eyebrow} title={APPS_SLOGAN.title} text={APPS_SLOGAN.text} id="standard-h" />
+          <Standard />
+        </div>
+      </section>
+
       <section className="fl-sec fl-sec--dark fl-gridbg" id="funkcje" aria-labelledby="funkcje-h">
         <div className="fl-wrap">
-          <SecHead eyebrow={t.modules.eyebrow} title={t.modules.title} text={t.modules.text} id="funkcje-h" />
-          <Modules />
+          <SecHead eyebrow={APPS_CATALOG.eyebrow} title={APPS_CATALOG.title} text={APPS_CATALOG.text} id="funkcje-h" />
+          <Catalog />
+          <div className="fl-ap-center">
+            <a className="fl-btn fl-btn--lime" href="#zapytaj">
+              {APPS_CONFIG.title}
+              <Arrow />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -121,20 +147,30 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
       <section className="fl-sec" id="cena" aria-labelledby="cena-h">
         <div className="fl-wrap">
           <SecHead eyebrow={APPS_PRICING_NEW.eyebrow} title={APPS_PRICING_NEW.title} text={APPS_PRICING_NEW.text} id="cena-h" />
-          <div className="fl-grid-3">
-            {APPS_PRICE_CARDS.map((p, i) => (
-              <article className={`fl-price${i === 1 ? " fl-price--hot" : ""}`} key={p.title}>
-                <h3 className="fl-price-name">{p.title}</h3>
-                <b className="fl-price-amount">{p.price}</b>
-                <p>{p.text}</p>
-                <a className={i === 1 ? "fl-btn fl-btn--lime" : "fl-link"} href="#zapytaj">
-                  {c.cta}
+          <div className="fl-grid-2 fl-ap-plans">
+            {priced.map((x) => (
+              <article className={`fl-price${x.key === "pro" ? " fl-price--hot" : ""}`} key={x.key}>
+                <h3 className="fl-price-name">{x.name}</h3>
+                <b className="fl-price-amount">{x.price}</b>
+                <span className="fl-price-alt">{x.alt}</span>
+                <p>{x.lead}</p>
+                <ul>
+                  {x.points.map((pt) => (
+                    <li key={pt}>
+                      <Check />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <p className="fl-price-for">{x.forWho}</p>
+                <a className={x.key === "pro" ? "fl-btn fl-btn--lime" : "fl-link"} href="#zapytaj">
+                  {x.cta === "talk" ? p.talk : c.cta}
                   <Arrow />
                 </a>
               </article>
             ))}
           </div>
-          <PayLines />
+          <p className="fl-ap-zero">{p.zero}</p>
         </div>
       </section>
 
@@ -146,28 +182,32 @@ export function AppsPage({ lang, state }: { lang: Lang; state: AskState }) {
       </section>
 
       <section className="fl-sec fl-sec--lime fl-gridbg" id="zapytaj" aria-labelledby="zapytaj-h">
-        <div className="fl-wrap fl-ask">
-          <div className="fl-ask-copy">
-            <span className="fl-eyebrow">{t.ask.eyebrow}</span>
+        <div className="fl-wrap">
+          <div className="fl-head-sec fl-ap-cfg-head">
+            <span className="fl-eyebrow">{APPS_CONFIG.eyebrow}</span>
             <h2 className="fl-h2" id="zapytaj-h">
-              {t.ask.title}
+              {APPS_CONFIG.title}
             </h2>
-            <p className="fl-lead">{t.ask.text}</p>
-            <ul className="fl-checks">
-              {h.checks.map((x) => (
-                <li key={x}>
-                  <Check />
-                  {x}
-                </li>
-              ))}
-            </ul>
+            <p className="fl-lead">{APPS_CONFIG.text}</p>
           </div>
-          <AskForm lang={lang} product="aplikacja" back={back} state={state}>
-            <div className="fl-form-full">
-              <QualifyFields btn="fl-btn fl-btn--sm" />
+          {state.status === "ok" ? (
+            <div className="fl-form fl-form-done" role="status">
+              <Check />
+              <h3 className="fl-h3">{c.form.doneTitle}</h3>
+              <p>{c.form.doneText}</p>
+              <a className="fl-btn fl-btn--ghost" href={`${back}#zapytaj`}>
+                {c.form.again}
+              </a>
             </div>
-            <ChatCarry className="fl-form-full fl-form-note" />
-          </AskForm>
+          ) : (
+            <Configurator
+              lang={lang}
+              back={back}
+              status={state.status}
+              packages={packages}
+              form={{ name: c.form.name, company: c.form.company, email: c.form.email, phone: c.form.phone, phonePlaceholder: c.form.phonePlaceholder, optional: c.form.optional, trap: c.form.trap, limit: c.form.limit, noteStart: `${noteStart}${OPERATOR.name}`, noteEnd, privacy: c.form.privacy }}
+            />
+          )}
         </div>
       </section>
     </FlyShell>

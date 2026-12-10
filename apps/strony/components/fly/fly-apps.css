@@ -1132,3 +1132,412 @@
 .fl .fl-ap-qs {
   align-content: end;
 }
+
+/* ===== Standard każdej aplikacji ===== */
+.fl .fl-ap-std-head {
+  margin: 8px 0 22px;
+}
+.fl .fl-ap-std-head p {
+  margin: 6px 0 0;
+  color: var(--fl-text);
+}
+.fl .fl-ap-std {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+}
+.fl .fl-ap-std-item {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.fl .fl-ap-std-item:hover .fl-ap-ic {
+  transform: rotate(-6deg) scale(1.06);
+}
+.fl .fl-ap-std-item b {
+  font-family: var(--fl-head);
+  font-size: 16.5px;
+  line-height: 1.25;
+}
+.fl .fl-ap-std-item span:last-child {
+  color: var(--fl-text);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* ===== Katalog dodatkowych modułów (ciemne tło) ===== */
+.fl .fl-ap-cat {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+.fl .fl-ap-cat-group {
+  padding: 22px;
+  border: 1px solid var(--ap-line-dark);
+  border-radius: var(--ap-r);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.25s var(--ap-ease),
+    border-color 0.25s var(--ap-ease);
+}
+.fl .fl-ap-cat-group:hover {
+  transform: translateY(-3px);
+  border-color: var(--fl-lime);
+}
+.fl .fl-ap-cat-group table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.fl .fl-ap-cat-group caption {
+  margin-bottom: 10px;
+  text-align: left;
+  font-family: var(--fl-head);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--fl-lime);
+}
+.fl .fl-ap-cat-group thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.fl .fl-ap-cat-group tr + tr {
+  border-top: 1px solid var(--ap-line-dark);
+}
+.fl .fl-ap-cat-group th,
+.fl .fl-ap-cat-group td {
+  padding: 10px 0;
+  vertical-align: top;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.fl .fl-ap-cat-group tbody th {
+  width: 42%;
+  padding-right: 14px;
+  font-weight: 650;
+  color: var(--fl-white);
+}
+.fl .fl-ap-cat-group td {
+  color: var(--fl-ash);
+}
+
+/* ===== Cennik: linia pod kartami ===== */
+.fl .fl-ap-zero {
+  margin: 26px 0 0;
+  font-family: var(--fl-head);
+  font-weight: 700;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.3;
+  text-align: center;
+}
+.fl .fl-ap-plans .fl-price ul {
+  list-style: none;
+  margin: 4px 0 6px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.fl .fl-ap-plans .fl-price li {
+  position: relative;
+  padding-left: 24px;
+}
+.fl .fl-ap-plans .fl-price li svg {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+}
+.fl .fl-ap-plans .fl-price-for {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+@media (min-width: 1100px) {
+  .fl .fl-ap-plans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fl .fl-ap-plans .fl-price {
+    padding: 22px;
+  }
+  .fl .fl-ap-plans .fl-price-amount {
+    font-size: 27px;
+    white-space: nowrap;
+  }
+}
+
+/* ===== Konfigurator ===== */
+.fl .fl-ap-cfg-head {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+.fl .fl-ap-cfg {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .fl .fl-ap-cfg {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .fl .fl-ap-cfg-sum {
+    position: sticky;
+    top: 96px;
+  }
+}
+.fl .fl-ap-cfg-list,
+.fl .fl-ap-cfg-sum {
+  border-radius: var(--ap-r);
+  background: var(--fl-white);
+  color: var(--fl-ink);
+  box-shadow: var(--fl-sh-2);
+}
+.fl .fl-ap-cfg-list {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+.fl .fl-ap-cfg fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.fl .fl-ap-cfg legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.fl .fl-ap-cfg-base {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--fl-ink);
+  color: var(--fl-white);
+}
+.fl .fl-ap-cfg-base > svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--fl-lime);
+  color: var(--fl-ink);
+}
+.fl .fl-ap-cfg-base span {
+  display: grid;
+  gap: 2px;
+}
+.fl .fl-ap-cfg-base b {
+  font-family: var(--fl-head);
+  font-size: 17px;
+}
+.fl .fl-ap-cfg-base small {
+  color: var(--fl-ash);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.fl .fl-ap-cfg-base em,
+.fl .fl-ap-cfg-mod em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fl .fl-ap-cfg-base em {
+  background: var(--fl-lime);
+  color: var(--fl-ink);
+}
+.fl .fl-ap-cfg-mods {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 620px) {
+  .fl .fl-ap-cfg-mods {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.fl .fl-ap-cfg-mod {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 1.5px solid #cfd1d6;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ap-ease),
+    border-color 0.2s var(--ap-ease),
+    background-color 0.2s var(--ap-ease),
+    box-shadow 0.2s var(--ap-ease);
+}
+.fl .fl-ap-cfg-mod:hover {
+  transform: translateY(-2px);
+  border-color: var(--fl-ink);
+  box-shadow: var(--fl-sh-1);
+}
+.fl .fl-ap-cfg-mod input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fl .fl-ap-cfg-mod i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #9a9da5;
+  border-radius: 7px;
+  background: var(--fl-white);
+  transition:
+    background-color 0.2s var(--ap-ease),
+    border-color 0.2s var(--ap-ease);
+}
+.fl .fl-ap-cfg-mod i svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s var(--ap-ease),
+    transform 0.2s var(--ap-ease);
+}
+.fl .fl-ap-cfg-mod em {
+  background: #eeeff2;
+  color: var(--fl-text);
+}
+.fl .fl-ap-cfg-mod:has(input:checked) {
+  border-color: var(--fl-ink);
+  background: var(--fl-lime);
+}
+.fl .fl-ap-cfg-mod:has(input:checked) i {
+  background: var(--fl-ink);
+  border-color: var(--fl-ink);
+  color: var(--fl-lime);
+}
+.fl .fl-ap-cfg-mod:has(input:checked) i svg {
+  opacity: 1;
+  transform: none;
+}
+.fl .fl-ap-cfg-mod:has(input:checked) em {
+  background: var(--fl-ink);
+  color: var(--fl-white);
+}
+.fl .fl-ap-cfg-mod:has(input:focus-visible) {
+  outline: 3px solid var(--fl-ink);
+  outline-offset: 3px;
+}
+.fl .fl-ap-cfg-sum {
+  overflow: hidden;
+}
+.fl .fl-ap-cfg-pack {
+  display: grid;
+  gap: 4px;
+  padding: 22px;
+  background: var(--fl-ink);
+  color: var(--fl-white);
+}
+.fl .fl-ap-cfg-count {
+  color: var(--fl-ash);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.fl .fl-ap-cfg-name {
+  margin-top: 6px;
+  font-family: var(--fl-head);
+  font-size: 18px;
+}
+.fl .fl-ap-cfg-price {
+  font-family: var(--fl-head);
+  font-size: clamp(32px, 4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--fl-lime);
+}
+.fl .fl-ap-cfg-alt {
+  color: var(--fl-ash);
+  font-size: 15px;
+}
+.fl .fl-ap-cfg-zero {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--fl-lime);
+  color: var(--fl-ink);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.fl .fl-ap-cfg-fields {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+}
+.fl .fl-ap-cfg-fields > b {
+  font-family: var(--fl-head);
+  font-size: 17px;
+}
+.fl .fl-ap-cfg-fields label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fl .fl-ap-cfg-fields small {
+  font-weight: 500;
+  color: var(--fl-text);
+}
+.fl .fl-ap-cfg-fields :is(input, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1.5px solid #b9bbc1;
+  border-radius: var(--fl-r-sm, 10px);
+  background: var(--fl-white);
+  color: var(--fl-ink);
+  font-size: 16px;
+  transition:
+    border-color 0.2s var(--ap-ease),
+    box-shadow 0.2s var(--ap-ease);
+}
+.fl .fl-ap-cfg-fields textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.fl .fl-ap-cfg-fields :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--fl-ink);
+  box-shadow: 0 0 0 4px var(--fl-lime);
+}
+.fl .fl-ap-cfg-fields .fl-btn {
+  margin-top: 4px;
+  justify-content: center;
+}
+.fl .fl-ap-cfg-fields .fl-form-note {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl .fl-ap-cfg-mod,
+  .fl .fl-ap-cat-group,
+  .fl .fl-ap-std-item .fl-ap-ic {
+    transition: none;
+    transform: none !important;
+  }
+}

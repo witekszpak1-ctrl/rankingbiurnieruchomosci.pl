@@ -1,4 +1,6 @@
 import { qualifyText } from "@/lib/aplikacje";
+import { configText } from "@/lib/aplikacje-moduly";
+import { APPS_PACKAGES } from "@/lib/pakiety";
 import { originFrom } from "@/lib/config";
 import { safeBack, sameOrigin, seeOther, withQuery } from "@/lib/http";
 import { notifyOperators } from "@/lib/mail";
@@ -26,18 +28,20 @@ export async function POST(req: Request) {
 
   const story = field(form.get("message"), 4000);
   const qualify = qualifyText((n) => form.getAll(n).map((v) => field(v, 120)));
+  // Konfigurator na podstronie aplikacji: do zapytania trafiają tylko moduły z naszej listy i dobrany do nich pakiet.
+  const config = form.has("konfigurator") ? configText(form.getAll("modul").map((v) => field(v, 40)), (key) => APPS_PACKAGES.find((p) => p.key === key)?.name ?? key) : "";
   const chat = field(form.get("rozmowa"), 6000);
   const name = field(form.get("name"), 120);
   const company = field(form.get("company"), 160);
   const email = field(form.get("email"), 160);
   const phone = field(form.get("phone"), 40);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  // Wystarczy opis albo wybrany problem z listy (pytania kwalifikacyjne).
+  // Wystarczy opis, wybrany problem z listy (pytania kwalifikacyjne) albo konfiguracja z konfiguratora.
   const product = PRODUCTS[field(form.get("produkt"), 20)] ?? "";
   const lang = field(form.get("jezyk"), 2);
   const source = [product && `Produkt: ${product}`, LANGS.has(lang) && `Język strony: ${lang}`, form.has("back") && `Strona: ${BACK}`].filter(Boolean).join("\n");
-  const message = [source, qualify, story && `Opis:\n${story}`, chat && `Rozmowa z asystentem AI na stronie:\n${chat}`].filter(Boolean).join("\n\n");
-  if ((story.length < 10 && !form.getAll("problem").length) || !name || !emailOk) return seeOther(withQuery(BACK, { zapytanie: "blad" }, ANCHOR));
+  const message = [source, config, qualify, story && `Opis:\n${story}`, chat && `Rozmowa z asystentem AI na stronie:\n${chat}`].filter(Boolean).join("\n\n");
+  if ((story.length < 10 && !form.getAll("problem").length && !config) || !name || !emailOk) return seeOther(withQuery(BACK, { zapytanie: "blad" }, ANCHOR));
 
   await addInquiry({ name, company, email, phone, message });
   await notifyOperators(
