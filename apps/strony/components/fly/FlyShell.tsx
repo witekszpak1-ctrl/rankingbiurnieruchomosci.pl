@@ -5,7 +5,7 @@ import { Logo } from "../Logo";
 import { LangLinks, StickyCta } from "./FlyClient";
 import "./fly.css";
 
-export type FlyActive = "aplikacje" | "strony-3d" | "strony" | "realizacje" | "cennik";
+export type FlyActive = "aplikacje" | "problemy" | "strony-3d" | "strony" | "realizacje" | "cennik";
 
 /** Adres tej samej strony w innym języku (do przełącznika). Gdy strona nie istnieje w danym języku: strona główna. */
 function sameIn(lang: Lang, route: RouteKey): string {
@@ -35,6 +35,7 @@ export function FlyShell({ lang, active, route, cta = "#zapytaj", tone, children
   const t = dict(lang).common;
   const nav: { key: FlyActive; label: string; to: string }[] = [
     { key: "aplikacje", label: t.nav.apps, to: href(lang, "aplikacje") },
+    { key: "problemy", label: t.nav.problems, to: href(lang, "problemy") },
     { key: "strony-3d", label: t.nav.s3d, to: href(lang, "strony-3d") },
     { key: "realizacje", label: t.nav.work, to: href(lang, "realizacje") },
     { key: "cennik", label: t.nav.pricing, to: href(lang, "home", "cennik") },

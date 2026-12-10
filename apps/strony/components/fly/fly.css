@@ -717,7 +717,7 @@
   justify-self: start;
   margin-top: 14px;
 }
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .fl-nav {
     display: flex;
   }
@@ -1752,4 +1752,12 @@
 }
 .fl-packs .fl-price-amount--above {
   font-size: clamp(24px, 2vw, 28px);
+}
+
+/* Pasek obietnicy: na wąskim ekranie dwie równe linie. Przycisk w nagłówku w jednej linii. */
+.fl-bar {
+  text-wrap: balance;
+}
+.fl-top-side > .fl-btn {
+  white-space: nowrap;
 }
