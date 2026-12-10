@@ -18,8 +18,13 @@
   --fl-line-dark: #2a2b2f;
   --fl-r: 18px;
   --fl-r-sm: 12px;
-  --fl-sh-1: 0 1px 2px rgb(10 10 11 / 0.04), 0 6px 18px rgb(10 10 11 / 0.05);
-  --fl-sh-2: 0 2px 4px rgb(10 10 11 / 0.05), 0 16px 36px rgb(10 10 11 / 0.1);
+  --fl-sh-1: 0 1px 1px rgb(10 10 11 / 0.04), 0 2px 4px rgb(10 10 11 / 0.04), 0 8px 20px rgb(10 10 11 / 0.05);
+  --fl-sh-2: 0 1px 2px rgb(10 10 11 / 0.05), 0 6px 12px rgb(10 10 11 / 0.06), 0 22px 44px rgb(10 10 11 / 0.1);
+  /* Przyciski: jasna krawędź u góry, ciemna u dołu i miękki cień pod spodem (wypukły, "fizyczny" przycisk). */
+  --fl-sh-btn: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.35), 0 1px 2px rgb(10 10 11 / 0.2), 0 6px 14px rgb(10 10 11 / 0.18);
+  --fl-sh-btn-up: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -2px 0 rgb(0 0 0 / 0.35), 0 2px 4px rgb(10 10 11 / 0.2), 0 14px 28px rgb(10 10 11 / 0.26);
+  --fl-sh-btn-lime: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(29 38 0 / 0.28), 0 1px 2px rgb(10 10 11 / 0.25), 0 8px 22px rgb(194 249 0 / 0.22);
+  --fl-sh-btn-light: inset 0 -2px 0 rgb(10 10 11 / 0.1), 0 1px 2px rgb(10 10 11 / 0.08), 0 5px 12px rgb(10 10 11 / 0.08);
   --fl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --fl-t: 0.28s var(--fl-ease);
   --fl-head: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
@@ -119,13 +124,35 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: linear-gradient(to right, rgb(10 10 11 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(10 10 11 / 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
+  /* Linie co 64 px, wyraźniejsze co czwartą (256 px) i małe kropki na przecięciach. Siatka wygasa ku dołowi i bokom. */
+  --fl-g: rgb(10 10 11 / 0.1);
+  --fl-g2: rgb(10 10 11 / 0.2);
+  background-image:
+    radial-gradient(circle at center, var(--fl-g2) 0 1.5px, transparent 2px),
+    linear-gradient(to right, var(--fl-g2) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fl-g2) 1px, transparent 1px),
+    linear-gradient(to right, var(--fl-g) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fl-g) 1px, transparent 1px);
+  background-size:
+    64px 64px,
+    256px 256px,
+    256px 256px,
+    64px 64px,
+    64px 64px;
+  background-position:
+    -32px -32px,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(120% 100% at 50% 0%, #000 45%, transparent 100%);
 }
 .fl-sec--dark.fl-gridbg::before,
 .fl-card--dark.fl-gridbg::before,
 .fl-stats.fl-gridbg::before {
-  background-image: linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  --fl-g: rgb(255 255 255 / 0.07);
+  --fl-g2: rgb(255 255 255 / 0.14);
 }
 
 /* ===== Tekst ===== */
@@ -245,7 +272,8 @@
   line-height: 1.2;
   letter-spacing: -0.005em;
   cursor: pointer;
-  box-shadow: var(--fl-sh-1);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 55%);
+  box-shadow: var(--fl-sh-btn);
   transition:
     transform var(--fl-t),
     box-shadow var(--fl-t),
@@ -260,32 +288,46 @@
 }
 .fl-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--fl-sh-2);
+  box-shadow: var(--fl-sh-btn-up);
 }
 .fl-btn:hover svg {
   transform: translateX(4px);
 }
 .fl-btn:active {
-  transform: translateY(0);
-  box-shadow: var(--fl-sh-1);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), 0 1px 1px rgb(10 10 11 / 0.15);
 }
 .fl-btn--lime {
   background: var(--fl-lime);
   border-color: var(--fl-lime);
   color: var(--fl-ink);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 60%);
+  box-shadow: var(--fl-sh-btn-lime);
 }
+.fl-btn--lime:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -2px 0 rgb(29 38 0 / 0.28),
+    0 2px 4px rgb(10 10 11 / 0.3),
+    0 14px 34px rgb(194 249 0 / 0.32);
+}
+/* Drugi przycisk: biały z czarnym obrysem i delikatnym cieniem, po najechaniu robi się czarny. */
 .fl-btn--ghost {
-  background: transparent;
+  background: var(--fl-white);
+  background-image: none;
   color: var(--fl-ink);
-  box-shadow: none;
+  box-shadow: var(--fl-sh-btn-light);
 }
 .fl-btn--ghost:hover {
   background: var(--fl-ink);
   color: var(--fl-white);
+  box-shadow: var(--fl-sh-btn-up);
 }
 :where(.fl-sec--dark, .fl-card--dark, .fl-foot) .fl-btn--ghost {
+  background: transparent;
   border-color: var(--fl-white);
   color: var(--fl-white);
+  box-shadow: none;
 }
 :where(.fl-sec--dark, .fl-card--dark, .fl-foot) .fl-btn--ghost:hover {
   background: var(--fl-white);
@@ -1411,4 +1453,194 @@
 }
 .fl .fl-eyebrow.fl-eyebrow--pill {
   color: var(--fl-lime);
+}
+
+/* ===== Dopracowanie szczegółów (Witek 10.12.2026: wyraźna siatka, przyciski z cieniami, całość "profi") ===== */
+/* Etykieta nad nagłówkiem sekcji: mały limonkowy kwadrat z czarną ramką. */
+.fl-eyebrow:not(.fl-eyebrow--pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.fl-eyebrow:not(.fl-eyebrow--pill)::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--fl-lime);
+  box-shadow: 0 0 0 1.5px var(--fl-ink);
+}
+.fl-sec--dark .fl-eyebrow:not(.fl-eyebrow--pill)::before {
+  box-shadow: none;
+}
+.fl-sec--lime .fl-eyebrow:not(.fl-eyebrow--pill)::before {
+  background: var(--fl-ink);
+  box-shadow: none;
+}
+.fl-eyebrow--pill {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 4px 10px rgb(10 10 11 / 0.18);
+}
+/* Podświetlony fragment nagłówka: lekko wypukły. */
+.fl-mark {
+  box-shadow: inset 0 -0.08em 0 rgb(29 38 0 / 0.16);
+}
+.fl-sec--lime .fl-mark {
+  box-shadow: 0 0.06em 0 rgb(10 10 11 / 0.25), 0 0.2em 0.5em rgb(10 10 11 / 0.2);
+}
+/* Karty: cienka ramka i warstwowy cień; po najechaniu ramka ciemnieje. */
+.fl-card:not(.fl-card--dark, .fl-card--lime) {
+  border: 1px solid var(--fl-line);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, var(--fl-sh-1);
+}
+.fl-sec--dark .fl-card:not(.fl-card--lime, .fl-card--white) {
+  border-color: var(--fl-line-dark);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.fl-card--dark {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--fl-sh-2);
+}
+.fl-card--hover {
+  transition:
+    transform var(--fl-t),
+    box-shadow var(--fl-t),
+    border-color var(--fl-t);
+}
+.fl-card--hover:not(.fl-card--dark, .fl-card--lime):hover {
+  border-color: var(--fl-ink);
+  box-shadow: var(--fl-sh-2);
+}
+.fl-card-img {
+  border-bottom: 1px solid var(--fl-line);
+}
+.fl-tag {
+  box-shadow: 0 1px 2px rgb(10 10 11 / 0.06);
+}
+/* Kroki i karty cennika. */
+.fl-steps li {
+  border: 1px solid var(--fl-line-dark);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.fl-steps li::before {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -2px 0 rgb(29 38 0 / 0.25), 0 6px 16px rgb(194 249 0 / 0.18);
+}
+.fl-steps li:hover {
+  border-color: var(--fl-lime);
+}
+.fl-sec:not(.fl-sec--dark) .fl-steps li {
+  border-color: var(--fl-line);
+  box-shadow: var(--fl-sh-1);
+}
+.fl-sec:not(.fl-sec--dark) .fl-steps li::before {
+  box-shadow: var(--fl-sh-btn);
+}
+.fl-sec:not(.fl-sec--dark) .fl-steps li:hover {
+  border-color: var(--fl-ink);
+}
+.fl-price {
+  border: 1px solid var(--fl-line);
+  box-shadow: var(--fl-sh-1);
+}
+.fl-price--hot {
+  border-color: var(--fl-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--fl-sh-2);
+}
+/* Pas liczb: znak plus na liniach podziału (komputer). */
+@media (min-width: 760px) {
+  .fl-stats-in > div {
+    position: relative;
+  }
+  .fl-stats-in > div + div::before {
+    content: "+";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    line-height: 26px;
+    text-align: center;
+    background: var(--fl-ink);
+    color: var(--fl-lime);
+    font-family: var(--fl-head);
+    font-weight: 700;
+    font-size: 20px;
+  }
+}
+.fl-stats b {
+  text-shadow: 0 0 28px rgb(194 249 0 / 0.25);
+}
+/* Ramka zrzutu: wypukła krawędź i głęboki, miękki cień. */
+.fl-shot-frame {
+  border: 1px solid #2a2b2f;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 2px 4px rgb(10 10 11 / 0.1),
+    0 12px 24px rgb(10 10 11 / 0.14),
+    0 36px 72px rgb(10 10 11 / 0.22);
+}
+.fl-pay {
+  box-shadow:
+    0 2px 0 var(--fl-ink),
+    0 10px 24px rgb(10 10 11 / 0.2);
+}
+.fl-pay b {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(29 38 0 / 0.22);
+}
+/* Nagłówek: cień, gdy leży na treści. */
+.fl-top {
+  box-shadow: 0 1px 0 rgb(10 10 11 / 0.04), 0 8px 24px rgb(10 10 11 / 0.05);
+}
+/* Formularz i pytania. */
+.fl-form {
+  border: 1.5px solid var(--fl-ink);
+  box-shadow:
+    0 3px 0 var(--fl-ink),
+    0 24px 48px rgb(10 10 11 / 0.18);
+}
+.fl-pick label {
+  background: var(--fl-white);
+  box-shadow: var(--fl-sh-btn-light);
+}
+.fl-pick label:has(input:checked) {
+  box-shadow: var(--fl-sh-btn);
+}
+.fl-faq summary::after {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(29 38 0 / 0.22), 0 2px 6px rgb(10 10 11 / 0.12);
+}
+.fl-row {
+  border-radius: var(--fl-r-sm);
+}
+/* Krótka odpowiedź: limonkowa belka zamiast czarnej kreski. */
+.fl-answer p {
+  border-left: 0;
+  padding: 18px 22px;
+  border-radius: var(--fl-r-sm);
+  background: var(--fl-card);
+  box-shadow: inset 4px 0 0 var(--fl-ink);
+}
+
+/* Cennik: druga linia ceny (opłaty miesięczne), zdanie pod kartami i wiersze pozostałych produktów. */
+.fl-price-amount {
+  white-space: nowrap;
+}
+.fl-price-alt {
+  margin-top: -6px;
+  font-family: var(--fl-head);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--fl-text);
+}
+.fl-price--hot .fl-price-alt {
+  color: var(--fl-ash);
+}
+.fl-price .fl-btn {
+  align-self: flex-start;
+}
+.fl-price-note {
+  margin-top: 20px;
+  max-width: 720px;
+  color: var(--fl-text);
+  font-size: 0.95em;
+}
+.fl-rows--after {
+  margin-top: 40px;
 }

@@ -1,4 +1,4 @@
-import { APPS_CRM, APPS_FAQ, APPS_OFFER } from "@/lib/aplikacje";
+import { APPS_CRM, APPS_FAQ, APPS_OFFER, APPS_PRICES } from "@/lib/aplikacje";
 import { dict } from "@/lib/i18n";
 import { COMMON_FAQ, REALIZATIONS } from "@/lib/landing";
 import { APPS_AMOUNTS, APPS_MONTHS, OFFER, appsMonthly, fill, zl } from "@/lib/oferta";
@@ -22,7 +22,7 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
   const t = all.home;
   const c = all.common;
   const home = href(lang, "home");
-  const [a, b, d] = APPS_AMOUNTS;
+  const [a, , d] = APPS_AMOUNTS;
   const faqAll = [...APPS_FAQ, ...COMMON_FAQ];
   const faq = FAQ_PICK.map((q) => faqAll.find((f) => f.q === q)).filter((f): f is { q: string; a: string } => Boolean(f));
 
@@ -69,7 +69,49 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
         </div>
       </section>
 
-      <Stats items={t.stats} />
+      <Stats items={t.stats.map((x) => ({ ...x, value: fill(x.value, { from: a / 1000, to: d / 1000 }) }))} />
+
+      <section className="fl-sec" id="cennik" aria-labelledby="cennik-h">
+        <div className="fl-wrap">
+          <SecHead eyebrow={t.pricing.eyebrow} title={t.pricing.title} text={fill(t.pricing.text, { a: zl(a, lang), c: zl(d, lang) })} id="cennik-h" />
+          <div className="fl-grid-3">
+            {APPS_PRICES.map((p, i) => (
+              <article className={`fl-price${i === 1 ? " fl-price--hot" : ""}`} key={p.title}>
+                <h3 className="fl-price-name">{p.title}</h3>
+                <b className="fl-price-amount">{zl(APPS_AMOUNTS[i], lang)}</b>
+                <span className="fl-price-alt">{fill(t.pricing.monthly, { n: APPS_MONTHS, m: zl(appsMonthly(APPS_AMOUNTS[i]), lang) })}</span>
+                <p>{p.text}</p>
+                <a className={i === 1 ? "fl-btn fl-btn--lime" : "fl-link"} href="#zapytaj" aria-label={`${p.title}: ${c.cta}`}>
+                  {c.cta}
+                  <Arrow />
+                </a>
+              </article>
+            ))}
+          </div>
+          <p className="fl-price-note">{fill(t.pricing.above, { c: zl(d, lang), n: APPS_MONTHS })}</p>
+          <div className="fl-rows fl-rows--after">
+            <div className="fl-row">
+              <h3 className="fl-h3">{t.products.s3d.name}</h3>
+              <p className="fl-row-price">{t.products.askPrice}</p>
+              <a className="fl-link" href={href(lang, "strony-3d")} aria-label={`${t.products.s3d.name}: ${t.pricing.details}`}>
+                {t.pricing.details}
+                <Arrow />
+              </a>
+            </div>
+            <div className="fl-row">
+              <h3 className="fl-h3">{t.products.sites.name}</h3>
+              <p className="fl-row-price">
+                {fill(t.pricing.site, { price: zl(OFFER.site.price, lang), n: OFFER.siteMonths, monthly: zl(OFFER.site.monthly, lang) })}
+                <small>{fill(t.pricing.sitePro, { price: zl(OFFER.sitePro.price, lang), n: OFFER.siteMonths, monthly: zl(OFFER.sitePro.monthly, lang) })}</small>
+              </p>
+              <a className="fl-link" href={href(lang, "strony")} aria-label={`${t.products.sites.name}: ${t.pricing.details}`}>
+                {t.pricing.details}
+                <Arrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="fl-answer">
         <div className="fl-wrap">
@@ -135,46 +177,6 @@ export function HomePage({ lang, state }: { lang: Lang; state: AskState }) {
         <div className="fl-wrap">
           <SecHead eyebrow={t.steps.eyebrow} title={t.steps.title} id="kroki-h" />
           <Steps items={t.steps.items} />
-        </div>
-      </section>
-
-      <section className="fl-sec" id="cennik" aria-labelledby="cennik-h">
-        <div className="fl-wrap">
-          <SecHead eyebrow={t.pricing.eyebrow} title={t.pricing.title} text={t.pricing.text} id="cennik-h" />
-          <div className="fl-rows">
-            <div className="fl-row">
-              <h3 className="fl-h3">{t.products.apps.name}</h3>
-              <p className="fl-row-price">
-                {fill(t.pricing.apps, { a: zl(a, lang), b: zl(b, lang), c: zl(d, lang) })}
-                <small>
-                  {fill(t.pricing.appsMonthly, { n: APPS_MONTHS, a: zl(appsMonthly(a), lang), b: zl(appsMonthly(b), lang), c: zl(appsMonthly(d), lang) })}. {fill(t.pricing.appsAbove, { c: zl(d, lang) })}
-                </small>
-              </p>
-              <a className="fl-link" href={href(lang, "aplikacje")} aria-label={`${t.products.apps.name}: ${t.pricing.details}`}>
-                {t.pricing.details}
-                <Arrow />
-              </a>
-            </div>
-            <div className="fl-row">
-              <h3 className="fl-h3">{t.products.s3d.name}</h3>
-              <p className="fl-row-price">{t.products.askPrice}</p>
-              <a className="fl-link" href={href(lang, "strony-3d")} aria-label={`${t.products.s3d.name}: ${t.pricing.details}`}>
-                {t.pricing.details}
-                <Arrow />
-              </a>
-            </div>
-            <div className="fl-row">
-              <h3 className="fl-h3">{t.products.sites.name}</h3>
-              <p className="fl-row-price">
-                {fill(t.pricing.site, { price: zl(OFFER.site.price, lang), n: OFFER.siteMonths, monthly: zl(OFFER.site.monthly, lang) })}
-                <small>{fill(t.pricing.sitePro, { price: zl(OFFER.sitePro.price, lang), n: OFFER.siteMonths, monthly: zl(OFFER.sitePro.monthly, lang) })}</small>
-              </p>
-              <a className="fl-link" href={href(lang, "strony")} aria-label={`${t.products.sites.name}: ${t.pricing.details}`}>
-                {t.pricing.details}
-                <Arrow />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 

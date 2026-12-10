@@ -17,7 +17,8 @@ export const home = {
   stats: [
     { value: "0 zł", label: "przedpłat i zadatków" },
     { value: "0", label: "umów na start" },
-    { value: "Cena", label: "podana przed startem" },
+    /** {from} i {to}: najniższy i najwyższy próg ceny aplikacji w tysiącach złotych (z lib/). */
+    { value: "{from}-{to} tys. zł", label: "cena podana przed startem" },
   ],
   /** Krótka odpowiedź zwykłym tekstem: czytają ją wyszukiwarki i asystenci AI. {apps} i {site} to ceny z lib/. */
   answer:
@@ -66,12 +67,12 @@ export const home = {
   },
   pricing: {
     eyebrow: "Cennik",
-    title: "Cenę znasz, zanim zaczniemy.",
-    text: "Płacisz jednorazowo albo w 12 miesięcznych opłatach. Zawsze dopiero po akceptacji gotowej pracy.",
+    title: "Płacisz za gotową aplikację, nie za obietnicę.",
+    text: "Aplikacje kosztują od {a} do {c}. Dokładną cenę znasz, zanim zaczniemy pracę.",
+    monthly: "albo {n} opłat po {m}",
+    above: "Powyżej {c} wycena indywidualna po rozmowie. Płacisz jednorazowo albo w {n} miesięcznych opłatach, zawsze dopiero po akceptacji gotowej pracy.",
+    other: "Strony",
     or: "albo",
-    apps: "{a}, {b} albo {c}, zależnie od wielkości aplikacji",
-    appsMonthly: "albo 12 opłat po {a}, {b} albo {c}",
-    appsAbove: "Powyżej {c} wycena indywidualna po rozmowie.",
     site: "{price} albo {n} x {monthly}",
     sitePro: "Z automatyzacjami: {price} albo {n} x {monthly}",
     details: "Szczegóły",
