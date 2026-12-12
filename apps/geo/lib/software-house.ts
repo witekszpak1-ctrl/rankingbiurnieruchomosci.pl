@@ -14,6 +14,10 @@ export type ShKeyword = {
   competition: string | null;
   intent: string | null;
   months: Month[];
+  /** Ile bardzo podobnych fraz z tymi samymi liczbami sklejono w tę jedną. */
+  variants?: number;
+  /** Miesiące z jednorazowym skokiem w danych Google, wygładzone do mediany. */
+  smoothed?: string[];
 };
 export type ShCompetitor = { domain: string; avg_position: number; keywords: number; etv: number; visibility: number };
 export type ShSerp = { keyword: string; results: { pos: number; domain: string; title: string }[] };
@@ -26,6 +30,7 @@ export type ShData = {
   competitors: ShCompetitor[];
   serp: ShSerp[];
   notes: string[];
+  raw_count?: number;
 };
 
 export type TrendKind = "rosnie" | "spada" | "stabilnie" | "nowa";

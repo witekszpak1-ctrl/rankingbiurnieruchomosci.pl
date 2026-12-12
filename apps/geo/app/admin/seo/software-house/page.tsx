@@ -57,7 +57,7 @@ export default async function SoftwareHouse({ searchParams }: { searchParams: SP
         <>
           <div className="g4">
             <StatTile icon="search" label="Fraz, które ktoś wpisuje" value={formatInt(data.keywords.length)} note={`stan z ${formatDate(data.checked_at)}`} />
-            <StatTile icon="pulse" label="Wyszukiwań miesięcznie" value={formatInt(all.volume)} note="suma średnich z 12 miesięcy" />
+            <StatTile icon="pulse" label="Wyszukiwań miesięcznie" value={formatInt(all.volume)} note="suma średnich miesięcznych z ostatniego roku" />
             <StatTile icon="check" tone="good" label="Rosnących fraz" value={formatInt(counts.rosnie + counts.nowa)} note={`spadających: ${formatInt(counts.spada)}`} hint="Rośnie: średnia ostatnich 3 miesięcy co najmniej 15% wyżej niż 3 pierwszych miesięcy roku. Nowa: rok temu nikt jej nie wpisywał." />
             <StatTile icon="target" tone={all.growth.kind === "spada" ? "bad" : "accent"} label="Cała branża w roku" value={formatPct(all.growth.pct)} note="ostatnie 3 mies. wobec 3 pierwszych" />
           </div>
@@ -65,7 +65,7 @@ export default async function SoftwareHouse({ searchParams }: { searchParams: SP
           <Card flush className="mt-16" title="Grupy usług" sub="Kliknij grupę, żeby zawęzić wykres i listę fraz">
             <div className="tw">
               <table>
-                <thead><tr><th>Grupa</th><th className="num">Fraz</th><th className="num">Wyszukiwań / mies.</th><th className="num">Zmiana w roku</th><th>12 miesięcy</th></tr></thead>
+                <thead><tr><th>Grupa</th><th className="num">Fraz</th><th className="num">Wyszukiwań / mies.</th><th className="num">Zmiana w roku</th><th>Ostatni rok</th></tr></thead>
                 <tbody>
                   {groups.map((g) => (
                     <tr key={g.group} className={g.group === f.group ? "hl" : undefined}>
@@ -73,7 +73,7 @@ export default async function SoftwareHouse({ searchParams }: { searchParams: SP
                       <td className="num">{formatInt(g.phrases)}</td>
                       <td className="num"><b>{formatInt(g.volume)}</b></td>
                       <td className="num"><Pill tone={TREND_TONE[g.growth.kind]}>{formatPct(g.growth.pct)}</Pill></td>
-                      <td><Sparkline values={g.months} label={`wyszukiwania grupy ${g.group} w ostatnich 12 miesiącach`} /></td>
+                      <td><Sparkline values={g.months} label={`wyszukiwania grupy ${g.group} w ostatnim roku`} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -82,7 +82,7 @@ export default async function SoftwareHouse({ searchParams }: { searchParams: SP
           </Card>
           <Card className="mt-16" title={`Wyszukiwania miesiąc po miesiącu: ${f.group === "Wszystkie" ? "cała branża" : f.group}`} sub={`${monthLabel(axis[0])} - ${monthLabel(axis[axis.length - 1])}, zmiana w roku ${formatPct(current.growth.pct)}`}>
             <LineChart
-              ariaLabel={`Suma wyszukiwań fraz (${current.group}) w ostatnich 12 miesiącach`}
+              ariaLabel={`Suma wyszukiwań fraz (${current.group}) w ostatnim roku`}
               format="int"
               yLabel="Wyszukiwań w miesiącu"
               points={axis.map((m, i) => ({ date: `${m}-01`, value: current.months[i], title: `${monthLabel(m)}: ${formatInt(current.months[i])}` }))}
@@ -102,17 +102,17 @@ export default async function SoftwareHouse({ searchParams }: { searchParams: SP
             </div>
             <div className="tw">
               <table>
-                <thead><tr><th>Fraza</th><th className="num">Wyszukiwań / mies.</th><th>Trend</th><th className="num">Zmiana w roku</th><th>Ostatnie 12 miesięcy</th><th>Trudność</th><th className="num">CPC</th></tr></thead>
+                <thead><tr><th>Fraza</th><th className="num">Wyszukiwań / mies.</th><th>Trend</th><th className="num">Zmiana w roku</th><th>Ostatni rok</th><th>Trudność</th><th className="num">CPC</th></tr></thead>
                 <tbody>
                   {shown.length ? shown.map((r) => {
                     const d = difficultyLabel(r.difficulty);
                     return (
                       <tr key={r.keyword}>
-                        <td><b>{r.keyword}</b><span className="cell-sub">{r.group}</span></td>
+                        <td><b>{r.keyword}</b><span className="cell-sub">{r.group}{r.variants && r.variants > 1 ? `, i ${r.variants - 1} bardzo podobnych` : ""}</span></td>
                         <td className="num"><b>{formatInt(r.volume)}</b></td>
                         <td><Pill tone={TREND_TONE[r.growth.kind]}>{TREND_LABEL[r.growth.kind]}</Pill></td>
                         <td className="num">{formatPct(r.growth.pct)}</td>
-                        <td><Sparkline values={r.values} label={`wyszukiwania frazy ${r.keyword} w ostatnich 12 miesiącach`} /></td>
+                        <td><Sparkline values={r.values} label={`wyszukiwania frazy ${r.keyword} w ostatnim roku`} /></td>
                         <td>{d.label === "-" ? <span className="muted">-</span> : <Pill tone={d.tone}>{d.label}</Pill>}</td>
                         <td className="num">{r.cpc_usd === null ? <span className="muted">-</span> : `${r.cpc_usd.toFixed(2)} USD`}</td>
                       </tr>
