@@ -5,6 +5,9 @@ miesiąc po miesiącu za ostatni rok. Uruchamiane w kontenerze robota (tam są d
 
     docker exec -i <robot> python3 - < apps/worker/scripts/software_house.py > software-house.json
 
+albo bez serwera i bez Maca: GitHub Actions "software-house-badanie" (klucze z sekretów DATAFORSEO_LOGIN,
+DATAFORSEO_PASSWORD, LITESCRAPE_API_KEY), które od razu wczytuje wynik do zakładki i wdraża.
+
 Płatne: DataForSEO Labs (keyword_suggestions dla każdego słowa, serp_competitors raz) i LiteScrape (wyniki Google dla
 najpopularniejszych fraz). Twardy limit kosztu DataForSEO: BUDGET_USD. Zużycie trafia do liczników /admin/koszty.
 Wynik (JSON) na standardowe wyjście, postęp na stderr. Hasła i klucze nigdy nie są wypisywane.
@@ -20,8 +23,7 @@ from urllib.parse import urlparse
 
 from katalog_worker.dataforseo import (LANGUAGE, LOCATION_POLAND, DataForSeoClient, DataForSeoError,
                                        DataForSeoUnavailable, load_credentials)
-from katalog_worker.db import connect
-from katalog_worker.repo import Repo
+import os
 
 BUDGET_USD = 2.0
 SUGGEST_LIMIT = 300
@@ -92,9 +94,14 @@ def main() -> int:
     if creds is None:
         log("brak danych DataForSEO")
         return 2
-    conn = connect()
-    repo = Repo(conn)
-    used, limit = repo.api_usage_status("dataforseo")
+    # Na serwerze (DATABASE_URL) liczniki kosztów idą do bazy, w GitHub Actions (same klucze z sekretów) bez bazy.
+    repo = None
+    if os.environ.get("DATABASE_URL"):
+        from katalog_worker.db import connect
+        from katalog_worker.repo import Repo
+
+        repo = Repo(connect())
+    used, limit = repo.api_usage_status("dataforseo") if repo else (0, None)
     dfs = DataForSeoClient(creds, budget=None if limit is None else max(0, limit - used))
     notes: list[str] = []
     rows: dict[str, dict] = {}
@@ -145,15 +152,19 @@ def main() -> int:
         notes.append(str(exc)[:200])
         top, competitors = sorted(rows.values(), key=lambda r: -r["volume"]), []
     finally:
-        if dfs.usage():
+        if dfs.usage() and repo:
             repo.api_usage_add(dfs.usage())
 
     # Kto jest dziś w Google na najpopularniejsze frazy (LiteScrape).
     serp: list[dict] = []
     try:
-        from katalog_worker.litescrape import LiteScrapeError, open_client
+        from katalog_worker.litescrape import LiteScrapeClient, LiteScrapeError, open_client
 
-        client, _config = open_client(repo)
+        if repo:
+            client, _config = open_client(repo)
+        else:
+            key = os.environ.get("LITESCRAPE_API_KEY", "").strip()
+            client = LiteScrapeClient(key, budget=SERP_TOP * 2) if key else None
         if client is None:
             notes.append("brak klucza LiteScrape, wyniki Google pominięte")
         else:
@@ -173,7 +184,7 @@ def main() -> int:
                     serp.append({"keyword": r["keyword"], "results": results[:10]})
                     log(f"Google: {r['keyword']} ({len(results)})")
             finally:
-                if client.usage():
+                if client.usage() and repo:
                     repo.api_usage_add(client.usage())
     except Exception as exc:  # noqa: BLE001 - wyniki Google są dodatkiem, nie blokują badania
         notes.append(f"LiteScrape: {str(exc)[:160]}")
