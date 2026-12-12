@@ -3,6 +3,7 @@ import Link from "next/link";
 const TABS = [
   { href: "/admin/seo", label: "Frazy" },
   { href: "/admin/seo/blog", label: "Pytania na bloga" },
+  { href: "/admin/seo/software-house", label: "Software house" },
 ] as const;
 
 export function SeoTabs({ current }: { current: (typeof TABS)[number]["href"] }) {

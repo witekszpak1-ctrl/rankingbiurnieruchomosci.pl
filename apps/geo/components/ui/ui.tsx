@@ -131,9 +131,9 @@ export function StatTile({
 
 // ===== SegmentedControl (linki z parametrem adresu) =====
 
-export function Segmented({ items, label }: { items: { label: string; href: string; active: boolean }[]; label: string }) {
+export function Segmented({ items, label, wrap }: { items: { label: string; href: string; active: boolean }[]; label: string; wrap?: boolean }) {
   return (
-    <nav className="seg" aria-label={label}>
+    <nav className={wrap ? "seg wrap" : "seg"} aria-label={label}>
       {items.map((i) => (
         <Link key={i.href} href={i.href} scroll={false} aria-current={i.active ? "page" : undefined}>
           {i.label}

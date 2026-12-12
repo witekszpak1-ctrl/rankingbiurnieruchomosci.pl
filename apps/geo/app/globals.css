@@ -662,3 +662,9 @@ td .hit { white-space: nowrap; }
 .live-bar { height: 8px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
 .live-bar span { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width 0.6s ease; }
 @media (prefers-reduced-motion: reduce) { .live-spin { animation-duration: 3s; } .live-bar span { transition: none; } }
+
+/* Mapa cieplna miesiąc po miesiącu (/admin/seo/software-house) */
+table.heat td, table.heat th { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+table.heat td:first-child { white-space: normal; min-width: 200px; }
+tr.hl td { background: var(--sunken); }
+.seg.wrap { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-bottom: 8px; }
