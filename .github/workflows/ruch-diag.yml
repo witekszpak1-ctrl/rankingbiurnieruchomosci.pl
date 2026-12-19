@@ -14,6 +14,8 @@ jobs:
     steps:
       - run: sudo apt-get install -y -qq postgresql-client >/dev/null
       - run: |
-          psql "$DATABASE_URL" -X -A -F ' | ' -c "select coalesce(portal,'(null)') portal, count(*) wszystkie, count(*) filter (where created_at > now()-interval '7 days') d7, count(*) filter (where created_at > now()-interval '1 day') d1, max(created_at) ostatnie from page_views where created_at > now()-interval '30 days' group by 1 order by 1"
-          psql "$DATABASE_URL" -X -A -F ' | ' -c "select portal, count(*) from geo.v_traffic_daily group by 1 order by 1" || true
-          psql "$DATABASE_URL" -X -A -F ' | ' -c "select date_trunc('day',created_at)::date d, coalesce(portal,'(null)') p, count(*) from page_views where created_at > now()-interval '20 days' group by 1,2 order by 1,2"
+          export DB="$(printf %s "$DATABASE_URL" | tr -d '\r\n')"
+          echo "::add-mask::$DB"
+          psql "$DB" -X -A -F ' | ' -c "select coalesce(portal,'(null)') portal, count(*) wszystkie, count(*) filter (where created_at > now()-interval '7 days') d7, count(*) filter (where created_at > now()-interval '1 day') d1, max(created_at) ostatnie from page_views where created_at > now()-interval '30 days' group by 1 order by 1"
+          psql "$DB" -X -A -F ' | ' -c "select portal, count(*) from geo.v_traffic_daily group by 1 order by 1" || true
+          psql "$DB" -X -A -F ' | ' -c "select date_trunc('day',created_at)::date d, coalesce(portal,'(null)') p, count(*) from page_views where created_at > now()-interval '20 days' group by 1,2 order by 1,2"
