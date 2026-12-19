@@ -7,6 +7,7 @@ import { BarList, Card, Pill, StatTile } from "@/components/ui/ui";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt } from "@/lib/chart";
 import { summarizeTraffic, topBots, trafficSeries } from "@/lib/master";
+import { crmStatsConfig } from "@/lib/crm-traffic";
 import { loadReferrers, loadTraffic, MIGRATION_HINT, safely } from "@/lib/master-repo";
 
 export const metadata = { title: "Ruch portalu" };
@@ -29,7 +30,7 @@ export default async function PortalTraffic({ params }: { params: Promise<{ slug
         const maxRef = Math.max(...referrers.map((r) => r.views), 1);
         return (
           <>
-            <ReadOnlyNote>Ruch liczy nasz serwer przy każdym wejściu na ten portal, bez adresów IP i danych osobowych. Pełny widok ze stronami i botami: <Link href={`/admin/ruch?portal=${slug}`}>Ruch i boty</Link>.</ReadOnlyNote>
+            <ReadOnlyNote>{crmStatsConfig() ? "Ruch z tego samego licznika co Statystyki stron w witekcrm.com, bez adresów IP i danych osobowych." : "Ruch liczy nasz serwer przy każdym wejściu na ten portal, bez adresów IP i danych osobowych."} Pełny widok ze stronami i botami: <Link href={`/admin/ruch?portal=${slug}`}>Ruch i boty</Link>.</ReadOnlyNote>
             <div className="g4">
               <StatTile icon="eye" tone="good" label="Odsłony ludzi (30 dni)" value={formatInt(sum.humanViews30)} />
               <StatTile icon="bolt" label="Wejścia botów (30 dni)" value={formatInt(sum.botViews30)} />

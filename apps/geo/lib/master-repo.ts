@@ -1,3 +1,4 @@
+import { bareDomain, crmStatsConfig, fetchCrmTraffic, type CrmTraffic } from "./crm-traffic";
 import { query } from "./db";
 import { portalLabelSql } from "./portal-label";
 import { botPagesSql, humanPagesSql, isUndefinedColumn, LEGACY_TRAFFIC_PORTAL, referrersSql, trafficByPortalSql, trafficDailySql, type Built } from "./traffic-sql";
@@ -267,7 +268,30 @@ async function trafficRows<T>(built: Built, legacy: Built, portal: string | null
   }
 }
 
+/**
+ * Ruch z „Statystyk stron” w CRM dla portalu (albo wszystkich portali), gdy ustawiony jest CRM_STATS_TOKEN.
+ * null = brak tokenu, brak domen albo błąd CRM: wtedy liczymy z tabeli odwiedzin jak dotąd.
+ */
+export async function crmTrafficFor(portal: string | null, days = 30): Promise<{ data: CrmTraffic; slugByDomain: Map<string, string> } | null> {
+  const cfg = crmStatsConfig();
+  if (!cfg) return null;
+  try {
+    const rows = await query<{ slug: string; domain: string | null }>(`select slug, domain from geo.portals where status <> 'planned'`);
+    const slugByDomain = new Map<string, string>();
+    for (const r of rows) {
+      const d = bareDomain(r.domain);
+      if (d && (!portal || r.slug === portal)) slugByDomain.set(d, r.slug);
+    }
+    if (slugByDomain.size === 0) return null;
+    return { data: await fetchCrmTraffic(cfg, [...slugByDomain.keys()], Math.max(days, 30)), slugByDomain };
+  } catch {
+    return null;
+  }
+}
+
 export async function loadTraffic(days = 30, portal: string | null = null): Promise<TrafficRow[]> {
+  const crm = await crmTrafficFor(portal, days);
+  if (crm) return crm.data.traffic;
   const rows = await trafficRows<{ day: string; is_bot: boolean; bot: string | null; views: number; visitors: number }>(
     trafficDailySql(days, portal),
     {
@@ -280,6 +304,8 @@ export async function loadTraffic(days = 30, portal: string | null = null): Prom
 }
 
 export async function loadReferrers(limit = 15, portal: string | null = null): Promise<{ host: string; views: number; visitors: number }[]> {
+  const crm = await crmTrafficFor(portal);
+  if (crm) return crm.data.referrers.slice(0, limit);
   const rows = await trafficRows<{ referrer_host: string; views: number; visitors: number }>(
     referrersSql(limit, portal),
     { sql: `select referrer_host, views, visitors from geo.v_referrers_30d order by views desc, referrer_host limit $1`, params: [limit] },
@@ -290,6 +316,13 @@ export async function loadReferrers(limit = 15, portal: string | null = null): P
 
 /** Ludzie i boty z 30 dni per portal. Przed migracją 0008 wszystko liczy się jako nieruchomości. */
 export async function loadTrafficByPortal(): Promise<{ portal: string; humanViews: number; botViews: number }[]> {
+  const crm = await crmTrafficFor(null);
+  if (crm) {
+    return crm.data.byDomain
+      .map((r) => ({ portal: crm.slugByDomain.get(r.domain) ?? "", humanViews: r.humanViews, botViews: r.botViews }))
+      .filter((r) => r.portal)
+      .sort((a, b) => a.portal.localeCompare(b.portal));
+  }
   try {
     const b = trafficByPortalSql();
     const rows = await query<{ portal: string; human_views: number; bot_views: number }>(b.sql, b.params);
@@ -373,6 +406,8 @@ export async function safely<T>(fn: () => Promise<T>): Promise<{ ok: true; value
 export const MIGRATION_HINT = "Widoki Master Dashboardu nie są dostępne. Właściciel bazy musi zastosować db/geo/0005_master_dashboard.sql (npm run migrate w apps/geo z GEO_MIGRATE_URL).";
 
 export async function loadBotPages(portal: string | null = null): Promise<BotPageRow[]> {
+  const crm = await crmTrafficFor(portal);
+  if (crm) return crm.data.botPages;
   const rows = await trafficRows<{ bot: string; path: string; views_7d: number; views_30d: number }>(
     botPagesSql(portal),
     { sql: `select bot, path, views_7d, views_30d from geo.v_bot_pages_30d order by views_30d desc, path limit 5000`, params: [] },
@@ -382,6 +417,8 @@ export async function loadBotPages(portal: string | null = null): Promise<BotPag
 }
 
 export async function loadHumanPages(limit = 15, portal: string | null = null): Promise<PagesRow[]> {
+  const crm = await crmTrafficFor(portal);
+  if (crm) return crm.data.humanPages.slice(0, limit);
   const rows = await trafficRows<{ path: string; views_7d: number; views_30d: number }>(
     humanPagesSql(limit, portal),
     { sql: `select path, views_7d, views_30d from geo.v_human_pages_30d order by views_30d desc, path limit $1`, params: [limit] },
