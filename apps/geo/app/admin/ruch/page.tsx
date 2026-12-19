@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { formatInt, shortDate } from "@/lib/chart";
 import { aiBotsPages, groupBotPages, summarizeTraffic, topBots, trafficSeries, type PagesRow } from "@/lib/master";
 import { listPortalNav, loadBotPages, loadHumanPages, loadReferrers, loadTraffic, MIGRATION_0006_HINT, MIGRATION_HINT, safely } from "@/lib/master-repo";
+import { crmStatsConfig } from "@/lib/crm-traffic";
 import { parsePortalFilter } from "@/lib/traffic-sql";
 
 export const metadata = { title: "Ruch i boty" };
@@ -37,7 +38,7 @@ export default async function AdminTraffic({ searchParams }: { searchParams: Pro
 
   return (
     <AppShell user={me} current="/admin/ruch">
-      <PageHeader eyebrow="Ruch" title="Ruch i boty" sub={`Kto wchodzi na ${portalName ? `portal ${portalName}` : "nasze portale (wszystkie razem)"}: ludzie i boty (wyszukiwarki, boty AI), skąd przychodzą i które strony oglądają. Dane liczy nasz serwer przy każdym wejściu (tabela odwiedzin), bez skryptów w przeglądarce, adresów IP i danych osobowych. Wejścia sprzed rozdzielenia portali liczymy jako portal nieruchomości.`} />
+      <PageHeader eyebrow="Ruch" title="Ruch i boty" sub={`Kto wchodzi na ${portalName ? `portal ${portalName}` : "nasze portale (wszystkie razem)"}: ludzie i boty (wyszukiwarki, boty AI), skąd przychodzą i które strony oglądają. ${crmStatsConfig() ? "Dane z tego samego licznika co Statystyki stron w witekcrm.com (ludzie ze skryptu na stronie, boty zgłaszane przez serwer portalu), bez adresów IP i danych osobowych." : "Dane liczy nasz serwer przy każdym wejściu (tabela odwiedzin), bez skryptów w przeglądarce, adresów IP i danych osobowych. Wejścia sprzed rozdzielenia portali liczymy jako portal nieruchomości."}`} />
       <div className="mt-16"><Segmented label="Portal" items={filterItems} /></div>
       {!d || !sum ? <p className="error" role="alert">{MIGRATION_HINT}</p> : null}
 
