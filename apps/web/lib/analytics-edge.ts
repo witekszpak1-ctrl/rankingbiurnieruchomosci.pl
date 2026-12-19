@@ -1,6 +1,6 @@
 import type { NextFetchEvent, NextRequest } from "next/server";
 
-import { hitToken } from "./hit-token";
+import { hitSecret, hitToken } from "./hit-token";
 import { internalOrigin } from "./internal-origin";
 
 /**
@@ -8,7 +8,7 @@ import { internalOrigin } from "./internal-origin";
  * Pomija żądania RSC (prefetch i przejścia w obrębie serwisu) oraz inne metody niż GET. Działa w middleware (edge).
  */
 export function reportHit(req: NextRequest, event: NextFetchEvent): void {
-  const secret = process.env.ADMIN_SESSION_SECRET;
+  const secret = hitSecret();
   if (!secret || req.method !== "GET") return;
   const h = req.headers;
   if (h.get("next-router-prefetch") || h.get("next-router-segment-prefetch") || h.get("purpose") === "prefetch") return;

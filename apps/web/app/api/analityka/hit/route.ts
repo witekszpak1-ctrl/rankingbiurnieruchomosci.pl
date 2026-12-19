@@ -1,5 +1,5 @@
 import { recordHit, type Hit } from "@/lib/analytics";
-import { hitToken } from "@/lib/hit-token";
+import { hitSecret, hitToken } from "@/lib/hit-token";
 
 // Zapis wejścia zgłoszonego przez middleware (lib/analytics.ts). Wywołuje go tylko nasz serwer, z podpisem.
 export const runtime = "nodejs";
@@ -10,7 +10,7 @@ function str(value: unknown, max: number): string | null {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  const secret = process.env.ADMIN_SESSION_SECRET;
+  const secret = hitSecret();
   if (!secret || request.headers.get("x-hit-token") !== (await hitToken(secret))) {
     return new Response(null, { status: 403 });
   }
