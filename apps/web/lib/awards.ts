@@ -131,10 +131,12 @@ export function badgeSvg(award: { place: number; cityName: string } | null): str
 /**
  * Kod do wklejenia na stronę biura: obrazek odznaki z linkiem do profilu. W tekście alternatywnym tylko nazwa serwisu
  * i rok (bez słów kluczowych), a miejsce pokazuje sam obrazek, więc kod nie przestaje być prawdziwy, gdy miejsce się zmieni.
+ * Link ma rel="nofollow": o wstawienie odznaki prosimy mailem wiele biur naraz, a linki rozsyłane w takich widżetach bez
+ * nofollow Google zalicza do spamu linkowego (developers.google.com/search/docs/essentials/spam-policies, link spam).
  */
 export function badgeEmbedCode(opts: { profileUrl: string; badgeUrl: string }): string {
   return (
-    `<a href="${escapeXml(opts.profileUrl)}" title="Ranking Biur Nieruchomości ${AWARD.edition}">` +
+    `<a href="${escapeXml(opts.profileUrl)}" rel="nofollow" title="Ranking Biur Nieruchomości ${AWARD.edition}">` +
     `<img src="${escapeXml(opts.badgeUrl)}" width="${BADGE_WIDTH}" height="${BADGE_HEIGHT}" alt="Ranking Biur Nieruchomości ${AWARD.edition}" loading="lazy"></a>`
   );
 }

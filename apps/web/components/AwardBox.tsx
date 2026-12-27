@@ -10,7 +10,7 @@ export function AwardBox({ listingId, place, cityName, profilePath }: { listingI
   const badgePath = `/odznaka/${listingId}.svg`;
   const code = badgeEmbedCode({ profileUrl: absoluteUrl(profilePath), badgeUrl: absoluteUrl(badgePath) });
   return (
-    <section className="award-box" aria-label="Wyróżnienie">
+    <section id="odznaka" className="award-box" aria-label="Wyróżnienie">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={badgePath} width={BADGE_WIDTH} height={BADGE_HEIGHT} alt="" />
       <div className="award-box-text">
@@ -20,7 +20,7 @@ export function AwardBox({ listingId, place, cityName, profilePath }: { listingI
           </b>{" "}
           w zestawieniu <Link href={AWARD.path}>{AWARD.title}</Link>, według aktualnego wyniku w rankingu.
         </p>
-        <details>
+        <details open={place === 1}>
           <summary>Pobierz odznakę na stronę biura</summary>
           <p>
             Wklej ten kod na swojej stronie. Odznaka pokazuje aktualne miejsce w rankingu i prowadzi do tego profilu.

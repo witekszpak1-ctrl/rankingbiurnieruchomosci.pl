@@ -86,6 +86,6 @@ describe("badgeEmbedCode", () => {
     expect(code).toContain('href="https://example.pl/krakow/biuro-a"');
     expect(code).toContain('src="https://example.pl/odznaka/x.svg"');
     expect(code).toContain(`alt="Ranking Biur Nieruchomości ${AWARD.edition}"`);
-    expect(code).not.toContain("nofollow");
+    expect(code).toContain('rel="nofollow"'); // odznaka rozsyłana do wielu stron (zasady Google o linkach w widżetach)
   });
 });
