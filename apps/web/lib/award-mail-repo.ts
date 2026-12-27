@@ -1,4 +1,4 @@
-import { buildAwardQueue, normEmail, type AwardCard, type ContactEmail, type Recipient, type Skipped } from "./award-mail";
+import { buildAwardQueue, cityProof, normEmail, type AwardCard, type CityProof, type ContactEmail, type Recipient, type Skipped } from "./award-mail";
 import { pickCityLeaders } from "./awards";
 import { listPublishedCards } from "./catalog";
 import { query } from "./db";
@@ -92,4 +92,30 @@ export async function suppressEmail(email: string, reason: "unsubscribe" | "manu
     [normEmail(email), reason, note],
   );
   return true;
+}
+
+/**
+ * Wpisy z 1. miejsca, do których wolno napisać, z dowodem, że biuro naprawdę jest w tym mieście. Na listach części
+ * miejscowości są biura z całej Polski (nazwa miejscowości to zwykłe słowo, np. "Red", "Gaj"), a takiej firmie nie
+ * piszemy, że wygrała ranking miasta, w którym jej nie ma.
+ */
+export async function firstPlaces(): Promise<{ wpis: string; dowod: CityProof | null }[]> {
+  const { queue } = await loadAwardMailData();
+  const may = new Set(queue.filter((r) => r.place === 1).map((r) => r.brandId));
+  const first = pickCityLeaders((await listPublishedCards()) as AwardCard[]).flatMap((c) =>
+    c.leaders.filter((l) => l.position === 1 && l.slug && may.has(l.brandId)).map((l) => ({ wpis: `${c.citySlug}/${l.slug}`, city: c.cityName, id: l.listingId })),
+  );
+  const rows = await query<{ id: string; source: string | null; registry: string | null; addresses: string[] }>(
+    `select l.id, l.city_source as source, le.registered_address ->> 'city' as registry,
+            coalesce((select array_agg((f.value #>> '{}') || ' ' || coalesce(f.quote, '')) from facts f
+                       where f.brand_id = l.brand_id and f.is_current and f.type in ('address', 'address_hint')), '{}') as addresses
+       from listings l join brands b on b.id = l.brand_id left join legal_entities le on le.id = b.legal_entity_id
+      where l.id = any($1::uuid[])`,
+    [first.map((f) => f.id)],
+  );
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  return first.map(({ wpis, city, id }) => {
+    const r = byId.get(id);
+    return { wpis, dowod: r ? cityProof(city, r) : null };
+  });
 }

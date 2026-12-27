@@ -11,7 +11,7 @@ import {
   type AwardCard,
   type ContactEmail,
   type QueueInput,
-  type Recipient,
+  type Recipient, cityProof
 } from "../lib/award-mail";
 import type { CityLeaders } from "../lib/awards";
 
@@ -139,5 +139,18 @@ describe("treść maila", () => {
   it("bez oferty, bez ChatGPT i bez długich myślników", () => {
     expect(m.text).not.toMatch(/chatgpt|oferta|rabat|pakiet|cena/i);
     expect(m.subject + m.text).not.toMatch(/[–—]/);
+  });
+});
+
+describe("dowód miasta", () => {
+  const d = { registry: null, addresses: [] as string[], source: null };
+  it("rejestr, adres z kodem albo Mapy; wzmianka i podobna nazwa to za mało", () => {
+    expect(cityProof("Kraków", { ...d, registry: "KRAKÓW" })).toBe("rejestr");
+    expect(cityProof("Nowa Sól", { ...d, addresses: ["ul. Polna 1, 67-100  Nowa Sól"] })).toBe("adres");
+    expect(cityProof("Ełk", { ...d, source: "mapy" })).toBe("mapy");
+    expect(cityProof("Ząb", { ...d, addresses: ["05-091 Ząbki, ząb"], source: "wzmianka" })).toBeNull();
+    expect(cityProof("Red", { ...d, registry: "Kraków", addresses: ["30-102 Kraków, Red House"] })).toBeNull();
+    expect(cityProof("Dąbrowa", { ...d, addresses: ["41-300 Dąbrowa Górnicza"] })).toBeNull();
+    expect(cityProof("Dąbrowa Górnicza", { ...d, addresses: ["41-300 Dąbrowa Górnicza Polska"] })).toBe("adres");
   });
 });
