@@ -1,0 +1,28 @@
+# Jednorazowa próba: czy odznaka działa po wklejeniu na obcą stronę. Tylko odczyt. Gałąź do usunięcia.
+name: odznaka-test
+on:
+  push:
+    branches: ["run/odznaka-test"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -s -m 30 https://rankingbiurnieruchomosci.pl/krakow/rentmasters -o p.html
+          python3 - <<'P'
+          import re,html
+          s=open('p.html').read()
+          c=html.unescape(re.search(r'<textarea[^>]*>(.*?)</textarea>',s,re.S).group(1))
+          print('KOD',c)
+          open('u.txt','w').write(re.search(r'src="([^"]+)"',c).group(1))
+          open('index.html','w').write('<!doctype html><meta charset=utf-8><body style="font-family:sans-serif;margin:0"><div style="padding:40px"><h2>Strona obcego biura</h2><p>Zwykly tekst strony.</p></div><footer style="background:#eee;padding:24px">'+c+'</footer><script>onload=()=>{const i=document.querySelector("img");document.title="IMG "+i.complete+" "+i.naturalWidth+"x"+i.naturalHeight}</script>')
+          P
+          curl -sI -m 20 "$(cat u.txt)"
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 1
+          google-chrome --headless=new --no-sandbox --virtual-time-budget=8000 --dump-dom http://localhost:8123/ 2>/dev/null | grep -o '<title>[^<]*'
+          google-chrome --headless=new --no-sandbox --virtual-time-budget=8000 --window-size=700,330 --screenshot=s.png http://localhost:8123/ 2>/dev/null
+          echo PNG_START; base64 -w 3000 s.png; echo PNG_KONIEC
