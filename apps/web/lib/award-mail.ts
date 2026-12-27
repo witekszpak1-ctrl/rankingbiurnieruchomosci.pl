@@ -135,6 +135,22 @@ export function buildAwardQueue(input: QueueInput): { queue: Recipient[]; skippe
   return { queue, skipped };
 }
 
+// ----------------------------------------------------------------------------- czy biuro jest w tym mieście
+
+export type CityProof = "rejestr" | "adres" | "mapy";
+
+/** Dowód, że firma jest w mieście: siedziba z rejestru, adres z kodem pocztowym na jej stronie albo Mapy Google. Sama wzmianka to za mało. */
+export function cityProof(city: string, d: { registry: string | null; addresses: string[]; source: string | null }): CityProof | null {
+  const fold = (s: string) => s.toLocaleLowerCase("pl").replace(/\s+/g, " ").trim();
+  const name = fold(city);
+  if (d.registry && fold(d.registry) === name) return "rejestr";
+  // Po nazwie nie może iść dalszy ciąg innej nazwy: "Dąbrowa" to nie "Dąbrowa Górnicza".
+  const other = /^([\p{L}-]| (?!(?:Polska|Ul|Al|Os|Pl|Tel)\b)\p{Lu}\p{Ll})/u;
+  const after = d.addresses.map((a) => a.replace(/\s+/g, " ")).flatMap((a) => [...a.matchAll(/\b\d{2}-\d{3}[ ,]+/g)].map((m) => a.slice(m.index + m[0].length)));
+  if (after.some((t) => fold(t).startsWith(name) && !other.test(t.slice(name.length)))) return "adres";
+  return d.source === "mapy" ? "mapy" : null;
+}
+
 // ----------------------------------------------------------------------------- link "Nie chcę wiadomości"
 
 function b64url(buf: Buffer): string {
