@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CompareBar, CompareToggle } from "@/components/Compare";
 import { FirmImage } from "@/components/FirmImage";
 import { StarsMini } from "@/components/Stars";
+import { Photo } from "@/components/portale/Photo";
 import { OWN_LAYOUT, Region } from "@/components/portale/Region";
 import { TopThree } from "@/components/TopThree";
 import { notFound } from "next/navigation";
@@ -181,6 +182,11 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
           .map((para, i) => <p key={i}>{para.trim()}</p>)}
 
       </Region>
+      {OWN_LAYOUT && (
+        <div className="cv-photo">
+          <Photo n={1} sizes="(max-width: 900px) 100vw, 50vw" priority />
+        </div>
+      )}
 
       <Region name="cv-stats">
       <ul className="city-stats" aria-label={`${capitalize(firmPhrase("few"))} ${where} w liczbach`}>

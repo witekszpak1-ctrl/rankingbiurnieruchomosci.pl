@@ -1,106 +1,75 @@
-/** Biura rachunkowe: zestawienie jak w księdze. Tabela rankingu stoi od razu w pierwszym ekranie. */
-import Link from "next/link";
-
+/** Biura rachunkowe, styl "Granat": szeroki nagłówek, zdjęcie na całą szerokość, ranking jako tabela w karcie. */
 import { currentPortal } from "@/lib/portal";
-import { unitForms } from "@/lib/unit";
+import { Photo } from "./Photo";
 import {
-  Checks, CityLinks, citiesHeading, FaqList, firmHref, GoogleNote, heroSub, type HomeProps, kicker, Numbers, OwnerCta,
-  QuickLinks, rankingHeading, SearchForm, StepsList, TitleParts, WhyList, WhyText,
+  Checks, citiesHeading, CityLinks, FaqList, FirmRow, type HomeProps, Numbers, OwnerCta, QuickLinks, rankingHeading,
+  RankingLinks, SearchForm, SectionHead, StepsList, TitleParts, WhyList, WhyText,
 } from "./wspolne";
 
 export function RachunkoweHome({ cities, stats, top, missing }: HomeProps) {
   const { texts } = currentPortal();
-  const u = unitForms();
   return (
     <div className="ph">
       <section className="rk-hero">
         <div className="wrap">
-          <p className="ph-kicker">{kicker(stats.firms)}</p>
           <h1>
             <TitleParts />
           </h1>
           <div className="rk-open">
-            <div className="rk-copy">
-              <p className="ph-sub">{heroSub}</p>
-              <p className="ph-lead">{texts.homeHeroLead}</p>
+            <p className="ph-lead">{texts.homeHeroLead}</p>
+            <div>
               <SearchForm cities={cities} missing={missing} />
               <Checks />
             </div>
-            {top.length > 0 && (
-              <div className="rk-ledger" id="ranking">
-                <h2>{rankingHeading}</h2>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Lp.</th>
-                      <th>{u.cap(u.sg.nom)}</th>
-                      <th className="num">Wynik</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {top.map((f) => (
-                      <tr key={f.listingId}>
-                        <td>{f.position}</td>
-                        <td>
-                          <Link href={firmHref(f)}>{f.name}</Link>
-                          <span className="rk-meta">
-                            {f.cityName}
-                            <GoogleNote f={f} />
-                          </span>
-                        </td>
-                        <td className="num">
-                          <b>{f.score}</b>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p className="rk-foot">
-                  <Link href="/ranking">Cały ranking</Link>
-                  <Link href="/metodologia">Jak liczymy wynik</Link>
-                </p>
-              </div>
-            )}
+          </div>
+          <div className="rk-photo">
+            <Photo n={1} sizes="(max-width: 1240px) 100vw, 1200px" priority />
+            <Numbers stats={stats} />
           </div>
         </div>
       </section>
-      <section className="rk-sum">
+      {top.length > 0 && (
+        <section className="ph-sec" id="ranking">
+          <div className="wrap rk-two">
+            <div className="rk-side">
+              <h2>{rankingHeading}</h2>
+              <RankingLinks />
+            </div>
+            <div className="rk-table">
+              {top.map((f) => (
+                <FirmRow key={f.listingId} f={f} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      <section className="ph-sec ph-alt" id="miasta">
         <div className="wrap">
-          <Numbers stats={stats} />
-        </div>
-      </section>
-      <section className="ph-sec" id="miasta">
-        <div className="wrap rk-split">
-          <div>
-            <h2>{citiesHeading}</h2>
+          <SectionHead title={citiesHeading}>
             <QuickLinks />
-          </div>
-          <div>
-            <CityLinks cities={cities} />
-          </div>
-        </div>
-      </section>
-      <section className="ph-sec rk-soft">
-        <div className="wrap rk-split">
-          <h2>{texts.homeStepsHeading}</h2>
-          <StepsList />
+          </SectionHead>
+          <CityLinks cities={cities} />
         </div>
       </section>
       <section className="ph-sec">
-        <div className="wrap rk-split">
+        <div className="wrap">
+          <SectionHead title={texts.homeStepsHeading} />
+          <StepsList />
+        </div>
+      </section>
+      <section className="ph-sec rk-navy">
+        <div className="wrap rk-why">
           <div>
             <WhyText />
           </div>
           <WhyList />
         </div>
       </section>
-      <section className="ph-sec rk-line">
-        <div className="wrap rk-split">
+      <section className="ph-sec">
+        <div className="wrap rk-two">
           <h2>Najczęstsze pytania</h2>
-          <FaqList open />
+          <FaqList />
         </div>
-      </section>
-      <section className="rk-owner">
         <div className="wrap">
           <OwnerCta />
         </div>
