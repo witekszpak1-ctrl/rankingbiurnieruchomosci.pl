@@ -5,6 +5,8 @@
  */
 import Link from "next/link";
 
+import { FirmImage } from "@/components/FirmImage";
+import { Icon, type IconName } from "./Icon";
 import type { CityRow, TopListing } from "@/lib/catalog";
 import { inCity } from "@/lib/cities";
 import { nBiur, nMiast } from "@/lib/plural";
@@ -31,8 +33,6 @@ const HOME_CITIES = 30;
 
 export const firmHref = (f: TopFirm) => `/${f.citySlug}/${f.slug}`;
 export const rating = (value: number) => value.toFixed(1).replace(".", ",");
-export const kicker = (firms: number) => `Dane z KRS i wykazu VAT · ${nBiur(firms)} w katalogu`;
-export const heroSub = `Wybierz ${portal.terms.phrase.accOne} ${u.checkedAcc} w rejestrach`;
 export const rankingHeading = `Najwyżej ocenione ${u.pl.nom}`;
 export const citiesHeading = `${capitalize(firmPhrase("few"))} w Twojej okolicy`;
 
@@ -49,9 +49,12 @@ export function TitleParts() {
 export function Checks({ className = "ph-checks" }: { className?: string }) {
   return (
     <ul className={className}>
-      <li>Bezpłatnie</li>
-      <li>Bez zobowiązań</li>
-      <li>Bez płatnych pozycji</li>
+      {["Bezpłatnie", "Bez zobowiązań", "Bez płatnych pozycji"].map((t) => (
+        <li key={t}>
+          <Icon name="check" />
+          {t}
+        </li>
+      ))}
     </ul>
   );
 }
@@ -67,7 +70,10 @@ export function SearchForm({ cities, missing }: Pick<HomeProps, "cities" | "miss
             <option key={c.slug} value={c.name} />
           ))}
         </datalist>
-        <button type="submit">{`Pokaż ${u.pl.acc}`}</button>
+        <button type="submit">
+          <Icon name="search" />
+          {`Pokaż ${u.pl.acc}`}
+        </button>
       </form>
       {missing && (
         <p className="ph-miss" role="status">
@@ -163,25 +169,27 @@ export function WhyText() {
   );
 }
 
+const WHY: { icon: IconName; title: string; text: string }[] = [
+  { icon: "shield", title: "Dane z rejestrów", text: "NIP, nazwa i adres zgodne z KRS lub wykazem VAT." },
+  { icon: "scale", title: "Jawna metodologia", text: "Każdy punkt w rankingu ma opisane źródło i wagę." },
+  { icon: "ban", title: "Bez płatnych pozycji", text: "Kolejność nie zależy od pieniędzy." },
+  { icon: "refresh", title: "Codzienna aktualizacja", text: portal.texts.homeWhyDaily },
+];
+
 export function WhyList() {
   return (
     <ul className="ph-why">
-      <li>
-        <b>Dane z rejestrów</b>
-        <span>NIP, nazwa i adres zgodne z KRS lub wykazem VAT.</span>
-      </li>
-      <li>
-        <b>Jawna metodologia</b>
-        <span>Każdy punkt w rankingu ma opisane źródło i wagę.</span>
-      </li>
-      <li>
-        <b>Bez płatnych pozycji</b>
-        <span>Kolejność nie zależy od pieniędzy.</span>
-      </li>
-      <li>
-        <b>Codzienna aktualizacja</b>
-        <span>{portal.texts.homeWhyDaily}</span>
-      </li>
+      {WHY.map((w) => (
+        <li key={w.title}>
+          <span className="ph-ico">
+            <Icon name={w.icon} />
+          </span>
+          <div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -208,6 +216,7 @@ export function OwnerCta() {
       </div>
       <Link className="btn-green" href="/dla-firm">
         {`Przejdź do strony ${u.forFirmsLc}`}
+        <Icon name="arrow" />
       </Link>
     </div>
   );
@@ -219,6 +228,78 @@ export function GoogleNote({ f }: { f: TopFirm }) {
   return (
     <span className="ph-google">
       <i aria-hidden="true">★</i> {rating(f.googleRating)} <small>({f.googleCount})</small>
+    </span>
+  );
+}
+
+/** Nagłówek sekcji: tytuł po lewej, opis albo odnośnik po prawej. */
+export function SectionHead({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <div className="ph-head">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+export function RankingLinks() {
+  return (
+    <p className="ph-more">
+      <Link href="/ranking">
+        Cały ranking <Icon name="arrow" />
+      </Link>
+      <Link href="/metodologia">Jak liczymy wynik</Link>
+    </p>
+  );
+}
+
+/** Firma jako karta ze zdjęciem z jej strony (gdy go nie ma: logo na jasnym tle). */
+export function FirmCard({ f }: { f: TopFirm }) {
+  return (
+    <Link href={firmHref(f)} className={`fcard${f.coverUrl ? "" : " no-photo"}`}>
+      <span className="fcard-img">
+        <FirmImage src={f.coverUrl ?? f.logoUrl} kind={f.coverUrl ? "og" : "logo"} name={f.name} size="lg" />
+        <span className="fcard-pos">{f.position}. miejsce</span>
+      </span>
+      <span className="fcard-b">
+        <b className="fcard-name">{f.name}</b>
+        <span className="fcard-meta">
+          <span>{f.cityName}</span>
+          <GoogleNote f={f} />
+        </span>
+        <Score value={f.score} />
+      </span>
+    </Link>
+  );
+}
+
+/** Firma jako wiersz zestawienia. */
+export function FirmRow({ f }: { f: TopFirm }) {
+  return (
+    <Link href={firmHref(f)} className="frow">
+      <span className="frow-pos">{f.position}</span>
+      <FirmImage src={f.logoUrl} kind="logo" name={f.name} size="sm" />
+      <span className="frow-n">
+        <b>{f.name}</b>
+        <span>
+          {f.cityName} <GoogleNote f={f} />
+        </span>
+      </span>
+      <Score value={f.score} />
+    </Link>
+  );
+}
+
+export function Score({ value }: { value: number }) {
+  return (
+    <span className="pscore">
+      <span className="pscore-track" aria-hidden="true">
+        <i style={{ width: `${value}%` }} />
+      </span>
+      <span className="pscore-n">
+        <b>{value}</b>
+        <small>/100</small>
+      </span>
     </span>
   );
 }

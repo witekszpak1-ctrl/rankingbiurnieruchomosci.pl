@@ -1,215 +1,155 @@
-/* Ranking Rachunkowych, styl "Granat": biała karta zestawienia, granat i pomarańczowa kreska, krój Sora i DM Sans.
-   Rozpoznanie: nagłówek w dwóch rzędach, tabela rankingu w pierwszym ekranie, miasta jak indeks, sekcje z tytułem po lewej. */
+/* Ranking Rachunkowych, styl "Granat": biel, granat i oszczędny pomarańcz, krój Sora i DM Sans.
+   Rozpoznanie: dwurzędowy nagłówek, szerokie zdjęcie z liczbami, ranking jako tabela, miasta jak indeks. */
 html[data-theme="rachunkowe"] {
   --bg: #ffffff;
-  --fg: #1b2a47;
-  --muted: #56617a;
-  --line: #d9dee8;
+  --fg: #14213d;
+  --muted: #566076;
+  --line: #e3e7ee;
   --card: #ffffff;
-  --paper-2: #f3f5f9;
-  --soft: #f3f5f9;
-  --accent: #f25c05;
+  --paper-2: #f5f7fa;
+  --soft: #eef1f6;
+  --accent: #e8590c;
   --accent-text: #b84300;
-  --accent-soft: #fdeee4;
-  --yellow: #f25c05;
-  --yellow-soft: #fdeee4;
+  --accent-soft: #fdf0e8;
+  --yellow: #e8590c;
+  --yellow-soft: #fdf0e8;
   --green: #1c6b4a;
   --green-dark: #1c6b4a;
-  --green-bg: #e6f2ec;
-  --track: #e3e7ef;
-  --ink: 27, 42, 71;
-  --night: #1b2a47;
-  --night-line: #34456a;
-  --navy: #1b2a47;
-  --btn-bg: #1b2a47;
+  --green-bg: #e7f3ed;
+  --track: #e6eaf1;
+  --bar: #1b2f5c;
+  --ink: 20, 33, 61;
+  --night: #14213d;
+  --night-line: #2b3a5c;
+  --navy: #14213d;
+  --btn-bg: #1b2f5c;
   --btn-fg: #ffffff;
-  --btn-hover: #b84300;
-  --dark-bg: #1b2a47;
+  --btn-hover: #26407a;
+  --dark-bg: #14213d;
   --dark-fg: #ffffff;
-  --chip-bg: #f3f5f9;
-  --r-card: 4px;
-  --r-btn: 4px;
-  --r-field: 4px;
-  --r-chip: 3px;
-  --radius: 4px;
+  --chip-bg: #f1f4f8;
+  --r-card: 16px;
+  --r-btn: 10px;
+  --r-field: 10px;
+  --r-chip: 8px;
+  --radius: 16px;
+  --r-photo: 24px;
   --display: "Sora Variable", "Sora", "Segoe UI", Arial, sans-serif;
   --body: "DM Sans Variable", "DM Sans", "Segoe UI", Arial, sans-serif;
-  --h-weight: 600;
-  --h-tracking: -0.035em;
+  --h-weight: 650;
+  --h-tracking: -0.03em;
+  --star: #c27a00;
   --hdr-bg: #ffffff;
-  --hdr-fg: #1b2a47;
-  --hdr-line: #1b2a47;
+  --hdr-fg: #14213d;
+  --hdr-line: #e3e7ee;
+  --wide: 1200px;
   --mnav-bg: #ffffff;
-  --mnav-fg: #1b2a47;
+  --mnav-fg: #14213d;
   --mnav-cur: #b84300;
-  --ft-bg: #1b2a47;
+  --ft-bg: #14213d;
   --ft-fg: #ffffff;
-  --ft-muted: #c3cbdc;
-  --ft-line: #34456a;
-  --surface-alt: #f3f5f9;
+  --ft-muted: #b9c2d6;
+  --ft-line: #2b3a5c;
+  --surface-alt: #f5f7fa;
 }
 @media (min-width: 1081px) {
-  html[data-theme="rachunkowe"] .site-header .header-inner { display: grid; grid-template-columns: 1fr auto; height: auto; gap: 0; padding-top: 14px; }
-  html[data-theme="rachunkowe"] .site-header .nav { grid-column: 1 / -1; grid-row: 2; gap: 0; margin-top: 14px; border-top: 1px solid var(--line); }
-  html[data-theme="rachunkowe"] .site-header .nav a { padding: 11px 26px 11px 0; margin-right: 26px; border-right: 1px solid var(--line); }
-  html[data-theme="rachunkowe"] .site-header .nav a:last-child { border-right: 0; }
-  html[data-theme="rachunkowe"] .site-header .header-cta { padding: 10px 22px; }
-}
-html[data-theme="rachunkowe"] .site-footer { border-top: 6px solid var(--accent); }
-/* strona główna */
-html[data-theme="rachunkowe"] .rk-hero { padding: 44px 0 64px; }
-html[data-theme="rachunkowe"] .rk-hero h1 { margin: 14px 0 34px; font-size: clamp(2.3rem, 6.4vw, 5rem); max-width: 14em; }
-html[data-theme="rachunkowe"] .rk-hero h1 .t2 { color: var(--accent-text); }
-html[data-theme="rachunkowe"] .rk-open { display: grid; gap: 40px; }
-html[data-theme="rachunkowe"] .rk-copy { display: grid; gap: 18px; align-content: start; }
-html[data-theme="rachunkowe"] .rk-copy .ph-search { margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--line); }
-html[data-theme="rachunkowe"] .rk-ledger { border-top: 3px solid var(--fg); }
-html[data-theme="rachunkowe"] .rk-ledger h2 { font-size: 1.15rem; padding: 14px 0; }
-html[data-theme="rachunkowe"] .rk-ledger table { font-size: 1rem; }
-html[data-theme="rachunkowe"] .rk-ledger th { padding: 8px 10px; background: var(--soft); text-transform: none; letter-spacing: 0; border: 0; }
-html[data-theme="rachunkowe"] .rk-ledger td { padding: 13px 10px; }
-html[data-theme="rachunkowe"] .rk-ledger td:first-child { width: 44px; color: var(--muted); font-variant-numeric: tabular-nums; }
-html[data-theme="rachunkowe"] .rk-ledger td a { font-weight: 700; text-decoration: none; }
-html[data-theme="rachunkowe"] .rk-ledger td a:hover { color: var(--accent-text); text-decoration: underline; }
-html[data-theme="rachunkowe"] .rk-ledger td b { font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
-html[data-theme="rachunkowe"] .rk-ledger tr:last-child td { border-bottom: 1px solid var(--line); }
-html[data-theme="rachunkowe"] .rk-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-html[data-theme="rachunkowe"] .rk-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 14px; font-weight: 600; }
-html[data-theme="rachunkowe"] .rk-sum { background: var(--night); color: #fff; }
-html[data-theme="rachunkowe"] .rk-sum .ph-numbers { display: grid; }
-html[data-theme="rachunkowe"] .rk-sum .ph-numbers > div { padding: 24px 0; border-bottom: 1px solid var(--night-line); }
-html[data-theme="rachunkowe"] .rk-sum .ph-numbers dt { color: #c3cbdc; }
-html[data-theme="rachunkowe"] .rk-split { display: grid; gap: 28px; }
-html[data-theme="rachunkowe"] .rk-split .ph-quick { margin-top: 20px; flex-direction: column; }
-html[data-theme="rachunkowe"] .rk-soft { background: var(--soft); }
-html[data-theme="rachunkowe"] .rk-line .wrap { border-top: 1px solid var(--line); padding-top: clamp(40px, 6vw, 72px); }
-html[data-theme="rachunkowe"] .rk-line { padding-top: 0; }
-html[data-theme="rachunkowe"] .ph .ph-lead { margin-top: 14px; }
-html[data-theme="rachunkowe"] .rk-copy .ph-lead { margin-top: 0; }
-html[data-theme="rachunkowe"] .city-grid { display: block; columns: 3 230px; column-gap: 44px; }
-html[data-theme="rachunkowe"] .city-grid li { break-inside: avoid; }
-html[data-theme="rachunkowe"] .city-grid a { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 11px 0; background: none; }
-html[data-theme="rachunkowe"] .city-grid a:hover { box-shadow: none; border-color: var(--accent); color: var(--accent-text); }
-html[data-theme="rachunkowe"] .city-grid b { font-weight: 600; }
-html[data-theme="rachunkowe"] .ph-steps { border-top: 1px solid var(--fg); }
-html[data-theme="rachunkowe"] .ph-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 20px 0; border-bottom: 1px solid var(--line); }
-html[data-theme="rachunkowe"] .ph-step-n { font-family: var(--display); font-size: 1.5rem; color: var(--accent-text); }
-html[data-theme="rachunkowe"] .ph-why { display: grid; border-top: 1px solid var(--fg); }
-html[data-theme="rachunkowe"] .ph-why li { padding: 16px 0; border-bottom: 1px solid var(--line); }
-html[data-theme="rachunkowe"] .faq { gap: 0; border-top: 1px solid var(--fg); }
-html[data-theme="rachunkowe"] .faq details { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 4px 0; background: none; }
-html[data-theme="rachunkowe"] .faq summary::after { color: var(--accent-text); }
-html[data-theme="rachunkowe"] .rk-owner { background: var(--soft); padding: 48px 0; }
-@media (min-width: 901px) {
-  html[data-theme="rachunkowe"] .rk-open { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; }
-  html[data-theme="rachunkowe"] .rk-split { grid-template-columns: 300px minmax(0, 1fr); gap: 60px; }
-  html[data-theme="rachunkowe"] .rk-sum .ph-numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  html[data-theme="rachunkowe"] .rk-sum .ph-numbers > div { border-bottom: 0; border-left: 1px solid var(--night-line); padding: 34px 28px; }
-  html[data-theme="rachunkowe"] .ph-why li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
-}
-/* strona miasta: lista jak wiersze zestawienia, liczby i miasta w prawej kolumnie */
-html[data-theme="rachunkowe"] .cv-head { border-bottom: 3px solid var(--fg); padding-bottom: 24px; }
-html[data-theme="rachunkowe"] .answer { background: none; border: 0; border-left: 4px solid var(--accent); border-radius: 0; padding: 4px 0 4px 20px; }
-html[data-theme="rachunkowe"] .answer strong { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
-html[data-theme="rachunkowe"] .city-stats { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--fg); }
-html[data-theme="rachunkowe"] .city-stats li { display: flex; align-items: baseline; gap: 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
-html[data-theme="rachunkowe"] .city-stats b { min-width: 2.2em; font-weight: 600; }
-html[data-theme="rachunkowe"] .cv .city-grid { columns: 1; }
-html[data-theme="rachunkowe"] .firm-list { gap: 0; border-top: 1px solid var(--fg); }
-html[data-theme="rachunkowe"] .firm-card {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 20px 0;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 4px 14px;
-  overflow: visible;
-  background: none;
-}
-html[data-theme="rachunkowe"] .firm-card:hover,
-html[data-theme="rachunkowe"] .firm-card:focus-within { background: var(--soft); box-shadow: -14px 0 0 var(--soft), 14px 0 0 var(--soft); }
-html[data-theme="rachunkowe"] .fc-thumb .firm-img { display: none; }
-html[data-theme="rachunkowe"] .fc-thumb { background: none; }
-html[data-theme="rachunkowe"] .fc-pos { position: static; background: none; color: var(--accent-text); padding: 0; font-size: 1.35rem; font-weight: 600; }
-html[data-theme="rachunkowe"] .fc-mid h3 { font-size: 1.2rem; }
-html[data-theme="rachunkowe"] .fc-side { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
-html[data-theme="rachunkowe"] .fc-score b { font-size: 1.7rem; font-weight: 600; }
-html[data-theme="rachunkowe"] .fc-score small { display: none; }
-html[data-theme="rachunkowe"] .fc-see { background: none; color: var(--accent-text); padding: 0; }
-html[data-theme="rachunkowe"] .firm-card:hover .fc-see { background: none; color: var(--accent-text); text-decoration: underline; }
-@media (min-width: 1000px) {
-  html[data-theme="rachunkowe"] .cv { grid-template-columns: minmax(0, 1fr) 290px; column-gap: 64px; }
-  html[data-theme="rachunkowe"] .cv-head { grid-column: 1 / -1; }
-  html[data-theme="rachunkowe"] .cv-top,
-  html[data-theme="rachunkowe"] .cv-list,
-  html[data-theme="rachunkowe"] .cv-price,
-  html[data-theme="rachunkowe"] .cv-guide,
-  html[data-theme="rachunkowe"] .cv-faq { grid-column: 1; }
-  html[data-theme="rachunkowe"] .cv-stats { grid-column: 2; grid-row: 2; }
-  html[data-theme="rachunkowe"] .cv-other { grid-column: 2; grid-row: 3; }
-  html[data-theme="rachunkowe"] .cv-top { grid-row: 2; }
-  html[data-theme="rachunkowe"] .cv-list { grid-row: 3; }
-  html[data-theme="rachunkowe"] .firm-card { grid-template-columns: 44px minmax(0, 1fr) 150px; }
-  html[data-theme="rachunkowe"] .fc-side { grid-column: 3; flex-direction: column; align-items: flex-end; text-align: right; }
-}
-html[data-theme="rachunkowe"] .top3 { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--fg); }
-html[data-theme="rachunkowe"] .top3-card {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 16px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 12px 0;
-  background: none;
-}
-html[data-theme="rachunkowe"] a.top3-card:hover { box-shadow: none; }
-html[data-theme="rachunkowe"] .top3-card .firm-img.sm { width: 44px; height: 44px; border-radius: 4px; }
-html[data-theme="rachunkowe"] .top3-rank,
-html[data-theme="rachunkowe"] .top3-rank.r1 { align-self: center; background: none; color: var(--accent-text); padding: 0; font-size: 0.9rem; }
-html[data-theme="rachunkowe"] .top3-name { flex: 1 1 180px; }
-html[data-theme="rachunkowe"] .top3-score { margin: 0 0 0 auto; }
-html[data-theme="rachunkowe"] .top3-score .bar-track { display: none; }
-/* profil: bez zdjęcia, nagłówek jak karta ewidencyjna, tytuły sekcji w lewej kolumnie */
-html[data-theme="rachunkowe"] .profile-cover { display: none; }
-html[data-theme="rachunkowe"] .profile-hero { border-bottom: 3px solid var(--fg); padding-bottom: 28px; }
-html[data-theme="rachunkowe"] .profile-section { border-top: 1px solid var(--line); }
-html[data-theme="rachunkowe"] .info-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-html[data-theme="rachunkowe"] .info-grid > div { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
-html[data-theme="rachunkowe"] .service-chips { display: block; columns: 2 200px; }
-html[data-theme="rachunkowe"] .service-chips li { background: none; padding: 7px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
-html[data-theme="rachunkowe"] .price-boxes { grid-template-columns: minmax(0, 1fr); gap: 0; }
-html[data-theme="rachunkowe"] .price-box {
-  background: none;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 12px 0;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-}
-html[data-theme="rachunkowe"] .price-box b { font-size: 1.05rem; text-align: right; }
-html[data-theme="rachunkowe"] .score-card { background: var(--night); color: #fff; border: 0; }
-html[data-theme="rachunkowe"] .score-card p,
-html[data-theme="rachunkowe"] .score-card-label,
-html[data-theme="rachunkowe"] .score-card-num small { color: #c3cbdc; }
-html[data-theme="rachunkowe"] .score-card a { color: #fff; }
-@media (min-width: 761px) {
-  html[data-theme="rachunkowe"] .profile-head { display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 32px; }
-  html[data-theme="rachunkowe"] .profile-head > * { grid-column: 2; }
-  html[data-theme="rachunkowe"] .profile-avatar { grid-column: 1; grid-row: 1 / span 8; margin-top: 18px; }
-}
-@media (min-width: 1100px) {
-  html[data-theme="rachunkowe"] .profile-main > .profile-section { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 32px; }
-  html[data-theme="rachunkowe"] .profile-main > .profile-section > * { grid-column: 2; min-width: 0; }
-  html[data-theme="rachunkowe"] .profile-main > .profile-section > h2,
-  html[data-theme="rachunkowe"] .profile-main > .profile-section > .reviews-head {
-    grid-column: 1;
-    grid-row: 1 / span 12;
-    align-self: start;
-    font-size: 1.2rem;
+  html[data-theme="rachunkowe"] .site-header .header-inner { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 66px 46px; height: auto; gap: 0 32px; }
+  html[data-theme="rachunkowe"] .site-header .nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 34px;
+    margin: 0;
+    align-self: stretch;
+    align-items: center;
+    border-top: 1px solid var(--line);
   }
-  html[data-theme="rachunkowe"] .reviews-head h2 { font-size: 1.2rem; }
+  html[data-theme="rachunkowe"] .site-header .header-cta { grid-row: 1; grid-column: 2; }
+}
+html[data-theme="rachunkowe"] .rk-hero { padding: clamp(32px, 5vw, 64px) 0 0; }
+html[data-theme="rachunkowe"] .rk-hero h1 { font-size: clamp(2.35rem, 5.6vw, 4.6rem); max-width: 13em; }
+html[data-theme="rachunkowe"] .rk-hero h1 .t2 { color: var(--accent-text); }
+html[data-theme="rachunkowe"] .rk-open { display: grid; gap: 24px; margin-top: clamp(20px, 2.6vw, 34px); }
+html[data-theme="rachunkowe"] .rk-open .ph-checks { margin-top: 18px; }
+html[data-theme="rachunkowe"] .rk-photo { position: relative; margin-top: clamp(30px, 4vw, 52px); border-radius: var(--r-photo); overflow: hidden; background: #14213d; }
+html[data-theme="rachunkowe"] .rk-photo .photo { aspect-ratio: 21 / 9; object-position: 50% 45%; }
+html[data-theme="rachunkowe"] .rk-photo .ph-numbers { padding: 22px; color: #fff; }
+html[data-theme="rachunkowe"] .rk-photo .ph-numbers dt { color: #ccd4e4; }
+html[data-theme="rachunkowe"] .rk-two { display: grid; gap: 28px; }
+html[data-theme="rachunkowe"] .rk-side .ph-more { margin-top: 16px; flex-direction: column; }
+html[data-theme="rachunkowe"] .rk-table { border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh-1); overflow: hidden; }
+html[data-theme="rachunkowe"] .rk-table .frow + .frow { border-top: 1px solid var(--line); }
+html[data-theme="rachunkowe"] .rk-table .frow:hover { background: var(--paper-2); }
+html[data-theme="rachunkowe"] .rk-table .frow:first-child .frow-pos { color: var(--accent-text); }
+html[data-theme="rachunkowe"] .ph-alt .city-grid { gap: 0 32px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+html[data-theme="rachunkowe"] .ph-alt .city-grid a { background: none; border: 0; border-bottom: 1px solid #d8deE8; border-radius: 0; padding: 15px 0; box-shadow: none; }
+html[data-theme="rachunkowe"] .ph-alt .city-grid a:hover { box-shadow: none; translate: 0; border-color: var(--accent); }
+html[data-theme="rachunkowe"] .ph-steps { gap: 28px; }
+html[data-theme="rachunkowe"] .ph-steps li { border-top: 2px solid var(--fg); padding-top: 22px; }
+html[data-theme="rachunkowe"] .ph-step-n {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent-text);
+  font: 650 1.5rem/1 var(--display);
+  justify-content: start;
+  margin-bottom: 14px;
+}
+html[data-theme="rachunkowe"] .rk-navy { background: var(--night); color: #fff; }
+html[data-theme="rachunkowe"] .rk-navy .ph-lead,
+html[data-theme="rachunkowe"] .rk-navy .ph-why p { color: #bcc6da; }
+html[data-theme="rachunkowe"] .rk-navy .ph-lead { margin-top: 16px; }
+html[data-theme="rachunkowe"] .rk-navy .ph-ico { background: rgba(255, 255, 255, 0.09); color: #ffb48a; }
+html[data-theme="rachunkowe"] .rk-why { display: grid; gap: 36px; }
+html[data-theme="rachunkowe"] .ph-cta { background: var(--paper-2); color: var(--fg); border: 1px solid var(--line); }
+@media (min-width: 901px) {
+  html[data-theme="rachunkowe"] .rk-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: start; }
+  html[data-theme="rachunkowe"] .rk-photo .photo { aspect-ratio: 21 / 8.4; }
+  html[data-theme="rachunkowe"] .rk-photo .ph-numbers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 90px 40px 32px;
+    background: linear-gradient(180deg, rgba(20, 33, 61, 0) 0%, rgba(20, 33, 61, 0.82) 62%, rgba(20, 33, 61, 0.92) 100%);
+  }
+  html[data-theme="rachunkowe"] .rk-two { grid-template-columns: 300px minmax(0, 1fr); gap: 60px; }
+  html[data-theme="rachunkowe"] .rk-side { position: sticky; top: 140px; align-self: start; }
+  html[data-theme="rachunkowe"] .rk-why { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 80px; }
+  html[data-theme="rachunkowe"] .rk-why .ph-why { grid-template-columns: 1fr 1fr; gap: 34px 36px; }
+}
+/* strona miasta: zestawienie jak tabela, po prawej kolumna z liczbami i filtrami */
+html[data-theme="rachunkowe"] .cv-photo { display: none; }
+html[data-theme="rachunkowe"] .cv-head { max-width: 860px; }
+html[data-theme="rachunkowe"] .answer { background: var(--paper-2); }
+html[data-theme="rachunkowe"] .cv-stats .city-stats { gap: 0; border-block: 1px solid var(--line); }
+html[data-theme="rachunkowe"] .city-stats li { border: 0; box-shadow: none; border-radius: 0; background: none; padding: 22px 0; }
+html[data-theme="rachunkowe"] .firm-list { gap: 0; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; box-shadow: var(--sh-1); }
+html[data-theme="rachunkowe"] .firm-card { border: 0; border-radius: 0; box-shadow: none; padding: 22px; gap: 18px; }
+html[data-theme="rachunkowe"] .firm-card + .firm-card { border-top: 1px solid var(--line); }
+html[data-theme="rachunkowe"] .firm-card:hover { translate: 0; box-shadow: none; background: var(--paper-2); }
+html[data-theme="rachunkowe"] .fc-thumb { width: 108px; height: 76px; border: 1px solid var(--line); border-radius: 10px; }
+html[data-theme="rachunkowe"] .fc-pos { left: 0; top: 0; border-radius: 0 0 8px 0; padding: 2px 9px; font-size: 0.86rem; }
+@media (min-width: 761px) {
+  html[data-theme="rachunkowe"] .firm-card { grid-template-columns: 108px minmax(0, 1fr) 190px; }
+  html[data-theme="rachunkowe"] .fc-side { border-left: 1px solid var(--line); padding-left: 20px; }
+}
+@media (min-width: 1000px) {
+  html[data-theme="rachunkowe"] .cv-list { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0 40px; }
+  html[data-theme="rachunkowe"] .cv-list > h2 { grid-column: 1 / -1; }
+  html[data-theme="rachunkowe"] .cv-filters { grid-column: 2; grid-row: 2; }
+  html[data-theme="rachunkowe"] .cv-filters .chips { flex-direction: column; align-items: stretch; }
+  html[data-theme="rachunkowe"] .cv-filters .chips a { width: 100%; }
+  html[data-theme="rachunkowe"] .cv-results { grid-column: 1; grid-row: 2; }
+}
+/* profil */
+html[data-theme="rachunkowe"] .profile-cover { height: 180px; }
+@media (min-width: 901px) {
+  html[data-theme="rachunkowe"] .profile-hero { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: start; }
+  html[data-theme="rachunkowe"] .profile-cover { order: 2; height: 300px; }
+}
+html[data-theme="rachunkowe"] .profile-section h2 { font-size: 1.4rem; }
+@media (max-width: 520px) {
+  html[data-theme="rachunkowe"] .rk-table .frow { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  html[data-theme="rachunkowe"] .rk-table .frow .firm-img { display: none; }
 }

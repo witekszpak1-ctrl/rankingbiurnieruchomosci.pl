@@ -1,28 +1,10 @@
-/** Firmy remontowe: mozaika kafli ze zdjęciami firm i miasta jako próbki farby. */
-import Link from "next/link";
-
-import { FirmImage } from "@/components/FirmImage";
+/** Firmy remontowe, styl "Mozaika": trzy zdjęcia wnętrz obok nagłówka i ranking jako duże kafle. */
 import { currentPortal } from "@/lib/portal";
+import { Photo } from "./Photo";
 import {
-  Checks, CityLinks, citiesHeading, FaqList, firmHref, GoogleNote, heroSub, type HomeProps, kicker, Numbers, OwnerCta, QuickLinks,
-  rankingHeading, SearchForm, StepsList, type TopFirm, TitleParts, WhyList, WhyText,
+  Checks, citiesHeading, CityLinks, FaqList, FirmCard, type HomeProps, Numbers, OwnerCta, QuickLinks, rankingHeading,
+  RankingLinks, SearchForm, SectionHead, StepsList, TitleParts, WhyList, WhyText,
 } from "./wspolne";
-
-function Tile({ f }: { f: TopFirm }) {
-  return (
-    <Link href={firmHref(f)} className={`rm-tile${f.coverUrl ? "" : " no-photo"}`}>
-      <FirmImage src={f.coverUrl ?? f.logoUrl} kind={f.coverUrl ? "og" : "logo"} name={f.name} size="lg" />
-      <span className="rm-place">{f.position}</span>
-      <span className="rm-label">
-        <b>{f.name}</b>
-        <small>
-          {f.cityName} <GoogleNote f={f} />
-        </small>
-        <em>{f.score}/100</em>
-      </span>
-    </Link>
-  );
-}
 
 export function RemontyHome({ cities, stats, top, missing }: HomeProps) {
   const { texts } = currentPortal();
@@ -31,7 +13,6 @@ export function RemontyHome({ cities, stats, top, missing }: HomeProps) {
       <section className="rm-hero">
         <div className="wrap rm-open">
           <div className="rm-copy">
-            <p className="ph-kicker">{kicker(stats.firms)}</p>
             <h1>
               <TitleParts />
             </h1>
@@ -39,60 +20,53 @@ export function RemontyHome({ cities, stats, top, missing }: HomeProps) {
             <SearchForm cities={cities} missing={missing} />
             <Checks />
           </div>
-          <div className="rm-swatches" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
+          <div className="rm-mosaic">
+            <Photo n={1} sizes="(max-width: 900px) 60vw, 330px" priority />
+            <Photo n={2} sizes="(max-width: 900px) 40vw, 280px" />
+            <Photo n={3} sizes="(max-width: 900px) 40vw, 280px" />
           </div>
         </div>
       </section>
       {top.length > 0 && (
         <section className="ph-sec" id="ranking">
           <div className="wrap">
-            <div className="rm-head">
-              <h2>{rankingHeading}</h2>
-              <p>
-                {`${heroSub}. `}
-                <Link href="/metodologia">Jak liczymy wynik</Link>
-              </p>
-            </div>
-            <div className="rm-mosaic">
-              {top.map((f) => (
-                <Tile key={f.listingId} f={f} />
+            <SectionHead title={rankingHeading}>
+              <RankingLinks />
+            </SectionHead>
+            <div className="rm-tiles">
+              {top.slice(0, 5).map((f) => (
+                <FirmCard key={f.listingId} f={f} />
               ))}
             </div>
           </div>
         </section>
       )}
-      <section className="rm-green" id="miasta">
-        <div className="wrap">
-          <h2>{citiesHeading}</h2>
-          <CityLinks cities={cities} />
-          <QuickLinks />
-        </div>
-      </section>
       <section className="ph-sec">
         <div className="wrap rm-steps">
-          <h2>{texts.homeStepsHeading}</h2>
+          <div>
+            <h2>{texts.homeStepsHeading}</h2>
+            <Numbers stats={stats} />
+          </div>
           <StepsList />
         </div>
       </section>
-      <section className="rm-numbers">
+      <section className="ph-sec rm-cities" id="miasta">
         <div className="wrap">
-          <Numbers stats={stats} />
+          <SectionHead title={citiesHeading}>
+            <QuickLinks />
+          </SectionHead>
+          <CityLinks cities={cities} />
         </div>
       </section>
       <section className="ph-sec">
-        <div className="wrap rm-bottom">
-          <div className="rm-whybox">
-            <WhyText />
+        <div className="wrap">
+          <div className="rm-why">
+            <div>
+              <WhyText />
+            </div>
             <WhyList />
           </div>
-          <div className="rm-faqbox">
+          <div className="rm-faq">
             <h2>Najczęstsze pytania</h2>
             <FaqList />
           </div>

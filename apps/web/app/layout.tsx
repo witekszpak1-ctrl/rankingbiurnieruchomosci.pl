@@ -17,7 +17,7 @@ if (process.env.PORTAL_THEME_FONTS === "rachunkowe") {
   require("./portale/rachunkowe.css");
 }
 if (process.env.PORTAL_THEME_FONTS === "oze") {
-  require("@fontsource-variable/unbounded");
+  require("@fontsource-variable/newsreader");
   require("@fontsource-variable/onest");
   require("./portale/oze.css");
 }
@@ -27,12 +27,11 @@ if (process.env.PORTAL_THEME_FONTS === "remonty") {
   require("./portale/remonty.css");
 }
 if (process.env.PORTAL_THEME_FONTS === "budowlane") {
-  require("@fontsource-variable/big-shoulders-display");
   require("@fontsource-variable/inter-tight");
   require("./portale/budowlane.css");
 }
 if (process.env.PORTAL_THEME_FONTS === "warsztaty") {
-  require("@fontsource-variable/saira");
+  require("@fontsource-variable/red-hat-display");
   require("./portale/warsztaty.css");
 }
 if (process.env.PORTAL_THEME_FONTS === "przeprowadzki") {
