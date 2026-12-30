@@ -126,7 +126,6 @@ html[data-theme="warsztaty"] .site-footer .wm-mark-glyph { color: inherit; }
 /* strona miasta: zdjęcie wtapia się w tło, karty z wynikiem po prawej */
 html[data-theme="warsztaty"] .cv { position: relative; isolation: isolate; }
 html[data-theme="warsztaty"] .cv-head { max-width: 700px; }
-html[data-theme="warsztaty"] .cv-photo { display: none; }
 html[data-theme="warsztaty"] .answer { background: var(--card); border: 1px solid var(--line); }
 html[data-theme="warsztaty"] .city-stats li { box-shadow: none; }
 html[data-theme="warsztaty"] .firm-card { gap: 20px; box-shadow: none; }
@@ -141,17 +140,6 @@ html[data-theme="warsztaty"] .fc-chips li.y { color: var(--accent-text); }
 @media (min-width: 761px) {
   html[data-theme="warsztaty"] .firm-card { grid-template-columns: 130px minmax(0, 1fr) 190px; }
 }
-@media (min-width: 901px) {
-  html[data-theme="warsztaty"] .cv { padding-top: 56px; }
-  html[data-theme="warsztaty"] .cv-photo { display: block; position: absolute; z-index: -1; top: 0; right: calc(50% - 50vw); width: 52vw; height: 460px; border-radius: 0; }
-  html[data-theme="warsztaty"] .cv-photo .photo { height: 100%; max-height: none; }
-  html[data-theme="warsztaty"] .cv-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #101114 0%, rgba(16, 17, 20, 0.45) 60%, rgba(16, 17, 20, 0.35) 100%), linear-gradient(180deg, rgba(16, 17, 20, 0) 40%, #101114 100%);
-  }
-}
 /* profil: zdjęcie na całą szerokość pod nagłówkiem, wtopione */
 html[data-theme="warsztaty"] .profile-cover { height: 240px; }
 @media (min-width: 901px) {
@@ -161,3 +149,86 @@ html[data-theme="warsztaty"] .profile-cover { height: 240px; }
 html[data-theme="warsztaty"] .profile-section { border-color: var(--line); }
 html[data-theme="warsztaty"] .stars-off,
 html[data-theme="warsztaty"] .star-off { color: #4a4d56; }
+/* podstrony: ciemne panele; miasto z filtrami w nagłówku i trzema panelami, profil w trzech kolumnach, spis treści po prawej */
+html[data-theme="warsztaty"] .cv-copy { gap: 20px; }
+html[data-theme="warsztaty"] .cv-photo { position: relative; max-height: 420px; }
+html[data-theme="warsztaty"] .cv-photo .photo { height: 100%; }
+html[data-theme="warsztaty"] .cv-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 17, 20, 0) 50%, rgba(16, 17, 20, 0.7) 100%); }
+html[data-theme="warsztaty"] .cv-tri { gap: 16px; }
+html[data-theme="warsztaty"] .cv-stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
+html[data-theme="warsztaty"] .cv-tri > .cv-guide,
+html[data-theme="warsztaty"] .cv-stack > * {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 26px;
+  max-width: none;
+}
+html[data-theme="warsztaty"] .cv-tri h2 { font-size: 1.3rem; }
+html[data-theme="warsztaty"] .cv-tri .price-boxes { grid-template-columns: minmax(0, 1fr); }
+html[data-theme="warsztaty"] .cv-tri .price-box { background: var(--soft); }
+html[data-theme="warsztaty"] .cv-stats .city-stats li { background: none; border: 0; border-left: 2px solid var(--accent); border-radius: 0; padding: 4px 18px; }
+html[data-theme="warsztaty"] .pf .profile-section,
+html[data-theme="warsztaty"] .pf .score-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 24px;
+}
+html[data-theme="warsztaty"] .pf,
+html[data-theme="warsztaty"] .pf :is(.pf-three, .pf-left, .pf-main, .pf-rail) { gap: 16px; }
+html[data-theme="warsztaty"] .pf .info-grid > div { background: var(--soft); }
+html[data-theme="warsztaty"] .pf-left .info-grid > div { background: none; }
+html[data-theme="warsztaty"] .pf-left h2 { font-size: 1.15rem; }
+html[data-theme="warsztaty"] .pf-left .firm-list,
+html[data-theme="warsztaty"] .pf-left .top3 { grid-template-columns: minmax(0, 1fr); }
+html[data-theme="warsztaty"] .sub-head { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 20px; }
+html[data-theme="warsztaty"] .sub-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+html[data-theme="warsztaty"] .sub-part { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(20px, 3vw, 34px); }
+html[data-theme="warsztaty"] .sub-part:has(.wa-rows) { background: none; border: 0; padding: 0; }
+html[data-theme="warsztaty"] .sub-toc { display: none; }
+html[data-theme="warsztaty"] .rl-three .fcard { box-shadow: none; }
+html[data-theme="warsztaty"] .rl-three .fcard-img { aspect-ratio: 16 / 9; }
+html[data-theme="warsztaty"] .ci-bars li + li { border-top: 1px solid var(--line); }
+html[data-theme="warsztaty"] .ci-bars a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 92px; gap: 16px; align-items: center; padding: 13px 0; }
+html[data-theme="warsztaty"] .ci-bars i { height: 6px; border-radius: 6px; background: var(--track); overflow: hidden; }
+html[data-theme="warsztaty"] .ci-bars u { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+html[data-theme="warsztaty"] .ci-bars span { color: var(--muted); font-size: 0.9rem; text-align: right; }
+html[data-theme="warsztaty"] .ci-bars a:hover b { color: var(--accent-text); }
+@media (min-width: 761px) {
+  html[data-theme="warsztaty"] .rl-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-theme="warsztaty"] .ft-cols { grid-template-columns: 1fr 1fr 1fr 1.5fr !important; }
+}
+@media (min-width: 901px) {
+  html[data-theme="warsztaty"] .cv-open { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: stretch; }
+  html[data-theme="warsztaty"] .cv-photo { max-height: none; }
+  html[data-theme="warsztaty"] .cv-photo .photo { position: absolute; inset: 0; max-height: none; }
+  html[data-theme="warsztaty"] .cv-tri { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  html[data-theme="warsztaty"] .cv-tri > :only-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  html[data-theme="warsztaty"] .sub:has(.sub-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 48px; }
+  html[data-theme="warsztaty"] .sub-toc {
+    display: block;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    margin-top: 40px;
+    border-left: 1px solid var(--line);
+    max-height: calc(100vh - 130px);
+    overflow: hidden auto;
+  }
+  html[data-theme="warsztaty"] .sub-toc a { display: block; padding: 8px 0 8px 20px; color: var(--muted); font-size: 0.93rem; line-height: 1.4; }
+  html[data-theme="warsztaty"] .sub-toc a:hover { color: var(--accent-text); }
+}
+@media (min-width: 761px) and (max-width: 1139px) {
+  html[data-theme="warsztaty"] .pf-three { grid-template-columns: 1fr 1fr; }
+  html[data-theme="warsztaty"] .pf-three .pf-main { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (min-width: 1140px) {
+  html[data-theme="warsztaty"] .pf-three { grid-template-columns: 270px minmax(0, 1fr) 330px; }
+}
+html[data-theme="warsztaty"] .fc-thumb .firm-img { color: #41464f; }
+@media (max-width: 640px) {
+  html[data-theme="warsztaty"] .ci-bars a { grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.6fr) 88px; gap: 12px; }
+}

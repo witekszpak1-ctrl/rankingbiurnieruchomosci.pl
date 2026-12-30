@@ -155,8 +155,7 @@ html[data-theme="weterynarze"] .score-track span { background: var(--green); }
   html[data-theme="weterynarze"] .firm-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 901px) {
-  html[data-theme="weterynarze"] .cv { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 52px 60px; }
-  html[data-theme="weterynarze"] .cv > :not(.cv-head):not(.cv-photo) { grid-column: 1 / -1; }
+  html[data-theme="weterynarze"] .cv-open { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 60px; }
 }
 /* profil: tekst i zdjęcie obok siebie, sekcje w białych kartach */
 html[data-theme="weterynarze"] .profile-cover { height: 230px; border-radius: var(--r-photo); }
@@ -175,4 +174,59 @@ html[data-theme="weterynarze"] .score-card-num { color: var(--green); }
 }
 @media (max-width: 900px) {
   html[data-theme="weterynarze"] .profile-head .profile-avatar { margin-top: 18px; }
+}
+/* podstrony: nagłówek ze zdjęciem w lewej kolumnie, treść w miękkich kartach po prawej; profil z formularzem po lewej */
+html[data-theme="weterynarze"] .cv-side { gap: 14px; }
+html[data-theme="weterynarze"] .cv-side .cv-photo .photo { max-height: 300px; }
+html[data-theme="weterynarze"] .cv-side .city-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html[data-theme="weterynarze"] .cv-side .city-stats li { padding: 14px 12px; border-radius: 20px; box-shadow: none; }
+html[data-theme="weterynarze"] .cv-side .city-stats b { font-size: 1.4rem; }
+html[data-theme="weterynarze"] .cv-side .city-stats span { font-size: 0.8rem; line-height: 1.3; display: block; }
+html[data-theme="weterynarze"] .cv-tint { background: var(--green-bg); border-radius: var(--r-photo); padding: clamp(24px, 4vw, 52px); }
+html[data-theme="weterynarze"] .cv-pair { gap: 16px; }
+html[data-theme="weterynarze"] .cv-pair > * { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px; max-width: none; }
+html[data-theme="weterynarze"] .cv-other .city-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+html[data-theme="weterynarze"] .pf,
+html[data-theme="weterynarze"] .pf :is(.pf-main, .pf-rail, .pf-half, .pf-cols) { gap: 16px; }
+html[data-theme="weterynarze"] .pf-rail .lead { border: 0; background: var(--accent-soft); border-radius: 28px; }
+html[data-theme="weterynarze"] .sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+html[data-theme="weterynarze"] .sub-side { display: grid; gap: 22px; align-content: start; min-width: 0; }
+html[data-theme="weterynarze"] .sub-side .sub-photo { max-height: 220px; }
+html[data-theme="weterynarze"] .sub-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+html[data-theme="weterynarze"] .sub-part { background: var(--card); border-radius: 28px; padding: clamp(22px, 3vw, 38px); box-shadow: var(--sh-1); }
+html[data-theme="weterynarze"] .sub-part:has(.rl-three) { background: none; box-shadow: none; padding: 0; }
+html[data-theme="weterynarze"] .rl-cards { margin-top: 16px; gap: 10px; }
+html[data-theme="weterynarze"] .rl-cards .frow { background: var(--card); border-radius: 22px; border: 1px solid var(--line); }
+html[data-theme="weterynarze"] .rl-cards .frow:hover { translate: 0 -2px; box-shadow: var(--sh-1); }
+html[data-theme="weterynarze"] .ci-group { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+html[data-theme="weterynarze"] .ci-group a { background: var(--bg); border: 0; border-radius: 18px; flex-direction: column; align-items: flex-start; gap: 0; }
+html[data-theme="weterynarze"] .ft-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 28px;
+  padding: 32px 28px !important;
+  width: min(calc(100% - 40px), var(--wide));
+  margin-inline: auto;
+}
+html[data-theme="weterynarze"] .ft-cities { margin-top: 30px !important; }
+html[data-theme="weterynarze"] .ft-cities ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (min-width: 641px) {
+  html[data-theme="weterynarze"] .rl-three { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 901px) {
+  html[data-theme="weterynarze"] .cv-pair { grid-template-columns: 1fr 1fr; align-items: start; }
+  html[data-theme="weterynarze"] .cv-pair > :only-child { grid-column: 1 / -1; }
+  html[data-theme="weterynarze"] .pf-cols { grid-template-columns: 370px minmax(0, 1fr); gap: 28px; }
+  html[data-theme="weterynarze"] .pf-half { grid-template-columns: 1fr 1fr; }
+  html[data-theme="weterynarze"] .pf-half > :only-child { grid-column: 1 / -1; }
+  html[data-theme="weterynarze"] .sub:has(.sub-body) { grid-template-columns: 340px minmax(0, 1fr); gap: 52px; }
+  html[data-theme="weterynarze"] .sub-body:has(.ci-group) { grid-template-columns: 1fr 1fr; }
+  html[data-theme="weterynarze"] .sub-side { position: sticky; top: 96px; align-self: start; }
+  html[data-theme="weterynarze"] .sub-side h1 { font-size: clamp(2rem, 3vw, 2.7rem); }
+  html[data-theme="weterynarze"] .sub-side .sub-photo { max-height: 240px; }
+  html[data-theme="weterynarze"] .ft-card { grid-template-columns: 1fr 1.2fr !important; }
+  html[data-theme="weterynarze"] .ft-card .ft-links { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  html[data-theme="weterynarze"] .cv-side .city-stats li { padding: 12px 9px; }
+  html[data-theme="weterynarze"] .cv-side .city-stats span { font-size: 0.7rem; letter-spacing: -0.02em; }
 }

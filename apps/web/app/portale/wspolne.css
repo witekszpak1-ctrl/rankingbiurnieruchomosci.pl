@@ -606,3 +606,105 @@ html:not([data-theme="nieruchomosci"]) .fc-see { white-space: nowrap; }
   html:not([data-theme="nieruchomosci"]) .cv .city-stats span { display: block; font-size: 0.72rem; line-height: 1.35; letter-spacing: -0.01em; }
   html:not([data-theme="nieruchomosci"]) .cv .lead-text { font-size: 1.02rem; }
 }
+/* układ podstron: same siatki bez charakteru, kolumny i wygląd nadaje portal (components/portale/uklad.tsx, SubPage.tsx) */
+html:not([data-theme="nieruchomosci"]) :is(.cv-open, .cv-cols, .cv-main, .cv-rail, .cv-side, .cv-copy, .cv-pair, .cv-split, .cv-tri, .cv-bento, .cv-soft, .cv-media) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-content: start;
+  min-width: 0;
+}
+html:not([data-theme="nieruchomosci"]) :is(.cv-open, .cv-cols, .cv-main, .cv-rail, .cv-side, .cv-copy, .cv-pair, .cv-split, .cv-tri, .cv-bento, .cv-soft, .cv-media, .cv-list, .cv-dark, .cv-tint, .cv-band) > * { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .cv-results > :last-child,
+html:not([data-theme="nieruchomosci"]) .cv-top > :last-child,
+html:not([data-theme="nieruchomosci"]) .cv-guide > :last-child,
+html:not([data-theme="nieruchomosci"]) .cv-price > :last-child { margin-bottom: 0; }
+html:not([data-theme="nieruchomosci"]) .pf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 36px; }
+html:not([data-theme="nieruchomosci"]) .pf :where(.pf-cols, .pf-main, .pf-rail, .pf-left, .pf-col, .pf-pair, .pf-trio, .pf-strip, .pf-three, .pf-half, .pf-one) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-content: start;
+  min-width: 0;
+}
+html:not([data-theme="nieruchomosci"]) .pf :is(.profile-section, .owner-band, .lead, .score-card) { margin: 0; min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .pf .lead { background: var(--card); }
+html:not([data-theme="nieruchomosci"]) .pf .lead-form { grid-template-columns: minmax(0, 1fr); }
+html:not([data-theme="nieruchomosci"]) .pf :is(.pf-rail, .pf-left, .pf-trio, .pf-strip) .info-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html:not([data-theme="nieruchomosci"]) .pf :is(.pf-rail, .pf-left, .pf-trio, .pf-strip) .info-grid > div {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+html:not([data-theme="nieruchomosci"]) .pf :is(.pf-rail, .pf-left, .pf-trio, .pf-strip) .info-grid > div:last-child { border-bottom: 0; }
+html:not([data-theme="nieruchomosci"]) .sub { padding-top: 28px; padding-bottom: 24px; }
+html:not([data-theme="nieruchomosci"]) .sub > *,
+html:not([data-theme="nieruchomosci"]) .sub-part,
+html:not([data-theme="nieruchomosci"]) .sub-c,
+html:not([data-theme="nieruchomosci"]) .sub-body,
+html:not([data-theme="nieruchomosci"]) .sub-main,
+html:not([data-theme="nieruchomosci"]) .sub-head { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .sub h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.06; margin: 0.35em 0 0.5em; }
+html:not([data-theme="nieruchomosci"]) .sub h2 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.2; margin: 0 0 14px; scroll-margin-top: 100px; }
+html:not([data-theme="nieruchomosci"]) .sub-c > :first-child { margin-top: 0; }
+html:not([data-theme="nieruchomosci"]) .sub-c > :last-child { margin-bottom: 0; }
+html:not([data-theme="nieruchomosci"]) .sub-c > :is(p, ul, ol):not(.city-grid):not(.sub-full):not(.cards):not(.steps) { max-width: 46em; line-height: 1.65; }
+html:not([data-theme="nieruchomosci"]) .sub-c form,
+html:not([data-theme="nieruchomosci"]) .sub-head form { max-width: 640px; }
+html:not([data-theme="nieruchomosci"]) .sub-toc ul { list-style: none; margin: 0; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .sub-toc a { color: inherit; text-decoration: none; }
+html:not([data-theme="nieruchomosci"]) .sub-photo { overflow: hidden; border-radius: var(--r-photo); min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .sub-photo .photo { height: 100%; }
+html:not([data-theme="nieruchomosci"]) .ci-az { margin: 0; }
+html:not([data-theme="nieruchomosci"]) .ci-az dd { margin: 0; }
+html:not([data-theme="nieruchomosci"]) .ci-az a,
+html:not([data-theme="nieruchomosci"]) .ci-bars a { text-decoration: none; color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .ci-bars { list-style: none; margin: 0; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .rl-three,
+html:not([data-theme="nieruchomosci"]) .rl-cards,
+html:not([data-theme="nieruchomosci"]) .rl-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+html:not([data-theme="nieruchomosci"]) .top3 { margin: 0 0 14px; }
+html:not([data-theme="nieruchomosci"]) .top3-lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 14px;
+  align-items: center;
+  height: auto;
+  padding: 14px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-card:hover { box-shadow: none; translate: 0; }
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-card .firm-img { grid-row: span 3; grid-column: 1; width: 76px; height: 54px; margin: 0; }
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-rank { grid-column: 2; grid-row: 1; background: none !important; padding: 0; color: var(--accent-text, var(--accent)) !important; }
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-name { grid-column: 2; }
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-sub { grid-column: 2; margin: 0; }
+html:not([data-theme="nieruchomosci"]) .top3-lista .top3-score { grid-column: 2; }
+html:not([data-theme="nieruchomosci"]) .site-footer h3 { margin: 6px 0 14px; color: var(--ft-fg); font-size: 1rem; letter-spacing: 0; }
+html:not([data-theme="nieruchomosci"]) .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+html:not([data-theme="nieruchomosci"]) .site-footer :is(li, .footer-about) a { color: var(--ft-muted); text-decoration: none; }
+html:not([data-theme="nieruchomosci"]) .site-footer li a:hover { color: var(--ft-fg); }
+html:not([data-theme="nieruchomosci"]) .site-footer .brand { color: var(--ft-fg); }
+html:not([data-theme="nieruchomosci"]) :where(.site-footer) > :where(.wrap:not(.footer-bottom)),
+html:not([data-theme="nieruchomosci"]) :where(.ft-links) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (max-width: 1080px) {
+  html:not([data-theme="nieruchomosci"]) .top3:not(.top3-lista) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 521px) {
+  html:not([data-theme="nieruchomosci"]) .ft-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

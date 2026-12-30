@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { JsonLd, PublicShell } from "@/components/SiteChrome";
+import { cityParts } from "@/components/portale/listy";
+import { OWN_LAYOUT } from "@/components/portale/Region";
 import { listCities } from "@/lib/catalog";
 import { inCity } from "@/lib/cities";
 import { absoluteUrl } from "@/lib/format";
@@ -54,25 +56,27 @@ export default async function CitiesPage() {
       </p>
       <h1>{`${capitalize(firmPhrase("few"))} w miastach Polski`}</h1>
       <p className="lead-text">
-        Katalog obejmuje {nMiast(cities.length)}{`. Wybierz miasto, żeby zobaczyć ranking ${u.pl.gen}, ceny usług`}{currentPortal().features.offers ? " i aktualne oferty" : ""}.
+        Katalog obejmuje {nMiast(cities.length)}
+        {`. Wybierz miasto, żeby zobaczyć ranking ${u.pl.gen}, ceny usług`}
+        {currentPortal().features.offers ? " i aktualne oferty" : ""}.
       </p>
-      {groups.map((g) => (
-        <section key={g.voivodeship}>
-          <h2>
-            {g.voivodeship === "Pozostałe miejscowości" ? g.voivodeship : `Województwo ${g.voivodeship}`}
-          </h2>
-          <ul className="city-grid">
-            {g.cities.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/${c.slug}`} title={`${capitalize(firmPhrase("few"))} ${inCity(c.name)}`}>
-                  <b>{c.name}</b>
-                  <span>{nFirmUnits(c.listings)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {OWN_LAYOUT
+        ? cityParts(cities)
+        : groups.map((g) => (
+            <section key={g.voivodeship}>
+              <h2>{g.voivodeship === "Pozostałe miejscowości" ? g.voivodeship : `Województwo ${g.voivodeship}`}</h2>
+              <ul className="city-grid">
+                {g.cities.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/${c.slug}`} title={`${capitalize(firmPhrase("few"))} ${inCity(c.name)}`}>
+                      <b>{c.name}</b>
+                      <span>{nFirmUnits(c.listings)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
     </PublicShell>
   );
 }

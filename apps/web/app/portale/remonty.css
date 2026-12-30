@@ -150,9 +150,9 @@ html[data-theme="remonty"] .fc-score small { display: none; }
   html[data-theme="remonty"] .firm-list { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 901px) {
-  html[data-theme="remonty"] .cv { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 52px; }
-  html[data-theme="remonty"] .cv > :not(.cv-head):not(.cv-photo) { grid-column: 1 / -1; }
-  html[data-theme="remonty"] .cv-photo .photo { max-height: 520px; }
+  html[data-theme="remonty"] .cv-open { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 52px; }
+  html[data-theme="remonty"] .cv-open .cv-photo { order: -1; position: relative; }
+  html[data-theme="remonty"] .cv-open .cv-photo .photo { position: absolute; inset: 0; max-height: none; }
 }
 /* profil: zdjęcie po lewej, tekst po prawej */
 html[data-theme="remonty"] .profile-cover { height: 230px; border-radius: var(--r-photo); }
@@ -165,4 +165,63 @@ html[data-theme="remonty"] .price-box { background: var(--bg); }
 }
 @media (max-width: 900px) {
   html[data-theme="remonty"] .profile-head .profile-avatar { margin-top: 18px; }
+}
+/* podstrony: mozaika kart; zwykłe strony to karty w dwóch kolumnach, profil w parach kart */
+html[data-theme="remonty"] .top3-duza .top3-card { border-radius: var(--r-card); }
+html[data-theme="remonty"] .cv-bento > *,
+html[data-theme="remonty"] .pf .score-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 28px;
+  max-width: none;
+}
+html[data-theme="remonty"] .cv-bento .city-stats li { background: var(--bg); box-shadow: none; }
+html[data-theme="remonty"] .cv-bento { gap: 16px; }
+html[data-theme="remonty"] .pf,
+html[data-theme="remonty"] .pf :is(.pf-pair, .pf-col) { gap: 16px; }
+html[data-theme="remonty"] .pf-band { background: var(--soft); border-radius: var(--r-photo); padding: clamp(16px, 4vw, 48px); }
+html[data-theme="remonty"] .pf-band .lead { max-width: 860px; margin-inline: auto; }
+html[data-theme="remonty"] .sub-head { max-width: 900px; margin-inline: auto; text-align: left; }
+html[data-theme="remonty"] .sub-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
+html[data-theme="remonty"] .sub-part { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(22px, 3vw, 36px); }
+html[data-theme="remonty"] .sub-part:has(.rm-tiles) { background: none; border: 0; padding: 0; }
+html[data-theme="remonty"] .rl-cards { margin-top: 16px; gap: 12px; }
+html[data-theme="remonty"] .rl-cards .frow { background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+html[data-theme="remonty"] .rl-cards .frow:hover { translate: 0 -2px; box-shadow: var(--sh-1); }
+html[data-theme="remonty"] .rl-cards .pscore-track { display: none !important; }
+html[data-theme="remonty"] .ci-group { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html[data-theme="remonty"] .ci-group a { border: 0; background: none; padding: 9px 0; border-radius: 0; }
+html[data-theme="remonty"] .ci-group li + li a { border-top: 1px solid var(--line); }
+html[data-theme="remonty"] .ft-sign { border-top: 1px solid var(--ft-line); padding-top: 32px !important; margin-top: 36px !important; }
+@media (min-width: 761px) {
+  html[data-theme="remonty"] .pf-band .lead-form { grid-template-columns: 1fr 1fr; }
+  html[data-theme="remonty"] .rl-cards { grid-template-columns: 1fr 1fr; }
+  html[data-theme="remonty"] .site-footer .ft-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-theme="remonty"] .ft-sign .footer-about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; }
+  html[data-theme="remonty"] .ft-sign .footer-about p { max-width: 60ch; margin: 0; }
+}
+@media (min-width: 901px) {
+  html[data-theme="remonty"] .top3-duza { grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; }
+  html[data-theme="remonty"] .top3-duza li:first-child { grid-row: span 2; }
+  html[data-theme="remonty"] .top3-duza li:first-child .top3-card { background: var(--soft); padding: 36px; }
+  html[data-theme="remonty"] .top3-duza li:first-child .firm-img { width: 200px; height: 116px; font-size: 1.7rem; margin: auto 0 18px; }
+  html[data-theme="remonty"] .top3-duza li:first-child .top3-name { font-size: 1.8rem; font-family: var(--display); }
+  html[data-theme="remonty"] .cv-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html[data-theme="remonty"] .cv-bento > * { grid-column: span 3; }
+  html[data-theme="remonty"] .cv-bento > .cv-stats { grid-column: 1 / -1; }
+  html[data-theme="remonty"] .cv-bento > .cv-price { grid-column: span 2; }
+  html[data-theme="remonty"] .cv-bento > .cv-guide { grid-column: span 4; }
+  html[data-theme="remonty"] .pf-pair { grid-template-columns: 1.15fr 0.85fr; }
+  html[data-theme="remonty"] .pf-pair + .pf-band + .pf-pair { grid-template-columns: 0.95fr 1.05fr; }
+  html[data-theme="remonty"] .sub-body:not(.sub-legal) { grid-template-columns: 1fr 1fr; align-items: start; }
+  html[data-theme="remonty"] .sub-legal { max-width: 900px; margin-inline: auto; }
+  html[data-theme="remonty"] .sub-part:has(.sub-full),
+  html[data-theme="remonty"] .sub-part:has(form),
+  html[data-theme="remonty"] .sub-part:has(table),
+  html[data-theme="remonty"] .sub-part:only-child,
+  html[data-theme="remonty"] .sub-part:has(.city-grid:not(.ci-group)) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  html[data-theme="remonty"] .sub-body:not(.sub-legal):has(.ci-group) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
