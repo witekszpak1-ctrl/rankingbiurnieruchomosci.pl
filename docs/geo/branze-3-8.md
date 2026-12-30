@@ -36,7 +36,7 @@ Dla każdego slugu:
 | `golden/README.md` | jak zbudować zestaw wzorcowy z prawdziwych wyników (bez wymyślonych plików CSV) |
 | `apps/web/portals/<slug>.ts` | konfiguracja portalu na wspólnej fabryce `apps/web/portals/service-portal.ts` |
 | `apps/web/lib/portal.ts` | rejestr `PORTALS` (resolver, `PORTAL=<slug>`) |
-| `apps/web/app/globals.css` | bloki `html[data-theme="<slug>"]` (zmienne) i wspólne reguły motywów usługowych przez `:is(...)` |
+| `apps/web/app/portale/<slug>.css`, `apps/web/components/portale` | wygląd i układ portalu (`docs/geo/wyglad-portali.md`; kolumna "Motyw" wyżej opisuje wygląd sprzed 30.12.2026) |
 
 Wyniki wszystkich portali (nazwa, odmiana, teksty, typ danych strukturalnych, funkcje wyłączone: oferty, blog, raporty,
 wyróżnienia, cele klienta, prowizje) są w konfiguracji. Portal nieruchomości i rachunkowe nie są ruszane: nowe reguły CSS są

@@ -1,0 +1,274 @@
+/* Ranking Firm Przeprowadzkowych, styl "Metropolia": mocny róż, czerń i biel, krój Outfit i Plus Jakarta Sans.
+   Rozpoznanie: logo na środku, droga pod wyszukiwarką, ranking jako etykiety przesyłek przewijane w bok, lista jak trasa. */
+html[data-theme="przeprowadzki"] {
+  --bg: #ffffff;
+  --fg: #1e1f24;
+  --muted: #5b5d68;
+  --line: #e3e3e8;
+  --card: #ffffff;
+  --paper-2: #fde6ef;
+  --soft: #fde6ef;
+  --accent: #e5005a;
+  --accent-text: #c4004d;
+  --accent-soft: #fde6ef;
+  --yellow: #e5005a;
+  --yellow-soft: #fde6ef;
+  --green: #1f6a4c;
+  --green-dark: #1f6a4c;
+  --green-bg: #e4f3ec;
+  --track: #f3d3df;
+  --ink: 30, 31, 36;
+  --night: #1e1f24;
+  --night-line: #41434c;
+  --navy: #1e1f24;
+  --btn-bg: #1e1f24;
+  --btn-fg: #ffffff;
+  --btn-hover: #c4004d;
+  --dark-bg: #e5005a;
+  --dark-fg: #ffffff;
+  --chip-bg: #f5f5f7;
+  --r-card: 16px;
+  --r-btn: 999px;
+  --r-field: 14px;
+  --r-chip: 999px;
+  --radius: 16px;
+  --display: "Outfit Variable", "Outfit", "Century Gothic", Arial, sans-serif;
+  --body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --h-weight: 700;
+  --h-tracking: -0.03em;
+  --star: #e5005a;
+  --hdr-bg: #ffffff;
+  --hdr-fg: #1e1f24;
+  --hdr-line: transparent;
+  --wide: 1200px;
+  --mnav-bg: #ffffff;
+  --mnav-fg: #1e1f24;
+  --mnav-cur: #c4004d;
+  --ft-bg: #1e1f24;
+  --ft-fg: #ffffff;
+  --ft-muted: #c2c4cc;
+  --ft-line: #41434c;
+  --surface-alt: #fde6ef;
+  --lead-fg: #ffffff;
+}
+@media (min-width: 1081px) {
+  html[data-theme="przeprowadzki"] .site-header .header-inner { height: 82px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  html[data-theme="przeprowadzki"] .site-header .nav { order: -1; gap: 4px 20px; }
+  html[data-theme="przeprowadzki"] .site-header .header-cta { justify-self: end; }
+}
+/* strona główna */
+html[data-theme="przeprowadzki"] .pr-hero { position: relative; background: var(--accent); color: #fff; text-align: center; padding: 48px 0 150px; overflow: hidden; }
+html[data-theme="przeprowadzki"] .pr-hero .wrap { display: grid; justify-items: center; gap: 24px; }
+html[data-theme="przeprowadzki"] .pr-hero h1 { font-size: clamp(2.3rem, 6vw, 4.9rem); max-width: 13em; }
+html[data-theme="przeprowadzki"] .pr-hero .ph-search { width: 100%; max-width: 720px; }
+html[data-theme="przeprowadzki"] .pr-hero .ph-form { background: #fff; padding: 10px; border-radius: 24px; }
+html[data-theme="przeprowadzki"] .pr-hero .ph-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html[data-theme="przeprowadzki"] .pr-hero .ph-form input { border: 0; }
+html[data-theme="przeprowadzki"] .pr-hero .ph-form button { border-radius: 16px; }
+html[data-theme="przeprowadzki"] .pr-hero .ph-sub { font-weight: 600; font-size: 1.08rem; }
+html[data-theme="przeprowadzki"] .pr-road { position: absolute; left: 0; bottom: 0; width: 100%; height: 130px; }
+html[data-theme="przeprowadzki"] .pr-lane { fill: none; stroke: #1e1f24; stroke-width: 44; vector-effect: non-scaling-stroke; }
+html[data-theme="przeprowadzki"] .pr-dash { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 18 16; vector-effect: non-scaling-stroke; }
+html[data-theme="przeprowadzki"] .pr-cities { padding: 60px 0 0; text-align: center; }
+html[data-theme="przeprowadzki"] .city-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+html[data-theme="przeprowadzki"] .pr-cities .city-grid { margin-top: 26px; }
+html[data-theme="przeprowadzki"] .city-grid a { border-radius: 999px; background: var(--soft); border: 0; padding: 11px 20px; }
+html[data-theme="przeprowadzki"] .city-grid a::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-sizing: content-box;
+  flex: none;
+  width: 5px;
+  height: 5px;
+}
+html[data-theme="przeprowadzki"] .city-grid a:hover { background: var(--accent); color: #fff; box-shadow: none; }
+html[data-theme="przeprowadzki"] .city-grid a:hover::before { border-color: #fff; }
+html[data-theme="przeprowadzki"] .city-grid a:hover span { color: #fff; }
+html[data-theme="przeprowadzki"] .pr-route { text-align: center; }
+html[data-theme="przeprowadzki"] .pr-route .ph-lead { margin: 14px auto 0; }
+html[data-theme="przeprowadzki"] .pr-route .ph-steps { position: relative; display: grid; gap: 30px; margin-top: 44px; text-align: left; }
+html[data-theme="przeprowadzki"] .pr-route .ph-steps li { position: relative; padding-left: 64px; }
+html[data-theme="przeprowadzki"] .pr-route .ph-steps li::before { content: ""; position: absolute; left: 20px; top: 40px; bottom: -34px; border-left: 3px dashed var(--accent); }
+html[data-theme="przeprowadzki"] .pr-route .ph-steps li:last-child::before { content: none; }
+html[data-theme="przeprowadzki"] .ph-step-n {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50% 50% 50% 4px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 1.1rem/1 var(--display);
+}
+html[data-theme="przeprowadzki"] .pr-labels { background: var(--night); color: #fff; padding: 72px 0; }
+html[data-theme="przeprowadzki"] .pr-labels a { color: #fff; }
+html[data-theme="przeprowadzki"] .pr-labels > .wrap { display: grid; gap: 18px; }
+html[data-theme="przeprowadzki"] .pr-strip {
+  display: flex;
+  gap: 18px;
+  overflow: auto hidden;
+  scroll-snap-type: x proximity;
+  padding: 30px max(20px, calc((100vw - var(--wide)) / 2)) 14px !important;
+}
+html[data-theme="przeprowadzki"] .pr-strip li { flex: 0 0 min(300px, 78vw); scroll-snap-align: center; }
+html[data-theme="przeprowadzki"] .pr-strip a {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  background: #fff;
+  color: var(--fg);
+  border-radius: 14px;
+  padding: 18px;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+html[data-theme="przeprowadzki"] .pr-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--fg);
+  font-weight: 600;
+}
+html[data-theme="przeprowadzki"] .pr-top b {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 1.5rem/1 var(--display);
+}
+html[data-theme="przeprowadzki"] .pr-firm { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; flex: 1; }
+html[data-theme="przeprowadzki"] .pr-bars { height: 44px; background: repeating-linear-gradient(90deg, #1e1f24 0 3px, transparent 3px 5px, #1e1f24 5px 6px, transparent 6px 11px, #1e1f24 11px 15px, transparent 15px 17px); }
+html[data-theme="przeprowadzki"] .pr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+html[data-theme="przeprowadzki"] .pr-foot b { font: 700 1.9rem/1 var(--display); }
+html[data-theme="przeprowadzki"] .pr-num { padding: 72px 0 0; text-align: center; }
+html[data-theme="przeprowadzki"] .pr-num p { color: var(--muted); font-weight: 600; }
+html[data-theme="przeprowadzki"] .pr-num .ph-numbers { display: grid; gap: 30px; margin-top: 24px; }
+html[data-theme="przeprowadzki"] .pr-num .ph-numbers dd { color: var(--accent); font-size: clamp(3rem, 8vw, 6rem); }
+html[data-theme="przeprowadzki"] .pr-why { text-align: center; }
+html[data-theme="przeprowadzki"] .pr-why .ph-lead { margin: 14px auto 0; }
+html[data-theme="przeprowadzki"] .pr-why .ph-why { display: grid; gap: 14px; margin-top: 34px; text-align: left; }
+html[data-theme="przeprowadzki"] .pr-why .ph-why li { border: 2px solid var(--fg); border-radius: 16px; padding: 20px; }
+html[data-theme="przeprowadzki"] .pr-soft { background: var(--soft); }
+html[data-theme="przeprowadzki"] .pr-faq { max-width: 820px; }
+html[data-theme="przeprowadzki"] .pr-faq h2 { text-align: center; margin-bottom: 28px; }
+html[data-theme="przeprowadzki"] .faq details { border: 0; border-radius: 16px; }
+html[data-theme="przeprowadzki"] .faq summary::after { color: var(--accent); }
+html[data-theme="przeprowadzki"] .pr-owner { background: var(--accent); color: #fff; padding: 56px 0; }
+html[data-theme="przeprowadzki"] .pr-owner .ph-cta { flex-direction: column; text-align: center; }
+html[data-theme="przeprowadzki"] .pr-owner .ph-cta > div { flex: none; }
+@media (min-width: 801px) {
+  html[data-theme="przeprowadzki"] .pr-hero { padding: 76px 0 190px; }
+  html[data-theme="przeprowadzki"] .pr-road { height: 170px; }
+  html[data-theme="przeprowadzki"] .pr-route .ph-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; text-align: center; }
+  html[data-theme="przeprowadzki"] .pr-route .ph-steps li { padding: 70px 0 0; }
+  html[data-theme="przeprowadzki"] .ph-step-n { left: 50%; margin-left: -24px; top: 0; width: 48px; height: 48px; }
+  html[data-theme="przeprowadzki"] .pr-route .ph-steps li::before {
+    left: calc(50% + 34px);
+    right: calc(-50% - 6px);
+    top: 24px;
+    bottom: auto;
+    border-left: 0;
+    border-top: 3px dashed var(--accent);
+  }
+  html[data-theme="przeprowadzki"] .pr-labels > .wrap { grid-template-columns: 1fr auto; align-items: end; }
+  html[data-theme="przeprowadzki"] .pr-num .ph-numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-theme="przeprowadzki"] .pr-why .ph-why { grid-template-columns: 1fr 1fr; }
+}
+@media (hover: hover) {
+  html[data-theme="przeprowadzki"] .pr-strip a:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 24px 40px -22px rgba(0, 0, 0, 0.8); }
+}
+/* strona miasta: różowy nagłówek, firmy jako przystanki na trasie */
+html[data-theme="przeprowadzki"] .cv { max-width: 980px; padding-top: 0; }
+html[data-theme="przeprowadzki"] .cv-head { background: var(--accent); color: #fff; text-align: center; padding: 26px 22px 40px; border-radius: 0 0 32px 32px; }
+html[data-theme="przeprowadzki"] .cv-head .crumbs { justify-content: center; color: #fff; }
+html[data-theme="przeprowadzki"] .cv-head .answer { background: #fff; color: var(--fg); text-align: left; }
+html[data-theme="przeprowadzki"] .city-stats { gap: 0; }
+html[data-theme="przeprowadzki"] .city-stats li { border: 0; background: none; text-align: center; padding: 6px 12px; }
+html[data-theme="przeprowadzki"] .city-stats b { font-size: 3rem; line-height: 1; color: var(--accent); }
+html[data-theme="przeprowadzki"] .cv-stats { margin-top: -10px; }
+html[data-theme="przeprowadzki"] .cv-filters .chips { justify-content: center; }
+html[data-theme="przeprowadzki"] .cv h2 { text-align: center; }
+html[data-theme="przeprowadzki"] .cv-guide h2,
+html[data-theme="przeprowadzki"] .cv-price h2 { text-align: left; }
+html[data-theme="przeprowadzki"] .firm-list { position: relative; gap: 20px; }
+html[data-theme="przeprowadzki"] .firm-list::before { content: ""; position: absolute; left: 21px; top: 20px; bottom: 60px; border-left: 4px dotted var(--accent); }
+html[data-theme="przeprowadzki"] .firm-card {
+  overflow: visible;
+  border: 0;
+  margin-left: 58px;
+  padding: 20px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+html[data-theme="przeprowadzki"] .firm-card:hover,
+html[data-theme="przeprowadzki"] .firm-card:focus-within { box-shadow: 0 0 0 2px var(--accent), 0 18px 34px -22px rgba(var(--ink), 0.5); }
+html[data-theme="przeprowadzki"] .fc-thumb { position: static; }
+html[data-theme="przeprowadzki"] .fc-thumb .firm-img { display: none; }
+html[data-theme="przeprowadzki"] .fc-pos {
+  left: -58px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  font-size: 1.05rem;
+  padding: 0;
+}
+html[data-theme="przeprowadzki"] .fc-side {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px dashed var(--line);
+  padding-top: 14px;
+}
+html[data-theme="przeprowadzki"] .fc-score b { font-size: 2rem; }
+html[data-theme="przeprowadzki"] .fc-score small { display: none; }
+html[data-theme="przeprowadzki"] .fc-see { background: var(--night); padding: 10px 18px; }
+html[data-theme="przeprowadzki"] .firm-card:hover .fc-see { background: var(--accent); color: #fff; }
+html[data-theme="przeprowadzki"] .top3-card { border: 2px solid var(--fg); }
+html[data-theme="przeprowadzki"] .top3 li:first-child .top3-card { border-color: var(--accent); background: var(--soft); }
+html[data-theme="przeprowadzki"] .cv-price { background: var(--soft); border-radius: 24px; padding: 28px 24px; }
+@media (min-width: 801px) {
+  html[data-theme="przeprowadzki"] .firm-card { grid-template-columns: minmax(0, 1fr) 190px; margin-left: 72px; padding: 24px 26px; }
+  html[data-theme="przeprowadzki"] .fc-thumb { display: contents; }
+  html[data-theme="przeprowadzki"] .fc-pos { left: -72px; top: 24px; }
+  html[data-theme="przeprowadzki"] .fc-side { border-top: 0; border-left: 2px dashed var(--line); padding: 0 0 0 24px; flex-direction: column; align-items: flex-start; }
+  html[data-theme="przeprowadzki"] .cv-price { padding: 36px 40px; }
+}
+/* profil: wyśrodkowana etykieta nadania, zdjęcie jako pas nad nią */
+html[data-theme="przeprowadzki"] .profile-cover { height: 180px; border-radius: 0 0 32px 32px; }
+html[data-theme="przeprowadzki"] .cover-pattern { background: repeating-linear-gradient(90deg, #fff 0 24px, transparent 24px 52px) 0 50% / 100% 4px no-repeat, var(--accent) !important; }
+html[data-theme="przeprowadzki"] .profile { padding-top: 0; }
+html[data-theme="przeprowadzki"] .profile-head { max-width: 860px; margin: -44px auto 0; position: relative; text-align: center; }
+html[data-theme="przeprowadzki"] .profile-avatar { margin: 0 auto; width: 96px; height: 96px; border: 4px solid #fff; border-radius: 22px; }
+html[data-theme="przeprowadzki"] .profile-head .crumbs,
+html[data-theme="przeprowadzki"] .profile-head .chips,
+html[data-theme="przeprowadzki"] .profile-actions,
+html[data-theme="przeprowadzki"] .profile-rating,
+html[data-theme="przeprowadzki"] .profile-score { justify-content: center; }
+html[data-theme="przeprowadzki"] .profile-section { border-top: 2px dashed var(--line); }
+html[data-theme="przeprowadzki"] .info-grid > div { border: 2px solid var(--fg); }
+html[data-theme="przeprowadzki"] .score-card { border: 2px solid var(--fg); }
+html[data-theme="przeprowadzki"] .score-card-num { color: var(--accent); }
+html[data-theme="przeprowadzki"] .service-chips li { background: var(--soft); }
+@media (min-width: 801px) {
+  html[data-theme="przeprowadzki"] .profile-cover { height: 260px; }
+}
+html[data-theme="przeprowadzki"] .cv-head .lead-text { margin-left: auto; margin-right: auto; }

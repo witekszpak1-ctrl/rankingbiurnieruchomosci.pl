@@ -64,7 +64,7 @@ Każdy agent zaczyna od tego pliku i kończy jego aktualizacją w tym samym comm
 - [!] DNS rankingbiurnieruchomosci.pl do Cloudflare (właściciel: dodanie strony w Cloudflare i zmiana serwerów DNS w aftermarket.pl)
 
 - [x] Teksty portali per branża (28.11): odmiana jednostki, kroki, pytania, kolejność sekcji z konfiguracji portalu, test blokujący słownictwo nieruchomości na innych portalach (`docs/geo/silnik-branz.md`). Konfiguracja z bazy zamiast z kodu: później
-- [ ] Motywy i warianty układu per portal (decyzja: portale mają się różnić)
+- [x] Motywy i warianty układu per portal (30.12.2026, docs/geo/wyglad-portali.md)
 - [x] Profil Premium (scalony, 0022 na produkcji) (render sekcji "Informacje od firmy", podgląd szkicu `/podglad/<token>`, tabela `listing_premium`, testy; opis `docs/geo/profil-premium.md`). Przed scaleniem: właściciel nakłada `db/migrations/0022_listing_premium.sql`. Dalej: zapisy z GeoTrace (migracja z prawami zapisu), generowanie linków podglądu
 - [x] Strony miast w ISR: widok domyślny `/[city]` z pamięci podręcznej, filtry i strony (`?cel=`, `?filtr=`, `?strona=`) przez przepisanie na `/widok/[city]` (gałąź claude/premium); po wdrożeniu sprawdzić na Vercelu nagłówki i obciążenie Neona
 - [x] Wagi rankingu z konfiguracji portalu (`ranking.weights` w `portals/*.ts`), wyniki nieruchomości bez zmian (test z wartościami referencyjnymi; gałąź claude/premium)

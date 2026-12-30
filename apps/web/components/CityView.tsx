@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CompareBar, CompareToggle } from "@/components/Compare";
 import { FirmImage } from "@/components/FirmImage";
 import { StarsMini } from "@/components/Stars";
+import { OWN_LAYOUT, Region } from "@/components/portale/Region";
 import { TopThree } from "@/components/TopThree";
 import { notFound } from "next/navigation";
 
@@ -160,7 +161,9 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
   const otherCities = cities.filter((c) => c.slug !== city.slug).slice(0, 8);
 
   return (
-    <PublicShell>
+    <PublicShell wide={OWN_LAYOUT}>
+      <Region name="wrap cv">
+      <Region name="cv-head">
       <p className="crumbs">
         <Link href="/">Strona główna</Link> / {city.name}
       </p>
@@ -177,6 +180,9 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
           .split(/\n\s*\n/)
           .map((para, i) => <p key={i}>{para.trim()}</p>)}
 
+      </Region>
+
+      <Region name="cv-stats">
       <ul className="city-stats" aria-label={`${capitalize(firmPhrase("few"))} ${where} w liczbach`}>
         <li>
           <b>{listings.length}</b>
@@ -197,9 +203,10 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
           </li>
         )}
       </ul>
+      </Region>
 
       {firstView && top.length > 0 && (
-        <>
+        <Region name="cv-top">
           <h2>{`Najlepsze ${firmPhrase("few")} ${where}`}</h2>
           <TopThree
             firms={top.map((f) => ({
@@ -223,10 +230,12 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
             potwierdzeniu w rejestrze, stażu, jawności cennika, zakresie usług{features.offers ? " i aktualnych ofertach" : ""}, a nie
             ocena jakości obsługi.
           </p>
-        </>
+        </Region>
       )}
 
+      <Region name="cv-list">
       <h2 id="lista">{ranked ? `Porównanie ${firmPhrase("many")} ${where}` : `Lista ${firmPhrase("many")} ${where} (alfabetycznie)`}</h2>
+      <Region name="cv-filters">
       {features.goals && (
         <nav aria-label="Czego szukasz">
           <ul className="chips">
@@ -261,6 +270,8 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
           })}
         </ul>
       </nav>
+      </Region>
+      <Region name="cv-results">
       {filtered && (
         <p className="note">
           {`Pasujące ${u.pl.nom}: `}{matching.length} z {nBiurGen(listings.length)}{`. Filtry działają na usługach, cenach i informacjach, które ${u.pl.nom} podają na swoich stronach.`}
@@ -283,7 +294,7 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
             const since = row.registryConfirmed && row.startDate ? formatYear(row.startDate) : null;
 
             return (
-              <li key={row.listingId} className="firm-card">
+              <li key={row.listingId} className="firm-card" style={OWN_LAYOUT ? { ["--score" as string]: row.score } : undefined}>
                 <div className="fc-thumb">
                   <FirmImage src={row.logoUrl} kind="logo" name={row.name} alt={`Logo ${row.name}`} size="md" />
                   {ranked && <span className="fc-pos">{row.position}.</span>}
@@ -381,9 +392,12 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
         Wynik liczymy według <Link href="/metodologia">publicznej metodologii</Link>. Płatność nie wpływa na pozycję.
         Dane aktualne na dzień {formatDate(updatedAt)}.
       </p>
+      </Region>
+      </Region>
 
       {firstView && (
         <>
+      <Region name="cv-price">
       <h2>{portal.texts.city.priceHeading(where)}</h2>
       <p>{commission.summary}</p>
       {commission.examples.length > 0 && (
@@ -404,6 +418,8 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
         </p>
       )}
 
+      </Region>
+      <Region name="cv-guide">
       <h2>{`Jak wybrać ${portal.terms.phrase.accOne} ${where}?`}</h2>
       {guide.map((para, i) => (
         <p key={i}>{para}</p>
@@ -415,6 +431,8 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
         </p>
       )}
 
+      </Region>
+      <Region name="cv-faq">
       <h2>Najczęściej zadawane pytania</h2>
       <div className="faq">
         {faq.map((f) => (
@@ -426,12 +444,13 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
       </div>
 
       {features.blog && <BlogLinks title={`Porównania i dane o ${u.pl.loc} ${where}`} items={blogLinks} />}
+      </Region>
 
         </>
       )}
 
       {otherCities.length > 0 && (
-        <>
+        <Region name="cv-other">
           <h2>{`${capitalize(firmPhrase("few"))} w innych miastach`}</h2>
           <ul className="city-grid">
             {otherCities.map((c) => (
@@ -446,8 +465,9 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
           <p>
             <Link href="/miasta">Wszystkie miasta według województw</Link>
           </p>
-        </>
+        </Region>
       )}
+      </Region>
 
       {firstView && (
       <JsonLd

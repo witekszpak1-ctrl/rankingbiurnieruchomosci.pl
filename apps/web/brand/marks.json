@@ -2,44 +2,44 @@
   "_opis": "Znaki portali 2-8 (docs/geo/silnik-branz.md, Logo i ikony portali): prosty znak geometryczny w polu 64x64. W naglowku i stopce stoi sam, w kolorach z pol header i footer; w ikonie serwisu i obrazku do udostepniania lezy na zaokraglonym kwadracie w kolorach z pola icon (scale: wielkosc znaku na kwadracie). Tokeny w glifie: {c} kolor glowny, {c2} kolor dodatkowy. Portal nieruchomosci ma wlasne pliki (brand/nieruchomosci), nie jest generowany. Po zmianie: node scripts/render-portal-icons.mjs.",
   "rachunkowe": {
     "glyph": "<path d=\"M30 34V15A19 19 0 1 0 49 34Z\" fill=\"{c}\"/><path d=\"M33.5 30.5V11.5A19 19 0 0 1 52.5 30.5Z\" fill=\"{c2}\"/>",
-    "header": { "c": "#0e5c55", "c2": "#d99a4e" }, "footer": { "c": "#0e5c55", "c2": "#c98a3e" },
-    "icon": { "bg": "#0e5c55", "r": 14, "c": "#ffffff", "c2": "#f0b36a", "scale": 0.82 },
-    "ogBg": "#0d2438", "ogAccent": "#e3a15b"
+    "header": { "c": "#1b2a47", "c2": "#f25c05" }, "footer": { "c": "#ffffff", "c2": "#ff8a47" },
+    "icon": { "bg": "#1b2a47", "r": 14, "c": "#ffffff", "c2": "#ff7a2e", "scale": 0.82 },
+    "ogBg": "#1b2a47", "ogAccent": "#ff8a47"
   },
   "oze": {
     "glyph": "<path d=\"M35 7 15 36H29L26 57 49 26H35L38 7Z\" fill=\"{c}\" stroke=\"{c}\" stroke-width=\"2\" stroke-linejoin=\"round\"/>",
-    "header": { "c": "#f2b01e", "c2": "#f2b01e" }, "footer": { "c": "#0c2a47", "c2": "#0c2a47" },
-    "icon": { "bg": "#0c2a47", "r": 14, "c": "#f2b01e", "c2": "#f2b01e", "scale": 0.8 },
-    "ogBg": "#0c2a47", "ogAccent": "#f2b01e"
+    "header": { "c": "#0d0e0d", "c2": "#0d0e0d" }, "footer": { "c": "#c2f900", "c2": "#c2f900" },
+    "icon": { "bg": "#c2f900", "r": 14, "c": "#0d0e0d", "c2": "#0d0e0d", "scale": 0.8 },
+    "ogBg": "#0d0e0d", "ogAccent": "#c2f900"
   },
   "remonty": {
     "glyph": "<rect x=\"13.75\" y=\"13.75\" width=\"36.5\" height=\"36.5\" rx=\"6.25\" fill=\"none\" stroke=\"{c}\" stroke-width=\"3.5\"/><path d=\"M14.34 49.66A8 8 0 0 1 12 44V20A8 8 0 0 1 20 12H44A8 8 0 0 1 49.66 14.34Z\" fill=\"{c}\"/>",
-    "header": { "c": "#a63f1c", "c2": "#a63f1c" }, "footer": { "c": "#a63f1c", "c2": "#a63f1c" },
-    "icon": { "bg": "#a63f1c", "r": 14, "c": "#fffdf9", "c2": "#fffdf9", "scale": 0.78 },
-    "ogBg": "#2b1f18", "ogAccent": "#e08a5c"
+    "header": { "c": "#d63a24", "c2": "#d63a24" }, "footer": { "c": "#fbeee6", "c2": "#fbeee6" },
+    "icon": { "bg": "#24402f", "r": 14, "c": "#fbeee6", "c2": "#fbeee6", "scale": 0.78 },
+    "ogBg": "#24402f", "ogAccent": "#ff9c85"
   },
   "budowlane": {
     "glyph": "<rect x=\"9\" y=\"12.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"33.5\" y=\"12.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"9\" y=\"26.5\" width=\"9.25\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"21.25\" y=\"26.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"45.75\" y=\"26.5\" width=\"9.25\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"9\" y=\"40.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/><rect x=\"33.5\" y=\"40.5\" width=\"21.5\" height=\"11\" rx=\"1.5\" fill=\"{c}\"/>",
-    "header": { "c": "#f5b800", "c2": "#f5b800" }, "footer": { "c": "#1b2127", "c2": "#1b2127" },
-    "icon": { "bg": "#1b2127", "r": 14, "c": "#f5b800", "c2": "#f5b800", "scale": 0.82 },
-    "ogBg": "#1b2127", "ogAccent": "#f5b800"
+    "header": { "c": "#e30613", "c2": "#e30613" }, "footer": { "c": "#e30613", "c2": "#e30613" },
+    "icon": { "bg": "#e30613", "r": 14, "c": "#ffffff", "c2": "#ffffff", "scale": 0.82 },
+    "ogBg": "#111111", "ogAccent": "#ff5a5f"
   },
   "warsztaty": {
     "glyph": "<path fill-rule=\"evenodd\" d=\"M51.08 30.4A3.2 3.2 0 0 1 51.08 33.6L42.92 47.72A3.2 3.2 0 0 1 40.15 49.32L23.85 49.32A3.2 3.2 0 0 1 21.08 47.72L12.92 33.6A3.2 3.2 0 0 1 12.92 30.4L21.08 16.28A3.2 3.2 0 0 1 23.85 14.68L40.15 14.68A3.2 3.2 0 0 1 42.92 16.28ZM23.5 32a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0Z\" fill=\"{c}\"/>",
-    "header": { "c": "#f0453a", "c2": "#f0453a" }, "footer": { "c": "#b3261e", "c2": "#b3261e" },
-    "icon": { "bg": "#14181c", "r": 14, "c": "#f0453a", "c2": "#f0453a", "scale": 0.92 },
-    "ogBg": "#14181c", "ogAccent": "#ff6b4a"
+    "header": { "c": "#ffb000", "c2": "#ffb000" }, "footer": { "c": "#ffb000", "c2": "#ffb000" },
+    "icon": { "bg": "#141416", "r": 14, "c": "#ffb000", "c2": "#ffb000", "scale": 0.92 },
+    "ogBg": "#141416", "ogAccent": "#ffb000"
   },
   "przeprowadzki": {
     "glyph": "<rect x=\"11.75\" y=\"23.75\" width=\"26.5\" height=\"26.5\" rx=\"6.25\" fill=\"none\" stroke=\"{c2}\" stroke-width=\"3.5\"/><rect x=\"24\" y=\"12\" width=\"30\" height=\"30\" rx=\"8\" fill=\"{c}\"/>",
-    "header": { "c": "#4338ca", "c2": "#ff9a3d" }, "footer": { "c": "#4338ca", "c2": "#e8730c" },
-    "icon": { "bg": "#4338ca", "r": 14, "c": "#ffffff", "c2": "#ff9a3d", "scale": 0.8 },
-    "ogBg": "#1d1b3a", "ogAccent": "#ff9a3d"
+    "header": { "c": "#e5005a", "c2": "#1e1f24" }, "footer": { "c": "#ff5a97", "c2": "#ffffff" },
+    "icon": { "bg": "#e5005a", "r": 14, "c": "#ffffff", "c2": "#ffc2d9", "scale": 0.8 },
+    "ogBg": "#1e1f24", "ogAccent": "#ff5a97"
   },
   "weterynarze": {
     "glyph": "<circle cx=\"32\" cy=\"39\" r=\"12\" fill=\"{c}\"/><circle cx=\"13.8\" cy=\"27.5\" r=\"5.5\" fill=\"{c}\"/><circle cx=\"24.8\" cy=\"18.3\" r=\"5.5\" fill=\"{c}\"/><circle cx=\"39.2\" cy=\"18.3\" r=\"5.5\" fill=\"{c}\"/><circle cx=\"50.2\" cy=\"27.5\" r=\"5.5\" fill=\"{c}\"/>",
-    "header": { "c": "#1b6e55", "c2": "#1b6e55" }, "footer": { "c": "#1b6e55", "c2": "#1b6e55" },
-    "icon": { "bg": "#1b6e55", "r": 14, "c": "#ffffff", "c2": "#ffffff", "scale": 0.82 },
-    "ogBg": "#12302a", "ogAccent": "#f08a74"
+    "header": { "c": "#0a1830", "c2": "#0a1830" }, "footer": { "c": "#0a1830", "c2": "#0a1830" },
+    "icon": { "bg": "#dea057", "r": 14, "c": "#0a1830", "c2": "#0a1830", "scale": 0.82 },
+    "ogBg": "#0a1830", "ogAccent": "#dea057"
   }
 }

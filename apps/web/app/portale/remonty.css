@@ -1,0 +1,277 @@
+/* Ranking Firm Remontowych, styl "Mozaika": butelkowa zieleń, koral i róż, krój Bricolage Grotesque i Manrope.
+   Rozpoznanie: pływający nagłówek, kafle ze zdjęciami firm różnej wielkości, miasta jak próbnik farb. */
+html[data-theme="remonty"] {
+  --bg: #fbf9f5;
+  --fg: #1f2f26;
+  --muted: #5a665f;
+  --line: #e5ded3;
+  --card: #ffffff;
+  --paper-2: #fbeee6;
+  --soft: #fbeee6;
+  --accent: #d63a24;
+  --accent-text: #b72d19;
+  --accent-soft: #fbeee6;
+  --yellow: #d63a24;
+  --yellow-soft: #fbeee6;
+  --green: #24583c;
+  --green-dark: #24402f;
+  --green-bg: #e2ece4;
+  --track: #eadfd4;
+  --ink: 36, 64, 47;
+  --night: #24402f;
+  --night-line: #3d5c49;
+  --navy: #24402f;
+  --btn-bg: #d63a24;
+  --btn-fg: #ffffff;
+  --btn-hover: #b72d19;
+  --dark-bg: #24402f;
+  --dark-fg: #ffffff;
+  --chip-bg: #f4efe7;
+  --r-card: 18px;
+  --r-btn: 12px;
+  --r-field: 12px;
+  --r-chip: 8px;
+  --radius: 18px;
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Trebuchet MS", Arial, sans-serif;
+  --body: "Manrope Variable", "Manrope", "Segoe UI", Arial, sans-serif;
+  --h-weight: 700;
+  --h-tracking: -0.03em;
+  --star: #d63a24;
+  --hdr-bg: transparent;
+  --hdr-fg: #24402f;
+  --hdr-line: transparent;
+  --wide: 1240px;
+  --mnav-bg: #24402f;
+  --mnav-fg: #ffffff;
+  --mnav-cur: #ffb3a4;
+  --mnav-line: #3d5c49;
+  --ft-bg: #24402f;
+  --ft-fg: #ffffff;
+  --ft-muted: #cfdbd2;
+  --ft-line: #3d5c49;
+  --surface-alt: #fbeee6;
+}
+html[data-theme="remonty"] .site-header { border: 0; padding: 10px 12px 0; pointer-events: none; }
+html[data-theme="remonty"] .site-header .header-inner { pointer-events: auto; height: 64px; background: #fff; border-radius: 18px; box-shadow: 0 10px 34px -16px rgba(var(--ink), 0.45); }
+html[data-theme="remonty"] .mnav-btn { border-color: var(--line); }
+@media (max-width: 1080px) {
+  html[data-theme="remonty"] .site-header .mnav-panel { top: 82px; }
+}
+/* strona główna */
+html[data-theme="remonty"] .rm-hero { padding: 34px 0 30px; }
+html[data-theme="remonty"] .rm-open { display: grid; gap: 26px; }
+html[data-theme="remonty"] .rm-copy { display: grid; gap: 18px; justify-items: start; }
+html[data-theme="remonty"] .rm-copy h1 { font-size: clamp(2.5rem, 6.6vw, 5.4rem); line-height: 0.95; }
+html[data-theme="remonty"] .rm-copy h1 .t2 { color: var(--accent); }
+html[data-theme="remonty"] .rm-copy .ph-search { width: 100%; max-width: 620px; }
+html[data-theme="remonty"] .rm-swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 90px; }
+html[data-theme="remonty"] .rm-swatches i { border-radius: 14px; background: #24402f; }
+html[data-theme="remonty"] .rm-swatches i:nth-child(2) { background: #d63a24; }
+html[data-theme="remonty"] .rm-swatches i:nth-child(3) { background: #f3b9a4; }
+html[data-theme="remonty"] .rm-swatches i:nth-child(4) { background: #e4c69a; }
+html[data-theme="remonty"] .rm-swatches i:nth-child(5) { background: #8fa98f; }
+html[data-theme="remonty"] .rm-swatches i:nth-child(6) { background: #fbdccd; }
+html[data-theme="remonty"] .rm-swatches i:nth-child(7) { background: #5b7f8c; }
+html[data-theme="remonty"] .rm-hero + .ph-sec { padding-top: 40px; }
+html[data-theme="remonty"] .rm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: 26px; }
+html[data-theme="remonty"] .rm-head p { color: var(--muted); max-width: 32em; }
+html[data-theme="remonty"] .rm-mosaic { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
+html[data-theme="remonty"] .rm-tile {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: #24402f;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+html[data-theme="remonty"] .rm-tile:nth-child(1),
+html[data-theme="remonty"] .rm-tile:nth-child(6) { grid-column: span 2; }
+html[data-theme="remonty"] .rm-tile .firm-img.lg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #24402f;
+  color: #b9cdbf;
+}
+html[data-theme="remonty"] .rm-tile:nth-child(3n + 2) .firm-img.lg { background: #a83a28; color: #ffd9cf; }
+html[data-theme="remonty"] .rm-tile .firm-img .firm-img-front { object-fit: cover; }
+html[data-theme="remonty"] .rm-tile .firm-img-backdrop { display: none; }
+html[data-theme="remonty"] .rm-tile.no-photo .firm-img .firm-img-front { inset: 18px auto auto 18px; width: 120px; height: 60px; border-radius: 10px; object-fit: contain; }
+html[data-theme="remonty"] .rm-tile.no-photo .firm-img-fallback { opacity: 0.35; }
+html[data-theme="remonty"] .rm-place {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--accent-text);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+html[data-theme="remonty"] .rm-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 60px 16px 14px;
+  background: linear-gradient(transparent, rgba(16, 30, 22, 0.9) 62%);
+}
+html[data-theme="remonty"] .rm-label b {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 1.08rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+html[data-theme="remonty"] .rm-label small { font-size: 0.86rem; color: #e6ede8; }
+html[data-theme="remonty"] .rm-label em { font-style: normal; font-weight: 700; font-size: 0.92rem; }
+html[data-theme="remonty"] .rm-label .ph-google i { color: #ffd08a; }
+html[data-theme="remonty"] .rm-tile:nth-child(1) .rm-label b { font-size: clamp(1.3rem, 3vw, 2.2rem); }
+html[data-theme="remonty"] .rm-green { background: #24402f; color: #fff; padding: clamp(52px, 7vw, 88px) 0; }
+html[data-theme="remonty"] .rm-green a { color: #fff; text-decoration-color: #ffb3a4; }
+html[data-theme="remonty"] .rm-green .city-grid { margin: 30px 0 26px; }
+html[data-theme="remonty"] .city-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 14px; }
+html[data-theme="remonty"] .city-grid a {
+  position: relative;
+  display: block;
+  padding: 78px 14px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(var(--paint, #8fa98f) 66px, #fff 66px);
+  color: var(--fg);
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="remonty"] .city-grid a b,
+html[data-theme="remonty"] .city-grid a span { display: block; }
+html[data-theme="remonty"] .city-grid li:nth-child(7n + 2) a { --paint: #d63a24; }
+html[data-theme="remonty"] .city-grid li:nth-child(7n + 3) a { --paint: #f3b9a4; }
+html[data-theme="remonty"] .city-grid li:nth-child(7n + 4) a { --paint: #e4c69a; }
+html[data-theme="remonty"] .city-grid li:nth-child(7n + 5) a { --paint: #5b7f8c; }
+html[data-theme="remonty"] .city-grid li:nth-child(7n + 6) a { --paint: #fbdccd; }
+html[data-theme="remonty"] .city-grid li:nth-child(7n) a { --paint: #3f6b52; }
+html[data-theme="remonty"] .city-grid span { white-space: normal; }
+html[data-theme="remonty"] .rm-steps { display: grid; gap: 30px; }
+html[data-theme="remonty"] .rm-steps .ph-steps { display: grid; gap: 14px; }
+html[data-theme="remonty"] .rm-steps .ph-steps li { background: var(--soft); border-radius: 18px; padding: 24px; display: flex; gap: 18px; }
+html[data-theme="remonty"] .ph-step-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 1.3rem/1 var(--display);
+}
+html[data-theme="remonty"] .rm-steps .ph-steps li:nth-child(2) .ph-step-n { background: #24402f; }
+html[data-theme="remonty"] .rm-steps .ph-steps li:nth-child(3) .ph-step-n { background: #e4c69a; color: #1f2f26; }
+html[data-theme="remonty"] .rm-numbers .ph-numbers { display: grid; gap: 20px; background: #f3b9a4; border-radius: 24px; padding: 32px 26px; }
+html[data-theme="remonty"] .rm-numbers .ph-numbers dt { color: #43291f; }
+html[data-theme="remonty"] .rm-bottom { display: grid; gap: 14px; }
+html[data-theme="remonty"] .rm-whybox,
+html[data-theme="remonty"] .rm-faqbox { border-radius: 24px; padding: clamp(24px, 4vw, 44px); }
+html[data-theme="remonty"] .rm-whybox { background: #e4eae0; }
+html[data-theme="remonty"] .rm-whybox .ph-lead { margin-top: 12px; }
+html[data-theme="remonty"] .rm-faqbox { background: #fff; border: 1px solid var(--line); }
+html[data-theme="remonty"] .rm-whybox .ph-why { display: grid; gap: 18px; margin-top: 26px; }
+html[data-theme="remonty"] .rm-faqbox h2 { margin-bottom: 14px; }
+html[data-theme="remonty"] .faq { gap: 0; }
+html[data-theme="remonty"] .faq details { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 4px 0; }
+html[data-theme="remonty"] .rm-bottom .ph-cta { background: var(--accent); color: #fff; border-radius: 24px; padding: clamp(24px, 4vw, 44px); }
+html[data-theme="remonty"] .rm-bottom .ph-cta .btn-green { background: #fff; color: var(--accent-text); }
+@media (min-width: 901px) {
+  html[data-theme="remonty"] .rm-open { grid-template-columns: minmax(0, 1fr) 380px; gap: 60px; }
+  html[data-theme="remonty"] .rm-swatches { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1.3fr 1fr 1fr 0.7fr; gap: 12px; }
+  html[data-theme="remonty"] .rm-swatches i:first-child { grid-row: span 2; }
+  html[data-theme="remonty"] .rm-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 250px; gap: 14px; }
+  html[data-theme="remonty"] .rm-tile:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  html[data-theme="remonty"] .rm-tile:nth-child(4) { grid-column: span 2; }
+  html[data-theme="remonty"] .rm-tile:nth-child(6) { grid-column: span 2; }
+  html[data-theme="remonty"] .rm-tile:nth-child(5) { grid-column: span 2; }
+  html[data-theme="remonty"] .rm-steps { grid-template-columns: 320px minmax(0, 1fr); gap: 60px; }
+  html[data-theme="remonty"] .rm-steps h2 { position: sticky; top: 110px; align-self: start; }
+  html[data-theme="remonty"] .rm-numbers .ph-numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 44px; }
+  html[data-theme="remonty"] .rm-bottom { grid-template-columns: 1fr 1fr; }
+  html[data-theme="remonty"] .rm-whybox .ph-why { grid-template-columns: 1fr 1fr; }
+  html[data-theme="remonty"] .rm-bottom .ph-cta { grid-column: 1 / -1; }
+}
+@media (hover: hover) {
+  html[data-theme="remonty"] .rm-tile:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -22px rgba(var(--ink), 0.7); }
+}
+/* strona miasta: dwie kolumny kafli, pierwsza firma na całą szerokość */
+html[data-theme="remonty"] .cv-head { background: var(--soft); border-radius: 24px; padding: clamp(22px, 4vw, 48px); }
+html[data-theme="remonty"] .answer { background: #fff; }
+html[data-theme="remonty"] .city-stats li { background: #e4eae0; border: 0; }
+html[data-theme="remonty"] .city-stats li:nth-child(2) { background: #fbdccd; }
+html[data-theme="remonty"] .city-stats li:nth-child(3) { background: #f1dfc2; }
+html[data-theme="remonty"] .city-stats span { color: #3c4841; }
+html[data-theme="remonty"] .firm-list { display: grid; gap: 16px; }
+html[data-theme="remonty"] .firm-card { padding: 0; align-content: start; grid-template-rows: auto 1fr auto; }
+html[data-theme="remonty"] .fc-thumb { height: 132px; background: #fff; border-bottom: 1px solid var(--line); }
+html[data-theme="remonty"] .firm-card:nth-child(4n + 2) .fc-thumb { background: #fff; }
+html[data-theme="remonty"] .fc-thumb .firm-img.logo img { padding: 16px; }
+html[data-theme="remonty"] .fc-pos { left: 14px; top: 14px; border-radius: 10px; padding: 4px 11px; font-size: 1.05rem; background: var(--accent); color: #fff; }
+html[data-theme="remonty"] .fc-mid { padding: 20px 20px 6px; }
+html[data-theme="remonty"] .fc-mid h3 { font-size: 1.35rem; }
+html[data-theme="remonty"] .fc-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 20px 20px; gap: 10px 16px; }
+html[data-theme="remonty"] .fc-score b { font-size: 1.9rem; }
+html[data-theme="remonty"] .fc-score small { display: none; }
+html[data-theme="remonty"] .fc-see { padding: 9px 16px; }
+html[data-theme="remonty"] .cv-price,
+html[data-theme="remonty"] .cv-guide { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 3vw, 36px); }
+html[data-theme="remonty"] .top3 .top3-card { border: 0; background: #e4eae0; }
+html[data-theme="remonty"] .top3 li:nth-child(2) .top3-card { background: #fbdccd; }
+html[data-theme="remonty"] .top3 li:nth-child(3) .top3-card { background: #f1dfc2; }
+html[data-theme="remonty"] .top3-score,
+html[data-theme="remonty"] .top3-sub { color: #3c4841; }
+html[data-theme="remonty"] .top3 .bar-track { background: rgba(255, 255, 255, 0.7); }
+html[data-theme="remonty"] .top3-rank { background: #fff; }
+@media (min-width: 761px) {
+  html[data-theme="remonty"] .firm-list { grid-template-columns: 1fr 1fr; }
+  html[data-theme="remonty"] .firm-card:first-child { grid-column: 1 / -1; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  html[data-theme="remonty"] .firm-card:first-child .fc-thumb { grid-row: 1 / span 2; height: 100%; min-height: 230px; border-bottom: 0; border-right: 1px solid var(--line); }
+  html[data-theme="remonty"] .cv { grid-template-columns: 1fr 1fr; gap: 40px 20px; }
+  html[data-theme="remonty"] .cv > * { grid-column: 1 / -1; }
+  html[data-theme="remonty"] .cv-price { grid-column: 1; }
+  html[data-theme="remonty"] .cv-guide { grid-column: 2; }
+}
+html[data-theme="remonty"] .profile-name { font-size: clamp(1.75rem, 4.4vw, 3.4rem); }
+/* profil: duże zdjęcie i zielona karta nagłówka zachodząca na nie */
+html[data-theme="remonty"] .profile-cover { height: 220px; border-radius: 24px; }
+html[data-theme="remonty"] .cover-pattern { background: linear-gradient(90deg, #24402f 0 20%, #d63a24 20% 36%, #f3b9a4 36% 58%, #e4c69a 58% 74%, #8fa98f 74% 88%, #5b7f8c 88%) !important; }
+html[data-theme="remonty"] .profile-head { position: relative; margin: -48px 12px 0; background: #24402f; color: #fff; border-radius: 24px; padding: 22px; }
+html[data-theme="remonty"] .profile-head a { color: #fff; text-decoration-color: #ffb3a4; }
+html[data-theme="remonty"] .profile-head .crumbs,
+html[data-theme="remonty"] .profile-score { color: #cfdbd2; }
+html[data-theme="remonty"] .profile-avatar { width: 84px; height: 84px; border: 0; }
+html[data-theme="remonty"] .profile-head .score-pill { background: #fff; color: #24402f; }
+html[data-theme="remonty"] .profile-head .btn-green { background: var(--accent); }
+html[data-theme="remonty"] .profile-section { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-top: 16px; }
+html[data-theme="remonty"] .info-grid > div,
+html[data-theme="remonty"] .price-box { background: var(--soft); border: 0; }
+html[data-theme="remonty"] .score-card { background: #f3b9a4; border: 0; }
+html[data-theme="remonty"] .score-card p,
+html[data-theme="remonty"] .score-card-label,
+html[data-theme="remonty"] .score-card-num small { color: #43291f; }
+@media (min-width: 901px) {
+  html[data-theme="remonty"] .profile-cover { height: 380px; }
+  html[data-theme="remonty"] .profile-head { margin: -120px 48px 0; padding: 34px 40px; }
+}

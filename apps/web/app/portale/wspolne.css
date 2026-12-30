@@ -1,0 +1,342 @@
+/* Portale 2-8: reguły wspólne, bez charakteru. Wyzerowanie elementów, które portal biur nieruchomości ustawia po swojemu
+   (żółte poświaty, karta firmy w trzech kolumnach, okładka profilu), oraz kolory wzięte ze zmiennych. Układ, krój, kształty
+   i kolory każdego portalu są w app/portale/<portal>.css. Opis: docs/geo/wyglad-portali.md. */
+html:not([data-theme="nieruchomosci"]) {
+  color-scheme: light;
+  --warn: #7a4a00;
+  --warn-soft: #fff3df;
+  --bad: #9b1c1c;
+  --bad-soft: #fde8e8;
+  --mono-font: var(--body);
+  --shadow: none;
+  --h-weight: 700;
+  --h-tracking: -0.02em;
+  --h-transform: none;
+  --field-bg: #ffffff;
+  --field-line: var(--line);
+  --wide: 1180px;
+}
+html:not([data-theme="nieruchomosci"]) h1,
+html:not([data-theme="nieruchomosci"]) h2,
+html:not([data-theme="nieruchomosci"]) h3 {
+  font-weight: var(--h-weight);
+  letter-spacing: var(--h-tracking);
+  text-transform: var(--h-transform);
+  text-wrap: balance;
+}
+html:not([data-theme="nieruchomosci"]) a { text-decoration-color: var(--link-line, var(--accent)); text-decoration-thickness: 1px; }
+html:not([data-theme="nieruchomosci"]) :focus-visible { outline-color: var(--accent); }
+html:not([data-theme="nieruchomosci"]) .wrap { max-width: calc(var(--wide) + 40px); }
+html:not([data-theme="nieruchomosci"]) main.wrap { max-width: 1000px; }
+html:not([data-theme="nieruchomosci"]) .mono-label,
+html:not([data-theme="nieruchomosci"]) .kicker,
+html:not([data-theme="nieruchomosci"]) .eyebrow,
+html:not([data-theme="nieruchomosci"]) .answer strong,
+html:not([data-theme="nieruchomosci"]) .fc-score small,
+html:not([data-theme="nieruchomosci"]) .score-card-label { font-family: var(--body); }
+html:not([data-theme="nieruchomosci"]) input,
+html:not([data-theme="nieruchomosci"]) select,
+html:not([data-theme="nieruchomosci"]) textarea { background: var(--field-bg); border-color: var(--field-line); }
+/* nagłówek */
+html:not([data-theme="nieruchomosci"]) .site-header { background: var(--hdr-bg); border-bottom: 1px solid var(--hdr-line); backdrop-filter: none; }
+html:not([data-theme="nieruchomosci"]) .site-header .brand,
+html:not([data-theme="nieruchomosci"]) .site-header .nav a { color: var(--hdr-fg); }
+html:not([data-theme="nieruchomosci"]) .site-header .nav a { opacity: 1; font-weight: 600; font-size: 0.95rem; }
+html:not([data-theme="nieruchomosci"]) .site-header .nav a:hover {
+  color: var(--hdr-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--hdr-mark, var(--accent));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+html:not([data-theme="nieruchomosci"]) .header-cta,
+html:not([data-theme="nieruchomosci"]) .btn-green,
+html:not([data-theme="nieruchomosci"]) .lead-submit {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border-radius: var(--r-btn);
+  box-shadow: none;
+  font-weight: 700;
+}
+html:not([data-theme="nieruchomosci"]) .header-cta::after { content: none; }
+html:not([data-theme="nieruchomosci"]) .header-cta:hover,
+html:not([data-theme="nieruchomosci"]) .btn-green:hover,
+html:not([data-theme="nieruchomosci"]) .lead-submit:hover {
+  background: var(--btn-hover);
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+html:not([data-theme="nieruchomosci"]) .btn-blue,
+html:not([data-theme="nieruchomosci"]) .score-pill,
+html:not([data-theme="nieruchomosci"]) .offer-go,
+html:not([data-theme="nieruchomosci"]) .compare-go,
+html:not([data-theme="nieruchomosci"]) .chips a[aria-current="true"],
+html:not([data-theme="nieruchomosci"]) .pager [aria-current="page"],
+html:not([data-theme="nieruchomosci"]) .review-avatar {
+  background: var(--dark-bg);
+  border-color: var(--dark-bg);
+  color: var(--dark-fg);
+}
+html:not([data-theme="nieruchomosci"]) .btn-blue,
+html:not([data-theme="nieruchomosci"]) .btn-outline,
+html:not([data-theme="nieruchomosci"]) .offer-go { border-radius: var(--r-btn); }
+html:not([data-theme="nieruchomosci"]) .btn-outline { border-color: var(--fg); color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .btn-outline:hover { background: var(--paper-2); }
+/* logo: znak i nazwa w dwóch liniach */
+html:not([data-theme="nieruchomosci"]) .site-logo.wordmark { display: inline-flex; align-items: center; gap: 11px; width: auto; height: auto; color: inherit; }
+html:not([data-theme="nieruchomosci"]) .wm-mark-glyph { display: inline-flex; flex: none; width: 38px; height: 38px; }
+html:not([data-theme="nieruchomosci"]) .site-footer .wm-mark-glyph { width: 46px; height: 46px; }
+html:not([data-theme="nieruchomosci"]) .wm-mark-glyph svg,
+html:not([data-theme="nieruchomosci"]) .logo-mark-glyph svg { display: block; width: 100%; height: 100%; }
+html:not([data-theme="nieruchomosci"]) .wm-name { display: grid; gap: 2px; min-width: 0; font-family: var(--display); line-height: 1.1; }
+html:not([data-theme="nieruchomosci"]) .wm-kicker { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; opacity: 0.75; }
+html:not([data-theme="nieruchomosci"]) .wm-title { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+html:not([data-theme="nieruchomosci"]) .site-footer .wm-kicker { font-size: 0.74rem; }
+html:not([data-theme="nieruchomosci"]) .site-footer .wm-title { font-size: 1.3rem; }
+/* menu na telefonie; do 1080 px, bo nazwy portali są długie i menu nie mieści się obok logo */
+html:not([data-theme="nieruchomosci"]) .mnav-btn { border-color: var(--mnav-line, var(--line)); border-radius: var(--r-field); }
+html:not([data-theme="nieruchomosci"]) .mnav-btn span { background: var(--hdr-fg); }
+html:not([data-theme="nieruchomosci"]) .mnav-panel { background: var(--mnav-bg); border-top-color: var(--mnav-line, var(--line)); }
+html:not([data-theme="nieruchomosci"]) .mnav-panel li a { color: var(--mnav-fg); border-bottom-color: var(--mnav-line, var(--line)); text-transform: var(--h-transform); }
+html:not([data-theme="nieruchomosci"]) .mnav-panel li a[aria-current="page"] { color: var(--mnav-cur, var(--accent)); }
+html:not([data-theme="nieruchomosci"]) .mnav-cta { background: var(--btn-bg); color: var(--btn-fg); border-radius: var(--r-btn); }
+@media (max-width: 1080px) {
+  html:not([data-theme="nieruchomosci"]) .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  html:not([data-theme="nieruchomosci"]) .site-header .nav,
+  html:not([data-theme="nieruchomosci"]) .site-header .header-cta { display: none; }
+  html:not([data-theme="nieruchomosci"]) .mnav { display: block; margin-left: 0; justify-self: end; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  html:not([data-theme="nieruchomosci"]) .mnav-panel { top: 68px; }
+}
+@media (max-width: 640px) {
+  html:not([data-theme="nieruchomosci"]) .site-header .wm-mark-glyph { width: 34px; height: 34px; }
+  html:not([data-theme="nieruchomosci"]) .site-header .wm-title { font-size: 0.95rem; white-space: normal; }
+}
+/* stopka */
+html:not([data-theme="nieruchomosci"]) .site-footer { background: var(--ft-bg); color: var(--ft-muted); border-top: 0; margin-top: 72px; }
+html:not([data-theme="nieruchomosci"]) .site-footer .brand,
+html:not([data-theme="nieruchomosci"]) .footer-grid h3 { color: var(--ft-fg); }
+html:not([data-theme="nieruchomosci"]) .footer-grid a,
+html:not([data-theme="nieruchomosci"]) .footer-bottom a { color: var(--ft-muted); }
+html:not([data-theme="nieruchomosci"]) .footer-grid a:hover,
+html:not([data-theme="nieruchomosci"]) .footer-legal a:hover,
+html:not([data-theme="nieruchomosci"]) .footer-legal .link-button:hover { color: var(--ft-fg); }
+html:not([data-theme="nieruchomosci"]) .footer-bottom { border-top-color: var(--ft-line); }
+html:not([data-theme="nieruchomosci"]) main:has(.ph) + .site-footer { margin-top: 0; }
+/* drobne elementy w kolorach portalu */
+html:not([data-theme="nieruchomosci"]) .answer { background: var(--accent-soft); border-color: transparent; border-radius: var(--r-card); }
+html:not([data-theme="nieruchomosci"]) .answer strong { color: var(--accent-text, var(--accent)); letter-spacing: 0.06em; font-size: 0.78rem; }
+html:not([data-theme="nieruchomosci"]) .sc-chips li,
+html:not([data-theme="nieruchomosci"]) .fc-chips li,
+html:not([data-theme="nieruchomosci"]) .tag,
+html:not([data-theme="nieruchomosci"]) .profile-head .chips li {
+  display: inline-flex;
+  align-items: center;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line, transparent);
+  border-radius: var(--r-chip);
+  color: var(--chip-fg, var(--fg));
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+}
+html:not([data-theme="nieruchomosci"]) .fc-chips li.ok,
+html:not([data-theme="nieruchomosci"]) .tag.ok,
+html:not([data-theme="nieruchomosci"]) .profile-head .chips li.ok {
+  background: var(--green-bg);
+  border-color: transparent;
+  color: var(--green);
+}
+html:not([data-theme="nieruchomosci"]) .fc-chips li.y { background: var(--accent-soft); border-color: transparent; color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .fc-chips li.fc-mobile-only { display: none; }
+html:not([data-theme="nieruchomosci"]) .profile-head .chips li a { display: inline; padding: 0; border: 0; background: none; color: inherit; }
+html:not([data-theme="nieruchomosci"]) .service-chips li { background: var(--chip-bg); border: 1px solid var(--chip-line, transparent); border-radius: var(--r-chip); padding: 7px 14px; }
+html:not([data-theme="nieruchomosci"]) .chips a { background: var(--card); border-radius: var(--r-chip); }
+html:not([data-theme="nieruchomosci"]) .price-box,
+html:not([data-theme="nieruchomosci"]) .social-row a,
+html:not([data-theme="nieruchomosci"]) .owner-band { background: var(--soft); }
+html:not([data-theme="nieruchomosci"]) .price-box,
+html:not([data-theme="nieruchomosci"]) .owner-band,
+html:not([data-theme="nieruchomosci"]) .info-grid > div,
+html:not([data-theme="nieruchomosci"]) .faq details,
+html:not([data-theme="nieruchomosci"]) .city-grid a,
+html:not([data-theme="nieruchomosci"]) .city-stats li,
+html:not([data-theme="nieruchomosci"]) .lead,
+html:not([data-theme="nieruchomosci"]) .claim-form,
+html:not([data-theme="nieruchomosci"]) .score-card,
+html:not([data-theme="nieruchomosci"]) .cards li a,
+html:not([data-theme="nieruchomosci"]) .tablewrap,
+html:not([data-theme="nieruchomosci"]) .steps li,
+html:not([data-theme="nieruchomosci"]) .filter-bar,
+html:not([data-theme="nieruchomosci"]) .offer-tile,
+html:not([data-theme="nieruchomosci"]) .offer-rows { border-radius: var(--r-card); }
+html:not([data-theme="nieruchomosci"]) .pager a,
+html:not([data-theme="nieruchomosci"]) .pager span { border-radius: var(--r-field); }
+html:not([data-theme="nieruchomosci"]) .lead,
+html:not([data-theme="nieruchomosci"]) .score-card,
+html:not([data-theme="nieruchomosci"]) .claim-form,
+html:not([data-theme="nieruchomosci"]) .filter-bar { box-shadow: none; }
+html:not([data-theme="nieruchomosci"]) .lead-field input,
+html:not([data-theme="nieruchomosci"]) .lead-field select,
+html:not([data-theme="nieruchomosci"]) .lead-field textarea {
+  background: var(--field-bg);
+  border-color: var(--field-line);
+  border-radius: var(--r-field);
+  color: var(--fg);
+}
+html:not([data-theme="nieruchomosci"]) .info-grid > div { background: var(--card); }
+html:not([data-theme="nieruchomosci"]) .bar,
+html:not([data-theme="nieruchomosci"]) .score-track span { background: var(--accent); }
+html:not([data-theme="nieruchomosci"]) .bar-track,
+html:not([data-theme="nieruchomosci"]) .score-track { background: var(--track); }
+html:not([data-theme="nieruchomosci"]) .fc-desc { color: var(--muted); }
+html:not([data-theme="nieruchomosci"]) .compare-bar,
+html:not([data-theme="nieruchomosci"]) .cookie-inner { background: var(--card); color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .cookie-btn { background: var(--dark-bg); border-color: var(--dark-bg); color: var(--dark-fg); }
+html:not([data-theme="nieruchomosci"]) .cookie-btn.secondary { background: transparent; color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .sticky-cta { background: var(--bg); }
+html:not([data-theme="nieruchomosci"]) .agency-card:hover,
+html:not([data-theme="nieruchomosci"]) a.top3-card:hover,
+html:not([data-theme="nieruchomosci"]) .city-grid a:hover,
+html:not([data-theme="nieruchomosci"]) .offer-tile:hover,
+html:not([data-theme="nieruchomosci"]) .firm-card:hover,
+html:not([data-theme="nieruchomosci"]) .firm-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px -18px rgba(var(--ink), 0.45);
+  transform: none;
+}
+html:not([data-theme="nieruchomosci"]) .city-grid a:hover { color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .top3-card { border-radius: var(--r-card); box-shadow: none; }
+html:not([data-theme="nieruchomosci"]) .top3-rank { background: var(--soft); color: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .top3-rank.r1 { background: var(--dark-bg); color: var(--dark-fg); }
+html:not([data-theme="nieruchomosci"]) .viz { --viz-s1: var(--accent); --viz-s2: var(--fg); }
+html:not([data-theme="nieruchomosci"]) .crumbs a { color: inherit; }
+html:not([data-theme="nieruchomosci"]) .reviews-more > summary,
+html:not([data-theme="nieruchomosci"]) .score-how > summary { text-decoration-color: var(--accent); }
+/* karta firmy na liście: stan zerowy, układ nadaje portal */
+html:not([data-theme="nieruchomosci"]) .firm-list .firm-card:not(:hover) { opacity: 1; }
+html:not([data-theme="nieruchomosci"]) .firm-card { grid-template-columns: minmax(0, 1fr); border-radius: var(--r-card); box-shadow: none; border: 1px solid var(--line); }
+html:not([data-theme="nieruchomosci"]) .fc-thumb { grid-area: auto; width: auto; height: auto; min-height: 0; margin: 0; border: 0; border-radius: 0; background: #fff; overflow: visible; }
+html:not([data-theme="nieruchomosci"]) .fc-thumb .firm-img.md { font-size: 1.4rem; }
+html:not([data-theme="nieruchomosci"]) .firm-card:hover .fc-thumb .firm-img img { transform: none; }
+html:not([data-theme="nieruchomosci"]) .fc-mid { display: block; grid-area: auto; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-mid > * { grid-area: auto; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-mid h3 { margin: 0 0 4px; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-rating { margin: 0 0 4px; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-meta { margin: 0 0 8px; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-chips { margin: 0 0 8px; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-desc { padding: 0; }
+html:not([data-theme="nieruchomosci"]) .fc-side { grid-area: auto; border: 0; padding: 0; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+html:not([data-theme="nieruchomosci"]) .fc-score small { flex-basis: 100%; letter-spacing: 0.02em; text-transform: none; font-size: 0.78rem; }
+html:not([data-theme="nieruchomosci"]) .fc-pos { left: auto; top: auto; box-shadow: none; background: var(--dark-bg); color: var(--dark-fg); }
+html:not([data-theme="nieruchomosci"]) .fc-see { margin: 0; background: var(--dark-bg); color: var(--dark-fg); border-radius: var(--r-btn); }
+html:not([data-theme="nieruchomosci"]) .firm-card:hover .fc-see { background: var(--btn-bg); color: var(--btn-fg); }
+/* strona miasta: obszary jeden pod drugim, portal ustawia siatkę */
+html:not([data-theme="nieruchomosci"]) .cv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 28px; padding-bottom: 24px; }
+html:not([data-theme="nieruchomosci"]) .cv > * { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .cv-list,
+html:not([data-theme="nieruchomosci"]) .cv-results,
+html:not([data-theme="nieruchomosci"]) .cv-filters { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .cv h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; margin: 0.3em 0 0.4em; }
+html:not([data-theme="nieruchomosci"]) .cv h2 { margin: 0 0 16px; font-size: clamp(1.4rem, 2.6vw, 2rem); }
+html:not([data-theme="nieruchomosci"]) .cv .lead-text { font-size: 1.1rem; }
+html:not([data-theme="nieruchomosci"]) .cv .city-stats { margin: 0; }
+html:not([data-theme="nieruchomosci"]) .cv .firm-list { margin: 0 0 18px; }
+html:not([data-theme="nieruchomosci"]) .cv .chips { margin: 0 0 12px; }
+/* profil firmy */
+html:not([data-theme="nieruchomosci"]) .profile-hero { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .profile-head { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .profile-cover { border-radius: var(--r-card); background: var(--soft); }
+html:not([data-theme="nieruchomosci"]) .profile-cover .cover-pattern { background: var(--soft); }
+html:not([data-theme="nieruchomosci"]) .profile-avatar { margin-top: 0; width: 108px; height: 108px; border-radius: var(--r-card); border: 1px solid var(--line); }
+html:not([data-theme="nieruchomosci"]) .profile-avatar .firm-img.lg { border-radius: 0; font-size: 1.8rem; }
+html:not([data-theme="nieruchomosci"]) .profile-name { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: var(--h-tracking); font-weight: var(--h-weight); }
+html:not([data-theme="nieruchomosci"]) .profile-grid { margin-top: 36px; }
+html:not([data-theme="nieruchomosci"]) .profile-aside { margin-top: 0; }
+html:not([data-theme="nieruchomosci"]) .profile-main > .profile-section:first-child,
+html:not([data-theme="nieruchomosci"]) .profile-main > :first-child { margin-top: 0; }
+html:not([data-theme="nieruchomosci"]) .profile-section { border-top: 1px solid var(--line); }
+html:not([data-theme="nieruchomosci"]) .profile-section h2 { font-weight: var(--h-weight); letter-spacing: var(--h-tracking); font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+/* strona główna: zerowanie list i formularz */
+html:not([data-theme="nieruchomosci"]) .ph ul,
+html:not([data-theme="nieruchomosci"]) .ph ol,
+html:not([data-theme="nieruchomosci"]) .ph dl { list-style: none; margin: 0; padding: 0; }
+html:not([data-theme="nieruchomosci"]) .ph dd { margin: 0; }
+html:not([data-theme="nieruchomosci"]) .ph h1,
+html:not([data-theme="nieruchomosci"]) .ph h2,
+html:not([data-theme="nieruchomosci"]) .ph h3,
+html:not([data-theme="nieruchomosci"]) .ph p { margin: 0; }
+html:not([data-theme="nieruchomosci"]) .ph h1 { line-height: 1; font-size: clamp(2.4rem, 6vw, 4.6rem); }
+html:not([data-theme="nieruchomosci"]) .ph h2 { line-height: 1.08; font-size: clamp(1.7rem, 3.6vw, 2.8rem); }
+html:not([data-theme="nieruchomosci"]) .ph h3 { font-size: 1.15rem; line-height: 1.25; }
+html:not([data-theme="nieruchomosci"]) .ph .wrap > *,
+html:not([data-theme="nieruchomosci"]) .ph li,
+html:not([data-theme="nieruchomosci"]) .ph li > a { min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .ph a { overflow-wrap: anywhere; }
+html:not([data-theme="nieruchomosci"]) .ph-sec { padding: clamp(52px, 7vw, 92px) 0; }
+html:not([data-theme="nieruchomosci"]) .ph-kicker { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+html:not([data-theme="nieruchomosci"]) .ph-lead { color: var(--muted); font-size: 1.1rem; line-height: 1.6; max-width: 40em; }
+html:not([data-theme="nieruchomosci"]) .ph-sub { font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+html:not([data-theme="nieruchomosci"]) .ph-search { scroll-margin-top: 90px; }
+html:not([data-theme="nieruchomosci"]) .ph-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+html:not([data-theme="nieruchomosci"]) .ph-form label { margin: 0; font-weight: 600; }
+html:not([data-theme="nieruchomosci"]) .ph-form input { width: 100%; min-width: 0; min-height: 54px; padding: 10px 16px; font-size: 1.1rem; border-radius: var(--r-field); }
+html:not([data-theme="nieruchomosci"]) .ph-form button {
+  min-height: 54px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+html:not([data-theme="nieruchomosci"]) .ph-form button:hover { background: var(--btn-hover); }
+@media (min-width: 641px) {
+  html:not([data-theme="nieruchomosci"]) .ph-form { grid-template-columns: minmax(0, 1fr) auto; }
+  html:not([data-theme="nieruchomosci"]) .ph-form label { grid-column: 1 / -1; }
+}
+html:not([data-theme="nieruchomosci"]) .ph-miss { margin-top: 12px; padding: 12px 16px; background: var(--bad-soft); color: var(--bad); border-radius: var(--r-field); font-weight: 600; }
+html:not([data-theme="nieruchomosci"]) .ph-checks { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 0.95rem; }
+html:not([data-theme="nieruchomosci"]) .ph-checks li::before { content: "✓"; margin-right: 7px; color: var(--accent-text, var(--accent)); font-weight: 700; }
+html:not([data-theme="nieruchomosci"]) .ph-quick { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+html:not([data-theme="nieruchomosci"]) .ph-numbers dd {
+  font-family: var(--display);
+  font-weight: var(--h-weight);
+  line-height: 1;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--h-tracking);
+}
+html:not([data-theme="nieruchomosci"]) .ph-numbers > div { display: flex; flex-direction: column; gap: 6px; }
+html:not([data-theme="nieruchomosci"]) .ph-numbers dt { color: var(--muted); font-size: 0.95rem; }
+html:not([data-theme="nieruchomosci"]) .ph-google { white-space: nowrap; }
+html:not([data-theme="nieruchomosci"]) .ph-google i { font-style: normal; color: var(--star, #c27a00); }
+html:not([data-theme="nieruchomosci"]) .ph-steps p { color: var(--muted); margin-top: 6px; }
+html:not([data-theme="nieruchomosci"]) .ph-why b { display: block; font-size: 1.08rem; margin-bottom: 4px; }
+html:not([data-theme="nieruchomosci"]) .ph-why span { color: var(--muted); }
+html:not([data-theme="nieruchomosci"]) .ph-all { margin-top: 18px; font-weight: 600; }
+html:not([data-theme="nieruchomosci"]) .ph .faq p { margin-bottom: 16px; }
+html:not([data-theme="nieruchomosci"]) .ph-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+html:not([data-theme="nieruchomosci"]) .ph-cta > div { flex: 1 1 340px; min-width: 0; }
+html:not([data-theme="nieruchomosci"]) .ph-cta p { margin-top: 10px; max-width: 48em; }
+html:not([data-theme="nieruchomosci"]) .ph .ph-all { margin-top: 18px; }
+html:not([data-theme="nieruchomosci"]) .cv .answer { margin-top: 20px; }
+html:not([data-theme="nieruchomosci"]) .cv .lead-text { color: var(--lead-fg, var(--muted)); }
+html:not([data-theme="nieruchomosci"]) .profile-rating a { color: inherit; text-decoration: underline; text-decoration-color: var(--link-line, var(--accent)); }
+html:not([data-theme="nieruchomosci"]) .profile-aside .lead { background: var(--card); border-radius: var(--r-card); }
+html:not([data-theme="nieruchomosci"]) .lead-field textarea { border-radius: min(var(--r-field), 20px); }
+html:not([data-theme="nieruchomosci"]) .score-card-num { letter-spacing: -0.03em; }
+html:not([data-theme="nieruchomosci"]) .score-card-num small { letter-spacing: 0; margin-left: 6px; }
+html:not([data-theme="nieruchomosci"]) .compare-toggle input { accent-color: var(--dark-bg); }
+html:not([data-theme="nieruchomosci"]) .score-row b { white-space: nowrap; }
+@media (max-width: 640px) {
+  html:not([data-theme="nieruchomosci"]) .profile-name { hyphens: auto; }
+  html:not([data-theme="nieruchomosci"]) .score-row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+html:not([data-theme="nieruchomosci"]) .btn.primary,
+html:not([data-theme="nieruchomosci"]) button.primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }

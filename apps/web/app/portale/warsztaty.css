@@ -1,0 +1,292 @@
+/* Ranking Warsztatów Samochodowych, styl "Noc": cała strona ciemna, bursztynowe wskazania, krój Saira.
+   Rozpoznanie: wynik jako zegar deski rozdzielczej, miasta jako tablice rejestracyjne. */
+html[data-theme="warsztaty"] {
+  color-scheme: dark;
+  --bg: #141416;
+  --fg: #f3f1ea;
+  --muted: #b0aea6;
+  --line: #35353b;
+  --card: #1e1e22;
+  --paper-2: #1e1e22;
+  --soft: #1e1e22;
+  --accent: #ffb000;
+  --accent-soft: #29241a;
+  --yellow: #ffb000;
+  --yellow-soft: #29241a;
+  --green: #8fd6a4;
+  --green-dark: #8fd6a4;
+  --green-bg: #1e3226;
+  --track: #35353b;
+  --ink: 0, 0, 0;
+  --warn: #ffd27a;
+  --warn-soft: #33280f;
+  --bad: #ffb0a6;
+  --bad-soft: #42201c;
+  --night: #0d0d0f;
+  --night-line: #35353b;
+  --navy: #0d0d0f;
+  --btn-bg: #ffb000;
+  --btn-fg: #141416;
+  --btn-hover: #ffc64a;
+  --dark-bg: #f3f1ea;
+  --dark-fg: #141416;
+  --chip-bg: #2a2a30;
+  --field-bg: #0d0d0f;
+  --field-line: #4a4a52;
+  --r-card: 10px;
+  --r-btn: 8px;
+  --r-field: 8px;
+  --r-chip: 5px;
+  --radius: 10px;
+  --display: "Saira Variable", "Saira", "Segoe UI", Arial, sans-serif;
+  --body: "Saira Variable", "Saira", "Segoe UI", Arial, sans-serif;
+  --h-weight: 600;
+  --h-tracking: -0.015em;
+  --star: #ffb000;
+  --hdr-bg: #0d0d0f;
+  --hdr-fg: #f3f1ea;
+  --hdr-line: #35353b;
+  --wide: 1240px;
+  --mnav-bg: #0d0d0f;
+  --mnav-fg: #f3f1ea;
+  --ft-bg: #0d0d0f;
+  --ft-fg: #f3f1ea;
+  --ft-muted: #b0aea6;
+  --ft-line: #35353b;
+  --surface-alt: #1e1e22;
+}
+html[data-theme="warsztaty"] .site-header .header-inner { height: 64px; }
+@media (min-width: 1081px) {
+  html[data-theme="warsztaty"] .site-header .nav { margin-left: auto; }
+  html[data-theme="warsztaty"] .site-header .header-cta { margin-left: 0; background: none; color: var(--accent); border: 1px solid var(--accent); padding: 8px 18px; }
+  html[data-theme="warsztaty"] .site-header .header-cta:hover { background: var(--accent); color: #141416; }
+}
+html[data-theme="warsztaty"] .stars-mini { color: #55555d; }
+html[data-theme="warsztaty"] .stars-mini > span { color: var(--accent); }
+html[data-theme="warsztaty"] .badge,
+html[data-theme="warsztaty"] .btn,
+html[data-theme="warsztaty"] button { color: inherit; }
+/* zegar */
+html[data-theme="warsztaty"] .ws-gauge { position: relative; display: block; width: 100%; max-width: 230px; margin: 0 auto; }
+html[data-theme="warsztaty"] .ws-gauge svg { display: block; width: 100%; height: auto; }
+html[data-theme="warsztaty"] .g-track { fill: none; stroke: #35353b; stroke-width: 7; }
+html[data-theme="warsztaty"] .g-value { fill: none; stroke: var(--accent); stroke-width: 7; }
+html[data-theme="warsztaty"] .g-tick { stroke: #77777f; stroke-width: 1.4; }
+html[data-theme="warsztaty"] .ws-gauge b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="warsztaty"] .ws-gauge b small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+/* strona główna */
+html[data-theme="warsztaty"] .ws-hero { padding: 44px 0 0; background: radial-gradient(70% 60% at 50% 100%, #2b2414, transparent 70%), #0d0d0f; }
+html[data-theme="warsztaty"] .ws-hero .wrap { display: grid; justify-items: center; text-align: center; gap: 18px; }
+html[data-theme="warsztaty"] .ws-hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); line-height: 1.04; max-width: 15em; }
+html[data-theme="warsztaty"] .ws-hero h1 .t2 { color: var(--accent); }
+html[data-theme="warsztaty"] .ws-hero .ph-sub { color: var(--muted); font-weight: 500; }
+html[data-theme="warsztaty"] .ws-hero .ph-search { width: 100%; max-width: 640px; }
+html[data-theme="warsztaty"] .ws-hero .ph-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html[data-theme="warsztaty"] .ws-dash {
+  width: 100%;
+  margin-top: 34px;
+  background: #1e1e22;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+  padding: 30px 18px 34px;
+}
+html[data-theme="warsztaty"] .ws-dash h2 { font-size: 1.3rem; }
+html[data-theme="warsztaty"] .ws-dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; margin-top: 24px !important; }
+html[data-theme="warsztaty"] .ws-dial.p1 { grid-column: 1 / -1; }
+html[data-theme="warsztaty"] .ws-dial:not(.p1) .ws-gauge b { font-size: 2.2rem; }
+html[data-theme="warsztaty"] .ws-dial a { display: block; text-decoration: none; }
+html[data-theme="warsztaty"] .ws-dialtext { display: grid; gap: 2px; justify-items: center; }
+html[data-theme="warsztaty"] .ws-dialtext > small { color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+html[data-theme="warsztaty"] .ws-dialtext b { font-size: 1.15rem; line-height: 1.25; }
+html[data-theme="warsztaty"] .ws-dialtext > span { color: var(--muted); font-size: 0.94rem; }
+html[data-theme="warsztaty"] .ws-rest { display: grid; margin-top: 30px !important; text-align: left; border-top: 1px solid var(--line); }
+html[data-theme="warsztaty"] .ws-rest a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: baseline;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+html[data-theme="warsztaty"] .ws-rest small { color: var(--muted); font-size: 1rem; }
+html[data-theme="warsztaty"] .ws-rest span { grid-column: 2; color: var(--muted); font-size: 0.92rem; }
+html[data-theme="warsztaty"] .ws-rest em { grid-column: 3; grid-row: 1; font-style: normal; font-weight: 600; font-size: 1.3rem; color: var(--accent); }
+html[data-theme="warsztaty"] .ws-dash .ph-quick { justify-content: center; margin-top: 24px; }
+html[data-theme="warsztaty"] .ws-plates .city-grid { margin-top: 28px; }
+html[data-theme="warsztaty"] .city-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+html[data-theme="warsztaty"] .city-grid a {
+  position: relative;
+  display: grid;
+  gap: 0;
+  background: #f7f7f4;
+  color: #141416;
+  border: 2px solid #f7f7f4;
+  outline: 2px solid #141416;
+  outline-offset: -5px;
+  border-radius: 8px;
+  padding: 9px 18px 9px 40px;
+}
+html[data-theme="warsztaty"] .city-grid a::before {
+  content: "PL";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6px;
+  background: #1c3f94;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 6px 0 0 6px;
+}
+html[data-theme="warsztaty"] .city-grid a b { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.15; }
+html[data-theme="warsztaty"] .city-grid a span { color: #4a4a4f; font-size: 0.8rem; }
+html[data-theme="warsztaty"] .city-grid a:hover { color: #141416; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
+html[data-theme="warsztaty"] .ws-about { border-block: 1px solid var(--line); background: #1e1e22; }
+html[data-theme="warsztaty"] .ws-about .wrap { display: grid; gap: 34px; padding-top: 56px; padding-bottom: 56px; }
+html[data-theme="warsztaty"] .ws-big { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.4; margin-top: 12px !important; }
+html[data-theme="warsztaty"] .ws-about .ph-numbers { display: grid; gap: 18px; }
+html[data-theme="warsztaty"] .ws-about .ph-numbers > div { border-left: 4px solid var(--accent); padding-left: 18px; }
+html[data-theme="warsztaty"] .ws-cols { display: grid; gap: 54px; }
+html[data-theme="warsztaty"] .ws-cols h2 { margin-bottom: 22px; }
+html[data-theme="warsztaty"] .ph-steps { display: grid; }
+html[data-theme="warsztaty"] .ph-steps li { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); padding-bottom: 28px; }
+html[data-theme="warsztaty"] .ph-steps li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--line); }
+html[data-theme="warsztaty"] .ph-step-n {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-weight: 600;
+}
+html[data-theme="warsztaty"] .faq details { background: #1e1e22; }
+html[data-theme="warsztaty"] .faq summary::after { color: var(--accent); }
+html[data-theme="warsztaty"] .ws-check { background: var(--accent); color: #141416; padding: clamp(52px, 7vw, 84px) 0; }
+html[data-theme="warsztaty"] .ws-check .ph-lead,
+html[data-theme="warsztaty"] .ws-check .ph-why span { color: #3a2a00; }
+html[data-theme="warsztaty"] .ws-check .ph-lead { margin-top: 12px; }
+html[data-theme="warsztaty"] .ws-check .ph-why { display: grid; gap: 20px; margin: 30px 0; }
+html[data-theme="warsztaty"] .ws-check .ph-why li { border-top: 2px solid #141416; padding-top: 14px; }
+html[data-theme="warsztaty"] .ws-check .ph-cta { background: #141416; color: var(--fg); border-radius: 18px; padding: 30px 26px; }
+html[data-theme="warsztaty"] .ws-check .ph-cta p { color: var(--muted); }
+@media (min-width: 801px) {
+  html[data-theme="warsztaty"] .ws-dash { padding: 38px 44px 40px; border-radius: 90px 90px 0 0; }
+  html[data-theme="warsztaty"] .ws-dials { grid-template-columns: 1fr 1.25fr 1fr; align-items: end; gap: 20px; }
+  html[data-theme="warsztaty"] .ws-dial.p1 { order: 2; grid-column: auto; }
+  html[data-theme="warsztaty"] .ws-dial:not(.p1) .ws-gauge b { font-size: 3rem; }
+  html[data-theme="warsztaty"] .ws-dial.p2 { order: 1; }
+  html[data-theme="warsztaty"] .ws-dial.p3 { order: 3; }
+  html[data-theme="warsztaty"] .ws-dial.p1 .ws-gauge { max-width: 320px; }
+  html[data-theme="warsztaty"] .ws-dial.p1 .ws-gauge b { font-size: 4.6rem; }
+  html[data-theme="warsztaty"] .ws-rest { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; }
+  html[data-theme="warsztaty"] .ws-about .wrap { grid-template-columns: 1.3fr 1fr; gap: 80px; align-items: center; }
+  html[data-theme="warsztaty"] .ws-cols { grid-template-columns: 1fr 1fr; gap: 80px; }
+  html[data-theme="warsztaty"] .ws-check .ph-why { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (hover: hover) {
+  html[data-theme="warsztaty"] .ws-dial a:hover b,
+  html[data-theme="warsztaty"] .ws-rest a:hover b { color: var(--accent); }
+}
+/* strona miasta: liczby jak wskaźniki w jednym pasie, przy każdej firmie zegar z lewej */
+html[data-theme="warsztaty"] .answer { border: 1px solid #5a4818; }
+html[data-theme="warsztaty"] .city-stats { gap: 0; background: #1e1e22; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+html[data-theme="warsztaty"] .city-stats li { background: none; border: 0; text-align: center; padding: 16px; }
+html[data-theme="warsztaty"] .city-stats b { font-size: 2.2rem; font-weight: 600; color: var(--accent); }
+html[data-theme="warsztaty"] .firm-list { gap: 12px; }
+html[data-theme="warsztaty"] .firm-card { background: #1e1e22; grid-template-columns: 92px minmax(0, 1fr); gap: 12px 18px; padding: 18px; }
+html[data-theme="warsztaty"] .fc-side { display: contents; }
+html[data-theme="warsztaty"] .fc-score {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #1e1e22 80%, transparent 81%), conic-gradient(from 225deg, var(--accent) calc(var(--score) * 2.7deg), #3f3f46 0 270deg, transparent 0);
+}
+html[data-theme="warsztaty"] .fc-score b { font-size: 1.8rem; font-weight: 600; }
+html[data-theme="warsztaty"] .fc-score span { font-size: 0.75rem; }
+html[data-theme="warsztaty"] .fc-score small { display: none; }
+html[data-theme="warsztaty"] .fc-mid { grid-column: 2; grid-row: 1; }
+html[data-theme="warsztaty"] .firm-card:not(:has(.fc-score)) .fc-mid { grid-column: 1 / -1; }
+html[data-theme="warsztaty"] .fc-mid h3 { font-size: 1.3rem; }
+html[data-theme="warsztaty"] .fc-thumb { position: absolute; right: 16px; top: 16px; width: 0; height: 0; background: none; }
+html[data-theme="warsztaty"] .fc-thumb .firm-img { display: none; }
+html[data-theme="warsztaty"] .fc-pos { left: auto; right: 0; top: 0; background: none; color: var(--muted); font-weight: 600; font-size: 1rem; padding: 0; }
+html[data-theme="warsztaty"] .fc-mid h3 { padding-right: 34px; }
+html[data-theme="warsztaty"] .fc-see { grid-column: 1 / -1; background: #2a2a30; color: var(--fg); padding: 9px 18px; }
+html[data-theme="warsztaty"] .firm-card .compare-toggle { grid-column: 1 / -1; }
+html[data-theme="warsztaty"] .top3 .top3-card { background: #1e1e22; align-items: center; text-align: center; }
+html[data-theme="warsztaty"] .top3-rank { align-self: center; }
+html[data-theme="warsztaty"] .top3-rank.r1 { background: var(--accent); color: #141416; }
+html[data-theme="warsztaty"] .top3-score { width: 100%; }
+html[data-theme="warsztaty"] .cv-price,
+html[data-theme="warsztaty"] .cv-guide { border-left: 4px solid var(--accent); padding-left: 24px; }
+@media (max-width: 640px) {
+  html[data-theme="warsztaty"] .city-stats { border-radius: 20px; }
+}
+@media (min-width: 901px) {
+  html[data-theme="warsztaty"] .cv-head { text-align: center; }
+  html[data-theme="warsztaty"] .cv-head .crumbs { justify-content: center; }
+  html[data-theme="warsztaty"] .cv-head > p,
+  html[data-theme="warsztaty"] .cv-head .answer { max-width: 780px; margin-left: auto; margin-right: auto; }
+  html[data-theme="warsztaty"] .cv-filters .chips { justify-content: center; }
+  html[data-theme="warsztaty"] .cv-list > h2,
+  html[data-theme="warsztaty"] .cv-top > h2 { text-align: center; }
+  html[data-theme="warsztaty"] .firm-card { grid-template-columns: 116px minmax(0, 1fr) 190px; grid-template-rows: 1fr auto; padding: 24px; gap: 8px 28px; }
+  html[data-theme="warsztaty"] .fc-score { width: 116px; height: 116px; grid-row: 1 / span 2; }
+  html[data-theme="warsztaty"] .fc-score b { font-size: 2.3rem; }
+  html[data-theme="warsztaty"] .fc-mid { grid-row: 1 / span 2; }
+  html[data-theme="warsztaty"] .fc-see { grid-column: 3; grid-row: 1; align-self: center; margin-top: 26px; }
+  html[data-theme="warsztaty"] .firm-card .compare-toggle { grid-column: 3; grid-row: 2; }
+  html[data-theme="warsztaty"] .firm-card:not(:has(.fc-score)) .fc-mid { grid-column: 1 / 3; }
+}
+/* profil: zdjęcie w tle całego nagłówka, wynik jako duży zegar */
+html[data-theme="warsztaty"] .profile-hero { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); isolation: isolate; }
+html[data-theme="warsztaty"] .profile-cover { position: absolute; inset: 0; height: auto; border-radius: 0; z-index: -1; background: #0d0d0f; }
+html[data-theme="warsztaty"] .profile-cover img { filter: grayscale(0.4) brightness(0.55); }
+html[data-theme="warsztaty"] .profile-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0d0d0f 20%, rgba(13, 13, 15, 0.86) 60%, rgba(13, 13, 15, 0.62));
+}
+html[data-theme="warsztaty"] .cover-pattern { background: repeating-linear-gradient(115deg, #1e1e22 0 30px, #17171a 30px 60px) !important; }
+html[data-theme="warsztaty"] .profile-head { padding: 24px 20px 28px; }
+html[data-theme="warsztaty"] .profile-avatar { width: 88px; height: 88px; }
+html[data-theme="warsztaty"] .profile-head .score-pill { background: var(--accent); color: #141416; }
+html[data-theme="warsztaty"] .profile-section { border-top-color: var(--line); }
+html[data-theme="warsztaty"] .info-grid > div,
+html[data-theme="warsztaty"] .price-box { border: 1px solid var(--line); }
+html[data-theme="warsztaty"] .score-card { text-align: center; }
+html[data-theme="warsztaty"] .score-card-num { color: var(--accent); font-size: 5rem; font-weight: 600; }
+html[data-theme="warsztaty"] .score-card-google { justify-content: center; }
+html[data-theme="warsztaty"] .score-track { height: 12px; border-radius: 2px; }
+html[data-theme="warsztaty"] .score-track span { border-radius: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 9px); }
+html[data-theme="warsztaty"] .faq p { color: var(--muted); }
+@media (min-width: 901px) {
+  html[data-theme="warsztaty"] .profile-head { padding: 44px 48px 48px; max-width: 860px; }
+}
+html[data-theme="warsztaty"] .stars .star > svg path { fill: #55555d; }
