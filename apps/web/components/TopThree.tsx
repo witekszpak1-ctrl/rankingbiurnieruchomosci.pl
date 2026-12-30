@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { FirmImage } from "@/components/FirmImage";
+import { OWN_LAYOUT } from "@/components/portale/Region";
+import { THEME, TOP_VARIANT } from "@/components/portale/uklad";
 
 export type TopFirm = {
   key: string;
@@ -18,7 +20,7 @@ const MEDAL = ["1. miejsce", "2. miejsce", "3. miejsce"];
 /** Trzy najwyżej ocenione biura jako karty (podium). Tekstowe podsumowanie zostaje obok dla czytelników i botów AI. */
 export function TopThree({ firms }: { firms: TopFirm[] }) {
   return (
-    <ol className="top3">
+    <ol className={OWN_LAYOUT ? `top3 top3-${TOP_VARIANT[THEME]}` : "top3"}>
       {firms.map((f) => {
         const body = (
           <>

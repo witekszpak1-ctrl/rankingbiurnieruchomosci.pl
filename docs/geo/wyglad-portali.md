@@ -30,6 +30,26 @@ bez małych napisów nad nagłówkami.
   wartością `PORTAL`.
 - `brand/marks.json`: kolory znaku; po zmianie `node scripts/render-portal-icons.mjs`.
 
+## Układ podstron (Witek 31.12.2026: „podstrony w wszystkich też mają mieć inny układ”)
+
+Treść bloków jest wspólna, a kolejność, kolumny i forma są osobne dla każdego portalu:
+
+| Portal | Strona miasta | Profil firmy | Ranking ogólnopolski | Miasta | Zwykłe podstrony |
+| --- | --- | --- | --- | --- | --- |
+| rachunkowe | lista, po prawej szyna z liczbami, podium i poradą | ceny najpierw, wynik i formularz po prawej | tabela | skorowidz A-Z | spis treści po lewej, części z numerami |
+| oze | panel i zdjęcie, podium dopiero pod listą | panele pod nagłówkiem, formularz na jasnym polu | dwie kolumny wierszy | wiersze województw | tytuł części po lewej, treść po prawej |
+| remonty | duża karta zwycięzcy, kafle, mozaika informacji | pary kart, formularz pasem w środku | mozaika zdjęć i małe karty | karty województw | karty w dwóch kolumnach |
+| budowlane | liczby na zdjęciu, filtry po lewej, podium na czarnym pasie | pasek z wynikiem, wynik na czarnym polu | wiersze z dużymi numerami | tabela | czarny pas ze zdjęciem i menu części |
+| warsztaty | filtry w nagłówku, panele pod listą | trzy kolumny | trzy karty i wiersze | paski od największego wyboru | panele, spis treści po prawej |
+| przeprowadzki | wszystko na osi, podium 2-1-3 | jedna kolumna, formularz pod wynikiem | karty na osi | pigułki na osi | wąska kolumna, pigułki na górze |
+| weterynarze | liczby pod zdjęciem, porada na zielonym polu | formularz po lewej, karty po prawej | sześć kart i wiersze | małe karty | nagłówek ze zdjęciem po lewej, karty po prawej |
+
+- `components/portale/uklad.tsx`: kolejność i kolumny strony miasta, profilu i stopki oraz rodzaj podium.
+- `components/portale/SubPage.tsx`: zwykłe podstrony. Sam dzieli treść na części według `h2`, więc nowa podstrona w `PublicShell` od razu ma układ portalu.
+- `components/portale/listy.tsx`: ranking ogólnopolski i lista miast.
+- Portal biur nieruchomości z tego nie korzysta, jego HTML ma zostać bez zmian.
+- Dane administratora w stopce i na podstronach prawnych zostają na każdym portalu.
+
 ## Kontrola po zmianie
 
 1. HTML i zrzuty portalu nieruchomości takie same jak przed zmianą (`app/globals.css` to jego wygląd).

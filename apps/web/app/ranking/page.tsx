@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FirmImage } from "@/components/FirmImage";
+import { RankingList } from "@/components/portale/listy";
+import { OWN_LAYOUT } from "@/components/portale/Region";
 import { TopThree } from "@/components/TopThree";
 import { JsonLd, PublicShell } from "@/components/SiteChrome";
 import { listAllPublished, type TopListing } from "@/lib/catalog";
@@ -53,16 +55,21 @@ export default async function NationalRankingPage() {
       <p className="crumbs">
         <Link href="/">Strona główna</Link> / Ranking ogólnopolski
       </p>
-      <h1>Najlepsze {firmPhrase("few")} w Polsce {year}</h1>
+      <h1>
+        Najlepsze {firmPhrase("few")} w Polsce {year}
+      </h1>
       <p>
         Zestawienie obejmuje {nFirmPhrase(all.length)} z {citiesLabel(cities.length)}, ocenianych według tej samej{" "}
-        <Link href="/metodologia">jawnej metodologii</Link>: potwierdzenie w rejestrze, staż, jawność cennika, zakres usług, informacje dla klienta
-        {currentPortal().features.offers ? " i aktualne oferty" : ""}. {confirmed} z nich {plural(confirmed, "ma", "mają", "ma")} potwierdzenie w rejestrach publicznych, a {withPrices}{" "}
-        {plural(withPrices, "publikuje", "publikują", "publikuje")} cennik.
-        Pokazujemy {Math.min(TOP, ranked.length)}{` najwyżej ocenionych. ${u.cap(u.sg.nom)} wybiera się zwykle lokalnie, dlatego pełne porównanie znajdziesz na stronach miast. Dane zaktualizowaliśmy `}{formatDate(updated)}.
+        <Link href="/metodologia">jawnej metodologii</Link>: potwierdzenie w rejestrze, staż, jawność cennika, zakres usług,
+        informacje dla klienta
+        {currentPortal().features.offers ? " i aktualne oferty" : ""}. {confirmed} z nich {plural(confirmed, "ma", "mają", "ma")}{" "}
+        potwierdzenie w rejestrach publicznych, a {withPrices} {plural(withPrices, "publikuje", "publikują", "publikuje")} cennik.
+        Pokazujemy {Math.min(TOP, ranked.length)}
+        {` najwyżej ocenionych. ${u.cap(u.sg.nom)} wybiera się zwykle lokalnie, dlatego pełne porównanie znajdziesz na stronach miast. Dane zaktualizowaliśmy `}
+        {formatDate(updated)}.
       </p>
 
-      {top.length > 0 && (
+      {!OWN_LAYOUT && top.length > 0 && (
         <TopThree
           firms={top.map((f) => ({
             key: f.listingId,
@@ -92,40 +99,44 @@ export default async function NationalRankingPage() {
       )}
 
       <h2>{`Ranking ${firmPhrase("many")} w Polsce`}</h2>
-      <div className="tablewrap">
-        <table>
-          <thead>
-            <tr>
-              <th className="num">#</th>
-              <th>{u.cap(u.sg.nom)}</th>
-              <th>Miasto</th>
-              <th>Wynik</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ranked.map((row) => (
-              <tr key={row.listingId}>
-                <td className="num">{row.position}</td>
-                <td>
-                  <Link href={`/${row.citySlug}/${row.slug}`} className="firm-cell">
-                    <FirmImage src={row.logoUrl} kind="logo" name={row.name} alt={`Logo ${row.name}`} size="sm" />
-                    <span>{row.name}</span>
-                  </Link>
-                </td>
-                <td>
-                  <Link href={`/${row.citySlug}`}>{row.cityName}</Link>
-                </td>
-                <td>
-                  <span className="bar-track" aria-hidden="true">
-                    <span className="bar" style={{ width: `${row.score}%` }} />
-                  </span>
-                  {row.score}/100
-                </td>
+      {OWN_LAYOUT ? (
+        <RankingList firms={ranked} />
+      ) : (
+        <div className="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th className="num">#</th>
+                <th>{u.cap(u.sg.nom)}</th>
+                <th>Miasto</th>
+                <th>Wynik</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {ranked.map((row) => (
+                <tr key={row.listingId}>
+                  <td className="num">{row.position}</td>
+                  <td>
+                    <Link href={`/${row.citySlug}/${row.slug}`} className="firm-cell">
+                      <FirmImage src={row.logoUrl} kind="logo" name={row.name} alt={`Logo ${row.name}`} size="sm" />
+                      <span>{row.name}</span>
+                    </Link>
+                  </td>
+                  <td>
+                    <Link href={`/${row.citySlug}`}>{row.cityName}</Link>
+                  </td>
+                  <td>
+                    <span className="bar-track" aria-hidden="true">
+                      <span className="bar" style={{ width: `${row.score}%` }} />
+                    </span>
+                    {row.score}/100
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       <p className="note">
         Wynik liczymy według <Link href="/metodologia">publicznej metodologii</Link>. Płatność nie wpływa na pozycję.
       </p>
@@ -164,7 +175,12 @@ export default async function NationalRankingPage() {
           },
         }}
       />
-      <JsonLd data={breadcrumbLd([{ name: "Strona główna", path: "/" }, { name: "Ranking ogólnopolski", path: "/ranking" }])} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Strona główna", path: "/" },
+          { name: "Ranking ogólnopolski", path: "/ranking" },
+        ])}
+      />
     </PublicShell>
   );
 }
