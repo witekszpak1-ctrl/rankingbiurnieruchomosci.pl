@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { imageSrcSet, optimizedImage } from "@/lib/images";
 
@@ -25,6 +25,25 @@ export function FirmImage({
   const [failed, setFailed] = useState(false);
   // Pierwszy błąd: próbujemy oryginału (gdyby serwis zmniejszający był niedostępny); drugi: inicjały.
   const [useOriginal, setUseOriginal] = useState(false);
+  // Portale 2-8: inicjały widać, dopóki obrazek się nie wczyta (martwe adresy potrafią wisieć kilkanaście sekund).
+  const [loaded, setLoaded] = useState(false);
+  const frontRef = useRef<HTMLImageElement>(null);
+  const next = () => (useOriginal ? setFailed(true) : setUseOriginal(true));
+  useEffect(() => {
+    // Obrazek mógł się wczytać albo zepsuć, zanim React podpiął zdarzenia, wtedy onLoad i onError nie przyjdą.
+    const img = frontRef.current;
+    if (!img || document.documentElement.dataset.theme === "nieruchomosci") return;
+    if (img.complete && img.naturalWidth > 0) return setLoaded(true);
+    if (!img.complete || !img.currentSrc) return;
+    // Drugie sprawdzenie, bo przeglądarki różnie zgłaszają obrazki czekające na przewinięcie.
+    const probe = new Image();
+    probe.referrerPolicy = "no-referrer";
+    probe.onerror = () => (useOriginal ? setFailed(true) : setUseOriginal(true));
+    probe.src = img.currentSrc;
+    return () => {
+      probe.onerror = null;
+    };
+  }, [useOriginal]);
   const width = WIDTH[size];
   const front = src ? (useOriginal ? src : optimizedImage(src, width)) : null;
   const frontSet = src && !useOriginal ? imageSrcSet(src, width) : undefined;
@@ -46,14 +65,17 @@ export function FirmImage({
       {src && !failed && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          ref={frontRef}
           className="firm-img-front"
+          data-ok={loaded || undefined}
           src={front ?? src}
           srcSet={frontSet}
           alt={alt ?? ""}
           loading="lazy"
           referrerPolicy="no-referrer"
           decoding="async"
-          onError={() => (useOriginal ? setFailed(true) : setUseOriginal(true))}
+          onLoad={() => setLoaded(true)}
+          onError={next}
         />
       )}
     </span>

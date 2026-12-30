@@ -708,3 +708,8 @@ html:not([data-theme="nieruchomosci"]) :where(.ft-links) {
 @media (min-width: 521px) {
   html:not([data-theme="nieruchomosci"]) .ft-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* logo i zdjęcia firm: inicjały widać, dopóki obrazek się nie wczyta */
+html:not([data-theme="nieruchomosci"]) .firm-img .firm-img-front,
+html:not([data-theme="nieruchomosci"]) .firm-img.logo .firm-img-front,
+html:not([data-theme="nieruchomosci"]) .firm-img .firm-img-backdrop { background: transparent; }
+html:not([data-theme="nieruchomosci"]) .firm-img:has(.firm-img-front[data-ok]) .firm-img-fallback { visibility: hidden; }
