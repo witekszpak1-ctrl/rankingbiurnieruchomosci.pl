@@ -6,12 +6,46 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
-// Czcionka motywu "rachunkowe" (Inter, własny hosting). Warunek jest stały w czasie budowania (next.config.mjs, env),
-// więc paczka portalu nieruchomości jej nie zawiera.
+// Portale 2-8: własne kroje i arkusz. Warunek jest stały w czasie budowania (next.config.mjs, env), więc paczka portalu
+// nieruchomości ich nie zawiera, a paczka innego portalu ma tylko swój. Portal 2-8 musi być więc zbudowany ze swoją
+// wartością PORTAL (i tak musi: strony statyczne powstają przy budowaniu).
+/* eslint-disable @typescript-eslint/no-require-imports */
+if (process.env.PORTAL_THEME_FONTS !== "" && process.env.PORTAL_THEME_FONTS !== "nieruchomosci") require("./portale/wspolne.css");
 if (process.env.PORTAL_THEME_FONTS === "rachunkowe") {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  require("@fontsource-variable/inter");
+  require("@fontsource-variable/sora");
+  require("@fontsource-variable/dm-sans");
+  require("./portale/rachunkowe.css");
 }
+if (process.env.PORTAL_THEME_FONTS === "oze") {
+  require("@fontsource-variable/unbounded");
+  require("@fontsource-variable/onest");
+  require("./portale/oze.css");
+}
+if (process.env.PORTAL_THEME_FONTS === "remonty") {
+  require("@fontsource-variable/bricolage-grotesque");
+  require("@fontsource-variable/manrope");
+  require("./portale/remonty.css");
+}
+if (process.env.PORTAL_THEME_FONTS === "budowlane") {
+  require("@fontsource-variable/big-shoulders-display");
+  require("@fontsource-variable/inter-tight");
+  require("./portale/budowlane.css");
+}
+if (process.env.PORTAL_THEME_FONTS === "warsztaty") {
+  require("@fontsource-variable/saira");
+  require("./portale/warsztaty.css");
+}
+if (process.env.PORTAL_THEME_FONTS === "przeprowadzki") {
+  require("@fontsource-variable/outfit");
+  require("@fontsource-variable/plus-jakarta-sans");
+  require("./portale/przeprowadzki.css");
+}
+if (process.env.PORTAL_THEME_FONTS === "weterynarze") {
+  require("@fontsource-variable/gabarito");
+  require("@fontsource-variable/figtree");
+  require("./portale/weterynarze.css");
+}
+/* eslint-enable @typescript-eslint/no-require-imports */
 import { CookieConsent } from "@/components/CookieConsent";
 import { SITE_NAME, SITE_URL } from "@/lib/format";
 import { currentPortal } from "@/lib/portal";

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { OWN_LAYOUT } from "@/components/portale/Region";
 import { FirmImage } from "@/components/FirmImage";
 import { AwardBox } from "@/components/AwardBox";
 import { LeadForm } from "@/components/LeadForm";
@@ -141,6 +142,100 @@ export async function FirmProfile({ listing, premium = null, preview = false }: 
   // FAQ od firmy trafia do danych strukturalnych tylko z opublikowanej warstwy (szkic z podglądu nie).
   const premiumFaq = premium && premium.status === "published" ? premium.content.faq : [];
 
+  // Zdjęcie i nagłówek: w portalu biur nieruchomości nagłówek stoi w kolumnie treści, w pozostałych portalach razem ze
+  // zdjęciem nad obiema kolumnami (układ ustala app/portale/<portal>.css).
+  const cover = (
+    <div className="profile-cover">
+      {listing.coverUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={optimizedImage(listing.coverUrl, 1200)}
+          srcSet={responsiveSrcSet(listing.coverUrl, [640, 960, 1200, 1800])}
+          sizes="(max-width: 1180px) 100vw, 1140px"
+          width={1200}
+          height={240}
+          alt={`Zdjęcie ze strony ${u.sg.gen} ${listing.name}`}
+          referrerPolicy="no-referrer"
+          fetchPriority="high"
+          decoding="async"
+        />
+      ) : (
+        <span className="cover-pattern" aria-hidden="true" />
+      )}
+    </div>
+  );
+  const head = (
+    <>
+      <div className="profile-avatar">
+        <FirmImage src={listing.logoUrl} kind="logo" name={listing.name} size="lg" alt={`Logo ${u.sg.gen} ${listing.name}`} />
+      </div>
+      <nav className="crumbs" aria-label="Okruszki">
+        <Link href="/">Strona główna</Link>
+        <span>›</span>
+        <Link href={`/${listing.citySlug}`}>{capitalize(firmPhrase("few"))} {listing.cityName}</Link>
+        <span>›</span>
+        <span>{listing.name}</span>
+      </nav>
+      <h1 className="profile-name">{listing.name}</h1>
+      {!preview && (
+        <TrackEvent
+          name="ViewContent"
+          params={{ content_name: listing.name, content_category: listing.cityName, content_type: portal.schema.trackingContentType }}
+        />
+      )}
+      <p className="profile-intro">{intro}</p>
+      {listing.googleRating && listing.googleCount ? (
+        <div className="profile-rating">
+          <Stars value={listing.googleRating} />
+          <b>{listing.googleRating.toFixed(1)}</b>
+          <a href="#opinie">({nOpinii(listing.googleCount)} w Google)</a>
+        </div>
+      ) : null}
+      <div className="profile-score">
+        <span className="score-pill">{score}/100</span>
+        <span>
+          wynik w rankingu <Link href={`/${listing.citySlug}`}>{firmPhrase("many")} {where}</Link>
+          {position && cityRanked ? ` (${position}. miejsce na ${cityRanked.length})` : ""}
+        </span>
+      </div>
+      <ul className="chips">
+        {years && <li>{yearsLabel(years)}</li>}
+        <li>{listing.cityName}</li>
+        {listing.offersCount > 0 && <li>{offersLabel(listing.offersCount)}</li>}
+        {listing.hasPublicPrices && <li className="ok">jawny cennik</li>}
+        {listing.registryConfirmed ? (
+          <li className="ok">potwierdzona w rejestrze</li>
+        ) : (
+          <li title={`Strona ${u.sg.gen} nie podaje NIP albo dane nie zgadzają się z rejestrem. Firma jest w katalogu, ale niżej w rankingu.`}>
+            bez potwierdzenia w rejestrze
+          </li>
+        )}
+        {listing.websiteUrl && (
+          <li>
+            <a
+              href={listing.websiteUrl}
+              rel="noopener nofollow"
+              target="_blank"
+              data-track="WebsiteClick"
+              data-track-content-name={listing.name}
+            >
+              {listing.host}
+            </a>
+          </li>
+        )}
+      </ul>
+      <div className="profile-actions">
+        {listing.phone && <ShowPhone phone={listing.phone} label={formatPhone(listing.phone)} />}
+        <a className="btn-green" href="#zapytanie">
+          {portal.texts.leadCta}
+        </a>
+      </div>
+      {features.awards && position && cityRanked && position <= AWARD.top ? (
+        <AwardBox listingId={listing.listingId} place={position} cityName={listing.cityName} profilePath={path} />
+      ) : null}
+    </>
+  );
+
   return (
     <PublicShell wide>
       <div className="wrap profile">
@@ -149,93 +244,17 @@ export async function FirmProfile({ listing, premium = null, preview = false }: 
             Podgląd szkicu: tak profil wyglądałby po publikacji. Strona nie jest publiczna ani indeksowana.
           </p>
         )}
-        <div className="profile-cover">
-          {listing.coverUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={optimizedImage(listing.coverUrl, 1200)}
-              srcSet={responsiveSrcSet(listing.coverUrl, [640, 960, 1200, 1800])}
-              sizes="(max-width: 1180px) 100vw, 1140px"
-              width={1200}
-              height={240}
-              alt={`Zdjęcie ze strony ${u.sg.gen} ${listing.name}`}
-              referrerPolicy="no-referrer"
-              fetchPriority="high"
-              decoding="async"
-            />
-          ) : (
-            <span className="cover-pattern" aria-hidden="true" />
-          )}
-        </div>
+        {OWN_LAYOUT ? (
+          <div className="profile-hero">
+            {cover}
+            <div className="profile-head">{head}</div>
+          </div>
+        ) : (
+          cover
+        )}
         <div className="profile-grid">
           <div className="profile-main">
-            <div className="profile-avatar">
-              <FirmImage src={listing.logoUrl} kind="logo" name={listing.name} size="lg" alt={`Logo ${u.sg.gen} ${listing.name}`} />
-            </div>
-            <nav className="crumbs" aria-label="Okruszki">
-              <Link href="/">Strona główna</Link>
-              <span>›</span>
-              <Link href={`/${listing.citySlug}`}>{capitalize(firmPhrase("few"))} {listing.cityName}</Link>
-              <span>›</span>
-              <span>{listing.name}</span>
-            </nav>
-            <h1 className="profile-name">{listing.name}</h1>
-            {!preview && (
-              <TrackEvent
-                name="ViewContent"
-                params={{ content_name: listing.name, content_category: listing.cityName, content_type: portal.schema.trackingContentType }}
-              />
-            )}
-            <p className="profile-intro">{intro}</p>
-            {listing.googleRating && listing.googleCount ? (
-              <div className="profile-rating">
-                <Stars value={listing.googleRating} />
-                <b>{listing.googleRating.toFixed(1)}</b>
-                <a href="#opinie">({nOpinii(listing.googleCount)} w Google)</a>
-              </div>
-            ) : null}
-            <div className="profile-score">
-              <span className="score-pill">{score}/100</span>
-              <span>
-                wynik w rankingu <Link href={`/${listing.citySlug}`}>{firmPhrase("many")} {where}</Link>
-                {position && cityRanked ? ` (${position}. miejsce na ${cityRanked.length})` : ""}
-              </span>
-            </div>
-            <ul className="chips">
-              {years && <li>{yearsLabel(years)}</li>}
-              <li>{listing.cityName}</li>
-              {listing.offersCount > 0 && <li>{offersLabel(listing.offersCount)}</li>}
-              {listing.hasPublicPrices && <li className="ok">jawny cennik</li>}
-              {listing.registryConfirmed ? (
-                <li className="ok">potwierdzona w rejestrze</li>
-              ) : (
-                <li title={`Strona ${u.sg.gen} nie podaje NIP albo dane nie zgadzają się z rejestrem. Firma jest w katalogu, ale niżej w rankingu.`}>
-                  bez potwierdzenia w rejestrze
-                </li>
-              )}
-              {listing.websiteUrl && (
-                <li>
-                  <a
-                    href={listing.websiteUrl}
-                    rel="noopener nofollow"
-                    target="_blank"
-                    data-track="WebsiteClick"
-                    data-track-content-name={listing.name}
-                  >
-                    {listing.host}
-                  </a>
-                </li>
-              )}
-            </ul>
-            <div className="profile-actions">
-              {listing.phone && <ShowPhone phone={listing.phone} label={formatPhone(listing.phone)} />}
-              <a className="btn-green" href="#zapytanie">
-                {portal.texts.leadCta}
-              </a>
-            </div>
-            {features.awards && position && cityRanked && position <= AWARD.top ? (
-              <AwardBox listingId={listing.listingId} place={position} cityName={listing.cityName} profilePath={path} />
-            ) : null}
+            {OWN_LAYOUT ? null : head}
 
             {listing.description && (
               <section className="profile-section">

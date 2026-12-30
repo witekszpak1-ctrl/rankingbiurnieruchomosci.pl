@@ -20,6 +20,7 @@ import { latestBlogLinks } from "@/lib/blog-links";
 import { getBlogOverrides, withOverride } from "@/lib/blog-overrides";
 import { capitalize, currentPortal, firmPhrase } from "@/lib/portal";
 import { unitForms } from "@/lib/unit";
+import { PORTAL_HOMES } from "@/components/portale";
 
 const portal = currentPortal();
 const { features, texts } = portal;
@@ -184,6 +185,48 @@ export default async function HomePage({ searchParams }: Props) {
       </section>
     ),
   };
+
+  const structuredData = (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": SITE_ID,
+          name: SITE_NAME,
+          url: absoluteUrl("/"),
+          inLanguage: "pl-PL",
+          publisher: { "@id": ORG_ID },
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${absoluteUrl("/szukaj")}?miasto={miasto}`,
+            "query-input": "required name=miasto",
+          },
+        }}
+      />
+      <JsonLd
+        data={{ "@context": "https://schema.org", ...organizationLd() }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        }}
+      />
+    </>
+  );
+
+  // Portale 2-8 mają własne układy (components/portale); poniżej jest układ portalu biur nieruchomości.
+  const PortalHome = PORTAL_HOMES[portal.themeId];
+  if (PortalHome) {
+    return (
+      <PublicShell wide>
+        <PortalHome cities={cities} stats={stats} top={top} missing={missing} />
+        {structuredData}
+      </PublicShell>
+    );
+  }
 
   return (
     <PublicShell wide>
@@ -383,32 +426,7 @@ export default async function HomePage({ searchParams }: Props) {
         </div>
       </section>
 
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "@id": SITE_ID,
-          name: SITE_NAME,
-          url: absoluteUrl("/"),
-          inLanguage: "pl-PL",
-          publisher: { "@id": ORG_ID },
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${absoluteUrl("/szukaj")}?miasto={miasto}`,
-            "query-input": "required name=miasto",
-          },
-        }}
-      />
-      <JsonLd
-        data={{ "@context": "https://schema.org", ...organizationLd() }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-        }}
-      />
+      {structuredData}
     </PublicShell>
   );
 }

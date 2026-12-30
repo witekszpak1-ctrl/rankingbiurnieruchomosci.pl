@@ -12,7 +12,7 @@ tak jak przed zmianą (wynik porównania HTML poniżej).
 | Typ `PortalConfig`, rejestr `PORTALS`, resolver `currentPortal(host?)`, pomocniki odmiany | `apps/web/lib/portal.ts` |
 | Konfiguracja portalu biur nieruchomości (wartości skopiowane 1:1 z dawnego kodu) | `apps/web/portals/nieruchomosci.ts` |
 | Testy wyboru portalu i odmiany | `apps/web/tests/portal.test.ts` |
-| Motyw: zmienne CSS i atrybut `data-theme` na `<html>` | `apps/web/app/globals.css`, `apps/web/app/layout.tsx` |
+| Motyw: zmienne CSS i atrybut `data-theme` na `<html>` | `apps/web/app/portale/*.css`, `apps/web/components/portale`, `apps/web/app/layout.tsx` (wygląd: `docs/geo/wyglad-portali.md`) |
 
 **Wybór portalu.** `currentPortal(host?)` sprawdza po kolei: host (jeśli podano i jest w `portal.domains`), zmienną
 środowiska `PORTAL`, portal domyślny `nieruchomosci`. Nieznany slug w `PORTAL` to błąd (lepiej wywrócić budowanie niż
@@ -134,20 +134,16 @@ regulaminie, poradnik wyboru, pytania FAQ i zdania o cenach w miastach (`texts.c
 menu, mapy strony i `llms.txt`, a jej adresy dają 404. Parametr rankingu "aktualne oferty" jest pomijany w portalach bez
 ofert (`PARAMETERS` w `lib/ranking.ts`).
 
-### Motyw rachunkowe
+### Wygląd portali 2-8
 
-Blok `html[data-theme="rachunkowe"]` w `app/globals.css`: paleta lodowo-granatowa z zielenią akcentu i miedzią
-(kontrast opisany w komentarzu), nagłówki w kroju szeryfowym systemowym, tekst Inter (`@fontsource-variable/inter`,
-importowany w `app/layout.tsx` tylko przy budowaniu z `PORTAL=rachunkowe`, przez `env` w `next.config.mjs`, więc portal
-nieruchomości go nie ładuje), jasna sekcja otwierająca stronę główną zamiast ciemnej, kwadratowe rogi, znak tekstowy
-"RBR" zamiast rysowanego logo (`components/Logo.tsx`).
+Od 30.12.2026 każdy portal ma własny układ i arkusz: `docs/geo/wyglad-portali.md`.
 
 ### Jak uruchomić nowy portal
 
 1. Pakiet branży w `packages/verticals/<slug>/` i dane w bazie (branża `verticals`, wpisy `listings` z `vertical_id`).
 2. Plik `apps/web/portals/<slug>.ts` (wzór: `rachunkowe.ts`): nazwa, `verticalSlug`, frazy z odmianą, flagi `features`,
    typ schema.org, teksty; wpis w `PORTALS` (`lib/portal.ts`).
-3. Motyw: blok `html[data-theme="<slug>"]` w `globals.css` (te same zmienne CSS), w razie potrzeby czcionki (warunkowy
+3. Motyw: `app/portale/<slug>.css` i `components/portale/<slug>.tsx` (`docs/geo/wyglad-portali.md`), w razie potrzeby czcionki (warunkowy
    import w `layout.tsx` przez `PORTAL_THEME_FONTS`), własne logo i ikony (brand/<slug>/, patrz "Ikony i obrazek do udostępniania per portal").
 4. Projekt Vercel z tym samym repozytorium i katalogiem `apps/web`, zmienne: `PORTAL=<slug>`, `SITE_URL=https://domena`,
    `DATABASE_URL`, `ADMIN_*`, `NEXT_PUBLIC_CONTACT_EMAIL`. Domena w projekcie, adres w `portal.domains` i `siteUrl`.
