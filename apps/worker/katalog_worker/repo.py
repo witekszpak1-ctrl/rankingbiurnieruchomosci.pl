@@ -624,7 +624,17 @@ class Repo:
     def reassign_listing(self, listing_id: str, brand_id: str) -> None:
         self.conn.execute("update listings set brand_id = %s where id = %s", (brand_id, listing_id))
 
+    def opted_out(self, brand_id: str) -> bool:
+        """Firma, która zażądała usunięcia wpisu: domena jest na liście w ustawieniu `opt_out_hosts` (tablica hostów)."""
+        return self.conn.execute(
+            """select 1 from domains d join settings s on s.key = 'opt_out_hosts'
+               where d.brand_id = %s and jsonb_exists(s.value, d.host) limit 1""",
+            (brand_id,),
+        ).fetchone() is not None
+
     def upsert_listing(self, brand_id: str, vertical_id: str, city_id: str, status: str) -> str:
+        if self.opted_out(brand_id):
+            status = "removed"
         row = self.conn.execute(
             """insert into listings (brand_id, vertical_id, city_id, status) values (%s, %s, %s, %s)
                on conflict (brand_id, vertical_id, city_id) do update set status = excluded.status
@@ -920,6 +930,9 @@ class Repo:
         return {r["slug"] for r in rows}
 
     def publish_listing(self, listing_id: str, city_id: str, slug: str, description_id: str | None) -> None:
+        row = self.conn.execute("select brand_id from listings where id = %s", (listing_id,)).fetchone()
+        if row and self.opted_out(str(row["brand_id"])):
+            return
         self.conn.execute(
             """update listings set status = 'published', city_id = %s, slug = %s, noindex = false,
                       published_at = coalesce(published_at, now()) where id = %s""",
