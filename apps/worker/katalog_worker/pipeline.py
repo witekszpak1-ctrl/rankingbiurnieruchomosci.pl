@@ -1185,6 +1185,7 @@ _FOREIGN_LOGO_WORDS = frozenset("""
     ue eu unia unijne europejska europejskie fundusz fundusze feng fepz fers pfr pfrn parp ncbr bgk arimr zus krus
     certyfikat certificate certyfikaty nagroda nagrody award awards laur laurel rzetelna rzetelnafirma
     partner partnerzy partners sponsor sponsorzy klient klienci client clients
+    dpd inpost dhl gls ups fedex
     payu przelewy24 przelewy visa mastercard blik paypal stripe dotpay tpay
 """.split())
 # Sekcje z logotypami innych firm: partnerzy, klienci, certyfikaty, producenci, "zaufali nam".
@@ -1208,12 +1209,15 @@ def is_foreign_logo(url: str, page_url: str) -> bool:
     """Czy obrazek wygląda na logo innej firmy lub instytucji, a nie firmy, do której należy strona."""
     name = unicodedata.normalize("NFKD", urlsplit(url).path.rsplit("/", 1)[-1].lower())
     name = "".join(c for c in name if not unicodedata.combining(c))
+    if "/plugins/" in urlsplit(url).path:  # grafiki wtyczek WordPressa, np. ikona dostępności
+        return True
     flat = re.sub(r"[^a-z0-9]", "", name)
     tokens = _host_tokens(page_url)
     if any(token in flat for token in tokens):
         return False
     host_flat = "".join(tokens)
     words = set(re.findall(r"[a-z]+(?:[0-9]+)?", name))
+    words |= {word.rstrip("0123456789") for word in words}  # "logo_dpd2.svg"
     # Słowo z listy, którego nie ma w domenie firmy ("partner-dom.pl" z plikiem "partner-dom.png" to jej logo).
     return any(word not in host_flat for word in words & _FOREIGN_LOGO_WORDS)
 
@@ -1229,6 +1233,22 @@ def _photo_not_logo(url: str) -> bool:
     """Zdjęcie JPG bez cech logo albo baner/slider: nie nadaje się do kółka z logo."""
     path = urlsplit(url).path
     return _banner_file(url) or (bool(_JPEG_EXT.search(path)) and not _LOGO_HINT.search(path))
+
+
+_LOGO_EXT_BAD = re.compile(r"(?i)\.ico(?:$|\?)")
+_LAZY_SRC = ("data-src", "data-lazy-src", "data-original", "data-lazy", "data-orig-src")
+
+
+def _img_sources(img) -> list[str]:
+    """Adresy obrazka: najpierw src, potem adresy wczytywane z opóźnieniem (src bywa wtedy pustym obrazkiem "data:")."""
+    found = [str(img.get(name) or "").strip() for name in ("src", *_LAZY_SRC)]
+    srcset = str(img.get("srcset") or img.get("data-srcset") or "").split(",")[0].strip().split(" ")[0]
+    return [u for u in (*found, srcset) if u and not u.lower().startswith(("data:", "blob:"))]
+
+
+def _same_site(url: str, page_url: str) -> bool:
+    hosts = [(urlsplit(u).hostname or "").removeprefix("www.") for u in (url, page_url)]
+    return bool(hosts[0]) and hosts[0] == hosts[1]
 
 
 def _is_home_link(href: str | None, page_url: str) -> bool:
@@ -1267,6 +1287,16 @@ def pick_images(html: str, page_url: str) -> dict:
             return None
         return absolute
 
+    def ok_logo(url) -> str | None:
+        """Jak ok(), ale z SVG: większość nowych stron ma logo jako wektor, a przeglądarka pokazuje je ostro."""
+        absolute = urljoin(page_url, url.strip()) if isinstance(url, str) and url.strip() else ""
+        # Stary adres http na stronie działającej po https: ten sam plik jest pod https.
+        if absolute.startswith("http://") and page_url.startswith("https://") and _same_site(absolute, page_url):
+            absolute = "https://" + absolute[len("http://"):]
+        if not absolute.startswith("https://") or _LOGO_EXT_BAD.search(absolute) or len(absolute) > 1000:
+            return None
+        return absolute
+
     def meta(*names: str) -> str | None:
         for name in names:
             tag = soup.find("meta", attrs={"property": name}) or soup.find("meta", attrs={"name": name})
@@ -1288,7 +1318,7 @@ def pick_images(html: str, page_url: str) -> dict:
                     value = item.get("logo")
                     if isinstance(value, dict):
                         value = value.get("url")
-                    candidate = ok(value if isinstance(value, str) else None)
+                    candidate = ok_logo(value if isinstance(value, str) else None)
                     if candidate and not is_foreign_logo(candidate, page_url) and not _photo_not_logo(candidate):
                         logo = candidate
 
@@ -1307,32 +1337,40 @@ def pick_images(html: str, page_url: str) -> dict:
             cover = og
 
     images = soup.find_all("img")
-    if not logo:
-        # Obrazki z cechą logo; pierwszeństwo: w linku do strony głównej, w nagłówku lub menu, z nazwą domeny w pliku.
-        # Pomijamy logo innych firm (po nazwie pliku) i obrazki z sekcji partnerów, klientów, certyfikatów.
-        best: tuple[int, int, str] | None = None
-        host_tokens = _host_tokens(page_url)
-        for position, img in enumerate(images):
-            parents = [p for p in img.parents if p.name and p.name not in ("html", "body", "[document]")]
-            # Najbliższe 8 przodków bez body (klasy body w WordPressie mówią o całej stronie, nie o sekcji).
-            parent_hint = " ".join(" ".join(p.get("class") or []) + " " + str(p.get("id") or "") for p in parents[:8])
-            hint = " ".join([str(img.get("src", "")), " ".join(img.get("class") or []), str(img.get("alt", "")),
-                             " ".join(p.get("class", [""])[0] if p.get("class") else "" for p in parents)])
-            if not _LOGO_HINT.search(hint[:600]):
-                continue
-            url = ok(img.get("src") or img.get("data-src") or img.get("data-lazy-src"))
-            if not url or is_foreign_logo(url, page_url) or _banner_file(url):
-                continue
-            in_header = any(p.name in ("header", "nav") for p in parents) or bool(_HEADER_HINT.search(parent_hint))
-            home_link = any(p.name == "a" and _is_home_link(p.get("href"), page_url) for p in parents)
-            if _FOREIGN_SECTION.search(parent_hint) and not (in_header or home_link):
-                continue
-            flat = re.sub(r"[^a-z0-9]", "", urlsplit(url).path.lower() + str(img.get("alt", "")).lower())
-            score = 2 * home_link + 2 * in_header + any(t in flat for t in host_tokens)
-            if best is None or score > best[0]:
-                best = (score, position, url)
-        if best:
-            logo = best[2]
+    # Logo z nagłówka jest pewniejsze niż JSON-LD i og:image, w których bywa kwadratowa ikona strony.
+    # Pierwszeństwo: link do strony głównej, nagłówek lub menu, nazwa domeny w pliku.
+    # Pomijamy logo innych firm (po nazwie pliku) i obrazki z sekcji partnerów, klientów, certyfikatów.
+    best: tuple[int, int, str] | None = None
+    host_tokens = _host_tokens(page_url)
+    for position, img in enumerate(images):
+        parents = [p for p in img.parents if p.name and p.name not in ("html", "body", "[document]")]
+        # Najbliższe 8 przodków bez body (klasy body w WordPressie mówią o całej stronie, nie o sekcji).
+        parent_hint = " ".join(" ".join(p.get("class") or []) + " " + str(p.get("id") or "") for p in parents[:8])
+        in_header = any(p.name in ("header", "nav") for p in parents) or bool(_HEADER_HINT.search(parent_hint))
+        home_link = any(p.name == "a" and _is_home_link(p.get("href"), page_url) for p in parents)
+        sources = _img_sources(img)
+        hint = " ".join([" ".join(sources), " ".join(img.get("class") or []), str(img.get("alt", "")),
+                         " ".join(p.get("class", [""])[0] if p.get("class") else "" for p in parents)])
+        if not _LOGO_HINT.search(hint[:600]) and not (in_header and home_link):
+            continue
+        url = next((u for u in map(ok_logo, sources) if u), None)
+        if not url or is_foreign_logo(url, page_url) or _banner_file(url):
+            continue
+        name = urlsplit(url).path.rsplit("/", 1)[-1]
+        # Zdjęcie JPG bez "logo" w nazwie pliku to zwykle osoba, baner albo znak producenta, także w katalogu "logos/".
+        if _JPEG_EXT.search(urlsplit(url).path) and not _LOGO_HINT.search(name):
+            continue
+        # Flagi języków i ikonki w nagłówku też linkują do strony głównej.
+        if _ICON_HINT.search(name) and not _LOGO_HINT.search(url):
+            continue
+        if _FOREIGN_SECTION.search(parent_hint) and not (in_header or home_link):
+            continue
+        flat = re.sub(r"[^a-z0-9]", "", urlsplit(url).path.lower() + str(img.get("alt", "")).lower())
+        score = 2 * home_link + 2 * in_header + any(t in flat for t in host_tokens)
+        if best is None or score > best[0]:
+            best = (score, position, url)
+    if best and (not logo or best[0] >= 4):
+        logo = best[2]
     if not cover:
         for node in soup.select("[style*='background']"):
             if _HERO_HINT.search(" ".join(node.get("class") or []) + " " + str(node.get("id", ""))):
@@ -1364,7 +1402,7 @@ def pick_images(html: str, page_url: str) -> dict:
     if not logo:
         for rel in ("apple-touch-icon", "apple-touch-icon-precomposed", "icon"):
             tag = soup.find("link", rel=lambda v: v and rel in (v if isinstance(v, list) else [v]))
-            if tag and (url := ok(tag.get("href"))) and not url.endswith(".ico") and not is_foreign_logo(url, page_url):
+            if tag and (url := ok_logo(tag.get("href"))) and not is_foreign_logo(url, page_url):
                 logo = url
                 break
     return {"logo": logo, "cover": cover}
@@ -1416,6 +1454,31 @@ def stage_contacts(
                          ensure_ascii=False),
               file=sys.stderr)
         repo.conn.commit()
+    return dict(counts)
+
+
+def stage_logos(ctx: Context, fetcher: PoliteFetcher, limit: int = 1000, dry_run: bool = False) -> dict:
+    """Logo i zdjęcie firm branży ctx, tylko ze strony głównej. Fetcher musi być własny (bez LiteScrape), więc krok jest
+    darmowy. Nie oznacza firmy jako sprawdzonej (image_checked_at), bo kontakty odczytuje osobny krok stage_contacts."""
+    repo = ctx.repo
+    counts: Counter = Counter()
+
+    def work(f: PoliteFetcher, row: dict) -> dict | None:
+        home = f.fetch(row["canonical_url"] or f"https://{row['host']}/")
+        return pick_images(home.text, home.final_url) if home.ok else None
+
+    rows = repo.domains_for_contacts(limit, vertical_id=ctx.vertical_id)
+    for row, images in _fetch_parallel(fetcher, rows, work, max_workers=6):
+        counts["domains"] += 1
+        if images is None:
+            counts["home_failed"] += 1
+            continue
+        counts["with_logo"] += bool(images["logo"])
+        counts["with_cover"] += bool(images["cover"])
+        print(json.dumps({"host": row["host"], **images}, ensure_ascii=False), file=sys.stderr)
+        if not dry_run:
+            repo.save_brand_logo_cover(str(row["brand_id"]), images)
+            repo.conn.commit()
     return dict(counts)
 
 
