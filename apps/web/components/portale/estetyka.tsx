@@ -77,15 +77,17 @@ export function EstetykaHome({ cities, stats, top, missing }: HomeProps) {
           </div>
         </section>
       )}
-      <section className="ph-sec" id="miasta">
-        <div className="wrap es-rank">
-          <div className="es-label">
-            <h2>{citiesHeading}</h2>
-            <QuickLinks />
+      {cities.length > 0 && (
+        <section className="ph-sec" id="miasta">
+          <div className="wrap es-rank">
+            <div className="es-label">
+              <h2>{citiesHeading}</h2>
+              <QuickLinks />
+            </div>
+            <CityLinks cities={cities} />
           </div>
-          <CityLinks cities={cities} />
-        </div>
-      </section>
+        </section>
+      )}
       <section className="es-room">
         <Photo n={2} sizes="100vw" />
         <div className="wrap">
@@ -99,7 +101,7 @@ export function EstetykaHome({ cities, stats, top, missing }: HomeProps) {
         <div className="wrap es-why">
           <WhyText />
           <WhyList />
-          <Numbers stats={stats} />
+          {stats.firms > 0 && <Numbers stats={stats} />}
         </div>
       </section>
       <section className="ph-sec ph-alt">
