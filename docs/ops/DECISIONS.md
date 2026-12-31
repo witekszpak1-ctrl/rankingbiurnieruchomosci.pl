@@ -164,3 +164,9 @@ dziennie. Uruchamia go sesja główna (zadanie co 4 godziny, tylko gdy na opis c
 - Silniki: Gemini, AI Mode, AI Overview, Bing (LiteScrape), ChatGPT (DataForSEO), Claude (API, claude-haiku-5-5).
 - Zapis: nasze strony z numerem linku, firmy z katalogu (także z wizytówek ChatGPT). Panel: "Gdzie nas widać".
 - Zastępuje próbkę `geo-measure` (3 miasta, 2 pytania) w zadaniu `geo`; `geo-measure` zostaje do pojedynczych testów.
+
+## 31.12.2026 (nowy portal: kliniki estetyczne, właściciel)
+
+- Jeden portal z czterema kategoriami: medycyna estetyczna, chirurgia plastyczna, dermatologia i laseroterapia, przeszczep włosów.
+  Salonów kosmetycznych nie dodajemy.
+- Zbieranie danych i publikacja czekają na domenę, zgodę na koszt i opinię prawnika: `docs/geo/branza-estetyka.md`.

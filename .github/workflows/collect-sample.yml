@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       vertical:
-        description: "Branża (rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze)"
+        description: "Branża (rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze, estetyka)"
         default: "rachunkowe"
       cities:
         description: "Ile miast przeszukać (kolejka branży, największe miasta pierwsze)"
@@ -64,7 +64,7 @@ jobs:
       - name: Branża z gałęzi albo z formularza
         run: |
           v="${INPUT_VERTICAL:-${GITHUB_REF_NAME#run/collect-}}"
-          case "$v" in rachunkowe|oze|remonty|budowlane|warsztaty|przeprowadzki|weterynarze) ;;
+          case "$v" in rachunkowe|oze|remonty|budowlane|warsztaty|przeprowadzki|weterynarze|estetyka) ;;
             *) echo "Nieznana branża: $v"; exit 1 ;; esac
           echo "VERTICAL=$v" >> "$GITHUB_ENV"
           echo "Branża: $v"

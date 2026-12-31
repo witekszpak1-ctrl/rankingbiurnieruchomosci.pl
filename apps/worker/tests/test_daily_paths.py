@@ -17,6 +17,8 @@ from katalog_worker.verticals import load_vertical, verticals_dir
 REPO = Path(__file__).resolve().parents[3]
 LONG_DASHES = (chr(0x2013), chr(0x2014))
 OTHERS = ["rachunkowe", "oze", "remonty", "budowlane", "warsztaty", "przeprowadzki", "weterynarze"]
+# Pakiety gotowe, ale jeszcze bez automatu: nie ma ich w DAILY_ALL.md ani w harmonogramie, dopóki portal nie ruszy.
+PREPARED = ["estetyka"]
 ALL = ["nieruchomosci", *OTHERS]
 
 
@@ -48,7 +50,7 @@ def test_queue_paths_per_vertical(slug, tmp_path):
 # ------------------------------------------------------------------ instrukcje sesji
 
 
-@pytest.mark.parametrize("slug", OTHERS)
+@pytest.mark.parametrize("slug", OTHERS + PREPARED)
 def test_daily_md_paths_and_flags(slug):
     text = (verticals_dir() / slug / "prompts" / "daily.md").read_text(encoding="utf-8")
     assert f"--vertical {slug}" in text
@@ -66,7 +68,7 @@ def test_daily_md_paths_and_flags(slug):
     assert not any(d in text for d in LONG_DASHES)
 
 
-@pytest.mark.parametrize("slug", OTHERS)
+@pytest.mark.parametrize("slug", OTHERS + PREPARED)
 def test_describe_md_paths_match_code(slug):
     text = (verticals_dir() / slug / "prompts" / "describe.md").read_text(encoding="utf-8")
     assert f"queue/pending/{slug}/describe/*.json" in text
@@ -80,6 +82,17 @@ def test_industry_specific_guardrails():
     assert "Nie oceniasz jakości leczenia" in vet
     acc = (verticals_dir() / "rachunkowe" / "prompts" / "describe.md").read_text(encoding="utf-8")
     assert "Nie obiecujesz skutków podatkowych" in acc
+    aes = (verticals_dir() / "estetyka" / "prompts" / "describe.md").read_text(encoding="utf-8")
+    assert "Nie oceniasz jakości leczenia" in aes
+
+
+def test_prepared_packs_are_not_automated():
+    """Pakiet bez zgody na zbieranie danych nie może trafić do harmonogramu ani do zbiorczego przebiegu."""
+    daily = (verticals_dir() / "DAILY_ALL.md").read_text(encoding="utf-8")
+    scheduled = (REPO / ".github" / "workflows" / "collect-scheduled.yml").read_text(encoding="utf-8")
+    for slug in PREPARED:
+        assert slug not in daily and slug not in scheduled
+        assert "\ngeo_ranking" not in (verticals_dir() / slug / "vertical.yaml").read_text(encoding="utf-8")
 
 
 def test_realestate_daily_unchanged_paths():

@@ -2,6 +2,7 @@
 import type { ReactElement } from "react";
 
 import { BudowlaneHome } from "./budowlane";
+import { EstetykaHome } from "./estetyka";
 import { OzeHome } from "./oze";
 import { PrzeprowadzkiHome } from "./przeprowadzki";
 import { RachunkoweHome } from "./rachunkowe";
@@ -18,4 +19,5 @@ export const PORTAL_HOMES: Record<string, (props: HomeProps) => ReactElement> = 
   warsztaty: WarsztatyHome,
   przeprowadzki: PrzeprowadzkiHome,
   weterynarze: WeterynarzeHome,
+  estetyka: EstetykaHome,
 };

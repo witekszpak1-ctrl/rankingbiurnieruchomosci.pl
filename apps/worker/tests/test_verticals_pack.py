@@ -181,6 +181,7 @@ NEW_PACKS = {
     "warsztaty": (["45.20.Z"], "warsztat samochodowy Wrocław", "warsztat samochodowy", True),
     "przeprowadzki": (["49.42.Z"], "firma przeprowadzkowa Wrocław", "firma przeprowadzkowa", False),
     "weterynarze": (["75.00.Z"], "klinika weterynaryjna Wrocław", "klinika weterynaryjna", True),
+    "estetyka": (["86.22.Z", "86.10.Z"], "klinika medycyny estetycznej Wrocław", "klinika medycyny estetycznej", True),
 }
 UNITS = {"percent", "pln", "pln_per_month", "other"}  # check w db/migrations/0001_init.sql
 FORBIDDEN_IN_PACKS = ("nieruchomo",)

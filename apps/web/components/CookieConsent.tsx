@@ -306,7 +306,7 @@ export function CookieConsent({ pulseSite }: { pulseSite: string }) {
   // Statystyki WitekCRM (bez plików cookie) liczą każde wejście, niezależnie od wyboru w banerze
   // (decyzja właściciela, 28.11.2026; opis w polityce prywatności, punkt 2.1).
   useEffect(() => {
-    if (process.env.NODE_ENV === "production") addScript("witekcrm", { src: WITEKCRM.src, data: { site: pulseSite } });
+    if (process.env.NODE_ENV === "production" && pulseSite) addScript("witekcrm", { src: WITEKCRM.src, data: { site: pulseSite } });
   }, [pulseSite]);
 
   // Gdy narzędzia Google już działają (wejście ze strony publicznej), przejście do panelu wyłącza wysyłanie danych:

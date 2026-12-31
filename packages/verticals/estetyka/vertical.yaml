@@ -1,0 +1,160 @@
+# Konfiguracja branży: kliniki medycyny estetycznej, chirurgii plastycznej, dermatologii i przeszczepu włosów (portal nr 15
+# z docs/ops/DECISIONS.md). Podział na cztery kategorie bez salonów kosmetycznych potwierdził właściciel 31.12.2026.
+# Pakiet jest gotowy, ale zbieranie danych (płatne zapytania LiteScrape) rusza dopiero po zgodzie właściciela na budżet.
+# Opis, przepisy i pytania do prawnika: docs/geo/branza-estetyka.md.
+# Klucza geo_ranking celowo tu nie ma: sam wpis włączyłby cykliczny płatny pomiar w AI. Dopisać po starcie portalu.
+slug: estetyka
+name: Kliniki medycyny estetycznej
+domain: portal-estetyka-witek1.vercel.app   # adres roboczy (unikalny w tabeli verticals); domenę wybiera właściciel
+
+registry:
+  # 86.22.Z (praktyka lekarska specjalistyczna): główny kod branży. 86.10.Z (działalność szpitali): kliniki chirurgii
+  # plastycznej z blokiem operacyjnym. Poza listą: 96.02.Z (fryzjerstwo i zabiegi kosmetyczne), bo to salony kosmetyczne.
+  # Zgodność z PKD 2025 do sprawdzenia w rejestrze na próbce.
+  pkd: ["86.22.Z", "86.10.Z"]
+  expected_pkd: ["86.22.Z", "86.10.Z"]
+
+# Słowa kluczowe trafności strony (porównywane po zamianie na małe litery, jako podciągi).
+keywords:
+  - medycyna estetyczna
+  - medycyny estetycznej
+  - chirurgia plastyczna
+  - chirurgii plastycznej
+  - dermatolog
+  - przeszczep włosów
+  - laseroterapia
+
+search:
+  country: pl
+  language: pl
+  synonyms:
+    - klinika medycyny estetycznej
+    - chirurgia plastyczna
+    - klinika dermatologiczna
+    - przeszczep włosów
+  specializations:
+    - botoks
+    - kwas hialuronowy
+    - mezoterapia igłowa
+    - korekcja nosa
+    - powiększanie piersi
+    - plastyka powiek
+    - liposukcja
+    - laserowe usuwanie blizn
+    - laserowe zamykanie naczynek
+    - przeszczep włosów FUE
+  templates:
+    - "{synonym} {city}"
+    - "{specialization} {city}"
+    - "{synonym} {specialization} {city}"
+  max_queries_per_city: 40
+  # Kolejka miast z panelu (discover-queue): trzy frazy tak, jak szuka klient, z kolejnymi stronami wyników Google.
+  city_phrases:
+    - "klinika medycyny estetycznej {city}"
+    - "chirurgia plastyczna {city}"
+    - "dermatolog laseroterapia {city}"
+  # Dokładne przeszukanie dużego miasta: czwarta fraza to czwarta kategoria (kliniki przeszczepu są głównie w dużych miastach).
+  deep_phrases:
+    - "klinika medycyny estetycznej {city}"
+    - "chirurgia plastyczna {city}"
+    - "dermatolog laseroterapia {city}"
+    - "przeszczep włosów {city}"
+  district_phrase: "medycyna estetyczna {city} {district}"
+  maps_phrase: "klinika medycyny estetycznej"   # zapytanie do Map Google: "<nazwa firmy> <fraza> <miasto>"
+
+publication:
+  min_facts: 6
+
+pricing:
+  services:
+    - name: konsultacja lekarska
+      unit: pln
+      note: "rodzaj konsultacji w cytacie (chirurg plastyk, dermatolog, medycyna estetyczna)"
+    - name: toksyna botulinowa
+      unit: pln
+      note: "okolica w cytacie"
+    - name: kwas hialuronowy
+      unit: pln
+      note: "okolica i ilość preparatu w cytacie"
+    - name: mezoterapia
+      unit: pln
+    - name: korekcja nosa
+      unit: pln
+    - name: powiększanie piersi
+      unit: pln
+    - name: plastyka powiek
+      unit: pln
+    - name: liposukcja
+      unit: pln
+      note: "okolica w cytacie"
+    - name: zabieg laserowy
+      unit: pln
+      note: "rodzaj i okolica w cytacie"
+    - name: przeszczep włosów
+      unit: pln
+      note: "metoda i liczba graftów w cytacie"
+
+# Domeny, które w tej branży nigdy nie są stroną jednej firmy. Lista startowa, do uzupełnienia po próbce.
+blocklist:
+  oferteo.pl: directory
+  fixly.pl: directory
+  zumi.pl: directory
+  panoramafirm.pl: directory
+  pkt.pl: directory
+  znanylekarz.pl: directory
+  kliniki.pl: directory
+  rankingpro.pl: directory
+  whatclinic.com: directory
+  bookimed.com: marketplace
+  booksy.com: marketplace
+  moment.pl: marketplace
+  estheticon.pl: directory
+  rynekestetyczny.pl: media
+
+# Propozycja wag startowych (suma 100), do strojenia na pilocie. Parametry bez danych są pomijane, wagi renormalizowane.
+# Żaden parametr nie ocenia leczenia ani efektów zabiegów. Płatność nie wpływa na wynik.
+ranking:
+  weights:
+    jawnosc_cennika: 16      # ceny konsultacji i zabiegów na stronie (price_items)
+    zakres_uslug: 12         # zabiegi z czterech kategorii, z cytatem ze strony
+    informacje_dla_pacjenta: 12   # konsultacja przed zabiegiem, zespół z podaną specjalizacją, umawianie online: jawne deklaracje
+    rejestr_lekarzy: 12      # strona podaje lekarza i numer prawa wykonywania zawodu (deklaracja placówki z cytatem)
+    rejestr_podmiotu: 10     # deklaracja wpisu do rejestru podmiotów leczniczych; brak deklaracji nie oznacza braku wpisu
+    opinie_google: 14        # ocena i liczba opinii z Map Google
+    staz: 6                  # data wpisu do rejestru (CEIDG, KRS)
+    spojnosc_danych: 8       # zgodność nazwa-adres-telefon (strona, Mapy, rejestr), aktywna strona, HTTPS
+    czas_reakcji: 6          # czas reakcji na zapytania z portalu (po zebraniu danych)
+    jakosc_techniczna: 4     # szybkość i mobilność strony
+
+# Pytania pomiaru widoczności w AI (GeoTrace, uruchamiane tylko ręcznie poleceniem `katalog geo-measure`).
+geo_prompts:
+  - {intent: recommendation, with_loc: "jaką klinikę medycyny estetycznej polecacie {loc}", without: "polecana klinika medycyny estetycznej {city}"}
+  - {intent: recommendation, with_loc: "najlepszy chirurg plastyczny {city}", without: "najlepszy chirurg plastyczny {city}"}
+  - {intent: price, with_loc: "ile kosztuje botoks {loc}", without: "cennik medycyny estetycznej {city}"}
+  - {intent: comparison, with_loc: "która klinika medycyny estetycznej {loc} ma najlepsze opinie", without: "klinika medycyny estetycznej {city} opinie"}
+
+# Cechy rozpoznawane na stronie firmy (krok "details"): klucze muszą się zgadzać z apps/web/portals/estetyka.ts
+# (pilnuje test apps/web/tests/traits.test.ts).
+traits:
+  konsultacja:
+    - 'konsultacj\w+\s+(?:\w+\s+){0,2}(?:lekarsk|z\s+lekarzem|przed\s+zabieg)'
+    - 'zabieg\w*\s+(?:\w+\s+){0,3}poprzedz\w+\s+(?:\w+\s+){0,2}konsultacj'
+  rezerwacja_online:
+    - '(?:rezerwacj\w+|um[óo]w\w*(?:\s+si[ęe])?)\s+(?:\w+\s+){0,2}online'
+    - 'online\s+(?:rezerwacj|um[óo]w|zapisy)'
+    - '(?:rezerwacj\w+|zapisy)\s+internetow'
+  raty:
+    - '(?:p[łl]atno[śs][ćc]\w*|zabieg\w*|zap[łl]a[ćc])\s+(?:\w+\s+){0,2}(?:na|w)\s+rat'
+    - 'system\w*\s+ratal'
+    - '\bmediraty\b'
+  dermatolog:
+    - 'specjalist\w+\s+dermatolog'
+    - '(?:lekarz|lek\.\s*med\.|dr)\s+(?:\w+\s+){0,3}dermatolog'
+  chirurg_plastyk:
+    - 'chirurg\w*\s+plasty(?:k|czn)'
+    - 'specjalist\w+\s+chirurgii\s+plastycznej'
+  blok_operacyjny:
+    - 'blok\w*\s+operacyjn'
+    - 'sal\w+\s+operacyjn'
+  laser:
+    - '\blaser(?:y|em|ow\w*|oterapi\w*)?\b'

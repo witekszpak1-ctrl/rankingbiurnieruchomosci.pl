@@ -16,6 +16,7 @@ bez małych napisów nad nagłówkami.
 | warsztaty | Noc: ciemna strona, bursztyn | Red Hat Display, Instrument Sans | zdjęcie wtapiające się w tło, podium z trzech kart |
 | przeprowadzki | Metropolia: biel, kobalt | Outfit, Plus Jakarta Sans | wszystko na osi, logo na środku, najpierw kroki, potem firmy |
 | weterynarze | Morela: krem, morela, granat | Gabarito, Figtree | zdjęcie z kartą pierwszej lecznicy, zaokrąglone karty |
+| estetyka | Atelier: chłodna biel, grafit, przygaszony róż | Bodoni Moda, Hanken Grotesk | duży tytuł na całą szerokość, dwa zdjęcia różnej wysokości, wykaz czterech kategorii |
 
 ## Gdzie co jest (apps/web)
 
@@ -43,6 +44,7 @@ Treść bloków jest wspólna, a kolejność, kolumny i forma są osobne dla ka�
 | warsztaty | filtry w nagłówku, panele pod listą | trzy kolumny | trzy karty i wiersze | paski od największego wyboru | panele, spis treści po prawej |
 | przeprowadzki | wszystko na osi, podium 2-1-3 | jedna kolumna, formularz pod wynikiem | karty na osi | pigułki na osi | wąska kolumna, pigułki na górze |
 | weterynarze | liczby pod zdjęciem, porada na zielonym polu | formularz po lewej, karty po prawej | sześć kart i wiersze | małe karty | nagłówek ze zdjęciem po lewej, karty po prawej |
+| estetyka | zdjęcie po prawej, filtry jak zakładki, liczby obok porady | tytuł części po lewej, treść po prawej, formularz jako szeroki pas | cztery karty i wiersze | karty | tytuł na górze, wąskie zdjęcie i spis treści po prawej |
 
 - `components/portale/uklad.tsx`: kolejność i kolumny strony miasta, profilu i stopki oraz rodzaj podium.
 - `components/portale/SubPage.tsx`: zwykłe podstrony. Sam dzieli treść na części według `h2`, więc nowa podstrona w `PublicShell` od razu ma układ portalu.
@@ -74,3 +76,6 @@ Darmowe licencje Unsplash i Pexels (użytek komercyjny, bez obowiązku podpisu).
 - przeprowadzki-2: Pexels 4246120
 - weterynarze-1: Unsplash 1628009368231-7bb7cfcb0def
 - weterynarze-2: Unsplash 1548199973-03cce0bbc87b
+- estetyka-1: Pexels 4586741
+- estetyka-2: Pexels 6899543
+- estetyka-3: Pexels 5069612

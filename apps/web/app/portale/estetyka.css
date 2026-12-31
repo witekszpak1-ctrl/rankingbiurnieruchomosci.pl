@@ -1,0 +1,209 @@
+/* Ranking klinik estetycznych, styl "Atelier": chłodna biel, grafit i przygaszony róż, krój Bodoni Moda i Hanken Grotesk.
+   Rozpoznanie: duży szeryfowy tytuł na całą szerokość, dwa zdjęcia o różnej wysokości, cienkie linie zamiast kart. */
+html[data-theme="estetyka"] {
+  --bg: #fcfcfd;
+  --fg: #24232b;
+  --muted: #62606c;
+  --line: #e2e1e7;
+  --card: #ffffff;
+  --paper-2: #f3f2f6;
+  --soft: #eceaf0;
+  --accent: #b4576b;
+  --accent-text: #98425a;
+  --accent-soft: #f8ecef;
+  --yellow: #b4576b;
+  --yellow-soft: #f8ecef;
+  --green: #2f6656;
+  --green-dark: #2f6656;
+  --green-bg: #e6f1ed;
+  --track: #e6e4eb;
+  --bar: #b4576b;
+  --ink: 36, 35, 43;
+  --night: #24232b;
+  --night-line: #403e4a;
+  --navy: #24232b;
+  --btn-bg: #24232b;
+  --btn-fg: #ffffff;
+  --btn-hover: #403e4a;
+  --dark-bg: #24232b;
+  --dark-fg: #ffffff;
+  --chip-bg: #f3f2f6;
+  --r-card: 4px;
+  --r-btn: 4px;
+  --r-field: 4px;
+  --r-chip: 4px;
+  --radius: 4px;
+  --r-photo: 4px;
+  --display: "Bodoni Moda Variable", "Bodoni Moda", "Didot", Georgia, serif;
+  --body: "Hanken Grotesk Variable", "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
+  --h-weight: 500;
+  --h-tracking: -0.018em;
+  --star: #b06a1c;
+  --hdr-bg: #fcfcfd;
+  --hdr-fg: #24232b;
+  --hdr-line: #e2e1e7;
+  --wide: 1240px;
+  --mnav-bg: #fcfcfd;
+  --mnav-fg: #24232b;
+  --mnav-cur: #98425a;
+  --ft-bg: #24232b;
+  --ft-fg: #ffffff;
+  --ft-muted: #c4c1cc;
+  --ft-line: #403e4a;
+  --surface-alt: #f3f2f6;
+}
+/* drobne tytuły w kroju tekstu, szeryf tylko w dużych nagłówkach */
+html[data-theme="estetyka"] :is(h3, .fcard-name, .top3-name, .wm-name, .frow-pos) { font-family: var(--body); font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="estetyka"] :is(.pscore-n b, .fc-score b, .score-card-num, .fc-pos, .fc-thumb *) { font-family: var(--body); font-weight: 600; }
+html[data-theme="estetyka"] .site-header .header-inner { height: 74px; }
+@media (min-width: 1081px) {
+  html[data-theme="estetyka"] .site-header .nav { margin-left: 56px; gap: 32px; }
+  html[data-theme="estetyka"] .site-header .header-cta { margin-left: auto; }
+}
+@media (max-width: 1080px) {
+  html[data-theme="estetyka"] .site-header .mnav-panel { top: 74px; }
+}
+/* góra strony głównej */
+html[data-theme="estetyka"] .es-hero { padding-top: clamp(28px, 4vw, 56px); }
+html[data-theme="estetyka"] .es-hero h1 { font-size: clamp(2.5rem, 6.6vw, 5.7rem); line-height: 1; letter-spacing: -0.03em; }
+html[data-theme="estetyka"] .es-hero h1 .t2 { color: var(--accent-text); }
+html[data-theme="estetyka"] .es-open { display: grid; gap: 24px; margin-top: clamp(22px, 2.6vw, 36px); }
+html[data-theme="estetyka"] .es-open .ph-checks { margin-top: 16px; }
+html[data-theme="estetyka"] .es-pics { display: grid; gap: 12px; margin-top: clamp(30px, 4vw, 56px); }
+html[data-theme="estetyka"] .es-pics .photo { aspect-ratio: 16 / 10; }
+html[data-theme="estetyka"] .es-pics .photo + .photo { display: none; }
+@media (min-width: 901px) {
+  html[data-theme="estetyka"] .es-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
+  html[data-theme="estetyka"] .es-pics { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 20px; align-items: end; padding-right: 20px; }
+  html[data-theme="estetyka"] .es-pics .photo { aspect-ratio: auto; height: clamp(380px, 38vw, 580px); object-position: 30% 40%; }
+  html[data-theme="estetyka"] .es-pics .photo + .photo { display: block; height: clamp(300px, 30vw, 460px); object-position: 50% 40%; }
+}
+/* cztery kategorie jako wykaz */
+html[data-theme="estetyka"] .es-cats h2 { margin-bottom: clamp(26px, 3vw, 44px); }
+html[data-theme="estetyka"] .es-cats ul { display: grid; border-top: 1px solid var(--fg); }
+html[data-theme="estetyka"] .es-cats li { display: grid; align-content: start; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+html[data-theme="estetyka"] .es-cats h3 { color: var(--fg); font-size: 1.2rem; margin-bottom: 6px; }
+@media (min-width: 641px) {
+  html[data-theme="estetyka"] .es-cats ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+}
+@media (min-width: 1001px) {
+  html[data-theme="estetyka"] .es-cats ul { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+  html[data-theme="estetyka"] .es-cats li { border-bottom: 0; padding: 26px 24px 0; }
+  html[data-theme="estetyka"] .es-cats li:first-child { padding-left: 0; }
+  html[data-theme="estetyka"] .es-cats li + li { border-left: 1px solid var(--line); }
+}
+/* sekcje: tytuł w lewej kolumnie, treść w prawej */
+html[data-theme="estetyka"] .es-rank { display: grid; gap: 30px; }
+html[data-theme="estetyka"] .es-label :is(.ph-more, .ph-quick) { margin-top: 18px; flex-direction: column; }
+html[data-theme="estetyka"] .es-duo { display: grid; gap: 20px; }
+html[data-theme="estetyka"] .es-duo .fcard { box-shadow: none; border: 0; background: none; }
+html[data-theme="estetyka"] .es-duo .fcard-img { aspect-ratio: 4 / 3; border-radius: var(--r-photo); }
+html[data-theme="estetyka"] .es-duo .fcard-b { padding: 18px 0 0; }
+html[data-theme="estetyka"] .es-duo .fcard-pos { left: 0; top: 0; border-radius: 0 0 4px 0; box-shadow: none; }
+html[data-theme="estetyka"] .es-rows { margin-top: 30px; border-top: 1px solid var(--fg); }
+html[data-theme="estetyka"] .es-rows .frow { padding-inline: 0; border-bottom: 1px solid var(--line); }
+html[data-theme="estetyka"] .es-rows .frow:hover b { color: var(--accent-text); }
+html[data-theme="estetyka"] #miasta .city-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 28px; align-content: start; }
+html[data-theme="estetyka"] .city-grid a { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0; box-shadow: none; }
+html[data-theme="estetyka"] .city-grid a:hover { box-shadow: none; translate: 0; border-color: var(--accent); }
+@media (min-width: 641px) {
+  html[data-theme="estetyka"] .es-duo { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+@media (min-width: 1001px) {
+  html[data-theme="estetyka"] .es-rank { grid-template-columns: 300px minmax(0, 1fr); gap: 72px; }
+}
+/* zdjęcie wnętrza z kartą kroków */
+html[data-theme="estetyka"] .es-room > .photo { height: clamp(260px, 44vw, 620px); }
+html[data-theme="estetyka"] .es-sheet { position: relative; margin-top: -60px; background: var(--card); padding: clamp(26px, 4vw, 60px); box-shadow: var(--sh-2); border-radius: var(--r-photo); }
+html[data-theme="estetyka"] .es-sheet h2 { margin-bottom: clamp(24px, 3vw, 40px); }
+html[data-theme="estetyka"] .ph-step-n { background: none; width: auto; height: auto; justify-content: start; margin-bottom: 12px; font: 500 2.2rem/1 var(--display); }
+@media (min-width: 761px) {
+  html[data-theme="estetyka"] .es-sheet .ph-steps { gap: 40px; }
+  html[data-theme="estetyka"] .es-sheet { margin-top: -120px; }
+}
+html[data-theme="estetyka"] .es-why .ph-lead { margin-top: 14px; }
+html[data-theme="estetyka"] .es-why .ph-why { margin-top: 38px; }
+html[data-theme="estetyka"] .es-why .ph-ico { background: none; width: 28px; height: 28px; }
+html[data-theme="estetyka"] .es-why .ph-why li { grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+html[data-theme="estetyka"] .es-why .ph-numbers { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--fg); }
+@media (min-width: 641px) {
+  html[data-theme="estetyka"] .es-why .ph-why { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (min-width: 1001px) {
+  html[data-theme="estetyka"] .es-why .ph-why { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+}
+/* strona miasta */
+html[data-theme="estetyka"] .cv { gap: clamp(44px, 6vw, 76px); }
+html[data-theme="estetyka"] .cv h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+html[data-theme="estetyka"] .answer { background: none; border-left: 2px solid var(--accent); border-radius: 0; padding: 4px 0 4px 20px; }
+html[data-theme="estetyka"] .chips a { border: 0; border-bottom: 2px solid transparent; background: none; border-radius: 0; padding-inline: 4px; }
+html[data-theme="estetyka"] .chips a[aria-current="true"] { background: none; color: var(--accent-text); border-bottom-color: var(--accent); }
+html[data-theme="estetyka"] .firm-list { gap: 0 48px; border-top: 1px solid var(--fg); }
+html[data-theme="estetyka"] .firm-card { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 26px 0; gap: 18px; }
+html[data-theme="estetyka"] .firm-card:hover { translate: 0; box-shadow: none; }
+html[data-theme="estetyka"] .firm-card:hover h3 { color: var(--accent-text); }
+html[data-theme="estetyka"] .fc-thumb { width: 100%; height: 128px; border: 1px solid var(--line); border-radius: var(--r-photo); }
+html[data-theme="estetyka"] .fc-pos { left: 0; top: 0; border-radius: 0 0 4px 0; padding: 3px 11px; }
+@media (max-width: 520px) {
+  html[data-theme="estetyka"] .fc-thumb { width: 108px; height: 76px; }
+}
+@media (min-width: 521px) {
+  html[data-theme="estetyka"] .firm-card { grid-template-columns: 132px minmax(0, 1fr); align-content: start; }
+  html[data-theme="estetyka"] .fc-thumb { grid-row: 1 / 3; }
+  html[data-theme="estetyka"] .fc-side { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+}
+html[data-theme="estetyka"] .cv-soft { background: var(--paper-2); padding: clamp(24px, 4vw, 56px); border-radius: var(--r-photo); }
+html[data-theme="estetyka"] .cv-soft .city-stats { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html[data-theme="estetyka"] .cv-soft .city-stats li { background: none; border: 0; border-bottom: 1px solid #d6d4dd; border-radius: 0; box-shadow: none; padding: 16px 0; }
+html[data-theme="estetyka"] .city-stats b { font-family: var(--display); font-size: 2.3rem; }
+html[data-theme="estetyka"] .top3-card { border: 0; border-top: 1px solid var(--fg); border-radius: 0; background: none; box-shadow: none; padding: 20px 0 0; }
+html[data-theme="estetyka"] a.top3-card:hover { box-shadow: none; translate: 0; }
+html[data-theme="estetyka"] .cv-faq .faq details { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; padding-inline: 0; }
+@media (min-width: 901px) {
+  html[data-theme="estetyka"] .cv-open { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 72px; }
+  html[data-theme="estetyka"] .cv-open .cv-photo .photo { max-height: 560px; object-position: 25% 50%; }
+  html[data-theme="estetyka"] .firm-list { grid-template-columns: 1fr 1fr; }
+  html[data-theme="estetyka"] .cv-soft { grid-template-columns: 240px minmax(0, 1fr); gap: 72px; }
+}
+/* profil: tytuł części po lewej, treść po prawej */
+html[data-theme="estetyka"] .profile-cover { height: 220px; }
+html[data-theme="estetyka"] .profile-name { font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
+html[data-theme="estetyka"] .pf-spread { display: grid; grid-template-columns: minmax(0, 1fr); }
+html[data-theme="estetyka"] .pf .pf-spread .profile-section { border-top: 1px solid var(--line); padding: 34px 0; }
+html[data-theme="estetyka"] .pf .pf-spread .profile-section:first-child { border-top-color: var(--fg); }
+html[data-theme="estetyka"] .pf-band { background: var(--accent-soft); border-radius: var(--r-photo); padding: clamp(20px, 5vw, 64px); }
+html[data-theme="estetyka"] .pf-band .lead { background: none; border: 0; box-shadow: none; padding: 0; max-width: 720px; margin-inline: auto; }
+html[data-theme="estetyka"] .score-card { background: var(--paper-2); border: 0; box-shadow: none; }
+html[data-theme="estetyka"] .service-chips li { background: none; border: 1px solid var(--line); }
+@media (min-width: 901px) {
+  html[data-theme="estetyka"] .profile-cover { height: 400px; }
+  html[data-theme="estetyka"] .pf-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  html[data-theme="estetyka"] .pf-spread .profile-section { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: 72px; align-content: start; }
+  html[data-theme="estetyka"] .pf-spread .profile-section > * { grid-column: 2; min-width: 0; }
+  html[data-theme="estetyka"] .pf-spread .reviews-head { display: contents; }
+  html[data-theme="estetyka"] .pf-spread .reviews-summary { grid-column: 2; }
+  html[data-theme="estetyka"] .pf-spread .profile-section > h2,
+  html[data-theme="estetyka"] .pf-spread .reviews-head > h2 { grid-column: 1; grid-row: 1 / span 12; margin-top: 0; }
+}
+@media (max-width: 900px) {
+  html[data-theme="estetyka"] .pf-duo { display: grid; gap: 28px; }
+}
+/* zwykłe podstrony: tytuł na całą szerokość, wąskie zdjęcie i spis treści po prawej */
+html[data-theme="estetyka"] .sub h1 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); }
+html[data-theme="estetyka"] .sub-head { max-width: 960px; }
+html[data-theme="estetyka"] .sub-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 36px; }
+html[data-theme="estetyka"] .sub-part { border-top: 1px solid var(--line); padding: 32px 0; }
+html[data-theme="estetyka"] .sub-part:first-child { border-top-color: var(--fg); }
+html[data-theme="estetyka"] .sub-side { min-width: 0; display: none; }
+html[data-theme="estetyka"] .sub-toc ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+html[data-theme="estetyka"] .sub-toc a { color: var(--muted); text-decoration: none; }
+html[data-theme="estetyka"] .sub-toc a:hover { color: var(--accent-text); }
+html[data-theme="estetyka"] .ci-group { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 28px; align-content: start; }
+@media (min-width: 1001px) {
+  html[data-theme="estetyka"] .sub-cols { grid-template-columns: minmax(0, 1fr) 270px; gap: 80px; }
+  html[data-theme="estetyka"] .sub-side { display: block; position: sticky; top: 100px; align-self: start; }
+}
+/* stopka */
+html[data-theme="estetyka"] .ft-mast .footer-about { max-width: 620px; }
+html[data-theme="estetyka"] .site-footer .ft-links { margin-top: 36px; padding-top: 30px; border-top: 1px solid var(--ft-line); }
+html[data-theme="estetyka"] .ph-cta .btn-green { background: #fff; color: var(--fg); box-shadow: none; }

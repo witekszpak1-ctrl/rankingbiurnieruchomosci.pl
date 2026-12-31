@@ -19,6 +19,7 @@ import { budowlane } from "../portals/budowlane";
 import { warsztaty } from "../portals/warsztaty";
 import { przeprowadzki } from "../portals/przeprowadzki";
 import { weterynarze } from "../portals/weterynarze";
+import { estetyka } from "../portals/estetyka";
 
 export type PortalFirmTerms = Noun3 & {
   /** Dopełniacz liczby pojedynczej: "biura" (np. "z 1 biura"). */
@@ -258,6 +259,7 @@ export const PORTALS: Record<string, PortalConfig> = {
   [warsztaty.slug]: warsztaty,
   [przeprowadzki.slug]: przeprowadzki,
   [weterynarze.slug]: weterynarze,
+  [estetyka.slug]: estetyka,
 };
 
 function normalizeHost(host: string): string {

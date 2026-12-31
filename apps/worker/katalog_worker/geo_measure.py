@@ -346,7 +346,8 @@ GENERIC = frozenset({
     "samochodowe", "przeprowadzki", "przeprowadzka", "klinika", "kliniki",
     "gabinet", "lecznica", "weterynaryjna", "weterynaryjny", "weterynarz", "weterynarze", "remonty", "remont",
     "remontowa", "remontowe", "budowlana", "budowlane", "budowa", "budowy", "instalacje", "instalacja",
-    "fotowoltaika", "fotowoltaiczna",
+    "fotowoltaika", "fotowoltaiczna", "medycyna", "medycyny", "estetyczna", "estetycznej", "chirurgia", "chirurgii",
+    "plastyczna", "plastycznej", "dermatologia", "dermatologii",
     # słowa, które w odpowiedziach padają zwykle jako zwykłe słowa ("biuro sprzedaży", "centrum nieruchomości"):
     # sama taka nazwa nie rozpoznaje firmy, liczy się wtedy tylko jej strona WWW
     "sprzedaz", "sprzedazy", "obsluga", "obslugi", "centrum", "mieszkanie", "mieszkania", "mieszkaniowe", "domy", "dom",
