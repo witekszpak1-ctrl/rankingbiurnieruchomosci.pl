@@ -29,6 +29,15 @@ describe("pytania na bloga flyilo", () => {
     expect(flyiloQuestions(FLYILO_BRANCHES[0].slug, 1, 10).rows.every((r) => r.branch === FLYILO_BRANCHES[0].name)).toBe(true);
   });
 
+  it("sumuje wyszukiwania tematu bez liczenia odmian podwójnie", () => {
+    for (const t of topics) {
+      const known = t.phrases.map((p) => p.volume ?? 0);
+      expect(t.volume).toBeLessThanOrEqual(known.reduce((a, b) => a + b, 0));
+      expect(t.volume).toBeGreaterThanOrEqual(Math.max(...known));
+    }
+    expect(topics.filter((t) => t.volume > 0).length).toBeGreaterThan(100);
+  });
+
   it("rozpoznaje wpisy i raporty flyilo", () => {
     expect(isBlogPath("/pl/blog/crm-dla-dewelopera")).toBe(true);
     expect(isBlogPath("/pl/raporty/crm-open-source-porownanie")).toBe(true);
