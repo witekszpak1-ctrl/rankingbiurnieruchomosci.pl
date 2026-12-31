@@ -34,6 +34,35 @@ export async function listZgloszenia(f: Filter, limit = 300): Promise<Zgloszenie
   );
 }
 
+/**
+ * Kontakt od właściciela firmy (Witek 31.12.2026: zgłoszenie właściciela od razu uzupełnia naszą bazę, ale niejawnie).
+ * Bierzemy go wprost ze zgłoszeń, a nie z tabeli contacts, bo z niej telefon trafia na publiczny profil, a robot ją nadpisuje.
+ * Dzięki temu kontakt jest od chwili wysłania formularza i znika razem ze zgłoszeniem po 24 miesiącach, jak w polityce prywatności.
+ * Firma w kilku miastach ma kilka wpisów: łączy je wspólna domena. Zgłoszeń odrzuconych nie pokazujemy.
+ */
+export type OwnerContact = { id: string; name: string | null; role: string | null; email: string; phone: string | null; status: string; createdAt: Date };
+
+const OWNER_OF = (listing: string) => `z.source = 'claims' and z.status <> 'rejected' and (z.listing_id = ${listing} or z.listing_id in (
+  select o.listing_id from geo.v_portal_firm_domains m join geo.v_portal_firm_domains o on o.host = m.host where m.listing_id = ${listing}))`;
+
+export async function loadOwnerContacts(listingId: string): Promise<OwnerContact[]> {
+  return query<OwnerContact>(
+    `select z.id, z.name, z.role, z.email, z.phone, z.status, z.created_at as "createdAt" from geo.v_zgloszenia z
+      where ${OWNER_OF("$1::uuid")} order by z.created_at desc`,
+    [listingId],
+  );
+}
+
+/** Które z podanych wpisów mają kontakt od właściciela (oznaczenie na liście firm). */
+export async function listingsWithOwner(ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const rows = await query<{ id: string }>(
+    `select x.id from unnest($1::uuid[]) as x(id) where exists (select 1 from geo.v_zgloszenia z where ${OWNER_OF("x.id")})`,
+    [ids],
+  );
+  return new Set(rows.map((r) => r.id));
+}
+
 export type OpenCount = { source: Source; portal: string | null; portalName: string | null; n: number };
 
 /** Ile czeka, w podziale na rodzaj i portal. Jedno zapytanie na wejście (menu, pulpit i skrzynka biorą to samo). */

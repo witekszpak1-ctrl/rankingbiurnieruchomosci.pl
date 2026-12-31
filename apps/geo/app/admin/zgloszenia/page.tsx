@@ -51,6 +51,9 @@ function Item({ row, filter }: { row: Zgloszenie; filter: Filter }) {
             <b>{kindLabel(row.source, row.kind)}</b>
           </div>
           {firm ? <div>{firmUrl ? <a href={firmUrl} target="_blank" rel="noopener noreferrer">{firm}</a> : firm}</div> : null}
+          {row.source === "claims" && row.portal && row.listingId ? (
+            <div className="small"><Link href={`/admin/portale/${row.portal}/firmy/${row.listingId}`}>Karta firmy w naszej bazie</Link></div>
+          ) : null}
           <div className="muted small">{row.portalName ?? "Portal nieznany (wiadomość bez NIP)"}</div>
         </div>
         <div className="msg-meta">
