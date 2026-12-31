@@ -1,4 +1,5 @@
-import { BLOG_PATH, BLOG_POSTS, blogPath } from "@/lib/blog";
+import { BLOG_PATH, blogPath } from "@/lib/blog";
+import { allPosts } from "@/lib/blog-content";
 import { getBlogOverrides, isHidden } from "@/lib/blog-overrides";
 import { listCities } from "@/lib/catalog";
 import { inCity } from "@/lib/cities";
@@ -34,8 +35,8 @@ export async function GET() {
     ...(portal.features.blog
       ? [
           "## Blog",
-          `- [Blog](${absoluteUrl(BLOG_PATH)}): artykuły z danymi katalogu, odświeżane codziennie`,
-          ...BLOG_POSTS.filter((p) => !isHidden(p.slug, blogOverrides)).map((p) => `- [${p.h1}](${absoluteUrl(blogPath(p.slug))})`),
+          `- [Blog](${absoluteUrl(BLOG_PATH)}): artykuły z danymi katalogu, porównania i poradniki`,
+          ...allPosts().filter((p) => !isHidden(p.slug, blogOverrides)).map((p) => `- [${p.h1}](${absoluteUrl(blogPath(p.slug))})`),
           "",
         ]
       : []),

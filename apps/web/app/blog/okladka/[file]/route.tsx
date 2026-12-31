@@ -3,8 +3,11 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-import { BLOG_POSTS, fmtRating } from "@/lib/blog";
+import { fmtRating } from "@/lib/blog";
+import { allPosts } from "@/lib/blog-content";
 import { CREAM, INK, THEMES, YELLOW, coverData, coverKeys, iconFor, type CoverPair, type CoverTheme } from "@/lib/blog-covers";
+import { brandMark, iconSvg } from "@/lib/brand-marks";
+import { currentPortal } from "@/lib/portal";
 import { LOGO_FRAME_SIZE, LOGO_FRAME_STROKE, LOGO_HEIGHT, LOGO_LINE1, LOGO_LINE2, LOGO_RBN, LOGO_WIDTH } from "@/lib/logo-paths";
 
 /**
@@ -58,7 +61,7 @@ const logo = (color: string) =>
 type Cover = { eyebrow: string; title: string; stat?: string; statLabel?: string; theme: CoverTheme; icon?: string; pair?: CoverPair };
 
 async function coverFor(key: string): Promise<Cover | null> {
-  const data = await coverData().catch(() => null);
+  const data = currentPortal().features.blogLive ? await coverData().catch(() => null) : null;
   if (key.startsWith("porownanie-")) {
     const pair = data?.pairs.find((p) => `porownanie-${p.slug}` === key);
     if (!pair) return null;
@@ -71,7 +74,7 @@ async function coverFor(key: string): Promise<Cover | null> {
       pair,
     };
   }
-  const post = BLOG_POSTS.find((p) => p.slug === key);
+  const post = allPosts().find((p) => p.slug === key);
   if (!post) return null;
   const theme = THEMES[post.category];
   const stat = data?.stats[key];
@@ -81,7 +84,7 @@ async function coverFor(key: string): Promise<Cover | null> {
     stat: stat?.stat,
     statLabel: stat?.statLabel,
     theme,
-    icon: iconFor(key, theme),
+    icon: iconFor(key, theme, post.category),
   };
 }
 
@@ -130,6 +133,28 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const t = cover.theme;
   const titleSize = cover.title.length > 70 ? 50 : cover.title.length > 45 ? 58 : 66;
   const fonts = await loadFonts();
+  const mark = brandMark(currentPortal().slug);
+  const options = { ...SIZE, fonts: fonts.length ? fonts : undefined, headers: { "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800" } };
+  if (mark) {
+    // Portale 2-9: kolory i znak portalu, tytuł wpisu.
+    return new ImageResponse(
+      (
+        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: mark.ogBg, color: "#fff", padding: "60px 72px 0 72px", fontFamily: "Archivo" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`data:image/svg+xml;utf8,${encodeURIComponent(iconSvg(mark))}`} width={84} height={84} alt="" />
+            <div style={{ fontSize: 36, fontWeight: 800, display: "flex" }}>{currentPortal().brandName}</div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <div style={{ fontSize: 28, color: mark.ogAccent, fontWeight: 500, display: "flex" }}>{cover.eyebrow}</div>
+            <div style={{ fontSize: titleSize + 6, fontWeight: 800, lineHeight: 1.08, display: "flex" }}>{cover.title}</div>
+          </div>
+          <div style={{ display: "flex", height: 18, background: mark.ogAccent, marginLeft: -72, marginRight: -72 }} />
+        </div>
+      ),
+      options,
+    );
+  }
   const mono = fonts.some((f) => f.name === "Plex Mono") ? "Plex Mono" : undefined;
   return new ImageResponse(
     (
@@ -167,6 +192,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
         </div>
       </div>
     ),
-    { ...SIZE, fonts: fonts.length ? fonts : undefined, headers: { "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800" } },
+    options,
   );
 }

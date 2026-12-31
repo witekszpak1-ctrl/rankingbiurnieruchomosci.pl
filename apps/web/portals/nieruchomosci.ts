@@ -21,6 +21,7 @@ export const nieruchomosci: PortalConfig = {
     offers: true,
     commissionCalculator: true,
     blog: true,
+    blogLive: true,
     reports: true,
     awards: true,
     goals: true,

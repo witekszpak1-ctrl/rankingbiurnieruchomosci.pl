@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { BlogLinkItem } from "@/lib/blog-links";
+import { currentPortal } from "@/lib/portal";
 
 /** Ramka z wpisami bloga dobranymi do strony (profil biura, miasto, strona główna). */
 export function BlogLinks({ title, items, className = "blog-links" }: { title: string; items: BlogLinkItem[]; className?: string }) {
@@ -19,7 +20,7 @@ export function BlogLinks({ title, items, className = "blog-links" }: { title: s
         ))}
       </ul>
       <p className="note">
-        Więcej w <Link href="/blog">blogu o biurach nieruchomości</Link>.
+        Więcej w <Link href="/blog">{`blogu o ${currentPortal().terms.phrase.locPl}`}</Link>.
       </p>
     </section>
   );

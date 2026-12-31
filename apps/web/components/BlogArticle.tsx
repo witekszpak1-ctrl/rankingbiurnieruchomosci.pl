@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { JsonLd, PublicShell } from "@/components/SiteChrome";
-import { BLOG_PATH, blogPath, coverPath, relatedPosts, type BlogPost } from "@/lib/blog";
+import { BLOG_PATH, blogPath, coverPath, type BlogPost } from "@/lib/blog";
+import { relatedPosts } from "@/lib/blog-content";
 import { getBlogOverrides, isHidden, withOverride } from "@/lib/blog-overrides";
 import { formatDate } from "@/lib/format";
+import { capitalize, currentPortal } from "@/lib/portal";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
 
 /**
@@ -19,6 +21,8 @@ export async function BlogArticle({
   headline = basePost.h1,
   related = true,
   cover = coverPath(basePost.slug.replace("/", "-")),
+  live = true,
+  showCover = true,
 }: {
   post: Pick<BlogPost, "slug" | "h1" | "description" | "published" | "modified" | "category">;
   children: React.ReactNode;
@@ -28,6 +32,10 @@ export async function BlogArticle({
   related?: boolean;
   /** Ścieżka okładki (PNG 1200x630); null, żeby jej nie pokazywać. */
   cover?: string | null;
+  /** Czy liczby w tekście liczą się codziennie z bazy (artykuły z lib/blog.ts); wpisy z content/blog mają stan na dzień publikacji. */
+  live?: boolean;
+  /** Czy pokazać okładkę na stronie (obrazek do udostępniania jest zawsze). */
+  showCover?: boolean;
 }) {
   const overrides = await getBlogOverrides();
   // klucz w ustawieniach: slug artykułu albo "porownanie-<para>" dla porównań miast
@@ -64,11 +72,12 @@ export async function BlogArticle({
         <h1>{headline}</h1>
         <p className="note">
           Opublikowano {formatDate(post.published)}
-          {post.modified > post.published ? `, zaktualizowano ${formatDate(post.modified)}` : ""}. Liczby w tekście
-          przeliczamy codziennie z aktualnych danych katalogu (ostatnie przeliczenie: {formatDate(new Date())}). Oceny Google i
-          cenniki biur aktualizujemy stopniowo, więc dane pojedynczego biura mogą być sprzed kilku tygodni.
+          {post.modified > post.published ? `, zaktualizowano ${formatDate(post.modified)}` : ""}.{" "}
+          {live
+            ? `Liczby w tekście przeliczamy codziennie z aktualnych danych katalogu (ostatnie przeliczenie: ${formatDate(new Date())}). Oceny Google i cenniki biur aktualizujemy stopniowo, więc dane pojedynczego biura mogą być sprzed kilku tygodni.`
+            : `Autor: redakcja ${currentPortal().brandName}. Liczby z naszego katalogu i ceny w tekście mają stan na dzień ${formatDate(post.modified)}.`}
         </p>
-        {cover && (
+        {cover && showCover && (
           // Okładka generowana z kodu (tytuł i główna liczba), więc tekst alternatywny powtarza nagłówek.
           // eslint-disable-next-line @next/next/no-img-element
           <img className="blog-cover" src={cover} width={1200} height={630} alt={`Okładka artykułu: ${headline}`} />
@@ -90,7 +99,7 @@ export async function BlogArticle({
           </ul>
           <p>
             <Link className="link-arrow" href="/#szukaj">
-              Znajdź biuro w swoim mieście
+              {capitalize(currentPortal().texts.headerCta)} w swoim mieście
             </Link>
           </p>
         </section>

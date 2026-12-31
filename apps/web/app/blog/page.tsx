@@ -2,25 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { JsonLd, PublicShell } from "@/components/SiteChrome";
-import { BLOG_PATH, BLOG_POSTS, blogPath, coverPath, type BlogCategory } from "@/lib/blog";
+import { BLOG_PATH, blogPath, coverPath, type BlogCategory } from "@/lib/blog";
+import { allPosts } from "@/lib/blog-content";
 import { getBlogOverrides, isHidden, withOverride } from "@/lib/blog-overrides";
 import { cityPairs, loadBlogData } from "@/lib/blog-stats";
 import { absoluteUrl, formatDate } from "@/lib/format";
+import { currentPortal } from "@/lib/portal";
 import { breadcrumbLd, organizationLd, pageMetadata, websiteRef } from "@/lib/seo";
 
 export const revalidate = 86400;
 
+const portal = currentPortal();
+const live = portal.features.blogLive;
+const about = portal.terms.phrase.locPl;
+
 export const metadata: Metadata = pageMetadata({
-  title: "Blog o biurach nieruchomości: dane, porównania miast, prowizje",
-  description:
-    "Artykuły z danymi katalogu biur nieruchomości: oceny biur w miastach, prowizje za sprzedaż i najem, staż firm, porównania miast i poradniki.",
+  title: live ? "Blog o biurach nieruchomości: dane, porównania miast, prowizje" : `Blog o ${about}: rankingi, ceny, porównania`,
+  description: live
+    ? "Artykuły z danymi katalogu biur nieruchomości: oceny biur w miastach, prowizje za sprzedaż i najem, staż firm, porównania miast i poradniki."
+    : `Artykuły o ${about}: zestawienia z danych naszego katalogu, ceny usług, porównania i odpowiedzi na pytania klientów.`,
   path: BLOG_PATH,
 });
 
 const SECTIONS: { category: BlogCategory; title: string; lead: string }[] = [
-  { category: "Dane", title: "Dane z katalogu", lead: "Zestawienia liczone na bieżąco z danych o biurach w całej Polsce." },
-  { category: "Porównania", title: "Porównania", lead: "Miasta i typy biur obok siebie, na tych samych zasadach." },
-  { category: "Poradnik", title: "Poradniki", lead: "Odpowiedzi na pytania kupujących, sprzedających i wynajmujących, z liczbami z cenników biur." },
+  { category: "Dane", title: "Dane z katalogu", lead: `Zestawienia z danych o ${about} w całej Polsce.` },
+  { category: "Porównania", title: "Porównania", lead: "Miasta, firmy i rozwiązania obok siebie, na tych samych zasadach." },
+  {
+    category: "Poradnik",
+    title: "Poradniki",
+    lead: live
+      ? "Odpowiedzi na pytania kupujących, sprzedających i wynajmujących, z liczbami z cenników biur."
+      : "Odpowiedzi na pytania, które najczęściej wpisują klienci: ceny, umowy, przepisy i wybór firmy.",
+  },
 ];
 
 const GUIDES = [
@@ -31,10 +44,10 @@ const GUIDES = [
 ];
 
 export default async function BlogIndex() {
-  const data = await loadBlogData().catch(() => null);
+  const data = live ? await loadBlogData().catch(() => null) : null;
   const overrides = await getBlogOverrides();
   const pairs = (data ? cityPairs(data.cities) : []).filter((p) => !isHidden(`porownanie-${p.slug}`, overrides));
-  const posts = BLOG_POSTS.filter((p) => !isHidden(p.slug, overrides))
+  const posts = allPosts().filter((p) => !isHidden(p.slug, overrides))
     .map((p) => withOverride(p, overrides))
     .sort((a, b) => (b.published > a.published ? 1 : b.published < a.published ? -1 : 0));
   return (
@@ -44,7 +57,7 @@ export default async function BlogIndex() {
           "@context": "https://schema.org",
           "@type": "Blog",
           "@id": `${absoluteUrl(BLOG_PATH)}#blog`,
-          name: "Blog Rankingu biur nieruchomości",
+          name: live ? "Blog Rankingu biur nieruchomości" : `Blog ${portal.brandName}`,
           url: absoluteUrl(BLOG_PATH),
           inLanguage: "pl-PL",
           publisher: organizationLd(),
@@ -68,10 +81,11 @@ export default async function BlogIndex() {
       <p className="crumbs">
         <Link href="/">Strona główna</Link> / Blog
       </p>
-      <h1>Blog o biurach nieruchomości</h1>
+      <h1>{`Blog o ${about}`}</h1>
       <p className="lead-text">
-        Piszemy na podstawie danych, które zbieramy o biurach nieruchomości w całej Polsce: rejestrów firm, cenników ze stron
-        biur, ocen Google i ofert. Liczby w artykułach odświeżają się codziennie.
+        {live
+          ? "Piszemy na podstawie danych, które zbieramy o biurach nieruchomości w całej Polsce: rejestrów firm, cenników ze stron biur, ocen Google i ofert. Przy każdym artykule podajemy, z jakiego dnia są liczby."
+          : `Piszemy na podstawie danych, które zbieramy o ${about} w całej Polsce, i sprawdzonych źródeł: rejestrów, przepisów i cenników. Przy każdym artykule podajemy, z jakiego dnia są liczby.`}
       </p>
 
       {SECTIONS.map((s) => {
@@ -79,14 +93,16 @@ export default async function BlogIndex() {
         if (list.length === 0) return null;
         return (
           <section key={s.category}>
-            <h2>{s.title}</h2>
+            <h2 className="blog-h2">{s.title}</h2>
             <p className="note">{s.lead}</p>
             <ul className="blog-list">
               {list.map((p) => (
                 <li key={p.slug}>
                   <Link href={blogPath(p.slug)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="blog-thumb" src={coverPath(p.slug)} width={1200} height={630} alt="" loading="lazy" />
+                    {live && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="blog-thumb" src={coverPath(p.slug)} width={1200} height={630} alt="" loading="lazy" />
+                    )}
                     <b>{p.h1}</b>
                     <span>{p.description}</span>
                     <small>{formatDate(p.published)}</small>
@@ -121,16 +137,18 @@ export default async function BlogIndex() {
         </section>
       )}
 
-      <section>
-        <h2>Poradniki i raporty</h2>
-        <ul className="cards">
-          {GUIDES.map((g) => (
-            <li key={g.href}>
-              <Link href={g.href}>{g.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {portal.features.reports && (
+        <section>
+          <h2>Poradniki i raporty</h2>
+          <ul className="cards">
+            {GUIDES.map((g) => (
+              <li key={g.href}>
+                <Link href={g.href}>{g.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </PublicShell>
   );
 }

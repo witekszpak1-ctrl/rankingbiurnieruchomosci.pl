@@ -6,9 +6,11 @@
  */
 import { unstable_cache } from "next/cache";
 
-import { BLOG_POSTS, blogPath, type BlogPost } from "./blog";
+import { blogPath, type BlogPost } from "./blog";
+import { allPosts } from "./blog-content";
 import { cityPairs, loadBlogData } from "./blog-stats";
 import { seedOf } from "./pair-content";
+import { currentPortal } from "./portal";
 
 export type BlogLinkItem = { href: string; title: string; kicker: string };
 export type PairLink = { slug: string; a: { slug: string; name: string }; b: { slug: string; name: string } };
@@ -16,6 +18,7 @@ export type PairLink = { slug: string; a: { slug: string; name: string }; b: { s
 /** Lista porównań miast (lekka, z pamięci podręcznej na 6 godzin), żeby profile nie liczyły statystyk bloga. */
 export const blogPairLinks = unstable_cache(
   async (): Promise<PairLink[]> => {
+    if (!currentPortal().features.blogLive) return [];
     const data = await loadBlogData();
     return cityPairs(data.cities).map((p) => ({ slug: p.slug, a: { slug: p.a.slug, name: p.a.name }, b: { slug: p.b.slug, name: p.b.name } }));
   },
@@ -47,7 +50,7 @@ export type FirmContext = {
 
 /** Do 3 artykułów dopasowanych do biura i jedno porównanie jego miasta z innym. */
 export function firmBlogLinks(f: FirmContext, pairs: PairLink[], hidden: Set<string>, limit = 3): BlogLinkItem[] {
-  const pool = BLOG_POSTS.filter((p) => !hidden.has(p.slug));
+  const pool = allPosts().filter((p) => !hidden.has(p.slug));
   const has = (slug: string) => pool.some((p) => p.slug === slug);
   const wanted: string[] = [];
   const add = (slug: string, when: boolean) => when && has(slug) && !wanted.includes(slug) && wanted.push(slug);
@@ -70,7 +73,7 @@ export function cityBlogLinks(citySlug: string, pairs: PairLink[], hidden: Set<s
   const own = pairs.filter((p) => (p.a.slug === citySlug || p.b.slug === citySlug) && !hidden.has(`porownanie-${p.slug}`));
   const start = own.length ? seed % own.length : 0;
   const pairItems = [...own.slice(start), ...own.slice(0, start)].slice(0, 3).map(pairItem);
-  const pool = BLOG_POSTS.filter((p) => !hidden.has(p.slug));
+  const pool = allPosts().filter((p) => !hidden.has(p.slug));
   const posts = fill(
     ["oceny-biur-nieruchomosci-w-miastach", "biura-nieruchomosci-w-najwiekszych-miastach"].filter((s) => pool.some((p) => p.slug === s)),
     pool.filter((p) => p.category === "Poradnik"),
@@ -82,7 +85,7 @@ export function cityBlogLinks(citySlug: string, pairs: PairLink[], hidden: Set<s
 
 /** Najnowsze wpisy (strona główna). */
 export function latestBlogLinks(hidden: Set<string>, limit = 3, published: (p: BlogPost) => string = (p) => p.published): BlogLinkItem[] {
-  return BLOG_POSTS.filter((p) => !hidden.has(p.slug))
+  return allPosts().filter((p) => !hidden.has(p.slug))
     .sort((a, b) => (published(b) > published(a) ? 1 : published(b) < published(a) ? -1 : a.slug.localeCompare(b.slug)))
     .slice(0, limit)
     .map(postItem);

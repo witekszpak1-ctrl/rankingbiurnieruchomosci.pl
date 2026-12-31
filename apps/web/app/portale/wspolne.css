@@ -651,7 +651,7 @@ html:not([data-theme="nieruchomosci"]) .sub h1 { font-size: clamp(2rem, 4.4vw, 3
 html:not([data-theme="nieruchomosci"]) .sub h2 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.2; margin: 0 0 14px; scroll-margin-top: 100px; }
 html:not([data-theme="nieruchomosci"]) .sub-c > :first-child { margin-top: 0; }
 html:not([data-theme="nieruchomosci"]) .sub-c > :last-child { margin-bottom: 0; }
-html:not([data-theme="nieruchomosci"]) .sub-c > :is(p, ul, ol):not(.city-grid):not(.sub-full):not(.cards):not(.steps) { max-width: 46em; line-height: 1.65; }
+html:not([data-theme="nieruchomosci"]) .sub-c > :is(p, ul, ol):not(.city-grid):not(.sub-full):not(.cards):not(.steps):not(.blog-list) { max-width: 46em; line-height: 1.65; }
 html:not([data-theme="nieruchomosci"]) .sub-c form,
 html:not([data-theme="nieruchomosci"]) .sub-head form { max-width: 640px; }
 html:not([data-theme="nieruchomosci"]) .sub-toc ul { list-style: none; margin: 0; padding: 0; }
@@ -713,3 +713,7 @@ html:not([data-theme="nieruchomosci"]) .firm-img .firm-img-front,
 html:not([data-theme="nieruchomosci"]) .firm-img.logo .firm-img-front,
 html:not([data-theme="nieruchomosci"]) .firm-img .firm-img-backdrop { background: transparent; }
 html:not([data-theme="nieruchomosci"]) .firm-img:has(.firm-img-front[data-ok]) .firm-img-fallback { visibility: hidden; }
+
+/* Wpisy bloga i lista wpisów na podstronach (.sub-part): zawsze pełna szerokość, bez łamania długich tabel w dwie kolumny. */
+html:not([data-theme="nieruchomosci"]) .sub-part:has(.blog-h2) { grid-column: 1 / -1; }
+html:not([data-theme="nieruchomosci"]) .sub-part .blog-list { margin-top: 0; }

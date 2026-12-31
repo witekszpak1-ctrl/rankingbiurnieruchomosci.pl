@@ -152,7 +152,8 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
     features: {
       offers: false,
       commissionCalculator: false,
-      blog: false,
+      blog: true,
+      blogLive: false,
       reports: false,
       awards: false,
       goals: false,
@@ -183,12 +184,14 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
         { href: "/miasta", label: "Miasta" },
         { href: "/ranking", label: "Ranking" },
         { href: "/metodologia", label: "Jak oceniamy" },
+        { href: "/blog", label: "Blog" },
         { href: "/dla-firm", label: spec.forFirms },
       ],
       mobileNav: [
         { href: "/miasta", label: "Miasta" },
         { href: "/ranking", label: "Ranking" },
         { href: "/metodologia", label: "Jak oceniamy" },
+        { href: "/blog", label: "Blog" },
         { href: "/dla-firm", label: spec.forFirms },
         { href: "/kontakt", label: "Kontakt" },
       ],
@@ -234,6 +237,7 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
         { href: "/ranking", label: `Najlepsze ${few} w Polsce` },
         { href: "/miasta", label: "Wszystkie miasta" },
         { href: "/metodologia", label: "Jak powstaje ranking" },
+        { href: "/blog", label: "Blog" },
       ],
     },
   };

@@ -22,7 +22,8 @@ export const rachunkowe: PortalConfig = {
   features: {
     offers: false,
     commissionCalculator: false,
-    blog: false,
+    blog: true,
+    blogLive: false,
     reports: false,
     awards: false,
     goals: false,
@@ -102,12 +103,14 @@ export const rachunkowe: PortalConfig = {
       { href: "/miasta", label: "Miasta" },
       { href: "/ranking", label: "Ranking" },
       { href: "/metodologia", label: "Jak oceniamy" },
+      { href: "/blog", label: "Blog" },
       { href: "/dla-firm", label: "Dla biur" },
     ],
     mobileNav: [
       { href: "/miasta", label: "Miasta" },
       { href: "/ranking", label: "Ranking" },
       { href: "/metodologia", label: "Jak oceniamy" },
+      { href: "/blog", label: "Blog" },
       { href: "/dla-firm", label: "Dla biur" },
       { href: "/kontakt", label: "Kontakt" },
     ],
@@ -236,6 +239,7 @@ export const rachunkowe: PortalConfig = {
       { href: "/ranking", label: "Najlepsze biura w Polsce" },
       { href: "/miasta", label: "Wszystkie miasta" },
       { href: "/metodologia", label: "Jak powstaje ranking" },
+      { href: "/blog", label: "Blog" },
     ],
   },
 };

@@ -2,11 +2,13 @@ import Link from "next/link";
 import { headers } from "next/headers";
 
 import { blogAction } from "../../actions";
-import { BLOG_POSTS, blogPath, getPost } from "@/lib/blog";
+import { blogPath } from "@/lib/blog";
+import { allPosts } from "@/lib/blog-content";
 import { getBlogOverrides, withOverride } from "@/lib/blog-overrides";
 import { analyzeBlogHtml, type SeoReport } from "@/lib/blog-seo";
 import { cityPairs, loadBlogData } from "@/lib/blog-stats";
 import { formatDate } from "@/lib/format";
+import { currentPortal } from "@/lib/portal";
 
 export const dynamic = "force-dynamic";
 
@@ -104,8 +106,9 @@ export default async function AdminBlogPage({ searchParams }: Props) {
   const params = await searchParams;
   const ok = typeof params.ok === "string" ? params.ok : null;
   const error = typeof params.error === "string" ? params.error : null;
-  const [overrides, data, base] = await Promise.all([getBlogOverrides(), loadBlogData().catch(() => null), origin()]);
-  const postRows = BLOG_POSTS.map((p) => {
+  const [overrides, data, base] = await Promise.all([getBlogOverrides(), currentPortal().features.blogLive ? loadBlogData().catch(() => null) : Promise.resolve(null), origin()]);
+  const articles = allPosts();
+  const postRows = articles.map((p) => {
     const o = withOverride(p, overrides);
     return {
       key: p.slug,
@@ -146,7 +149,7 @@ export default async function AdminBlogPage({ searchParams }: Props) {
   const avgWords = posts.filter((r) => r.report).length
     ? Math.round(posts.reduce((s, r) => s + (r.report?.words ?? 0), 0) / posts.filter((r) => r.report).length)
     : null;
-  const keywordOf = (key: string) => (key.startsWith("porownanie-") ? null : getPost(key).keyword);
+  const keywordOf = (key: string) => (key.startsWith("porownanie-") ? null : (articles.find((p) => p.slug === key)?.keyword ?? null));
 
   const table = (rows: Row[], label: string) => (
     <div className="tablewrap">
@@ -207,7 +210,7 @@ export default async function AdminBlogPage({ searchParams }: Props) {
         <div>
           <h1>Blog</h1>
           <p className="page-sub">
-            Wpisy bloga z datą, długością i oceną SEO liczoną na żywo z gotowej strony. Treść wpisów jest w kodzie (app/blog),
+            Wpisy bloga z datą, długością i oceną SEO liczoną na żywo z gotowej strony. Treść wpisów jest w kodzie (app/blog i content/blog),
             a zasady pisania w instrukcji bloga (docs/blog.md w repozytorium). Tutaj zmienisz datę wpisu i ukryjesz wpis.
           </p>
         </div>
@@ -217,7 +220,7 @@ export default async function AdminBlogPage({ searchParams }: Props) {
 
       <div className="kpis compact">
         <div className="kpi">
-          <b>{BLOG_POSTS.length}</b>
+          <b>{articles.length}</b>
           <span>artykułów</span>
         </div>
         <div className="kpi">
