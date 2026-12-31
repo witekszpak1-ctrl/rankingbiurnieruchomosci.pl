@@ -4,6 +4,41 @@ import { useEffect, useRef, useState } from "react";
 
 import { imageSrcSet, optimizedImage } from "@/lib/images";
 
+/**
+ * Czy logo jest białe na przezroczystym tle (na białym kafelku byłoby niewidoczne). Liczymy na małej kopii z serwisu
+ * zmniejszającego, bo tylko on pozwala odczytać piksele obrazka z cudzej strony. Przy każdym błędzie: nie.
+ */
+function isLightLogo(src: string): Promise<boolean> {
+  if (!/^https?:/i.test(src)) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => resolve(false);
+    img.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = c.height = 48;
+        const ctx = c.getContext("2d");
+        if (!ctx) return resolve(false);
+        ctx.drawImage(img, 0, 0, 48, 48);
+        const { data } = ctx.getImageData(0, 0, 48, 48);
+        let solid = 0;
+        let light = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 128) continue;
+          solid++;
+          if (Math.min(data[i], data[i + 1], data[i + 2]) > 215) light++;
+        }
+        resolve(solid > 20 && solid < 48 * 48 * 0.95 && light / solid > 0.85);
+      } catch {
+        resolve(false);
+      }
+    };
+    img.src = `https://wsrv.nl/?${new URLSearchParams({ url: src, w: "96", output: "png" })}`;
+  });
+}
+
 /** Szerokość wyświetlania w CSS (px) dla rozmiarów miniatur; 2x dochodzi przez srcSet. */
 const WIDTH: Record<"sm" | "md" | "lg", number> = { sm: 64, md: 128, lg: 640 };
 
@@ -44,6 +79,17 @@ export function FirmImage({
       probe.onerror = null;
     };
   }, [useOriginal]);
+  // Portal klinik: białe logo (z ciemnych nagłówków stron) dostaje ciemny kafelek.
+  const [dark, setDark] = useState(false);
+  const isLogo = Boolean(kind) && kind !== "og";
+  useEffect(() => {
+    if (!src || !isLogo || !loaded || document.documentElement.dataset.theme !== "estetyka") return;
+    let live = true;
+    void isLightLogo(src).then((v) => live && setDark(v));
+    return () => {
+      live = false;
+    };
+  }, [src, isLogo, loaded]);
   const width = WIDTH[size];
   const front = src ? (useOriginal ? src : optimizedImage(src, width)) : null;
   const frontSet = src && !useOriginal ? imageSrcSet(src, width) : undefined;
@@ -55,7 +101,7 @@ export function FirmImage({
     .map((w) => w[0]?.toUpperCase())
     .join("");
   return (
-    <span className={`firm-img ${size}${kind && kind !== "og" ? " logo" : ""}`} aria-hidden={alt && src && !failed ? undefined : true}>
+    <span className={`firm-img ${size}${isLogo ? " logo" : ""}`} data-dark={dark || undefined} aria-hidden={alt && src && !failed ? undefined : true}>
       <span className="firm-img-fallback">{initials || "?"}</span>
       {src && !failed && kind === "og" && (
         // Rozmyta kopia wypełnia tło, a obrazek na wierzchu jest widoczny w całości (bez ucinania logo i napisów).

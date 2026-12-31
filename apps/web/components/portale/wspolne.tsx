@@ -260,6 +260,11 @@ export function FirmCard({ f }: { f: TopFirm }) {
       <span className="fcard-img">
         <FirmImage src={f.coverUrl ?? f.logoUrl} kind={f.coverUrl ? "og" : "logo"} name={f.name} size="lg" />
         <span className="fcard-pos">{f.position}. miejsce</span>
+        {portal.themeId === "estetyka" && f.coverUrl && f.logoUrl && (
+          <span className="fcard-logo">
+            <FirmImage src={f.logoUrl} kind="logo" name={f.name} size="sm" />
+          </span>
+        )}
       </span>
       <span className="fcard-b">
         <b className="fcard-name">{f.name}</b>
