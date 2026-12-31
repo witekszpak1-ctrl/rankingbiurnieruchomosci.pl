@@ -90,3 +90,12 @@ Dłuższy tekst ma wnosić treść: krok po kroku, najczęstsze błędy, konkret
 2. Dopisz wpis do `BLOG_POSTS` (z `keyword`), utwórz `app/blog/<slug>/page.tsx` według istniejących wpisów, dopisz liczbę na okładkę w `coverFor()`.
 3. Uruchom `npx tsc --noEmit` i `npx vitest run` w `apps/web`, zbuduj (`npx next build`).
 4. Po wdrożeniu sprawdź wpis w `/admin/blog` (długość, ocena SEO) i popraw braki.
+
+## 11. Blog na wszystkich portalach (31.12.2026)
+
+- Każdy portal rankingowy ma blog. Wpisy są w plikach `apps/web/content/blog/<portal>/<adres>.md`: na górze tytuł, h1, opis, kategoria, fraza i data, niżej treść. Nowy plik = nowy wpis, sam trafia na listę, do mapy strony i do `llms.txt`.
+- Układ "pod AI": nagłówek-pytanie, od razu blok `answer` z krótką odpowiedzią, potem tabela. Co najmniej 3 tabele, 2-3 linki wewnętrzne i 1-2 zewnętrzne. Pilnują tego `scripts/blog/sprawdz.py` i `tests/blog-content.test.ts`.
+- `[[ranking <miasto> 10]]` i `[[ranking polska 10]]` wstawia tabelę firm z aktualnego rankingu portalu. Pozostałe liczby w tekście mają stan na dzień z nagłówka wpisu.
+- Liczby do wpisów: `scripts/blog/eksport.sql` (odczyt z bazy) i `scripts/blog/fakty.py` (zestawienia). Próg porównań: co najmniej 10 opinii u firmy i 10 firm w grupie.
+- Wpisy liczone na żywo (`lib/blog.ts`, porównania miast) ma tylko portal nieruchomości (`blogLive`).
+- Portal klinik (`estetyka`): bez nazw klinik i bez tabeli `[[ranking]]`, dopóki prawnik nie wyda opinii. Test tego pilnuje.
