@@ -235,19 +235,6 @@ export function buildSubmissionCounts(kind: SubmissionKind, slug: string): Built
   };
 }
 
-export function buildSubmissionList(kind: SubmissionKind, slug: string, status: string, limit = 200): Built {
-  const v = SUBMISSION_VIEW[kind];
-  const params: unknown[] = [slug];
-  let where = "vertical = $1";
-  if (status) { params.push(status); where += ` and status = $${params.length}`; }
-  params.push(limit);
-  return {
-    sql: `select ${v.id} as id, ${v.extra}, status, created_at, handled_at from ${v.view} where ${where}
-           order by (status = 'new') desc, created_at desc limit $${params.length}`,
-    params,
-  };
-}
-
 // ===== Oferty i miasta =====
 
 export function buildOffersList(slug: string): Built {

@@ -6,6 +6,7 @@ import { Icon, Logo, type IconName } from "@/components/ui/Icon";
 import { Pill } from "@/components/ui/ui";
 import type { User } from "@/lib/auth";
 import { listPortalNav } from "@/lib/master-repo";
+import { countOpen } from "@/lib/zgloszenia-repo";
 import { loadPanelContext, type PanelContext } from "@/lib/panel-repo";
 
 import { MobileNav } from "./MobileNav";
@@ -16,13 +17,14 @@ import { SlashFocus } from "./SlashFocus";
  * (wyszukiwanie domeny ze skrótem "/") i treść. Strony przekazują `current` (adres pozycji menu do podświetlenia).
  */
 
-type Item = { href: string; label: string; icon: IconName; badge?: string };
+/** `alert`: czerwony licznik rzeczy, na które ktoś czeka. */
+type Item = { href: string; label: string; icon: IconName; badge?: string; alert?: number };
 type Group = { title: string; items: Item[] };
 
 /** Grupy nawigacji administratora (Master Dashboard). Pozycje portali pojawiają się tylko w sekcji "Portale". */
-function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
+function adminGroups(portalNav: { slug: string; name: string }[], waiting: number): Group[] {
   return [
-    { title: "Pulpit", items: [{ href: "/admin", label: "Przegląd całości", icon: "home" }] },
+    { title: "Pulpit", items: [{ href: "/admin", label: "Przegląd całości", icon: "home" }, { href: "/admin/zgloszenia", label: "Zgłoszenia z portali", icon: "mail", alert: waiting }] },
     {
       title: "Portale",
       items: [
@@ -54,11 +56,11 @@ function adminGroups(portalNav: { slug: string; name: string }[]): Group[] {
   ];
 }
 
-function groups(user: User, ctx: PanelContext | null, current: string, portalNav: { slug: string; name: string }[]): Group[] {
+function groups(user: User, ctx: PanelContext | null, current: string, portalNav: { slug: string; name: string }[], waiting: number): Group[] {
   // W administracji menu pokazuje tylko grupy administratora i dojście do panelu klienta.
   if (user.isAdmin && current.startsWith("/admin")) {
     return [
-      ...adminGroups(current.startsWith("/admin/portale") ? portalNav : []),
+      ...adminGroups(current.startsWith("/admin/portale") ? portalNav : [], waiting),
       { title: "Konto", items: [{ href: "/panel", label: "Panel klienta", icon: "chart" }, { href: "/panel/ustawienia", label: "Ustawienia", icon: "settings" }] },
     ];
   }
@@ -78,12 +80,12 @@ function groups(user: User, ctx: PanelContext | null, current: string, portalNav
     { title: "Rozwój", items: [{ href: "/partner/panel", label: "Program partnerski", icon: "gift" }] },
     { title: "Konto", items: [{ href: "/panel/ustawienia", label: "Ustawienia", icon: "settings" }] },
   ];
-  if (user.isAdmin) g.push({ title: "Administracja", items: [{ href: "/admin", label: "Master Dashboard", icon: "shield" }] });
+  if (user.isAdmin) g.push({ title: "Administracja", items: [{ href: "/admin", label: "Master Dashboard", icon: "shield", alert: waiting }] });
   return g;
 }
 
-function Nav({ user, ctx, current, portalNav }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[] }) {
-  const gs = groups(user, ctx, current, portalNav);
+function Nav({ user, ctx, current, portalNav, waiting }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[]; waiting: number }) {
+  const gs = groups(user, ctx, current, portalNav, waiting);
   return (
     <>
       {gs.map((g) => (
@@ -94,6 +96,7 @@ function Nav({ user, ctx, current, portalNav }: { user: User; ctx: PanelContext 
               <Icon name={i.icon} size={18} />
               {i.label}
               {i.badge ? <span className="badge">{i.badge}</span> : null}
+              {i.alert ? <span className="badge alert" aria-label={`czeka: ${i.alert}`}>{i.alert > 99 ? "99+" : i.alert}</span> : null}
             </Link>
           ))}
           {g.title === "Konto" ? (
@@ -110,7 +113,7 @@ function Nav({ user, ctx, current, portalNav }: { user: User; ctx: PanelContext 
   );
 }
 
-function SidebarBody({ user, ctx, current, portalNav }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[] }) {
+function SidebarBody({ user, ctx, current, portalNav, waiting }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[]; waiting: number }) {
   const orgName = ctx?.primary?.name ?? user.name ?? user.email;
   const plan = ctx?.primary?.planName ?? "Free";
   const initial = (orgName.trim()[0] ?? "G").toUpperCase();
@@ -126,7 +129,7 @@ function SidebarBody({ user, ctx, current, portalNav }: { user: User; ctx: Panel
           <span>Pakiet {plan}</span>
         </div>
       </div>
-      <Nav user={user} ctx={ctx} current={current} portalNav={portalNav} />
+      <Nav user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} />
       <div className="sidebar-foot">
         <div className="upgrade">
           <b>Pakiety płatne wkrótce</b>
@@ -156,6 +159,7 @@ export async function AppShell({
   } catch {
     ctx = null; // powłoka nie może wywrócić strony, gdy pulpit nie da się policzyć
   }
+  const waiting = user.isAdmin ? await countOpen() : 0;
   let portalNav: { slug: string; name: string }[] = [];
   if (user.isAdmin && current.startsWith("/admin/portale")) {
     try {
@@ -167,12 +171,12 @@ export async function AppShell({
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Menu główne">
-        <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} />
+        <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} />
       </aside>
       <div className="shell-main">
         <header className="topbar">
-          <MobileNav>
-            <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} />
+          <MobileNav alert={waiting}>
+            <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} />
           </MobileNav>
           <form action={auditFormAction} className="search" role="search">
             <span className="s-ic">
@@ -182,6 +186,7 @@ export async function AppShell({
             <kbd aria-hidden="true">/</kbd>
           </form>
           <div className="top-right">
+            {waiting ? <Link href="/admin/zgloszenia" className="top-alert" title="Zgłoszenia, które czekają" aria-label={`Zgłoszenia z portali, czeka: ${waiting}`}><Icon name="mail" size={18} /><span className="badge alert">{waiting > 99 ? "99+" : waiting}</span></Link> : null}
             {user.isAdmin ? <Pill tone="brand">Administrator</Pill> : null}
             <div className="user-chip">
               <span className="avatar">{(user.email[0] ?? "G").toUpperCase()}</span>

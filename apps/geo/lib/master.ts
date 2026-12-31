@@ -130,6 +130,8 @@ export type AlertInput = {
   failedMeasurements48h: { failed: number; http503: number };
   lastMeasuredAt: Date | string | null;
   portals: PortalFact[];
+  /** Zgłoszenia z portali, na które nikt jeszcze nie odpowiedział. */
+  waiting?: number;
 };
 
 export type Alert = { key: string; tone: "bad" | "warn" | "neutral"; title: string; detail: string; href: string };
@@ -140,6 +142,10 @@ const TONE_ORDER = { bad: 0, warn: 1, neutral: 2 } as const;
 export function buildAlerts(input: AlertInput): Alert[] {
   const now = input.now ?? new Date();
   const out: Alert[] = [];
+
+  if (input.waiting) {
+    out.push({ key: "zgloszenia", tone: "bad", title: `Zgłoszenia z portali czekają na odpowiedź: ${input.waiting}`, detail: "Właściciele firm, wiadomości od firm i zapytania klientów.", href: "/admin/zgloszenia" });
+  }
 
   const failedTotal = input.failedRuns24h.reduce((s, r) => s + r.count, 0);
   if (failedTotal > 0) {

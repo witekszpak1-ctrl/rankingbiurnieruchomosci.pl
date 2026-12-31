@@ -8,6 +8,7 @@ import { Checklist, Card, DataTable, EmptyState, PageHeader, Pill, StatTile } fr
 import { loadOverview } from "@/lib/admin-repo";
 import { formatDateTime, PLATFORM_LABEL } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
+import { countOpen } from "@/lib/zgloszenia-repo";
 import { formatInt } from "@/lib/chart";
 import {
   ageHours, buildAlerts, formatAge, formatUsd, groupUsage, litescrapeCostUsd, RUN_STATUS_LABEL, runTone, splitUsage, summarizeTraffic, STAGE_MAX_AGE_HOURS,
@@ -30,14 +31,14 @@ async function loadMaster() {
 export default async function AdminMaster() {
   const me = await requireAdmin("/admin");
   const now = new Date();
-  const [o, mres] = await Promise.all([loadOverview(), safely(loadMaster)]);
+  const [o, mres, waiting] = await Promise.all([loadOverview(), safely(loadMaster), countOpen()]);
   const m = mres.ok ? mres.value : null;
   const accounts = o.accountsByPlan.reduce((s, p) => s + p.count, 0);
   const done = o.measurementsByPlatform.reduce((s, p) => s + p.done, 0);
   const plans = o.accountsByPlan.map((p) => `${p.plan}: ${p.count}`).join(", ");
 
   const alerts = m
-    ? buildAlerts({ now, lastRuns: m.lastRuns, failedRuns24h: m.failedRuns, failedMeasurements48h: m.failedMeasure, lastMeasuredAt: o.lastMeasuredAt,
+    ? buildAlerts({ now, waiting, lastRuns: m.lastRuns, failedRuns24h: m.failedRuns, failedMeasurements48h: m.failedMeasure, lastMeasuredAt: o.lastMeasuredAt,
         portals: m.portals.map((p) => ({ slug: p.slug, name: p.name, status: p.status, domain: p.domain, published: p.published, domains: p.domainsTotal })) })
     : [];
 
@@ -99,7 +100,7 @@ export default async function AdminMaster() {
         <StatTile icon="users" label="Użytkownicy" value={o.users.total} note={`konta firm: ${accounts}${plans ? ` (${plans})` : ""}`} href="/admin/uzytkownicy" />
         <StatTile icon="gift" tone="good" label="Partnerzy" value={`${o.affiliates.active} / ${o.affiliates.total}`} note={`aktywni / wszyscy, polecone konta: ${o.referrals}`} href="/admin/partnerzy" />
         <StatTile icon="mail" tone="warn" label="Lista oczekujących" hint="Osoby, które zostawiły e-mail w formularzu GeoTrace i czekają na pakiety płatne." value={o.waitlist} href="/admin/lista" />
-        <StatTile icon="mail" tone="accent" label="Zapytania klientów (30 dni)" hint="Zgłoszenia z formularzy na portalach w ostatnich 30 dniach. Sama liczba, bez danych osobowych." value={m ? formatInt(m.leads.leads30d) : "-"} note={m ? `zgłoszenia firm do obsługi: ${m.leads.requestsNew + m.leads.claimsNew}` : undefined} />
+        <StatTile icon="mail" tone="accent" label="Zapytania klientów (30 dni)" hint="Zgłoszenia z formularzy na portalach w ostatnich 30 dniach. Sama liczba, bez danych osobowych." value={m ? formatInt(m.leads.leads30d) : "-"} note={m ? `zgłoszenia firm do obsługi: ${m.leads.requestsNew + m.leads.claimsNew}` : undefined} href="/admin/zgloszenia" />
       </div>
 
       <h2 className="sec">Ruch i koszty</h2>

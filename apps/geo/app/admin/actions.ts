@@ -8,6 +8,8 @@ import { parsePortalForm } from "@/lib/master";
 import { updatePortal } from "@/lib/master-repo";
 import { UUID_RE } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
+import { isSource, TARGET_STATUSES } from "@/lib/zgloszenia";
+import { setZgloszenieStatus } from "@/lib/zgloszenia-repo";
 
 function field(form: FormData, name: string, max = 60): string {
   const v = form.get(name);
@@ -36,6 +38,21 @@ export async function toggleContactHandledAction(form: FormData): Promise<void> 
   const ok = await setContactHandled(id, field(form, "handled") === "1");
   if (!ok) redirect("/admin/kontakt?error=" + encodeURIComponent("Nie znaleziono wiadomości."));
   redirect("/admin/kontakt");
+}
+
+/** Zgłoszenie z portalu: załatwione, odrzucone albo z powrotem nowe. Powrót na skrzynkę z tymi samymi filtrami. */
+export async function setZgloszenieStatusAction(form: FormData): Promise<void> {
+  const me = await requireAdmin("/admin/zgloszenia");
+  const source = field(form, "source", 20);
+  const id = field(form, "id");
+  const status = field(form, "status", 20);
+  const wanted = field(form, "back", 200);
+  const back = /^\/admin\/zgloszenia(\?[a-z0-9=&-]*)?$/.test(wanted) ? wanted : "/admin/zgloszenia";
+  const fail = (text: string) => redirect(`${back}${back.includes("?") ? "&" : "?"}error=${encodeURIComponent(text)}`);
+  if (!isSource(source) || !UUID_RE.test(id) || !TARGET_STATUSES[source].includes(status)) return fail("Niepoprawne zgłoszenie.");
+  const ok = await setZgloszenieStatus(source, id, status, me.email);
+  if (!ok) return fail("Nie znaleziono zgłoszenia.");
+  redirect(back);
 }
 
 /** Edycja rejestru portali (domena, status, notatki). Tylko administrator; slug z ukrytego pola jest walidowany. */
