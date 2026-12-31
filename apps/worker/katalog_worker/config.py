@@ -18,7 +18,7 @@ class Settings:
     brave_api_key: str | None = field(default_factory=lambda: os.environ.get("BRAVE_API_KEY") or None)
     serper_api_key: str | None = field(default_factory=lambda: os.environ.get("SERPER_API_KEY") or None)
     mf_vat_base_url: str = field(
-        default_factory=lambda: os.environ.get("MF_VAT_BASE_URL") or "https://wl-api.mf.gov.pl"
+        default_factory=lambda: os.environ.get("MF_VAT_BASE_URL") or "https://wykazpodatnikowvat.mf.gov.pl"
     )
     krs_base_url: str = field(
         default_factory=lambda: os.environ.get("KRS_BASE_URL") or "https://api-krs.ms.gov.pl"

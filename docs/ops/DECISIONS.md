@@ -169,4 +169,7 @@ dziennie. Uruchamia go sesja główna (zadanie co 4 godziny, tylko gdy na opis c
 
 - Jeden portal z czterema kategoriami: medycyna estetyczna, chirurgia plastyczna, dermatologia i laseroterapia, przeszczep włosów.
   Salonów kosmetycznych nie dodajemy.
-- Zbieranie danych i publikacja czekają na domenę, zgodę na koszt i opinię prawnika: `docs/geo/branza-estetyka.md`.
+- Domena rankingklinikestetycznych.pl kupiona. Właściciel: „Ustaw ranking, zacznij to, wszystkie inne na razie wyłącz, a
+  przeskrapuj to te wszystkie żeby to było w miarę szybko.” Zbieranie w innych branżach wstrzymane na czas zbierania klinik,
+  ich strony działają dalej. Szacunek całości: 4 000 - 5 500 zapytań LiteScrape (ok. 0,60-0,85 USD).
+- Publikacja klinik (`auto_publish_estetyka`) osobną decyzją właściciela, bo nie ma jeszcze opinii prawnika: `docs/geo/branza-estetyka.md`.

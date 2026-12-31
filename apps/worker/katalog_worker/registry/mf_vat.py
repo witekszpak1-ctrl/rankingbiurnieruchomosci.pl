@@ -4,6 +4,9 @@ Kontrakt sprawdzony na prawdziwych odpowiedziach (10.11.2026):
 GET {base}/api/search/nips/{nip1,nip2,...}?date=YYYY-MM-DD  (do 30 NIP-ów w zapytaniu)
 -> {"result": {"entries": [{"identifier": "<nip>", "subjects": [ {...} ]} lub {"identifier", "error": {"code", "message"}}]}}
 
+Adres: od 15.10.2026 wykazpodatnikowvat.mf.gov.pl; stary wl-api.mf.gov.pl działał do 1.12.2026 i zniknął z DNS
+(https://www.gov.pl/web/kas/api-wykazu-podatnikow-vat).
+
 Ustalenia z testów na żywo:
 - limit: 100 zapytań dziennie, do 30 NIP-ów w zapytaniu (wg strony gov.pl),
 - przed API stoi ochrona Incapsula, która potrafi zwrócić HTML z kodem 200. Klient to wykrywa, ponawia z
@@ -102,7 +105,7 @@ def parse_entries(payload: dict) -> list[MfResult]:
 class MfVatClient:
     def __init__(
         self,
-        base_url: str = "https://wl-api.mf.gov.pl",
+        base_url: str = "https://wykazpodatnikowvat.mf.gov.pl",
         client: httpx.Client | None = None,
         cache: RegistryCache | None = None,
         *,

@@ -1,6 +1,7 @@
 # Branża: kliniki estetyczne (`estetyka`)
 
-Stan 31.12.2026: kod, wygląd i pakiet branży gotowe, portal nie działa publicznie. Danych nie zbieraliśmy.
+Stan 31.12.2026: domena rankingklinikestetycznych.pl kupiona, właściciel kazał zbierać kliniki. Lista klinik jest publiczna dopiero po
+włączeniu `auto_publish_estetyka`.
 Podgląd na zmyślonych klinikach: https://witekcrm.com/demo/ranking-klinik (kopia statyczna w repo witek-crm, `public/demo/ranking-klinik`).
 
 ## Podział (decyzja właściciela 31.12.2026)
@@ -19,15 +20,12 @@ lekarze ([Gazeta Lekarska, 3.02.2026](https://gazetalekarska.pl/kto-moze-wykonyw
 
 ## Zanim portal ruszy
 
-1. Domena. Robocza w pakiecie: `portal-estetyka-witek1.vercel.app`. Po wyborze zmienić ją w `vertical.yaml` i `apps/web/portals/estetyka.ts`,
-   dopisać adres e-mail portalu, domenę do mapy w `tests/portal.test.ts` i klucz licznika `pulseSite` (dziś pusty, więc skrypt licznika się nie ładuje).
-2. Opinia prawnika (pytania niżej). Bez niej nie publikujemy.
-3. Zgoda właściciela na próbkę danych: ok. 0,70 USD (LiteScrape). Ręcznie, `collect-sample.yml`, pole `estetyka`.
-4. Baza: wiersz w `verticals`, `auto_publish_estetyka` = false. `apps/geo` i `db/geo` mają listy branż z ograniczeniem CHECK, więc
-   potrzebna jest migracja z rolą właściciela.
-5. Automat: dopisać `estetyka` w `DAILY_ALL.md`, `collect-scheduled.yml`, `import.yml` i `apps/geo/lib/schedule.ts`, przenieść w
-   `tests/test_daily_paths.py` z `PREPARED` do `OTHERS`. Klucz `geo_ranking` w `vertical.yaml` dopisać na końcu: sam wpis
-   włącza cotygodniowy płatny pomiar w AI.
+1. Domena: DNS na serwer, `SITE_URL` w Coolify, klucz licznika `pulseSite` (dziś pusty, więc skrypt licznika się nie ładuje).
+   `domain` w `vertical.yaml` zostaje robocza jak w innych branżach.
+2. Opinia prawnika (pytania niżej) i decyzja właściciela o publikacji.
+3. Zbieranie: serwer, zadanie `collect` z branżą `estetyka`. Opisy piszą zadania Claude Code, które biorą każdą branżę z kolejki.
+4. Tabele fraz i pomiaru AI w `db/geo` mają sztywną listę branż (CHECK), potrzebna migracja z rolą właściciela. Nie blokuje portalu.
+5. Klucz `geo_ranking` w `vertical.yaml` dopisać na końcu, za zgodą właściciela: sam wpis włącza cykliczny płatny pomiar w AI.
 6. Dalej lista z `.claude/skills/standard-portalu/SKILL.md`, punkt 5.
 
 ## Pytania do prawnika

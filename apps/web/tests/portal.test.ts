@@ -351,6 +351,7 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
       przeprowadzki: "rankingfirmprzeprowadzkowych.pl",
       weterynarze: "rankinglecznic.pl",
       rachunkowe: "rankingrachunkowych.pl",
+      estetyka: "rankingklinikestetycznych.pl",
     };
     const ascii = (s: string) =>
       s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/\s+/g, "");

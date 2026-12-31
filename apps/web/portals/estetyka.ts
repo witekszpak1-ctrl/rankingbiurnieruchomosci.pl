@@ -1,7 +1,7 @@
 /**
  * Portal nr 9: kliniki medycyny estetycznej i chirurgii plastycznej (plan z 28.11.2026: pozycja 15). Jeden ranking i cztery
  * kategorie potwierdzone przez właściciela 31.12.2026: medycyna estetyczna, chirurgia plastyczna, dermatologia i lasery,
- * przeszczep włosów. Bez salonów kosmetycznych. Nazwa robocza do czasu wyboru domeny.
+ * przeszczep włosów. Bez salonów kosmetycznych. Nazwa z domeny rankingklinikestetycznych.pl (właściciel kupił ją 31.12.2026).
  * Dane: branża "estetyka" w bazie (listings.vertical_id). Typ schema.org: MedicalClinic.
  * Podmioty lecznicze i lekarze: przed publikacją opinia prawna (docs/geo/branza-estetyka.md). Portal nie ocenia leczenia.
  */
@@ -9,7 +9,7 @@ import { servicePortal } from "./service-portal";
 
 export const estetyka = servicePortal({
   slug: "estetyka",
-  pulseSite: "", // licznik WitekCRM: klucz dopisujemy po wyborze domeny
+  pulseSite: "", // licznik WitekCRM: klucz dopisujemy po podłączeniu domeny
   brand: "Ranking Klinik Estetycznych",
   siteName: "Ranking klinik estetycznych",
   shortName: "RK",

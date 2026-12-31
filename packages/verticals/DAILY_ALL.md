@@ -1,6 +1,6 @@
 # Sesja zbiorcza Claude Code: opisy firm dla wszystkich portali
 
-Jedna zaplanowana sesja (świeża, Sonnet 5.5) pisze opisy dla nieruchomości i dla siedmiu pozostałych branż. Ta instrukcja
+Jedna zaplanowana sesja (świeża, Sonnet 5.5) pisze opisy dla nieruchomości i dla ośmiu pozostałych branż. Ta instrukcja
 tylko porządkuje kolejność i limity. Szczegóły pracy dla każdej branży są w jej pliku `prompts/daily.md`.
 Gdy nigdzie nie ma paczek do opisania, nie instaluj niczego i nie uruchamiaj subagentów: zapisz raport z `described: 0`
 i przejdź do kroku 3. Oszczędzaj tokeny. Nie szukasz kandydatów w żadnej z innych branż.
@@ -21,7 +21,7 @@ bash scripts/queue_sync.sh pull
 | Branża (slug) | Paczki | Wyniki | Pominięte | Instrukcja i prompt |
 |---|---|---|---|---|
 | `nieruchomosci` | `queue/pending/describe/*.json` | `queue/results/describe/` | `queue/results/skipped/describe/` | `packages/verticals/nieruchomosci/prompts/daily.md`, prompt z panelu `queue/prompts/describe.md` |
-| `rachunkowe`, `oze`, `remonty`, `budowlane`, `warsztaty`, `przeprowadzki`, `weterynarze` | `queue/pending/<slug>/describe/*.json` | `queue/results/<slug>/describe/` | `queue/results/<slug>/skipped/describe/` | `packages/verticals/<slug>/prompts/daily.md`, prompt `packages/verticals/<slug>/prompts/describe.md` (nie ten z panelu) |
+| `rachunkowe`, `oze`, `remonty`, `budowlane`, `warsztaty`, `przeprowadzki`, `weterynarze`, `estetyka` | `queue/pending/<slug>/describe/*.json` | `queue/results/<slug>/describe/` | `queue/results/<slug>/skipped/describe/` | `packages/verticals/<slug>/prompts/daily.md`, prompt `packages/verticals/<slug>/prompts/describe.md` (nie ten z panelu) |
 
 Paczka jest "do zrobienia", gdy nie ma pliku o tej samej nazwie w wynikach ani w pominiętych tej samej branży.
 
@@ -35,7 +35,7 @@ pomijanie, `push-results`). Nieruchomości mają pierwszeństwo w limicie.
 Limit na całą sesję: 300 paczek łącznie ze wszystkich branż (razem z krokiem 1). Wolne miejsce po nieruchomościach
 (300 minus opisane i pominięte) dzielisz na pozostałe branże po kolei (round-robin: po 20 paczek z każdej branży
 z niepustą kolejką, w kolejności `rachunkowe`, `oze`, `remonty`, `budowlane`, `warsztaty`, `przeprowadzki`,
-`weterynarze`, aż do wyczerpania limitu albo paczek). Branże bez paczek pomijasz bez żadnej pracy.
+`weterynarze`, `estetyka`, aż do wyczerpania limitu albo paczek). Branże bez paczek pomijasz bez żadnej pracy.
 
 Dla każdej branży z paczkami wykonaj sekcję 1 jej `packages/verticals/<slug>/prompts/daily.md`: ścieżki z `<slug>/`,
 prompt `packages/verticals/<slug>/prompts/describe.md`, lista pominięć specyficzna dla branży, walidator
