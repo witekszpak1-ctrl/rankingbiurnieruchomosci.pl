@@ -4,10 +4,11 @@ const repo = vi.hoisted(() => ({ claimUnmailed: vi.fn(), releaseUnmailed: vi.fn(
 vi.mock("../lib/zgloszenia-repo", () => repo);
 
 import { inboxHref, mailContent, newCountText, nipCheck, parseFilter } from "../lib/zgloszenia";
-import { mailConfig, sendNewZgloszenia } from "../lib/zgloszenia-mail";
+import { crmStatsConfig } from "../lib/crm-traffic";
+import { sendNewZgloszenia } from "../lib/zgloszenia-mail";
 
 const item = { source: "claims" as const, id: "1", kind: "claim", portalName: "rankingrachunkowych.pl", firmName: "Biuro Alfa", cityName: "Kraków" };
-const env = { SMTP_HOST: "h", SMTP_USER: "u", SMTP_PASSWORD: "p", ALERT_EMAIL: "a@example.com" };
+const config = { base: "https://crm.example.com", token: "t" };
 
 describe("skrzynka zgłoszeń", () => {
   it("czyta filtry z adresu i odrzuca śmieci", () => {
@@ -30,23 +31,22 @@ describe("skrzynka zgłoszeń", () => {
 });
 
 describe("e-mail o zgłoszeniach", () => {
-  it("mówi, z jakiego portalu i której firmy, i prowadzi do skrzynki", () => {
-    const m = mailContent([item], "https://aistats.pl");
+  it("mówi, z jakiego portalu i której firmy", () => {
+    const m = mailContent([item]);
     expect(m.subject).toBe("1 nowe zgłoszenie: rankingrachunkowych.pl");
-    expect(m.text).toContain("- rankingrachunkowych.pl: zgłoszenie właściciela, przejęcie profilu, Biuro Alfa (Kraków)");
-    expect(m.text).toContain("https://aistats.pl/admin/zgloszenia");
+    expect(m.lines).toEqual(["rankingrachunkowych.pl: zgłoszenie właściciela, przejęcie profilu, Biuro Alfa (Kraków)"]);
   });
-  it("bez kompletu zmiennych nic nie rezerwuje", async () => {
-    expect(mailConfig({ ...env, ALERT_EMAIL: "" })).toBeNull();
+  it("bez tokenu CRM nic nie rezerwuje", async () => {
+    expect(crmStatsConfig({})).toBeNull();
     expect(await sendNewZgloszenia(null)).toBe(0);
     expect(repo.claimUnmailed).not.toHaveBeenCalled();
   });
   it("po nieudanej wysyłce zwalnia zgłoszenia do następnej próby", async () => {
     repo.claimUnmailed.mockResolvedValue([item]);
-    const send = vi.fn().mockRejectedValueOnce(new Error("smtp")).mockResolvedValue(undefined);
-    await expect(sendNewZgloszenia(mailConfig(env), send)).rejects.toThrow("smtp");
+    const send = vi.fn().mockRejectedValueOnce(new Error("crm")).mockResolvedValue(undefined);
+    await expect(sendNewZgloszenia(config, send)).rejects.toThrow("crm");
     expect(repo.releaseUnmailed).toHaveBeenCalledWith([item]);
-    expect(await sendNewZgloszenia(mailConfig(env), send)).toBe(1);
+    expect(await sendNewZgloszenia(config, send)).toBe(1);
     expect(repo.releaseUnmailed).toHaveBeenCalledTimes(1);
   });
 });

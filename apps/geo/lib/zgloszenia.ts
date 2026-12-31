@@ -76,15 +76,15 @@ export function newCountText(n: number): string {
 export type MailItem = { source: Source; kind: string; portalName: string | null; firmName: string | null; cityName: string | null };
 
 /** E-mail o nowych zgłoszeniach. Celowo bez imion, adresów, telefonów i treści: te są tylko w panelu po zalogowaniu. */
-export function mailContent(items: MailItem[], siteUrl: string): { subject: string; text: string } {
+export function mailContent(items: MailItem[]): { subject: string; lines: string[] } {
   const portals = [...new Set(items.map((i) => i.portalName).filter(Boolean))];
   const where = portals.length === 1 ? `: ${portals[0]}` : portals.length ? ` z ${portals.length} portali` : "";
   const lines = items.map((i) => {
     const firm = i.firmName ? `, ${i.firmName}${i.cityName ? ` (${i.cityName})` : ""}` : "";
-    return `- ${i.portalName ?? "portal nieznany"}: ${SOURCE_LABEL[i.source].toLowerCase()}, ${kindLabel(i.source, i.kind)}${firm}`;
+    return `${i.portalName ?? "portal nieznany"}: ${SOURCE_LABEL[i.source].toLowerCase()}, ${kindLabel(i.source, i.kind)}${firm}`;
   });
   return {
     subject: `${newCountText(items.length)}${where}`,
-    text: `${lines.join("\n")}\n\nKontakt i treść przeczytasz tutaj:\n${siteUrl}/admin/zgloszenia\n`,
+    lines,
   };
 }

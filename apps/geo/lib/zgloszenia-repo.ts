@@ -38,11 +38,11 @@ export async function listZgloszenia(f: Filter, limit = 300): Promise<Zgloszenie
  * Kontakt od właściciela firmy (Witek 31.12.2026: zgłoszenie właściciela od razu uzupełnia naszą bazę, ale niejawnie).
  * Bierzemy go wprost ze zgłoszeń, a nie z tabeli contacts, bo z niej telefon trafia na publiczny profil, a robot ją nadpisuje.
  * Dzięki temu kontakt jest od chwili wysłania formularza i znika razem ze zgłoszeniem po 24 miesiącach, jak w polityce prywatności.
- * Firma w kilku miastach ma kilka wpisów: łączy je wspólna domena. Zgłoszeń odrzuconych nie pokazujemy.
+ * Firma w kilku miastach ma kilka wpisów: łączy je wspólna domena. Zgłoszeń odrzuconych i próśb o usunięcie firmy nie pokazujemy.
  */
 export type OwnerContact = { id: string; name: string | null; role: string | null; email: string; phone: string | null; status: string; createdAt: Date };
 
-const OWNER_OF = (listing: string) => `z.source = 'claims' and z.status <> 'rejected' and (z.listing_id = ${listing} or z.listing_id in (
+const OWNER_OF = (listing: string) => `z.source = 'claims' and z.kind <> 'remove' and z.status <> 'rejected' and (z.listing_id = ${listing} or z.listing_id in (
   select o.listing_id from geo.v_portal_firm_domains m join geo.v_portal_firm_domains o on o.host = m.host where m.listing_id = ${listing}))`;
 
 export async function loadOwnerContacts(listingId: string): Promise<OwnerContact[]> {

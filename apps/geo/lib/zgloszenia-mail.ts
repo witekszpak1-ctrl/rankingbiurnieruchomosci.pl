@@ -1,43 +1,36 @@
-import nodemailer from "nodemailer";
-
+import { crmStatsConfig } from "./crm-traffic";
 import { mailContent } from "./zgloszenia";
 import { claimUnmailed, releaseUnmailed } from "./zgloszenia-repo";
 
 /**
  * E-mail o nowych zgłoszeniach z portali. Co 2 minuty sprawdzamy bazę i wysyłamy jeden mail o wszystkim, co doszło.
- * Zmienne jak w robocie (apps/worker/katalog_worker/balance.py): SMTP_HOST, SMTP_PORT (465), SMTP_USER, SMTP_PASSWORD,
- * ALERT_EMAIL (odbiorca) i ALERT_FROM (nadawca). Bez kompletu zmiennych nic nie wysyłamy i niczego nie oznaczamy.
+ * Pocztę ma Witek CRM (POST /api/webhooks/aistats/zgloszenia, ten sam CRM_STATS_TOKEN co „Ruch i boty”), więc AI Stats nie trzyma
+ * haseł do skrzynki, a odbiorcę zna tylko CRM. Bez tokenu nic nie wysyłamy i niczego nie oznaczamy.
  */
 
 const EVERY_MS = 2 * 60_000;
 
-export type MailConfig = { host: string; port: number; user: string; pass: string; to: string; from: string };
+export type CrmConfig = { base: string; token: string };
+export type SendFn = (c: CrmConfig, subject: string, lines: string[]) => Promise<void>;
 
-export function mailConfig(env: Record<string, string | undefined> = process.env): MailConfig | null {
-  const v = (n: string) => env[n]?.trim() ?? "";
-  const [host, user, pass, to] = [v("SMTP_HOST"), v("SMTP_USER"), v("SMTP_PASSWORD"), v("ALERT_EMAIL")];
-  if (!host || !user || !pass || !to) return null;
-  return { host, port: Number(v("SMTP_PORT")) || 465, user, pass, to, from: v("ALERT_FROM") || user };
-}
-
-export type SendFn = (c: MailConfig, subject: string, text: string) => Promise<void>;
-
-const smtpSend: SendFn = async (c, subject, text) => {
-  const transport = nodemailer.createTransport({
-    host: c.host, port: c.port, secure: c.port === 465, requireTLS: true, auth: { user: c.user, pass: c.pass },
-    connectionTimeout: 20_000, greetingTimeout: 20_000, socketTimeout: 30_000,
+const crmSend: SendFn = async (c, subject, lines) => {
+  const res = await fetch(`${c.base}/api/webhooks/aistats/zgloszenia`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ subject, lines }),
+    signal: AbortSignal.timeout(30_000),
   });
-  await transport.sendMail({ from: { name: "AI Stats", address: c.from }, to: c.to, subject, text });
+  if (!res.ok) throw Object.assign(new Error("CRM"), { code: `CRM ${res.status}` });
 };
 
 /** Jedna runda: zwraca liczbę zgłoszeń, o których poszedł mail. */
-export async function sendNewZgloszenia(config = mailConfig(), send: SendFn = smtpSend): Promise<number> {
+export async function sendNewZgloszenia(config = crmStatsConfig(), send: SendFn = crmSend): Promise<number> {
   if (!config) return 0;
   const items = await claimUnmailed();
   if (!items.length) return 0;
-  const { subject, text } = mailContent(items, "https://aistats.pl");
+  const { subject, lines } = mailContent(items);
   try {
-    await send(config, subject, text);
+    await send(config, subject, lines);
   } catch (e) {
     await releaseUnmailed(items);
     throw e;
@@ -49,7 +42,7 @@ const g = globalThis as unknown as { __zgloszeniaTimer?: NodeJS.Timeout };
 
 /** Uruchamiane raz przy starcie serwera (instrumentation.ts). Kolejna runda rusza dopiero po końcu poprzedniej. */
 export function startZgloszeniaMail(): void {
-  if (g.__zgloszeniaTimer || !mailConfig()) return;
+  if (g.__zgloszeniaTimer || !crmStatsConfig()) return;
   const round = async () => {
     try {
       const n = await sendNewZgloszenia();

@@ -116,9 +116,9 @@ Decyzja Witka 31.12.2026: wszystko, co ludzie wysyłają na portalach, trafia do
   do tabel, status zmienia funkcja `geo.set_zgloszenie_status` (z wpisem w `audit_log`).
 - Portal wiadomości z `/dla-firm`: kolumna `requests.portal` (migracja katalogu 0026). Starsze przypisujemy po NIP, a bez NIP są jako „Portal nieznany”.
 - Czerwony licznik w menu i na górze = zgłoszenia nowe i w toku.
-- E-mail o nowych: `lib/zgloszenia-mail.ts`, co 2 minuty, uruchamia go `instrumentation.ts`. Zmienne: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
-  `SMTP_PASSWORD`, `ALERT_EMAIL`, `ALERT_FROM` (jak w robocie). Bez nich maili nie ma. W mailu nie ma danych osobowych, tylko portal, firma i link.
-- Kontakt od właściciela: karta firmy i lista firm pokazują imię, telefon i e-mail ze zgłoszeń (bez odrzuconych). Nigdy nie wpisujemy go do
+- E-mail o nowych: `lib/zgloszenia-mail.ts`, co 2 minuty, uruchamia go `instrumentation.ts`. Wysyła Witek CRM
+  (`POST /api/webhooks/aistats/zgloszenia`), token `CRM_STATS_TOKEN` ten sam co w „Ruch i boty”. Bez niego maili nie ma. W mailu nie ma danych osobowych, tylko portal, firma i link.
+- Kontakt od właściciela: karta firmy i lista firm pokazują imię, telefon i e-mail ze zgłoszeń (bez odrzuconych i próśb o usunięcie). Nigdy nie wpisujemy go do
   `contacts`, bo stamtąd telefon trafia na publiczny profil.
 - Nowy portal nie wymaga niczego: zapisuje do tej samej bazy.
 
