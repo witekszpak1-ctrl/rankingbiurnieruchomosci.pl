@@ -70,8 +70,9 @@ export default async function AwardMailPage() {
     <>
       <h1>Maile do laureatów Wyróżnień</h1>
       <div className="alert warn">
-        <strong>Wysyłka wyłączona: to tylko podgląd, żaden mail nie wychodzi.</strong> Przed startem: skrzynka na domenie portalu
-        (dziś domena nie ma poczty), rekordy SPF, DKIM i DMARC, migracja bazy 0025_award_mails i zgoda właściciela.
+        <strong>Maile z odznaką do biur z 1. miejsca wysyła panel flyilo:</strong>{" "}
+        <a href="https://flyilo.com/admin/wysylka/laureaci">lista biur i stan wysyłki</a>. Ta strona to starszy podgląd innego maila (pierwsza trójka
+        w mieście). Z niej nic nie wychodzi, a jej liczniki nie obejmują maili wysłanych z flyilo.
       </div>
       <p className="note">
         Jeden mail do każdej firmy z pierwszej trójki w mieście (ta sama lista co na stronie <Link href={AWARD.path}>{AWARD.title}</Link>), najwyżej{" "}
