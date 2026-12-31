@@ -236,3 +236,26 @@ def test_details_queue_retries_unreachable_sites_after_a_day(db):
     repo.save_brand_details(brand, vertical, [], None, [])
     db.execute("update brand_details set checked_at = now() - interval '8 days'")
     assert queued() == []
+
+
+def test_opted_out_firm_never_comes_back(db):
+    """Firma, która zażądała usunięcia: robot nie zakłada jej nowego wpisu ani nie publikuje wycofanego."""
+    from katalog_worker.repo import Repo
+
+    vertical = db.execute("insert into verticals (slug, name) values ('nieruchomosci', 'Nieruchomości') returning id").fetchone()["id"]
+    cities = [db.execute("insert into cities (name, slug) values (%s, %s) returning id", c).fetchone()["id"] for c in (("Elbląg", "elblag"), ("Malbork", "malbork"))]
+    repo = Repo(db)
+    repo.set_setting("opt_out_hosts", ["usunieta.example"])
+    status = {}
+    for host in ("usunieta.example", "zostaje.example"):
+        brand = str(db.execute("insert into brands (name) values (%s) returning id", (host,)).fetchone()["id"])
+        db.execute("insert into domains (host, canonical_url, brand_id) values (%s, %s, %s)", (host, f"https://{host}", brand))
+        removed = db.execute(
+            "insert into listings (brand_id, vertical_id, city_id, status) values (%s, %s, %s, 'removed') returning id",
+            (brand, vertical, cities[0]),
+        ).fetchone()["id"]
+        repo.upsert_listing(brand, str(vertical), str(cities[0]), "verified")
+        new = repo.upsert_listing(brand, str(vertical), str(cities[1]), "verified")
+        repo.publish_listing(new, str(cities[1]), host.split(".")[0], None)
+        status[host] = [db.execute("select status from listings where id = %s", (i,)).fetchone()["status"] for i in (removed, new)]
+    assert status == {"usunieta.example": ["removed", "removed"], "zostaje.example": ["removed", "published"]}
