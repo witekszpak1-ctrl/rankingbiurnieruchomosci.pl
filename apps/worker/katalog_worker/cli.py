@@ -297,6 +297,15 @@ def cmd_contacts(args) -> int:
     return 0
 
 
+def cmd_logos(args) -> int:
+    from .pipeline import stage_logos
+
+    with connect() as conn:
+        ctx, settings = _context(args, conn)
+        _print(stage_logos(ctx, _fetcher(settings), args.limit, dry_run=args.dry_run))
+    return 0
+
+
 def cmd_details(args) -> int:
     from .pipeline import stage_details
 
@@ -952,6 +961,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--published-only", action="store_true", help="tylko firmy z opublikowanym wpisem (uzupełnienie wstecz)")
     p.add_argument("--ready-only", action="store_true", help="tylko firmy z wpisem opublikowanym albo gotowym do publikacji (zwalidowany opis)")
     p.add_argument("--missing-email", action="store_true", help="tylko firmy bez zapisanego adresu e-mail (ponowne szukanie maili)")
+    p = add("logos", cmd_logos, "logo i zdjęcie firm z ich stron głównych (za darmo, bez LiteScrape)")
+    p.add_argument("--limit", type=int, default=1000)
+    p.add_argument("--dry-run", action="store_true", help="tylko pokaż, bez zapisu")
+
     p = add("details", cmd_details, "cennik i cechy firm z ich stron (LiteScrape tylko, gdy strona blokuje serwer)")
     p.add_argument("--limit", type=int, default=100)
     p.add_argument("--max-age-days", type=int, default=30, help="odczytaj ponownie firmy sprawdzone dawniej niż tyle dni")
