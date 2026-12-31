@@ -2,7 +2,7 @@
 
 Jedno centralne miejsce właściciela: portale, wspólny rejestr firm, robot danych, pomiary AI i biznes GeoTrace.
 Zbudowane w istniejącej administracji i powłoce z paskiem bocznym (system wyglądu: `docs/geo/wyglad.md`). Wszystkie strony:
-`requireAdmin`, `Cache-Control: private, no-store`, bez danych osobowych, bez płatnych zapytań (tylko odczyt z bazy).
+`requireAdmin`, `Cache-Control: private, no-store`, bez danych osobowych (wyjątek: `/admin/zgloszenia`), bez płatnych zapytań (tylko odczyt z bazy).
 
 ## Migracja `db/geo/0005_master_dashboard.sql` (rola właściciela bazy)
 
@@ -107,6 +107,21 @@ Zapis klucza: w bazie tylko szyfrogram, HTML bez tekstu jawnego. `katalog_app`: 
 `select *` odrzucone. Portal `weterynarze`: bez decyzji i po "Tylko niezbędne" brak skryptów i zapytań do Meta, Google i TikTok; po "Akceptuję wszystkie" skrypty
 i zapytania są. Portal nieruchomości (bez pikseli): HTML 7 adresów po usunięciu nazw plików z hashami i identyfikatora budowy identyczny z wersją sprzed zmiany.
 
+## Zgłoszenia z portali (`/admin/zgloszenia`, migracja `0020_zgloszenia.sql`)
+
+Decyzja Witka 31.12.2026: wszystko, co ludzie wysyłają na portalach, trafia do aistats.pl. Jedna skrzynka na zgłoszenia właścicieli
+(`owner_claims`), wiadomości z `/dla-firm` (`requests`) i zapytania klientów (`leads`), z kontaktem i treścią.
+
+- Jedyne miejsce AI Stats z danymi osobowymi z portali: widok `geo.v_zgloszenia` czyta tylko ta strona, po `requireAdmin`. `geo_app` nie ma praw
+  do tabel, status zmienia funkcja `geo.set_zgloszenie_status` (z wpisem w `audit_log`).
+- Portal wiadomości z `/dla-firm`: kolumna `requests.portal` (migracja katalogu 0026). Starsze przypisujemy po NIP, a bez NIP są jako „Portal nieznany”.
+- Czerwony licznik w menu i na górze = zgłoszenia nowe i w toku.
+- E-mail o nowych: `lib/zgloszenia-mail.ts`, co 2 minuty, uruchamia go `instrumentation.ts`. Wysyła Witek CRM
+  (`POST /api/webhooks/aistats/zgloszenia`), token `CRM_STATS_TOKEN` ten sam co w „Ruch i boty”. Bez niego maili nie ma. W mailu nie ma danych osobowych, tylko portal, firma i link.
+- Kontakt od właściciela: karta firmy i lista firm pokazują imię, telefon i e-mail ze zgłoszeń (bez odrzuconych i próśb o usunięcie). Nigdy nie wpisujemy go do
+  `contacts`, bo stamtąd telefon trafia na publiczny profil.
+- Nowy portal nie wymaga niczego: zapisuje do tej samej bazy.
+
 ## Szczegóły portalu (migracja `0007_portal_detail.sql`)
 
 `/admin/portale/<slug>` to sekcja z zakładkami (podgląd tylko do odczytu, te same dane co panel katalogu `apps/web /admin`, ograniczone do branży portalu).
@@ -121,7 +136,7 @@ Decyzje (zatwierdzanie, odrzucanie, publikacja, kolejka miast) zostają w panelu
 | `/domeny` | wszystkie znalezione strony: stany jak w panelu portalu plus kolejka weryfikacji, miasto, szukanie, powody, klasyfikacja, firma |
 | `/miasta`, `/miasta/<slug miasta>` | kolejka miast branży, postęp (firmy, w przygotowaniu, strony, ostatnie szukanie), szczegóły miasta |
 | `/przebiegi` | przebiegi robota tej branży (etap, status, zakres 1/7/30 dni), błędy, wyszukiwania dziennie |
-| `/zgloszenia` | zapytania klientów, zgłoszenia właścicieli, wiadomości od firm: liczby, status, daty, firma i miasto. Bez imion, e-maili, telefonów, treści |
+| `/zgloszenia` | przekierowanie do wspólnej skrzynki `/admin/zgloszenia` z filtrem portalu |
 | `/oferty` | tylko nieruchomości (oferty ze stron biur) |
 | `/ruch` | każdy portal: ludzie i boty 30 dni, boty 7 dni, źródła wejść (widoki z kolumną `portal`) |
 

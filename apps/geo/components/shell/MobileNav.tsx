@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 
 /** Wysuwane menu na telefonie (pasek boczny jest wtedy ukryty). Zamyka się klawiszem Esc, przyciskiem i kliknięciem w tło. */
-export function MobileNav({ children }: { children: ReactNode }) {
+export function MobileNav({ children, alert = 0 }: { children: ReactNode; alert?: number }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -17,6 +17,7 @@ export function MobileNav({ children }: { children: ReactNode }) {
     <div className="mnav">
       <button type="button" className="mnav-btn" aria-label="Otwórz menu" aria-expanded={open} onClick={() => setOpen(true)}>
         <Icon name="menu" size={20} />
+        {alert ? <span className="mnav-dot" aria-hidden="true" /> : null}
       </button>
       {open ? (
         <>

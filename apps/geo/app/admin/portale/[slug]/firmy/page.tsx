@@ -3,12 +3,13 @@ import Link from "next/link";
 import { PortalAdminLink, PortalFrame } from "@/components/portal/PortalFrame";
 import { DomainStatus, FirmStatus, Pager, ReadOnlyNote } from "@/components/portal/parts";
 import { type SP } from "@/components/Notice";
-import { Card, DataTable } from "@/components/ui/ui";
+import { Card, DataTable, Pill } from "@/components/ui/ui";
 import { formatDate } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt } from "@/lib/chart";
 import { safely } from "@/lib/master-repo";
 import { FIRM_STATUS_LABEL, FIRM_STATUSES, listHref, pageCount, parseFirmFilters, PORTAL_PAGE_SIZE } from "@/lib/portal-detail";
+import { listingsWithOwner } from "@/lib/zgloszenia-repo";
 import { loadFirmCities, loadFirms, MIGRATION_0007_HINT } from "@/lib/portal-detail-repo";
 
 export const metadata = { title: "Firmy portalu" };
@@ -25,6 +26,7 @@ export default async function PortalFirms({ params, searchParams }: { params: Pr
         const res = await safely(async () => ({ firms: await loadFirms(slug, f), cities: await loadFirmCities(slug) }));
         if (!res.ok) return <p className="error" role="alert">{MIGRATION_0007_HINT}</p>;
         const { firms, cities } = res.value;
+        const withOwner = await safely(() => listingsWithOwner(firms.rows.map((r) => r.listingId)));
         const pages = pageCount(firms.total);
         const href = (p: number) => listHref(base, { status: f.status, miasto: f.city, q: f.q, strona: p });
         return (
@@ -53,7 +55,7 @@ export default async function PortalFirms({ params, searchParams }: { params: Pr
               actions={<PortalAdminLink portalUrl={portal.url} path="/firms">Lista w panelu portalu</PortalAdminLink>}>
               <DataTable
                 columns={[
-                  { header: "Firma", cell: (r: (typeof firms.rows)[number]) => <><Link href={`${base}/${r.listingId}`}>{r.firmName}</Link>{r.domainHost ? <div className="muted small">{r.domainHost}</div> : null}</> },
+                  { header: "Firma", cell: (r: (typeof firms.rows)[number]) => <><Link href={`${base}/${r.listingId}`}>{r.firmName}</Link>{r.domainHost ? <div className="muted small">{r.domainHost}</div> : null}{withOwner.ok && withOwner.value.has(r.listingId) ? <div><Pill tone="good">kontakt właściciela</Pill></div> : null}</> },
                   { header: "Miasto", cell: (r) => r.cityName },
                   { header: "Wpis", cell: (r) => <FirmStatus status={r.status} /> },
                   { header: "Domena", cell: (r) => <DomainStatus status={r.domainStatus} /> },

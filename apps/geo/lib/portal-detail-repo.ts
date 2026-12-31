@@ -1,7 +1,7 @@
 import { query } from "./db";
 import {
   buildCityFirms, buildCityProgress, buildDomainsCount, buildDomainsList, buildDomainStateCounts, buildFirmsCount, buildFirmsList,
-  buildOffersList, buildRunsList, buildSubmissionCounts, buildSubmissionList, type DomainFilters, type FirmFilters, type RunFilters,
+  buildOffersList, buildRunsList, buildSubmissionCounts, type DomainFilters, type FirmFilters, type RunFilters,
   type SubmissionKind,
 } from "./portal-detail";
 
@@ -214,14 +214,6 @@ export async function loadSubmissionCounts(kind: SubmissionKind, slug: string): 
   const q = buildSubmissionCounts(kind, slug);
   const rows = await query<{ status: string; n: number; n30: number; last_at: Date | null }>(q.sql, q.params);
   return rows.map((r) => ({ status: r.status, n: r.n, n30: r.n30, lastAt: r.last_at }));
-}
-
-export type SubmissionRow = { id: string; kind: string; status: string; firmName: string | null; listingId: string | null; cityName: string | null; createdAt: Date; handledAt: Date | null };
-
-export async function loadSubmissions(kind: SubmissionKind, slug: string, status: string): Promise<SubmissionRow[]> {
-  const q = buildSubmissionList(kind, slug, status);
-  const rows = await query<{ id: string; kind: string; status: string; firm_name: string | null; listing_id: string | null; city_name: string | null; created_at: Date; handled_at: Date | null }>(q.sql, q.params);
-  return rows.map((r) => ({ id: r.id, kind: r.kind, status: r.status, firmName: r.firm_name, listingId: r.listing_id, cityName: r.city_name, createdAt: r.created_at, handledAt: r.handled_at }));
 }
 
 // ===== Oferty =====

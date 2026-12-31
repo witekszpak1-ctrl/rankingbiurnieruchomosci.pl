@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildCityFirms, buildDomainsCount, buildDomainsList, buildDomainStateCounts, buildFirmsCount, buildFirmsList, buildOffersList, buildRunsList,
-  buildSubmissionCounts, buildSubmissionList, DOMAIN_STATES, domainState, likePattern, listHref, pageCount, parseDomainFilters, parseFirmFilters,
+  buildSubmissionCounts, DOMAIN_STATES, domainState, likePattern, listHref, pageCount, parseDomainFilters, parseFirmFilters,
   parseRunFilters, parseStatusFilter, PORTAL_PAGE_SIZE, portalAdminUrl, portalTabs,
 } from "../lib/portal-detail";
 
@@ -62,7 +62,6 @@ describe("zapytania są ograniczone do branży (slug jako $1) i parametryzowane"
     buildDomainStateCounts(slug),
     buildRunsList(slug, parseRunFilters({ etap: "search" })),
     buildSubmissionCounts("leads", slug), buildSubmissionCounts("claims", slug), buildSubmissionCounts("requests", slug),
-    buildSubmissionList("leads", slug, "new"), buildSubmissionList("claims", slug, ""), buildSubmissionList("requests", slug, "done"),
     buildOffersList(slug), buildCityFirms(slug, "wroclaw"),
   ];
   it("slug trafia do parametrów, nie do tekstu SQL", () => {
@@ -84,9 +83,9 @@ describe("zapytania są ograniczone do branży (slug jako $1) i parametryzowane"
     const q = buildRunsList("nieruchomosci", { stage: "", status: "", days: 7 });
     expect(q.sql).toContain("coalesce(vertical, 'nieruchomosci') = $1");
   });
-  it("zgłoszenia nie wybierają danych osobowych", () => {
+  it("liczby zgłoszeń nie wybierają danych osobowych", () => {
     for (const kind of ["leads", "claims", "requests"] as const) {
-      const sql = buildSubmissionList(kind, "x", "").sql;
+      const sql = buildSubmissionCounts(kind, "x").sql;
       expect(sql).not.toMatch(/email|phone|telefon|\bname\b|message|\bnip\b/i);
     }
   });

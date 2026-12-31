@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PortalAdminLink, PortalFrame } from "@/components/portal/PortalFrame";
-import { classificationLabel, DomainStatus, FirmStatus, ReadOnlyNote } from "@/components/portal/parts";
+import { classificationLabel, DomainStatus, FirmStatus, ReadOnlyNote, SubmissionStatus } from "@/components/portal/parts";
 import { Card, DataTable, StatTile } from "@/components/ui/ui";
 import { formatDate, formatDateTime, UUID_RE } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
 import { formatInt } from "@/lib/chart";
 import { safely } from "@/lib/master-repo";
+import { loadOwnerContacts, type OwnerContact } from "@/lib/zgloszenia-repo";
 import { loadFirm, MIGRATION_0007_HINT } from "@/lib/portal-detail-repo";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ export default async function PortalFirm({ params }: { params: Promise<{ slug: s
         if (!res.ok) return <p className="error" role="alert">{MIGRATION_0007_HINT}</p>;
         if (!res.value) notFound(); // także gdy wpis należy do innej branży
         const { firm, domains, facts } = res.value;
+        // Brak migracji 0020 nie może zabrać całej karty firmy.
+        const owner = await safely(() => loadOwnerContacts(id));
         const factsTotal = facts.reduce((s, x) => s + x.n, 0);
         return (
           <>
@@ -44,6 +47,21 @@ export default async function PortalFirm({ params }: { params: Promise<{ slug: s
               <StatTile label="Opis" value={firm.hasDescription ? "jest" : "brak"} note={firm.descriptionStatus ? `status: ${firm.descriptionStatus}` : "brak opisu"} />
               <StatTile label="Ocena Google" value={firm.googleRating === null ? "brak" : firm.googleRating.toFixed(1).replace(".", ",")} note={firm.googleRatingCount ? `opinii: ${formatInt(firm.googleRatingCount)}` : undefined} />
             </div>
+            {owner.ok && owner.value.length ? (
+              <Card flush className="mt-16" title="Kontakt od właściciela" sub="Z formularza „Jestem właścicielem”. Widoczny tylko tutaj, nie na publicznym profilu.">
+                <DataTable
+                  columns={[
+                    { header: "Kto", cell: (o: OwnerContact) => <>{o.name ?? "-"}{o.role ? <div className="muted small">{o.role}</div> : null}</> },
+                    { header: "Telefon", cell: (o) => (o.phone ? <a href={`tel:${o.phone.replace(/[^\d+]/g, "")}`}>{o.phone}</a> : "-") },
+                    { header: "E-mail", cell: (o) => <a href={`mailto:${o.email}`}>{o.email}</a> },
+                    { header: "Zgłoszenie", cell: (o) => <SubmissionStatus status={o.status} /> },
+                    { header: "Data", cell: (o) => formatDate(o.createdAt) },
+                  ]}
+                  rows={owner.value}
+                  rowKey={(o) => o.id}
+                />
+              </Card>
+            ) : null}
             <div className="g2 mt-16">
               <Card title="Podmiot z rejestru" sub="Tylko forma i status (bez numerów i nazw podmiotu)">
                 <p className="small">Forma prawna: {firm.legalForm ?? "-"}</p>

@@ -1,7 +1,9 @@
 /** Zgłoszenia ze strony /dla-firm (korekta, usunięcie wpisu, inne): walidacja i dostęp do bazy. */
 
 import { requestScope } from "./admin-scope";
+import { isUndefinedColumn } from "./analytics";
 import { query } from "./db";
+import { verticalSlug } from "./vertical-scope";
 
 export const REQUEST_KINDS = ["correction", "removal", "other"] as const;
 export type RequestKind = (typeof REQUEST_KINDS)[number];
@@ -70,11 +72,16 @@ export async function countRecentRequests(email: string): Promise<{ total: numbe
   return rows[0] ?? { total: 0, byEmail: 0 };
 }
 
+/** Zapisuje wiadomość z nazwą portalu, żeby skrzynka w AI Stats wiedziała, skąd przyszła. */
 export async function insertRequest(value: RequestInput): Promise<void> {
-  await query(
-    `insert into requests (kind, nip, requester_email, message) values ($1, $2, $3, $4)`,
-    [value.kind, value.nip, value.email, value.message],
-  );
+  const values = [value.kind, value.nip, value.email, value.message];
+  try {
+    await query(`insert into requests (kind, nip, requester_email, message, portal) values ($1, $2, $3, $4, $5)`, [...values, verticalSlug()]);
+  } catch (error) {
+    // Migracja 0026 jeszcze niezastosowana: zgłoszenie jest ważniejsze niż nazwa portalu, więc zapisujemy je bez niej.
+    if (!isUndefinedColumn(error)) throw error;
+    await query(`insert into requests (kind, nip, requester_email, message) values ($1, $2, $3, $4)`, values);
+  }
 }
 
 export type RequestRow = {
