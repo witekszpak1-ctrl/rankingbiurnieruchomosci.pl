@@ -21,7 +21,7 @@ Zgoda na zabieg medycyny estetycznej powinna opisywać sam zabieg, jego ryzyko, 
 
 ## Czy zgoda musi być na piśmie?
 
-Przy operacji i przy metodach stwarzających podwyższone ryzyko tak, wymaga tego [art. 18 ustawy o prawach pacjenta](https://arslege.pl/ustawa-o-prawach-pacjenta-i-rzeczniku-praw-pacjenta/k478/a41962/). Taką zgodę można też złożyć elektronicznie, przez Internetowe Konto Pacjenta albo z podpisem osobistym. Przy prostszych czynnościach prawo dopuszcza zgodę ustną. Kliniki zwykle i tak proszą o podpis, bo chroni to obie strony.
+Przy operacji i przy metodach stwarzających podwyższone ryzyko tak, wymaga tego [art. 18 ustawy o prawach pacjenta](https://arslege.pl/ustawa-o-prawach-pacjenta-i-rzeczniku-praw-pacjenta/k478/a41962/). Taką zgodę można też złożyć elektronicznie, na przykład przez Internetowe Konto Pacjenta. Przy prostszych czynnościach prawo dopuszcza zgodę ustną. Kliniki zwykle i tak proszą o podpis, bo chroni to obie strony.
 
 Pisemny formularz nie zastępuje rozmowy. Lekarz ma obowiązek przekazać informacje w sposób zrozumiały dla pacjenta, a Ty masz prawo pytać do skutku. Przy zabiegach wykonywanych tylko dla poprawy wyglądu informacja o ryzyku powinna być szczególnie pełna, bo z medycznego punktu widzenia możesz bez nich żyć.
 
@@ -84,7 +84,7 @@ Od umowy kredytu konsumenckiego można zwykle odstąpić w ciągu 14 dni bez pod
 
 ## Czy mogę odstąpić od umowy zawartej przez internet?
 
-Nie zakładaj tego automatycznie, bo ustawa o prawach konsumenta co do zasady nie obejmuje usług zdrowotnych. Znane z zakupów w sieci 14 dni na zwrot może więc nie zadziałać przy zabiegu. O rezygnacji decydują wtedy umowa, regulamin i ogólne przepisy o zleceniu, według których zlecenie można wypowiedzieć, rozliczając się z tego, co już zrobiono.
+Nie zakładaj tego automatycznie, bo ustawa o prawach konsumenta wyłącza większość usług zdrowotnych. Wyłączenie dotyczy świadczeń, które służą zdrowiu, więc przy zabiegu wyłącznie dla wyglądu można się spierać, czy działa. Klinika może odmówić zwrotu w ciągu 14 dni, a Ty możesz zapytać o swój przypadek rzecznika konsumentów. Jeśli prawo odstąpienia nie przysługuje, decydują umowa, regulamin i ogólne przepisy o zleceniu, według których zlecenie można wypowiedzieć, rozliczając się z tego, co już zrobiono.
 
 Najbezpieczniej jest kupować przez internet tylko termin konsultacji. Voucher na zabieg dla kogoś bliskiego ma dodatkową wadę: obdarowana osoba może mieć przeciwwskazania. Zapytaj o zwrot w takim przypadku.
 

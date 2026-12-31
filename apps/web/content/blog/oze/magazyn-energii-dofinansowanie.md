@@ -121,7 +121,7 @@ Sama różnica 8 000 zł w limicie rzadko jest dobrym powodem. Przejście na net
 
 ### Kiedy przyjdą pierwsze pieniądze?
 
-NFOŚiGW zapowiadał pierwsze wypłaty z części 2 na przełom grudnia i stycznia. W części 1 wypłacono 173 mln zł dla 9 663 osób, więc system działa, ale na decyzję trzeba czekać. Zaplanuj finansowanie bez liczenia na szybki przelew.
+NFOŚiGW zapowiadał pierwsze wypłaty z części 2 na przełom grudnia i stycznia. W części 1 wypłacono 173 mln zł dla 9 663 osób, więc system działa, ale na decyzję trzeba czekać: według regulaminu ocena wniosku trwa do 120 dni roboczych. Zaplanuj finansowanie bez liczenia na szybki przelew.
 
 ### Czy firmy też mogą skorzystać?
 

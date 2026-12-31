@@ -21,7 +21,7 @@ Murator nie zaznaczył, czy to kwoty z VAT. Sam przyjmuje dla 50 m² w średnim 
 
 ## Od ilu złotych za metr startują pakiety firm?
 
-Najtańszy pakiet wykończenia kosztuje w naszym katalogu od 400 do 1 490 zł/m², a mediana to 950 zł. Policzyliśmy dziewięć firm, które pokazują taką cenę na stronie, więc to przegląd ofert, a nie statystyka rynku.
+Najtańszy pakiet wykończenia kosztuje w naszym katalogu od 400 do 1 490 zł/m², a mediana to 950 zł. Policzyliśmy dziewięć firm, które pokazują taką cenę na stronie, bez pakietów na samo odświeżenie, więc to przegląd ofert, a nie statystyka rynku.
 
 | Firma z regionu | Pakiet najtańszy | Pakiet wyższy |
 |---|---|---|

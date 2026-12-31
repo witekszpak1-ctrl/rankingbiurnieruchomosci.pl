@@ -20,7 +20,7 @@ Weterynarz kosztuje za zwykłą wizytę około 60-100 zł w mniejszym mieście i
 | RTG | 220-264 zł |
 | Konsultacja ortopedyczna | 290-334 zł |
 
-Ceny wizyt pochodzą z branżowego przewodnika cenowego z grudnia 2026 r. Pozostałe to średnie dla dużych miast według serwisu KB.pl z kwietnia 2026 r. Zdarzają się niższe stawki: jeden z warszawskich gabinetów podaje w cenniku 90 zł za wizytę.
+Ceny wizyt pochodzą z internetowego przewodnika cenowego i są orientacyjne. Pozostałe to średnie dla dużych miast według serwisu KB.pl z kwietnia 2026 r. Zdarzają się niższe stawki: jeden z warszawskich gabinetów podaje w cenniku 90 zł za wizytę.
 
 ## Jak różnią się ceny w dużych miastach?
 

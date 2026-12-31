@@ -95,7 +95,7 @@ Poproś o cztery informacje na piśmie i dopiero wtedy porównuj oferty. Zajmie 
 - Rozdzielenie prac w mieszkaniu od prac poza nim, na przykład w garażu wolnostojącym.
 - Status firmy: czynny podatnik VAT czy zwolniony. Możesz to sprawdzić w wykazie podatników VAT Ministerstwa Finansów po numerze NIP.
 
-Wśród firm remontowych w naszym katalogu potwierdzenie w rejestrze ma 93 z 255. Brak takiego potwierdzenia oznacza tylko, że nie dopasowaliśmy wpisu, dlatego sam zapytaj o NIP. Jak sprawdzamy dane firm, opisuje [metodologia rankingu](/metodologia).
+Wśród firm remontowych w naszym katalogu potwierdzenie w rejestrze mają 94 z 255. Brak takiego potwierdzenia oznacza tylko, że nie dopasowaliśmy wpisu, dlatego sam zapytaj o NIP. Jak sprawdzamy dane firm, opisuje [metodologia rankingu](/metodologia).
 
 ## Najczęstsze pytania
 

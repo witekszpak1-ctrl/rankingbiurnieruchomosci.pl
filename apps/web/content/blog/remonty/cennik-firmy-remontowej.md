@@ -47,7 +47,7 @@ Połowa firm maluje za 18 zł za m2 albo mniej, a za ułożenie płytek środkow
 | Pozycja | Ile cenników | Najniższa stawka | Mediana | Najwyższa stawka |
 |---|---|---|---|---|
 | Malowanie ścian, za m2 | 17 | 7 zł | 18 zł | 50 zł |
-| Gładź, za m2 | 10 | 25 zł | 45 zł | 85 zł |
+| Gładź, za m2 | 9 | 25 zł | 45 zł | 85 zł |
 | Płytki w typowym formacie, za m2 | 14 | 70 zł | 120 zł | 260 zł |
 | Najtańszy pakiet za m2 mieszkania | 10 | 400 zł | 850 zł | 1 490 zł |
 

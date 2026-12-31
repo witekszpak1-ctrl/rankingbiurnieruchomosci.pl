@@ -54,7 +54,7 @@ Ostatni wiersz tabeli jest najważniejszy dla portfela. Producenci często uzale
 
 ## Czy przegląd klimatyzacji jest obowiązkowy?
 
-W typowym mieszkaniu przepisy nie nakazują corocznego przeglądu. Obowiązkowa jest kontrola szczelności, ale dopiero przy urządzeniach z większą ilością czynnika, od 5 ton ekwiwalentu CO2. Domowy split jest daleko poniżej tego progu.
+W typowym mieszkaniu przepisy nie nakazują corocznego przeglądu. Obowiązkowa jest kontrola szczelności, ale dopiero przy urządzeniach z większą ilością czynnika, od 5 ton ekwiwalentu CO2 (od 10 ton, gdy układ jest hermetycznie zamknięty). Domowy split jest daleko poniżej tego progu.
 
 | Czynnik | GWP | 5 ton CO2 to | Typowy split |
 |---|---|---|---|

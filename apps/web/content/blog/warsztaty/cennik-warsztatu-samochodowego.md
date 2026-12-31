@@ -49,7 +49,7 @@ Nawet czterokrotnie, jeśli porównujesz same liczby z różnych miast. Zebrali�
 | Wymiana oleju | 11 | 50 zł | 120 zł | 200 zł |
 | Klocki, jedna oś | 11 | 50 zł | 150 zł | 200 zł |
 | Diagnostyka komputerowa | 9 | 80 zł | 100 zł | 200 zł |
-| Serwis klimatyzacji | 7 | 120 zł | 200 zł | 200 zł |
+| Serwis klimatyzacji | 8 | 120 zł | 200 zł | 200 zł |
 
 „Środek” to mediana: połowa cenników jest niżej, połowa wyżej. Przy zapisie „od” braliśmy kwotę początkową, dlatego rzeczywiste rachunki będą często wyższe. Przy klimatyzacji podobne ceny nie znaczą, że zakres jest ten sam. Jedna firma wlicza czynnik, inna sprzedaje go na gramy.
 
@@ -106,13 +106,13 @@ Jawna cena daje ci coś innego: możesz odsiać zbyt drogie miejsca bez dzwonien
 
 ## Czy warsztat musi pokazywać ceny?
 
-W miejscu, gdzie obsługuje klientów, tak: cennik usług powinien być tam widoczny i jednoznaczny. Wynika to z [ustawy o informowaniu o cenach towarów i usług](https://eli.gov.pl/eli/DU/2023/168/ogl/pol/pdf), a za jej łamanie wojewódzki inspektor Inspekcji Handlowej może nałożyć karę do 20 000 zł. Warsztatów te kontrole też dotyczą, co widać w decyzjach publikowanych przez UOKiK.
+W miejscu, gdzie obsługuje klientów, tak: cennik usług powinien być tam widoczny i jednoznaczny. Wynika to z [ustawy o informowaniu o cenach towarów i usług](https://eli.gov.pl/eli/DU/2023/168/ogl/pol/pdf), a za jej łamanie wojewódzki inspektor Inspekcji Handlowej może nałożyć karę do 20 000 zł. Przepis obejmuje także usługi, a więc i warsztaty.
 
 Strona internetowa to osobna sprawa i wiele zakładów cennika tam nie umieszcza. Na miejscu możesz jednak poprosić o wskazanie cennika lub stawki za godzinę, zanim cokolwiek zlecisz.
 
 ## O próbie cenników
 
-Ceny pochodzą z witryn 40 warsztatów z katalogu, zapisanych między końcem listopada a początkiem grudnia 2026 roku. Do tabeli z czterema usługami trafiło od 7 do 11 firm z różnych miast, bo każda publikuje coś innego. W pozycjach, przy których zapisywaliśmy informację o podatku, prawie zawsze jej brakowało: 50 razy na 54. Nie mamy danych o kwotach z faktur, więc nie wiemy, ile klienci płacą w rzeczywistości. Aktualne firmy z twojej okolicy znajdziesz przez [listę miast](/miasta).
+Ceny pochodzą z witryn 40 warsztatów z katalogu, zapisanych między końcem listopada a początkiem grudnia 2026 roku. Do tabeli z czterema usługami trafiło od 8 do 11 firm z różnych miast, bo każda publikuje coś innego. W pozycjach, przy których zapisywaliśmy informację o podatku, prawie zawsze jej brakowało: 50 razy na 54. Nie mamy danych o kwotach z faktur, więc nie wiemy, ile klienci płacą w rzeczywistości. Aktualne firmy z twojej okolicy znajdziesz przez [listę miast](/miasta).
 
 ## Najczęstsze pytania
 

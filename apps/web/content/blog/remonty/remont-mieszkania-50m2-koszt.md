@@ -1,24 +1,24 @@
 ---
 title: Remont mieszkania 50m2: koszt robocizny i całości w 2026
 h1: Koszt remontu mieszkania 50m2: ile pieniędzy przygotować
-description: Remont mieszkania 50m2 to koszt od ok. 6-30 tys. zł za odświeżenie do ok. 60-110 tys. zł za generalny. Sprawdź wyliczenie robocizny i co ją podnosi.
+description: Remont mieszkania 50m2 to koszt ok. 6-30 tys. zł za odświeżenie i ok. 80 tys. zł brutto za generalny ze średniej półki. Zobacz wyliczenie robocizny.
 category: Poradnik
 keyword: remont mieszkania 50m2 koszt
 published: 2026-12-31
 ---
 ## Jaki jest koszt remontu mieszkania 50m2?
 
-Generalny remont mieszkania 50 m² kosztuje orientacyjnie 60-110 tys. zł w średnim standardzie. Taki zakres podaje firma z okolic Warszawy w naszym katalogu, a wyliczenie KB.pl z lutego 2026 daje po przeliczeniu około 74 tys. zł netto. Samo odświeżenie, czyli malowanie i podłogi, zamkniesz w 6-30 tys. zł robocizny.
+Generalny remont mieszkania 50 m² to koszt około 80 tys. zł brutto w średnim standardzie. Tyle wychodzi po przeliczeniu wyceny KB.pl z lutego 2026 i doliczeniu 8% VAT. W wyższym standardzie jeden z cenników z naszego katalogu daje 100-150 tys. zł. Samo odświeżenie, czyli malowanie i podłogi, zamkniesz w 6-30 tys. zł.
 
 | Zakres | Koszt przy 50 m² | Co to za kwota |
 |---|---|---|
 | Odświeżenie, tania ekipa | ok. 6 000 zł | 120 zł/m², cennik ze Śląska |
 | Odświeżenie, okolice Warszawy | 17 500-30 000 zł | 350-600 zł/m², robocizna |
-| Generalny, średni standard | 60 000-110 000 zł | cennik spod Warszawy |
 | Generalny, półka pośrednia | ok. 74 300 zł netto | przeliczone z 55 m², KB.pl |
+| Generalny, średni standard | 60 000-110 000 zł | cennik spod Warszawy, bez podanego metrażu |
 | Generalny, wyższy standard | 100 000-150 000 zł | 2 000-3 000 zł/m² |
 
-Cennik ze Śląska nie mówi, czy 120 zł obejmuje materiał. Przy tak niskiej stawce załóż raczej samą pracę i dopytaj.
+Kwota 74 300 zł netto to przy 8% VAT około 80 200 zł. Firma spod Warszawy podaje widełki 60-110 tys. zł za całe mieszkanie, ale nie pisze, dla ilu metrów, więc nie odnoś ich wprost do 50 m². Cennik ze Śląska nie mówi z kolei, czy 120 zł obejmuje materiał. Przy tak niskiej stawce załóż raczej samą pracę.
 
 ## Odświeżenie czy remont generalny?
 

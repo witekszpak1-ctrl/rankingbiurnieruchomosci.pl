@@ -63,7 +63,7 @@ Najpierw napraw rozliczenie, dopiero potem ustalaj winnego, bo odsetki rosną ka
 6. Wyślij wezwanie do zapłaty z wyliczeniem szkody.
 7. Poproś o numer polisy i zgłoś sprawę także ubezpieczycielowi.
 
-Gdy urząd wezwie cię do poprawienia JPK z VAT, przekaż pismo biuru tego samego dnia i odpowiedz w terminie, który w nim podano. Przepisy o korektach i karach za błędy w JPK zmieniały się pod koniec 2026 roku, więc zapytaj księgową o aktualne zasady. Szerzej o podziale ról pisze [Gazeta Prawna](https://www.gazetaprawna.pl/podatki/rachunkowosc/artykuly/11182685,kto-odpowiada-za-blad-w-jpk-podatnik-czy-biuro-rachunkowe.html).
+Gdy urząd wezwie cię do poprawienia JPK z VAT, przekaż pismo biuru tego samego dnia i odpowiedz w terminie, który w nim podano. Przepisy o korektach i karach za błędy w JPK zmieniały się pod koniec 2026 roku, więc zapytaj księgową o aktualne zasady. Szerzej o podziale ról pisze [Gazeta Prawna](https://www.gazetaprawna.pl/biuro-rachunkowe/artykuly/9873023,kto-odpowiada-za-blad-w-jpk-podatnik-czy-biuro-rachunkowe.html).
 
 ## Reklamacja do biura: gotowy układ
 

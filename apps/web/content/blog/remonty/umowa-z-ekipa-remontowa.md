@@ -38,7 +38,7 @@ Przy dobrze opisanym zakresie bezpieczniejszy dla Ciebie jest ryczałt, bo co do
 | Prace, których nie było w planie | Zwykle w cenie, jeśli należą do zakresu | Osobno, po Twojej zgodzie |
 | Dobry wybór dla | Nowe mieszkanie, sama łazienka | Kamienica, stara instalacja |
 
-Tak ustawia to Kodeks cywilny. Artykuł 632 mówi, że przy ryczałcie nie można żądać podwyżki, nawet gdy rozmiaru prac nie dało się przewidzieć, a wyjątek może zrobić sąd przy rażącej stracie wykonawcy. Artykuł 630 pozwala żądać więcej przy kosztorysie, ale nie wtedy, gdy dodatkowe prace zrobiono bez Twojej zgody. Pełne brzmienie znajdziesz w [Kodeksie cywilnym](https://lexlege.pl/kc/tytul-xv-umowa-o-dzielo/2016/).
+Tak ustawia to Kodeks cywilny. Artykuł 632 mówi, że przy ryczałcie nie można żądać podwyżki, nawet gdy rozmiaru prac nie dało się przewidzieć, a wyjątek może zrobić sąd przy rażącej stracie wykonawcy. Artykuł 630 pozwala żądać więcej przy kosztorysie, ale nie wtedy, gdy dodatkowe prace zrobiono bez Twojej zgody. Pełne brzmienie znajdziesz w [Kodeksie cywilnym](https://arslege.pl/kodeks-cywilny/k9/s2016/).
 
 ## Jak rozpisać płatności na etapy?
 

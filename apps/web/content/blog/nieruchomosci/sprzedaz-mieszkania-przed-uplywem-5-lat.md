@@ -53,7 +53,7 @@ Od ceny odejmujesz koszty sprzedaży, a potem koszty nabycia i udokumentowanych 
 
 Cenę zakupu można dodatkowo podnosić co roku o wskaźnik inflacji ogłaszany przez GUS, zaczynając od roku następującego po nabyciu. W przykładzie pominęliśmy to dla prostoty, więc prawdziwy podatek byłby niższy.
 
-Nie odejmiesz odsetek od kredytu ani wydatków na meble. Przy spadku i darowiźnie nie ma ceny zakupu, więc dochód jest zwykle dużo wyższy, chyba że doliczysz podatek od spadków i nakłady. Zasady opisuje [strona Ministerstwa Finansów o rozliczeniu sprzedaży domu lub mieszkania](https://www.podatki.gov.pl/pit/rozliczenie-ze-sprzedazy-domu-mieszkania/).
+Nie odejmiesz odsetek od kredytu ani wydatków na meble. Przy darowiźnie nie ma ceny zakupu, więc odliczysz tylko nakłady oraz zapłacony podatek od spadków i darowizn, a dochód jest zwykle dużo wyższy. Przy spadku jest lepiej: możesz doliczyć także udokumentowane koszty, które na zakup lub budowę poniósł spadkodawca. Zasady opisuje [strona Ministerstwa Finansów o rozliczeniu sprzedaży domu lub mieszkania](https://www.podatki.gov.pl/pit/rozliczenie-ze-sprzedazy-domu-mieszkania/).
 
 ## Jak działa ulga mieszkaniowa i ile oszczędza?
 
@@ -72,7 +72,7 @@ Zauważ, że liczy się cały przychód, a nie sam zysk. Kto wyda tylko 80 000 z
 | Mieszkanie kupione wyłącznie na wynajem | nie |
 | Dom letniskowy, garaż jako osobny zakup | nie |
 
-Rząd planował ograniczyć ulgę dla osób, które mają już inne mieszkanie. Według serwisu ERFP w sierpniu 2026 ten pomysł usunięto z projektu, a w opisach zmian podatkowych na 2027 rok, które sprawdziliśmy, go nie ma. Przed dużą transakcją i tak potwierdź aktualne zasady.
+Rząd planował ograniczyć tę ulgę. Latem 2026 roku Ministerstwo Finansów wykreśliło zmianę z projektu, o czym pisała między innymi Rzeczpospolita, ale pomysł może jeszcze wrócić. Przed dużą transakcją i tak potwierdź aktualne zasady.
 
 Sam zakup nie wystarczy. W nowym lokalu masz realizować własne potrzeby mieszkaniowe, czyli w nim zamieszkać.
 

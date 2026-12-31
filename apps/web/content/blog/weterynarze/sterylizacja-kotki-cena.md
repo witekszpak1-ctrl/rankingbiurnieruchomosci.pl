@@ -55,17 +55,17 @@ Dopłaci wtedy, gdy przewidziała to w swoim rocznym programie opieki nad zwierz
 
 | Zasada | Warszawa | Bielsk Podlaski |
 |---|---|---|
-| Kto skorzysta | mieszkaniec z psem lub kotem | mieszkaniec z psem lub kotem |
+| Kto mógł skorzystać | mieszkaniec z psem lub kotem | mieszkaniec z psem lub kotem |
 | Udział właściciela | zabieg i czip bez opłaty | 50% kosztu |
 | Limit | 2 zwierzęta rocznie | 3 zwierzęta |
-| Termin | od 1 marca do 31 grudnia | od 2 lutego do 30 listopada |
-| Wcześniejszy koniec | gdy skończy się 1,5 mln zł | gdy skończą się środki |
+| Termin w 2026 r. | od 1 marca do 31 grudnia | od 2 lutego do 30 listopada |
+| Wcześniejszy koniec | po wyczerpaniu 1,5 mln zł | po wyczerpaniu środków |
 
-W warszawskim programie właściciel płaci sam za badania dodatkowe, na przykład krwi czy USG, oraz za leczenie powikłań. Zabieg za darmo nie zawsze oznacza więc rachunek równy zero.
+W edycji 2026 warszawskiego programu właściciel płacił sam za badania dodatkowe, na przykład krwi czy USG, oraz za leczenie powikłań. Zabieg za darmo nie zawsze oznacza więc rachunek równy zero.
 
-> W Bielsku Podlaskim sterylizacja kotki kosztuje 260 zł, więc właściciel płaci 130 zł. Przy kocurze jest to połowa z 130 zł, czyli 65 zł.
+> W Bielsku Podlaskim sterylizację kotki wyceniono w 2026 r. na 260 zł, więc właściciel płacił 130 zł. Przy kocurze była to połowa z 130 zł, czyli 65 zł.
 
-Edycje na 2027 r. gminy ogłaszają zwykle na początku roku. Szukaj na stronie urzędu hasła „program opieki nad zwierzętami bezdomnymi” albo zadzwoń do wydziału ochrony środowiska.
+Tabela opisuje edycje z 2026 r., a zasady na 2027 r. mogą być inne. Gminy ogłaszają je zwykle na początku roku. Szukaj na stronie urzędu hasła „program opieki nad zwierzętami bezdomnymi” albo zadzwoń do wydziału ochrony środowiska.
 
 ## Lecznica prywatna czy program miejski: co wybrać?
 
@@ -119,7 +119,7 @@ To decyzja, którą najlepiej omówić z lekarzem, bo liczy się nie tylko ryzyk
 
 ### Czy czip jest wliczony?
 
-W zwykłej lecznicy przeważnie nie, w programie gminy często tak. Bielsk Podlaski podaje za oznakowanie 60 zł, z czego połowę płaci miasto.
+W zwykłej lecznicy przeważnie nie, w programie gminy często tak. Bielsk Podlaski podawał w 2026 r. za oznakowanie 60 zł, z czego połowę płaciło miasto.
 
 ### Ile zwierząt mogę zgłosić do programu?
 

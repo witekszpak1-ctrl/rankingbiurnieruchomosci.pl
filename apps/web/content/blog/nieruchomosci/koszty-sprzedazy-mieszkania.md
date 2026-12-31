@@ -16,7 +16,7 @@ Sprzedający płaci głównie prowizję biura, zwykle od 2% do 3% ceny, oraz pod
 | PIT od dochodu | 19% zysku | po 5 latach albo z ulgą mieszkaniową |
 | Świadectwo energetyczne | ok. 300-800 zł | gdy masz ważne |
 | Wykreślenie hipoteki | 100 zł opłaty sądowej | gdy lokal nie ma hipoteki |
-| Wcześniejsza spłata kredytu | do 3% spłacanej kwoty | zwykle po 3 latach od umowy |
+| Wcześniejsza spłata kredytu | do 3% spłacanej kwoty | przy zmiennej stopie po 3 latach od umowy |
 | Zdjęcia i przygotowanie | od 150 do 1 500 zł za sesję | gdy robi to biuro w ramach prowizji |
 
 ## Które koszty są obowiązkowe, a które wybierasz?
@@ -68,7 +68,7 @@ Zanim ustalisz cenę, sprawdź datę z aktu. Czasem przesunięcie podpisania umo
 Dochodzi spłata reszty długu z ceny, możliwa opłata banku i 100 zł za wykreślenie hipoteki. Kredyt nie blokuje sprzedaży: kupujący przelewa część pieniędzy wprost do banku, a resztę Tobie.
 
 1. Poproś bank o zaświadczenie z saldem i numerem rachunku do spłaty.
-2. Zapytaj o opłatę za wcześniejszą spłatę. Przy zmiennym oprocentowaniu bank może ją pobrać tylko w pierwszych 36 miesiącach i najwyżej w wysokości 3% spłacanej kwoty.
+2. Zapytaj o opłatę za wcześniejszą spłatę. Przy zmiennym oprocentowaniu bank może ją pobrać tylko w pierwszych 36 miesiącach i najwyżej w wysokości 3% spłacanej kwoty. Przy stopie okresowo stałej opłata może obowiązywać do końca tego okresu, więc sprawdź umowę.
 3. Wpisz do aktu dwie kwoty: dla banku i dla siebie.
 4. Po spłacie odbierz zgodę banku na wykreślenie i złóż wniosek w sądzie.
 
@@ -82,7 +82,7 @@ Nie oszczędzaj na sprawdzeniu stanu prawnego i na zdjęciach, a szukaj oszczęd
 |---|---|
 | Zapis „brutto” przy 2,5% zamiast „netto” | 3 162,50 zł mniej |
 | Sprzedaż w styczniu po upływie terminu | cały PIT, w przykładzie 17 949 zł |
-| Poczekanie do końca 36. miesiąca kredytu | do 3% salda |
+| Poczekanie do końca 36. miesiąca kredytu (zmienna stopa) | do 3% salda |
 | Własne zaświadczenia zamiast zleconych | zwykle kilkadziesiąt do kilkuset złotych |
 
 ## Kiedy przygotować pieniądze na te wydatki?

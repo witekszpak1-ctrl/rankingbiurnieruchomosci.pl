@@ -1,24 +1,24 @@
 ---
 title: Kierownik budowy: cena w 2026 roku i zakres obowiązków
 h1: Ile kosztuje kierownik budowy domu i za co mu płacisz
-description: Kierownik budowy domu to cena ok. 6 900-9 600 zł za całą inwestycję, a widełki sięgają 3-15 tys. zł. Zobacz obowiązki, liczbę wizyt i pytania przed umową.
+description: Kierownik budowy domu to cena 3-15 tys. zł za całą inwestycję, a jeden z portali podaje 6 900-9 600 zł. Zobacz obowiązki, liczbę wizyt i pytania do umowy.
 category: Poradnik
 keyword: kierownik budowy cena
 published: 2026-12-31
 ---
 ## Jaka jest cena kierownika budowy domu?
 
-Kierownik budowy domu jednorodzinnego to cena około 6 900-9 600 zł za całą inwestycję, według serwisu CenaUslug.pl z września 2026 roku. Szersze widełki podaje KB.pl: od 3 000 do 15 000 zł. Kwota zależy od liczby wizyt, odległości, czasu budowy i tego, czy dostajesz tylko podpisy, czy prawdziwą kontrolę.
+Kierownik budowy domu jednorodzinnego to cena od 3 000 do 15 000 zł za całą inwestycję, według KB.pl z sierpnia 2026 roku. Serwis CenaUslug.pl podaje węższy przedział, około 6 900-9 600 zł. Kwota zależy od liczby wizyt, odległości, czasu budowy i tego, czy dostajesz tylko podpisy, czy prawdziwą kontrolę.
 
 | Usługa | Cena w 2026 roku |
 |---|---|
-| Kierownik budowy, ryczałt | 6 854-9 600 zł |
-| Kierownik, najszersze widełki | 3 000-15 000 zł |
+| Kierownik, pełne widełki (KB.pl) | 3 000-15 000 zł |
+| Kierownik, ryczałt (CenaUslug.pl) | 6 854-9 600 zł |
 | Inspektor nadzoru inwestorskiego | 3 278-4 800 zł |
 | Jedna wizyta inspektora | 300-550 zł |
 | Odbiór techniczny budynku | 2 383-3 400 zł |
 
-Pierwszy i trzy ostatnie wiersze pochodzą z [cennika CenaUslug.pl](https://cenauslug.pl/przewodnik/kierownik-budowy-i-nadzor), drugi z zestawienia KB.pl z sierpnia 2026 roku. Źródła nie podają, ile wizyt mieści się w ryczałcie, więc musisz ustalić to sam.
+Pierwszy wiersz pochodzi z zestawienia KB.pl, pozostałe z [cennika CenaUslug.pl](https://cenauslug.pl/przewodnik/kierownik-budowy-i-nadzor) z września 2026 roku. To szacunki dwóch portali, a nie dane urzędowe. Źródła nie podają, ile wizyt mieści się w ryczałcie, więc musisz ustalić to sam.
 
 ## Za co płacisz kierownikowi?
 

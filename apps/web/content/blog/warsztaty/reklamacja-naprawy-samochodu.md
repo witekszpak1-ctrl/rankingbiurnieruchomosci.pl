@@ -80,7 +80,7 @@ Milczenie dłuższe niż 14 dni działa na korzyść konsumenta: zgodnie z art. 
 | 3. Polubowne rozwiązanie sporu | Inspekcja Handlowa | zapytaj o ewentualne koszty |
 | 4. Pozew | sąd cywilny | opłata zależna od kwoty |
 
-Aktualne kontakty zebrano na rządowej stronie [Pomoc dla konsumentów](https://www.gov.pl/web/gov/skorzystaj-z-pomocy-dla-konsumentow). W prostych sprawach zadzwoń na infolinię konsumencką: 801 440 220 lub 222 66 76 76, w dni robocze od 10 do 18. Rzecznik nie zmusi warsztatu do zapłaty, ale jego pismo często przerywa milczenie, a ty dowiadujesz się, czy twoja sprawa ma szanse.
+Aktualne kontakty zebrano na rządowej stronie [Pomoc dla konsumentów](https://www.gov.pl/web/gov/skorzystaj-z-pomocy-dla-konsumentow). W prostych sprawach zadzwoń na infolinię konsumencką: 801 440 220 lub 222 66 76 76, w dni robocze. Rzecznik nie zmusi warsztatu do zapłaty, ale jego pismo często przerywa milczenie, a ty dowiadujesz się, czy twoja sprawa ma szanse.
 
 ## Ile czekać i jak ułożyć kalendarz reklamacji?
 

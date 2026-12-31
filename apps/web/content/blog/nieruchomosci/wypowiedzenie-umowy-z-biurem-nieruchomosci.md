@@ -28,7 +28,7 @@ Są dwa zastrzeżenia. Jeżeli na Twoje wyraźne żądanie biuro zaczęło prac�
 
 ## Czy umowę na wyłączność da się zerwać przed terminem?
 
-Tak, zwykle jest to możliwe, ale trzeba liczyć się z rozliczeniem kosztów. Umowa pośrednictwa jest w dużej części traktowana jak zlecenie, a zlecenie według Kodeksu cywilnego (art. 746) można wypowiedzieć w każdym czasie. Kto robi to bez ważnego powodu, może odpowiadać za szkodę drugiej strony. Prawa do wypowiedzenia z ważnych powodów nie można się z góry zrzec.
+Tak, zwykle jest to możliwe, ale trzeba liczyć się z rozliczeniem kosztów. Do umowy pośrednictwa zwykle stosuje się przepisy o zleceniu, choć sądy nie zawsze oceniają to jednakowo, a zlecenie według Kodeksu cywilnego (art. 746) można wypowiedzieć w każdym czasie. Kto robi to bez ważnego powodu, może odpowiadać za szkodę drugiej strony. Prawa do wypowiedzenia z ważnych powodów nie można się z góry zrzec.
 
 Ważne powody to na przykład:
 

@@ -85,6 +85,8 @@ Powyżej 6,5 kW projekt trzeba uzgodnić z rzeczoznawcą do spraw zabezpieczeń 
 - **Moc przyłączeniowa.** Jeśli dom ma 7 lub 9 kW, przed montażem 10 kW falownika trzeba ją zwiększyć albo dobrać mniejszy falownik.
 - **Zabytek i plan miejscowy.** W strefie ochrony konserwatorskiej potrzebne są dodatkowe zgody.
 
+W listopadzie 2026 minister podpisał też nowe warunki techniczne dla budynków, z osobnymi zasadami ochrony przeciwpożarowej fotowoltaiki i magazynów energii. Według serwisu Gramwzielone.pl przewidziano okres przejściowy do marca 2028. Zapytaj wykonawcę, według których przepisów projektuje instalację.
+
 Brak uzgodnienia może wyjść dopiero po szkodzie, gdy ubezpieczyciel poprosi o dokumenty. Lepiej mieć je w segregatorze od początku.
 
 ## Lista kontrolna do wyceny 10 kWp

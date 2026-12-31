@@ -87,7 +87,7 @@ Zapytaj też, czy producent ma w Polsce serwis i części zamienne. Przy urządz
 
 ## Ile podają za pompę firmy z jawnym cennikiem?
 
-Za pompę powietrzną z montażem pojedyncze firmy z katalogu podają od około 22 000 do 43 200 zł. To tylko pięć cenników z grudnia 2026 roku, z różnym zakresem prac i różnym sposobem podania VAT.
+Za pompę powietrzną z montażem pojedyncze firmy z katalogu podają od około 22 000 do 43 200 zł. Ceny pomp powietrznych znaleźliśmy w sześciu cennikach z końca 2026 roku, a tabela pokazuje pięć z nich i jedną pompę gruntową. Zakres prac i sposób podania VAT są w każdym inne.
 
 | Zakres z cennika | Cena |
 |---|---|

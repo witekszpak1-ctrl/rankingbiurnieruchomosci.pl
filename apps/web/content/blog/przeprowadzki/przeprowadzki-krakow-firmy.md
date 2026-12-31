@@ -74,13 +74,16 @@ Kraków wyróżnia się specjalizacjami. Przewóz pianin wymienia dziewięć fir
 
 ## Czy strefa czystego transportu podniesie koszt przeprowadzki?
 
-Może, bo za wjazd auta, które nie spełnia wymagań, trzeba zapłacić, a od 1 stycznia 2027 roku stawki rosną. Strefa działa w Krakowie od początku 2026 roku i obejmuje większą część miasta. Według serwisu [Autocentrum](https://www.autocentrum.pl/newsy/krakowska-sct-podnosi-oplaty-kierowcy-zaplaca-trzy-razy-wiecej-za-wjazd/) z września 2026 opłaty wyglądają tak:
+Może, bo za wjazd auta, które nie spełnia wymagań, trzeba zapłacić, a od 1 stycznia 2027 roku stawki rosną. Strefa działa w Krakowie od początku 2026 roku i obejmuje większą część miasta. Według serwisu [Autocentrum](https://www.autocentrum.pl/newsy/krakowska-sct-podnosi-oplaty-kierowcy-zaplaca-trzy-razy-wiecej-za-wjazd/) z września 2026 i „Super Expressu” z grudnia opłaty wyglądają tak:
 
 | Okres | Opłata dzienna | Abonament miesięczny |
 |---|---|---|
 | 2026 | 5 zł | 100 zł |
-| od 1.01.2027 | 15 zł | 250 zł |
+| 2027 | 15 zł | 250 zł |
+| 2028 | sprawdź na stronie miasta | 500 zł |
 | od 1.01.2029 | brak możliwości wykupienia wjazdu | brak |
+
+W grudniu 2026 roku radni odrzucili zamrożenie stawek, ale miasto zapowiadało kolejny projekt zmian. Przed terminem sprawdź aktualny cennik.
 
 Kilkanaście złotych nie zmieni budżetu przeprowadzki. Problem pojawia się wtedy, gdy przewoźnik o strefie zapomni albo dopisze ją do rachunku jako niezapowiedzianą pozycję. Poproś o jedno zdanie w ofercie: cena obejmuje wjazd do strefy.
 

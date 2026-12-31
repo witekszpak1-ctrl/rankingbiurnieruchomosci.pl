@@ -17,7 +17,7 @@ Cena domu pod klucz to w 2026 roku około 6 000-9 000 zł za m2, według Murator
 | 120 m2 | 600-780 tys. zł | 720-1 080 tys. zł |
 | 150 m2 | 750-975 tys. zł | 900-1 350 tys. zł |
 
-Stan deweloperski przeliczyliśmy po 5 000-6 500 zł za m2. Mały dom rzadko trafia w dolną stawkę, bo łazienka, kuchnia i kotłownia kosztują podobnie niezależnie od wielkości salonu.
+Tabela to mnożenie metrów przez stawki: 5 000-6 500 zł za stan deweloperski i 6 000-9 000 zł pod klucz. Duży dom bywa tańszy na metrze: dla 150 m2 ten sam artykuł Muratora podaje 550-750 tys. zł za stan deweloperski i 800 tys. - 1,2 mln zł pod klucz. Mały dom rzadko trafia w dolną stawkę, bo łazienka, kuchnia i kotłownia kosztują podobnie niezależnie od wielkości salonu.
 
 ## Co to znaczy dom pod klucz?
 

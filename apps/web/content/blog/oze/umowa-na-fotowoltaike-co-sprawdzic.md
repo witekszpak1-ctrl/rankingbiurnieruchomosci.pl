@@ -94,7 +94,7 @@ Zapytaj bank, na jakiej podstawie przekaże pieniądze. Najlepiej, żeby był to
 
 Ten, kogo wskażecie w umowie, dlatego wpisz to wprost. Bez zgłoszenia i licznika dwukierunkowego instalacja nie rozliczy oddanego prądu. Dopisz też, w ile dni od montażu firma złoży komplet dokumentów i czy w razie braków poprawi je bez dopłaty.
 
-Przy instalacjach o mocy powyżej 6,5 kW dochodzi uzgodnienie projektu z rzeczoznawcą do spraw przeciwpożarowych i zawiadomienie straży pożarnej. Zapytaj, czy ten koszt jest w cenie. Poproś również o komplet dokumentów na koniec: schemat, karty urządzeń, protokół pomiarów, potwierdzenie zgłoszenia.
+Przy instalacjach o mocy powyżej 6,5 kW dochodzi uzgodnienie projektu z rzeczoznawcą do spraw przeciwpożarowych i zawiadomienie straży pożarnej. Zapytaj, czy ten koszt jest w cenie i czy projekt uwzględnia nowe warunki techniczne podpisane w listopadzie 2026. Poproś również o komplet dokumentów na koniec: schemat, karty urządzeń, protokół pomiarów, potwierdzenie zgłoszenia.
 
 ## Zanim podpiszesz: szybki test
 

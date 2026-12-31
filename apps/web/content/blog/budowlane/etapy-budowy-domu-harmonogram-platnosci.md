@@ -112,7 +112,7 @@ Protokół podpisany z uwagami jest lepszy niż ustne „poprawimy później”.
 
 ## Co musi znaleźć się w umowie z wykonawcą?
 
-Umowa powinna być na piśmie i zawierać zakres robót, terminy, cenę, zasady odbioru oraz sposób rozliczania zmian. [Kodeks cywilny opisuje umowę o roboty budowlane](https://lexlege.pl/kc/tytul-xvi-umowa-o-roboty-budowlane/2017/) w osobnym rozdziale, gdzie wykonawca zobowiązuje się oddać obiekt zgodny z projektem i zasadami wiedzy technicznej, a inwestor odebrać go i zapłacić.
+Umowa powinna być na piśmie i zawierać zakres robót, terminy, cenę, zasady odbioru oraz sposób rozliczania zmian. [Kodeks cywilny opisuje umowę o roboty budowlane](https://arslege.pl/kodeks-cywilny/k9/s2017/) w osobnym rozdziale, gdzie wykonawca zobowiązuje się oddać obiekt zgodny z projektem i zasadami wiedzy technicznej, a inwestor odebrać go i zapłacić.
 
 - Projekt i kosztorys jako załączniki.
 - Harmonogram z datami, a nie „około wiosny”.

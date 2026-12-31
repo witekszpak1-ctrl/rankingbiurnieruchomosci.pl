@@ -98,13 +98,13 @@ Czyste Powietrze pokrywa do 14 080, 24 640 albo 35 200 zł za pompę powietrze-w
 | Poziom podwyższony | 24 640 zł | 13 360 zł |
 | Poziom najwyższy | 35 200 zł | 2 800 zł |
 
-To wartości z załącznika do programu w wersji z lipca 2026. Dopłata obejmuje wymianę starego pieca w istniejącym domu i wymaga audytu energetycznego. Urządzenie musi być na liście ZUM. Ostatnie zmiany zasad opisuje [Narodowy Fundusz Ochrony Środowiska](https://www.gov.pl/web/nfosigw/zmiany-w-programie-czyste-powietrze-od-20-lipca-latwiej-skorzystasz-z-dotacji).
+To wartości z załącznika do programu w wersji z lipca 2026. Dopłata obejmuje wymianę starego pieca w istniejącym domu i wymaga audytu energetycznego. Najwyższy poziom jest tylko dla domów o dużym zapotrzebowaniu na energię (EU powyżej 140 kWh/m2 rocznie). Urządzenie musi być na liście ZUM. Ostatnie zmiany zasad opisuje [Narodowy Fundusz Ochrony Środowiska](https://www.gov.pl/web/nfosigw/zmiany-w-programie-czyste-powietrze-od-20-lipca-latwiej-skorzystasz-z-dotacji).
 
 Kwotę, której nie pokryła dotacja, właściciel domu może odliczyć w PIT w ramach ulgi termomodernizacyjnej, do 53 000 zł łącznie.
 
 ## Zmiana od stycznia 2027: czynnik chłodniczy
 
-Od 1 stycznia 2027 unijne przepisy o F-gazach ograniczają wprowadzanie na rynek małych pomp do 12 kW z czynnikiem o GWP od 150. Dotyczy to między innymi R32, który ma GWP 675. Producenci przechodzą dlatego na propan, oznaczany R290.
+Od 1 stycznia 2027 unijne rozporządzenie o F-gazach (2024/573) zakazuje wprowadzania na rynek pomp powietrze-woda do 12 kW, typu split i monoblok, z F-gazem o GWP 150 lub wyższym. Dotyczy to między innymi R32, który ma GWP 675. Wyjątek przewidziano tam, gdzie inny czynnik wykluczają wymogi bezpieczeństwa w miejscu montażu. Producenci przechodzą dlatego na propan, oznaczany R290.
 
 Pompy już zamontowanej to nie obejmuje: możesz jej używać i serwisować ją. Sztuki wprowadzone na rynek wcześniej mogą być nadal sprzedawane. Przy ofercie na starszy model zapytaj o rabat, dostępność części i miejsce produktu na liście ZUM, a przy propanie o wymagane odległości od okien, studzienek i granicy działki.
 

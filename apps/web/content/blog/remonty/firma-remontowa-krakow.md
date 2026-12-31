@@ -98,7 +98,7 @@ Najpierw o to, kto faktycznie będzie pracował w mieszkaniu i kiedy może zacz�
 
 W Krakowie sporo mieszkań leży w kamienicach i w budynkach objętych ochroną konserwatorską. Jeśli Twój budynek jest w rejestrze zabytków, przed pracami dotykającymi okien, elewacji lub układu ścian zapytaj administrację i konserwatora o wymagane zgody. Wykonawca może w tym pomóc, ale odpowiedzialność za formalności zwykle zostaje po stronie właściciela.
 
-Po obejrzeniu mieszkania poproś o wycenę na piśmie. Umowa o wykonanie remontu jest zwykle umową o dzieło, a jej zasady znajdziesz w [Kodeksie cywilnym, tytuł o umowie o dzieło](https://lexlege.pl/kc/tytul-xv-umowa-o-dzielo/2016/). Najważniejsze zapisy zebraliśmy we wpisie [umowa z ekipą remontową](/blog/umowa-z-ekipa-remontowa).
+Po obejrzeniu mieszkania poproś o wycenę na piśmie. Umowa o wykonanie remontu jest zwykle umową o dzieło, a jej zasady znajdziesz w [Kodeksie cywilnym, tytuł o umowie o dzieło](https://arslege.pl/kodeks-cywilny/k9/s2016/). Najważniejsze zapisy zebraliśmy we wpisie [umowa z ekipą remontową](/blog/umowa-z-ekipa-remontowa).
 
 ## Skąd wzięliśmy informacje o krakowskich firmach?
 

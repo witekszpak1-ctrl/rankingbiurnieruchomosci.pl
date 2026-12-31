@@ -41,7 +41,7 @@ Przed pierwszym szczepieniem przeciw białaczce lekarz może zlecić test, ponie
 
 W całej Polsce nie ma ogólnego obowiązku szczepienia kotów, nawet przeciw wściekliźnie. Wojewoda może jednak wprowadzić nakaz na wskazanym terenie, gdy pojawi się tam ryzyko choroby.
 
-Tak stało się na Lubelszczyźnie. Rozporządzenie wojewody z 2 stycznia 2026 r. objęło powiaty biłgorajski, chełmski, hrubieszowski, krasnostawski, tomaszowski i zamojski oraz miasta Chełm i Zamość. Jesienią 2026 r. prasa branżowa opisywała nakazy także w okolicach Przemyśla i na wschodzie Mazowsza.
+Takie nakazy pojawiały się w ostatnich latach w części powiatów na wschodzie Polski, zwłaszcza na Lubelszczyźnie. Bywają też łagodniejsze wymogi, na przykład ograniczenie kontaktu kotów z dzikimi zwierzętami.
 
 Takie obszary zmieniają się w ciągu roku. Aktualny stan sprawdzisz w urzędzie gminy albo u powiatowego lekarza weterynarii. Nie przenoś na kota zasady dotyczącej psów, które szczepi się przeciw wściekliźnie co 12 miesięcy w całym kraju.
 

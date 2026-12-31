@@ -72,7 +72,7 @@ Zostaw sobie kopie umów o pracę i rozliczeń podatkowych. W Polsce mogą być 
 
 ## Co z samochodem na niemieckich numerach?
 
-Auto osobowe sprowadzone na stałe trzeba zarejestrować w Polsce, a wcześniej rozliczyć akcyzę albo uzyskać potwierdzenie zwolnienia. Zwolnienie dla osób, które przenoszą się do kraju, istnieje, ale ma warunki dotyczące czasu posiadania auta i zakazu szybkiej sprzedaży. Opisuje je rządowy serwis [Powroty przy mieniu przesiedlenia w granicach UE](https://powroty.gov.pl/mienie-przesiedlenia-w-granicach-ue/).
+Auto osobowe sprowadzone na stałe trzeba zarejestrować w Polsce, a wcześniej rozliczyć akcyzę albo uzyskać potwierdzenie zwolnienia. Zwolnienie dla osób, które przenoszą się do kraju, istnieje, ale ma warunki dotyczące czasu posiadania auta i zakazu szybkiej sprzedaży. O potwierdzenie prosi się urząd skarbowy, a dokumenty i terminy opisuje rządowy serwis [Powroty przy mieniu przesiedlenia w granicach UE](https://powroty.gov.pl/mienie-przesiedlenia-w-granicach-ue/).
 
 Nie kupuj więc samochodu na tydzień przed wyjazdem z założeniem, że „wjedzie w ramach przeprowadzki”. Dowód rejestracyjny na Twoje nazwisko sprzed wielu miesięcy to podstawowy dokument, a świeży zakup zwykle wyklucza zwolnienie.
 
@@ -115,7 +115,7 @@ Tak, własnym autem, z paszportem zwierzęcia, mikroczipem i ważnym szczepienie
 
 ### Lepiej zapłacić w euro czy w złotych?
 
-W walucie, w której zarabiasz, bo unikasz podwójnego przewalutowania. Pod koniec grudnia 2026 roku euro kosztowało około 4,44 zł, więc 5 000 zł to mniej więcej 1 126 euro.
+W walucie, w której zarabiasz, bo unikasz podwójnego przewalutowania. Porównując oferty, przelicz je po jednym kursie z tego samego dnia, na przykład średnim kursie NBP.
 
 ### Czy opłaca się wieźć stare meble?
 

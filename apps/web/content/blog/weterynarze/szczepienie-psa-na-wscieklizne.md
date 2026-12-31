@@ -113,7 +113,7 @@ Nie, płaci właściciel psa. Bezpłatna dawka jest możliwa tylko wtedy, gdy fi
 
 ### Czy kot też musi być szczepiony?
 
-W całym kraju takiego obowiązku nie ma, ale wojewoda może go wprowadzić na zagrożonym terenie. W 2026 r. nakazy dla kotów obowiązywały między innymi w części powiatów na wschodzie Polski.
+W całym kraju takiego obowiązku nie ma, ale wojewoda może go wprowadzić na zagrożonym terenie. Takie nakazy pojawiały się w części powiatów na wschodzie Polski, więc zapytaj powiatowego lekarza weterynarii.
 
 ### Czy pies musi być na czczo?
 

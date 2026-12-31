@@ -24,21 +24,18 @@ To przykłady umowne, a założenia i działania pokazujemy niżej, żeby dało 
 
 W 2026 roku miesięczna cena RCEm wahała się od 13 groszy w kwietniu do 76 groszy w listopadzie. Kłopot w tym, że najwięcej prądu oddajesz wtedy, gdy jest najtańszy.
 
-[[wykres Cena RCEm w 2026 roku | zł za MWh]]
-Styczeń | 552
-Kwiecień | 133
-Maj | 190
-Czerwiec | 273
-Lipiec | 263
-Sierpień | 295
-Wrzesień | 346
-Październik | 440
-Listopad | 759
-[[/wykres]]
+| Miesiąc | zł za MWh | Miesiąc | zł za MWh |
+|---|---|---|---|
+| Styczeń | 552 | Lipiec | 263 |
+| Luty | 331 | Sierpień | 295 |
+| Marzec | 192 | Wrzesień | 346 |
+| Kwiecień | 133 | Październik | 440 |
+| Maj | 191 | Listopad | 759 |
+| Czerwiec | 273 | Grudzień | jeszcze nieogłoszona |
 
-Wartości ogłaszają Polskie Sieci Elektroenergetyczne, a my zebraliśmy je z [serwisu Globenergia](https://globenergia.pl/cena-energii-dla-prosumentow-listopad-2026/) i innych serwisów branżowych. Majowa jest zaokrąglona. Brakuje lutego i marca, dla których nie mamy sprawdzonej liczby, oraz grudnia, którego cena nie jest jeszcze ogłoszona.
+Wartości ogłaszają Polskie Sieci Elektroenergetyczne. Zebraliśmy je z serwisu Finwire i zaokrągliliśmy do pełnych złotych, a listopadowy rekord opisuje [Globenergia](https://globenergia.pl/cena-energii-dla-prosumentow-listopad-2026/). Luty jest już po korekcie.
 
-Po uwzględnieniu, ile energii panele dają w poszczególnych miesiącach, średnia z tych dziewięciu wychodzi około 0,29 zł za kWh. Od 2025 roku wartość oddanej energii mnoży się jeszcze przez 1,23, więc na twoje konto trafia około 0,35 zł. Rekord z listopada niewiele zmienia, bo w listopadzie powstaje tylko około 3% rocznej produkcji.
+Po uwzględnieniu, ile energii panele dają w poszczególnych miesiącach, średnia z tych jedenastu wychodzi około 0,28 zł za kWh. To nasz szacunek. Od 2025 roku wartość oddanej energii mnoży się jeszcze przez 1,23, więc na twoje konto trafia około 0,35 zł. Rekord z listopada niewiele zmienia, bo w listopadzie powstaje tylko około 3% rocznej produkcji. Nowi prosumenci rozliczają się po cenach godzinowych, więc ich wynik zależy też od pory dnia, w której oddają prąd.
 
 ## Jak działa net-billing w praktyce?
 

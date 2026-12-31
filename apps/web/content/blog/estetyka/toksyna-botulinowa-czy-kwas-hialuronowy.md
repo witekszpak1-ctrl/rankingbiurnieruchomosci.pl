@@ -91,7 +91,7 @@ Zwróć uwagę na miejsce. Zabieg w hotelu, mieszkaniu lub salonie fryzjerskim u
 
 ## Z ilu cenników pochodzą kwoty?
 
-Porównaliśmy od 12 do 34 cenników, zależnie od pozycji. To kliniki z naszego katalogu, które podały kwotę przy konkretnej usłudze. W całym katalogu jest 897 placówek i większość z nich cen na stronie nie pokazuje, więc wynik opisuje kliniki z jawnym cennikiem, a nie cały rynek. Zasady zbierania danych są w [metodologii](/metodologia).
+Porównaliśmy od 12 do 34 cenników, zależnie od pozycji. To kliniki z naszego katalogu, które podały kwotę przy konkretnej usłudze. W całym katalogu jest 897 placówek, ale dokładnie odczytaliśmy dotąd strony 147, więc wynik opisuje kliniki z jawnym cennikiem, a nie cały rynek. Zasady zbierania danych są w [metodologii](/metodologia).
 
 ## Najczęstsze pytania
 

@@ -38,7 +38,7 @@ Zobacz, co zrobi jedna niewiadoma. Dom z Łodzi kosztuje w przeliczeniu od okoł
 
 > Rachunek dla ceny netto: 7 500 zł za m2 plus 8% VAT to 8 100 zł za m2. Dom 100 m2 kosztuje wtedy 810 000 zł, a nie 750 000 zł. Różnica 60 000 zł wzięła się z jednego słowa przy cenie.
 
-Osobną grupą są domy modułowe. Jedna firma podaje dla kilkunastu modeli ceny początkowe od 2 111 do 3 385 zł za m2, inna sprzedaje modele 69 m2 za 189 548 zł i 121 m2 za 241 301 zł brutto. W przeliczeniu ta druga oferta to około 2 747 zł i 1 994 zł za m2, więc większy dom jest wyraźnie tańszy na metrze. Tak bywa często, bo kuchnia, łazienka i transport kosztują podobnie w małym i dużym budynku. Przy takich ofertach pytaj, czy fundament, transport, dźwig i przyłącza są w cenie, bo często są osobno.
+Osobną grupą są domy modułowe. Jedna firma podaje dla 17 modeli ceny początkowe od 1 983 do 3 411 zł za m2, inna sprzedaje modele 69 m2 za 189 548 zł i 121 m2 za 241 301 zł brutto. W przeliczeniu ta druga oferta to około 2 747 zł i 1 994 zł za m2, więc większy dom jest wyraźnie tańszy na metrze. Tak bywa często, bo kuchnia, łazienka i transport kosztują podobnie w małym i dużym budynku. Przy takich ofertach pytaj, czy fundament, transport, dźwig i przyłącza są w cenie, bo często są osobno.
 
 Stany surowe pokazują, jak niebezpieczne jest porównywanie samych liczb. Oprócz firmy z Gnojnika (3 000 zł za m2) stan surowy zamknięty wycenia też firma z Warszawy, na 1 200 zł za m2. Dwuipółkrotna różnica niemal na pewno nie wynika z samego miasta. Bardziej prawdopodobne jest to, że jedna cena obejmuje materiał, a druga głównie robociznę, ale strona tego nie mówi.
 

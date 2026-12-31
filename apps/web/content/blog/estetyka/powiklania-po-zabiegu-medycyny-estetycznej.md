@@ -26,7 +26,7 @@ Obrzęk, siniak i tkliwość w pierwszych dniach są częste, ale objawy nasilaj
 |---|---|
 | Zaburzenia widzenia, silny ból oka po wypełniaczu | Natychmiast, 112 lub szpitalny oddział ratunkowy |
 | Duszność, obrzęk języka lub gardła | Natychmiast, 112 |
-| Blada, sina lub marmurkowa skóra, silny ból | Natychmiast lekarz wykonujący zabieg, gdy nie odbiera, SOR |
+| Blada, sina lub marmurkowa skóra, silny ból | Natychmiast: lekarz wykonujący zabieg, a gdy nie odbiera od razu, 112 lub SOR |
 | Gorączka, ropa, narastające zaczerwienienie | Tego samego dnia lekarz |
 | Pęcherze po laserze | Tego samego dnia lekarz |
 | Niewielki obrzęk lub siniak bez innych objawów | Według zaleceń z karty zabiegu |
@@ -73,7 +73,7 @@ Napisz krótko: co, kiedy, jaki skutek i czego oczekujesz. Wyślij mailem i list
 
 > Przykład umowny wyliczenia żądania: zabieg 1 200 zł, dwie konsultacje po 500 zł, usunięcie preparatu 1 500 zł, dojazdy 180 zł. Razem 3 880 zł udokumentowanych kosztów. Zadośćuczynienie za ból to osobna kwota, której nie wylicza się z rachunków.
 
-Ustawowe zasady reklamacji konsumenckich nie obejmują co do zasady usług zdrowotnych, więc termin odpowiedzi wynika głównie z regulaminu kliniki i Twojego pisma. Nie podpisuj ugody z klauzulą, że zrzekasz się wszystkich roszczeń, zanim poznasz pełne skutki zdrowotne.
+Ustawa o prawach konsumenta wyłącza większość usług zdrowotnych, a przy zabiegach wyłącznie dla wyglądu jej stosowanie bywa sporne. Nie licz więc na to, że ustawowy termin na pewno obowiązuje, tylko wpisz go w piśmie i sprawdź regulamin kliniki. Nie podpisuj ugody z klauzulą, że zrzekasz się wszystkich roszczeń, zanim poznasz pełne skutki zdrowotne.
 
 ## Co jeśli klinika odpowiada: „to normalna reakcja”?
 

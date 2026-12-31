@@ -107,7 +107,7 @@ Wzięliśmy 27 klinik z Warszawy, które na 31.12.2026 były w naszym katalogu i
 
 Średnią liczymy z 22 klinik, każda ma ten sam udział. W rejestrze potwierdziliśmy 11 z 27. Dla tej jedenastki znamy datę wpisu do KRS lub rejestracji VAT i środkowa wartość to niespełna 4 lata, ale młody wpis bywa skutkiem zmiany formy prawnej, a nie świeżego startu. Dlatego wieku warszawskich klinik nie używamy jako argumentu za ani przeciw.
 
-Rodzaje placówek i zasady wpisu do ewidencji określa [ustawa o zakładach leczniczych dla zwierząt](https://www.infor.pl/akt-prawny/DZU.2026.309.0001458,metryka,ustawa-o-zakladach-leczniczych-dla-zwierzat.html), której jednolity tekst ogłoszono w 2026 roku.
+Rodzaje placówek i zasady wpisu do ewidencji określa [ustawa o zakładach leczniczych dla zwierząt](https://api.sejm.gov.pl/eli/acts/DU/2026/1458/text.pdf), której jednolity tekst ogłoszono w 2026 roku.
 
 ## Najczęstsze pytania
 

@@ -63,7 +63,7 @@ Szybki start przenosi ryzyko na Ciebie. Jeżeli projekt jest niezgodny z planem 
 
 W tym trybie nie musisz ustanawiać kierownika ani prowadzić dziennika, ale możesz to zrobić dobrowolnie. Bez kierownika odpowiadasz za prowadzenie budowy osobiście i potwierdzasz to oświadczeniem.
 
-Dla osoby bez doświadczenia to zła oszczędność. Według CenaUslug.pl z września 2026 roku kierownik kosztuje 6 854-9 600 zł za inwestycję. To niewiele przy domu za kilkaset tysięcy, a błędu w fundamencie nie zobaczysz sam. Porównanie obowiązków jest we wpisie o [cenie kierownika budowy](/blog/kierownik-budowy-cena).
+Dla osoby bez doświadczenia to zła oszczędność. Według KB.pl z sierpnia 2026 roku kierownik kosztuje 3-15 tys. zł za inwestycję, zależnie głównie od zakresu i liczby wizyt. To niewiele przy domu za kilkaset tysięcy, a błędu w fundamencie nie zobaczysz sam. Porównanie obowiązków jest we wpisie o [cenie kierownika budowy](/blog/kierownik-budowy-cena).
 
 Po zakończeniu budowy bez kierownika dołączasz między innymi oświadczenia o pomiarach powierzchni użytkowej oraz o zgodności domu z projektem i przepisami. Potrzebna jest także geodezyjna inwentaryzacja powykonawcza.
 
@@ -99,7 +99,7 @@ Zwykłe zgłoszenie pozwala zbudować większy dom, gdy jego oddziaływanie mie�
 
 Najczęściej o tym, że zwolnienie z pozwolenia nie zwalnia z planu miejscowego, odległości od granicy i norm cieplnych. Sąsiad oraz nadzór nadal mogą zakwestionować dom postawiony w złym miejscu.
 
-- Zwykle ściana z oknami stoi co najmniej 4 m od granicy działki, a bez okien 3 m.
+- Ściana z oknami lub drzwiami stoi zwykle co najmniej 4 m od granicy działki, a bez nich 3 m. Tak jest też w nowych warunkach technicznych, które obowiązują od 1 grudnia 2026 roku.
 - Plan może narzucać dach, kolor pokrycia i minimalną powierzchnię działki.
 - Grunt rolny klas I-III oraz leśny wymaga dokładniejszego sprawdzenia.
 - Przyłącza i zjazd z drogi załatwia się osobno.

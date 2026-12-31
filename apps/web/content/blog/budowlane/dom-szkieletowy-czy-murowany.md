@@ -32,7 +32,7 @@ W stanie deweloperskim może być tańszy, ale niska cena często oznacza wężs
 | Szkielet, pod klucz | 600 000 zł | 800 000 zł |
 | Murowany, pod klucz | 600 000 zł | 900 000 zł |
 
-Ten sam portal szacuje prosty dom murowany 100 m2, budowany systemem gospodarczym ze średniej klasy materiałów, na około 440 tys. zł do stanu deweloperskiego. To mieści się w środku widełek dla szkieletu. Technologia sama w sobie nie gwarantuje więc oszczędności.
+Ten sam portal szacuje prosty dom murowany 100 m2, budowany systemem gospodarczym ze średniej klasy materiałów, na około 440 tys. zł do stanu deweloperskiego. To mieści się w środku widełek dla szkieletu. Technologia sama w sobie nie gwarantuje więc oszczędności. KB.pl nie zaznacza przy tych stawkach, czy zawierają VAT, dlatego w ofertach zawsze pytaj o kwotę brutto.
 
 > Przykład umowny. Oferta szkieletu 100 m2 za 300 000 zł nie zawiera płyty za 60 000 zł, instalacji z ogrzewaniem za 80 000 zł ani wykończenia za 150 000 zł. Suma to 590 000 zł. Murowany dom pod klucz za 650 000 zł jest droższy o 60 000 zł, a nie ponad dwa razy, jak sugerował folder.
 

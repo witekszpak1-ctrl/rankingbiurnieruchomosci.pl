@@ -15,7 +15,7 @@ Przy zwykłej naprawie często wystarczy dobry zamiennik, najlepiej część Q o
 | O | Część z logo producenta samochodu | Nowe auto, elektronika, blacharka |
 | Q | Od dostawcy producenta, bez logo marki auta | Większość napraw |
 | PC, PJ | Zamiennik z certyfikatem albo deklaracją jakości | Starsze auta, typowe części |
-| P lub PT | Pozostałe zamienniki | Ostrożnie, zależnie od producenta |
+| P | Pozostałe zamienniki | Ostrożnie, zależnie od producenta |
 
 ## Co oznaczają litery w kosztorysie?
 

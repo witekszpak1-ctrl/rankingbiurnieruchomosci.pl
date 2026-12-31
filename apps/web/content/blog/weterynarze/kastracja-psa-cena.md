@@ -110,7 +110,7 @@ Przed odbiorem poproś o pisemne zalecenia: kiedy podać wodę i karmę, jak dł
 
 Najczęstsza niespodzianka to zmiana wagi. Pies zgłoszony telefonicznie jako „około 20 kg”, który na miejscu waży 23 kg, w cytowanym warszawskim cenniku przechodzi do wyższego przedziału. Dla samca oznacza to 980 zł zamiast 880 zł. Zważ psa przed rozmową, choćby stając na wadze łazienkowej najpierw z nim, a potem bez niego.
 
-W stawkach miejskich różnica bywa jeszcze większa. Bielsk Podlaski ustalił na 2026 r. pełną cenę kastracji psa do 15 kg na 220 zł, a sterylizacji suki o tej samej wadze na 350 zł. Mieszkaniec płaci połowę: 110 zł albo 175 zł. Liczba miejsc i czas trwania programu są ograniczone.
+W stawkach miejskich różnica bywa jeszcze większa. Bielsk Podlaski ustalił na 2026 r. pełną cenę kastracji psa do 15 kg na 220 zł, a sterylizacji suki o tej samej wadze na 350 zł. Mieszkaniec płacił połowę: 110 zł albo 175 zł. Zasady na 2027 r. sprawdź w urzędzie, bo liczba miejsc i czas trwania takich programów są ograniczone.
 
 ## Najczęstsze pytania
 

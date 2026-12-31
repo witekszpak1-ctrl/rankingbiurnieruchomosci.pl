@@ -20,7 +20,7 @@ Przeprowadzka dwóch pokoi samemu kosztuje około 620 zł, a z firmą około 1 3
 
 ## Ile naprawdę kosztuje samodzielna przeprowadzka?
 
-Najwięcej kosztuje auto: duży furgon to około 363 zł brutto za dobę, a do tego dochodzi paliwo, koce i jedzenie dla pomocników. Cenę wzięliśmy z [cennika sieci wypożyczalni aut dostawczych](https://moto-partner.eu/cennik/) z 8 grudnia 2026 roku. Strona podaje kwoty „od” i netto, z limitem 200 km na dobę, więc VAT 23% doliczyliśmy sami.
+Najwięcej kosztuje auto: duży furgon to około 363 zł brutto za dobę, a do tego dochodzi paliwo, koce i jedzenie dla pomocników. Cenę wzięliśmy z publicznego cennika jednej z sieci wypożyczalni, odczytanego 8 grudnia 2026 roku, więc traktuj ją jako przykład. Cennik podaje kwoty „od” i netto, z limitem 200 km na dobę, więc VAT 23% doliczyliśmy sami.
 
 | Auto | Netto za dobę | Brutto za dobę | Do czego |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Przy schodach, dużych meblach i napiętym terminie. Jedno uszkodzenie potrafi z
 | Znajomy nie przyszedł | Drugi dzień wynajmu | Dodatkowa osoba, zapas czasu |
 | Nie wszystko weszło | Kolejny kurs | Lista mebli z wymiarami |
 
-Wypożyczalnia pobiera zwykle kaucję. We wspomnianym cenniku to 1 000 zł dla klientów firmowych, a serwis KB.pl pisał 2 grudnia 2026 roku, że niektóre blokują na karcie kilka tysięcy złotych. Sprawdź warunki dla osób prywatnych i limit na karcie przed dniem przeprowadzki.
+Wypożyczalnia pobiera zwykle kaucję. We wspomnianym cenniku to 1 000 zł dla klientów firmowych, a [serwis KB.pl w porównaniu firmy i wynajętego busa](https://kb.pl/inne/ile-kosztuje-przeprowadzka-firma-przeprowadzkowa-czy-wynajety-bus-_wp26/) opisywał w grudniu 2026 roku ofertę, w której jedna z taryf nie ma kaucji ani limitu kilometrów. Sprawdź warunki dla osób prywatnych i limit na karcie przed dniem przeprowadzki.
 
 ## Czy jest rozwiązanie pośrednie?
 

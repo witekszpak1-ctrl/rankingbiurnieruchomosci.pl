@@ -17,7 +17,7 @@ Budowa domu 100m2 to koszt około 500-650 tys. zł do stanu deweloperskiego albo
 | Stan deweloperski | 5 000-6 500 zł | 500-650 tys. zł |
 | Pod klucz | 6 000-9 000 zł | 600-900 tys. zł |
 
-Każdy wiersz obejmuje także wcześniejsze etapy. Kwot nie dodajesz do siebie: 500-650 tys. zł to cały dom w stanie deweloperskim, liczony od wykopu.
+Kwoty w ostatniej kolumnie to nasze mnożenie stawek Muratora przez 100 m2, a sam portal nie zaznacza przy nich, czy zawierają VAT. Każdy wiersz obejmuje także wcześniejsze etapy. Kwot nie dodajesz do siebie: 500-650 tys. zł to cały dom w stanie deweloperskim, liczony od wykopu.
 
 ## Skąd tak duża różnica między najtańszym a najdroższym domem?
 

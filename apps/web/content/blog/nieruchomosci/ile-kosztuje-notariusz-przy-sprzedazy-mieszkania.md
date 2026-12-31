@@ -50,7 +50,7 @@ Bierzesz stawkę z progu, dzielisz ją na pół i dodajesz 23% VAT. Połowa obow
 
 Powyżej miliona pełna stawka to 4 770 zł plus 0,2% nadwyżki. Lokal za 1 300 000 zł daje więc 5 370 zł, po podziale na pół 2 685 zł netto i 3 302,55 zł z podatkiem.
 
-Dom to osobna sprawa. Obniżka o połowę dotyczy lokalu mieszkalnego, dlatego przy domu z działką poproś kancelarię o wyliczenie, zanim wpiszesz koszt do budżetu.
+Dom to osobna sprawa. Powyższe wyliczenia dotyczą lokalu mieszkalnego, a przy domu z działką stawka może być inna, dlatego poproś kancelarię o wyliczenie, zanim wpiszesz koszt do budżetu.
 
 ## Ile zapłacicie razem przy mieszkaniu za 500 000 zł?
 

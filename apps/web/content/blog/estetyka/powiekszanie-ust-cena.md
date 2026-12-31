@@ -48,7 +48,7 @@ Skoro żel znika, nie trzeba niczego powtarzać. Gdy lekarz proponuje dołożeni
 
 ## Ile kosztuje poprawa, gdy efekt jest zły?
 
-Rozpuszczenie kwasu hialuronowego kosztuje 1 000-1 500 zł w trzech cennikach, które tę usługę wyodrębniają, czyli mniej więcej tyle, co samo powiększenie. Służy do tego enzym, hialuronidaza. To lek, który może wywołać reakcję alergiczną, dlatego podaje go lekarz.
+Rozpuszczenie kwasu hialuronowego kosztuje 1 000-1 500 zł w trzech cennikach, które tę usługę wyodrębniają, czyli mniej więcej tyle, co samo powiększenie. Służy do tego enzym, hialuronidaza. To preparat, który może wywołać reakcję alergiczną, dlatego podaje go lekarz.
 
 > Przykład umowny: zabieg 1 200 zł, rozpuszczenie 1 400 zł i ponowne podanie 1 200 zł. Droga okrężna kosztuje 3 800 zł zamiast 1 200 zł.
 

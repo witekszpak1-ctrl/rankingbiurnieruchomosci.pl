@@ -82,7 +82,7 @@ To nie jest pełny koszt. Dwa komplety zużywają się na zmianę, więc każdy 
 
 ## Co wybrać do swojego sposobu jazdy?
 
-Wybór zależy głównie od przebiegu, regionu i tego, czy możesz odpuścić jazdę w śnieżyty dzień.
+Wybór zależy głównie od przebiegu, regionu i tego, czy możesz odpuścić jazdę w śnieżny dzień.
 
 | Twoja sytuacja | Rozsądny wybór |
 |---|---|

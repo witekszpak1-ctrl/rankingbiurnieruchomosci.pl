@@ -120,7 +120,7 @@ Google podsuwa na początek opinie, które uznaje za najtrafniejsze, więc bez z
 
 Podstawą są profile w Mapach Google 2862 biur z naszego katalogu, odczytane do 31 grudnia 2026 r. Ocenę ma 2363 z nich, a razem zebrały ponad 175 tysięcy opinii. Porównania ocen między firmami zaczynamy od 10 wpisów, dlatego grupę 1-9 pokazujemy tylko po to, by było widać, jak bardzo się waha.
 
-Nie sprawdzamy, czy pojedyncza opinia jest prawdziwa. Przepisy zakazują zamieszczania i zlecania fałszywych opinii, a UOKiK nakładał już za to kary, o czym pisała między innymi [Gazeta Prawna](https://www.gazetaprawna.pl/firma/artykuly/11191249,uokik-falszywe-opinie-w-internecie-kara.html). W wyniku firmy opinie są tylko jednym z siedmiu składników, a wagi znajdziesz w [metodologii](/metodologia).
+Nie sprawdzamy, czy pojedyncza opinia jest prawdziwa. Przepisy zakazują zamieszczania i zlecania fałszywych opinii, a UOKiK nakładał już za to kary, o czym pisała między innymi [Gazeta Prawna](https://www.gazetaprawna.pl/firma-i-prawo/artykuly/8610957,uokik-falszywe-opinie-w-internecie-kara.html). W wyniku firmy opinie są tylko jednym z siedmiu składników, a wagi znajdziesz w [metodologii](/metodologia).
 
 ## Najczęstsze pytania
 

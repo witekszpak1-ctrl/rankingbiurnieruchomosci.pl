@@ -68,7 +68,7 @@ Nie, program Czyste Powietrze nie dopłaca do kotłów gazowych, a z ulgi termom
 | Podwyższony | do 2 250 zł na osobę, samotnie 3 150 zł | do 24 640 zł |
 | Najwyższy | do 1 300 zł na osobę, samotnie 1 800 zł | do 35 200 zł |
 
-Kwoty pochodzą z załącznika do programu obowiązującego od lipca 2026, a progi z opisu programu na 2026 rok. Dotacja dotyczy wymiany starego źródła na paliwo stałe w istniejącym domu, nie nowej budowy. Potrzebny jest też audyt energetyczny.
+Kwoty pochodzą z załącznika do programu obowiązującego od lipca 2026, a progi z opisu programu na 2026 rok. Dotacja dotyczy wymiany starego źródła na paliwo stałe w istniejącym domu, nie nowej budowy. Potrzebny jest też audyt energetyczny, a poziom najwyższy wymaga, by wskaźnik zużycia energii użytkowej domu (EU) przekraczał 140 kWh na m2 rocznie.
 
 Ta różnica odwraca rachunek zakupu. Rodzina na podwyższonym poziomie, która kupuje pompę za 38 000 zł, dopłaca z własnych pieniędzy 13 360 zł. Przy takiej kwocie kocioł gazowy z przyłączem przestaje być wyraźnie tańszy.
 

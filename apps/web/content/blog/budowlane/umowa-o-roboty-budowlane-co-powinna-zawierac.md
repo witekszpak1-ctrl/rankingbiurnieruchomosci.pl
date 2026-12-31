@@ -115,7 +115,7 @@ Zwykle może być ważna, ale trudno ją udowodnić. Zbierz wtedy wiadomości, p
 
 ### Czy mogę odstąpić od umowy w 14 dni?
 
-Nie licz na to przy budowie domu. Prawo do odstąpienia w 14 dni dotyczy tylko niektórych umów z konsumentem, między innymi zawartych na odległość lub poza lokalem firmy, i ma wyjątki. Zapytaj prawnika lub rzecznika konsumentów, zanim się na nie powołasz.
+Czasem tak: gdy jako konsument podpisałeś umowę na odległość albo poza lokalem firmy, na przykład na działce. Po podpisie w biurze wykonawcy ustawa tego prawa nie daje. Są też wyjątki, a za roboty rozpoczęte na Twoje żądanie trzeba zapłacić, więc przed odstąpieniem zapytaj rzecznika konsumentów.
 
 ### Kto powinien przygotować umowę?
 

@@ -15,23 +15,23 @@ Zwykłego remontu mieszkania nie trzeba zgłaszać do urzędu: malujesz, wymieni
 | Malowanie, gładzie, panele | nie | zwykle nie, pilnuj godzin |
 | Wymiana płytek i armatury | nie | informacja, gdy zamykasz wodę |
 | Ściana działowa | zwykle nie | powiadom i potwierdź, że nie jest nośna |
-| Otwór w ścianie nośnej | tak, z projektem | tak, potrzebna zgoda |
-| Instalacja gazowa | sprawdź przed startem | tak |
+| Otwór w ścianie nośnej | tak, pozwolenie z projektem | tak, potrzebna zgoda |
+| Instalacja gazowa | tak, zwykle zgłoszenie | tak |
 
 W skrócie: im bliżej konstrukcji budynku i wspólnych pionów, tym więcej papierów. Kolor ścian i rodzaj podłogi to twoja sprawa.
 
 ## Od czego zależy, czy potrzebujesz pozwolenia?
 
-Zależy od tego, czy naruszasz elementy konstrukcyjne albo przegrody zewnętrzne budynku. Przebudowa wewnątrz, która ich nie dotyka, jest zwolniona z pozwolenia i ze zgłoszenia. Tak przepis art. 29 Prawa budowlanego wyjaśniały wspólnie Ministerstwo Rozwoju i Główny Urząd Nadzoru Budowlanego we wrześniu 2020, co omawia [Infor](https://nieruchomosci.infor.pl/prawo/4689888,Przebudowa-budynkow-bez-pozwolenia-na-budowe-oraz-zgloszenia-interpretacja-MR-i-GUNB.html).
+Zależy od tego, czy naruszasz elementy konstrukcyjne albo przegrody zewnętrzne budynku. Przebudowa i remont, które ich nie dotykają, są zwolnione z pozwolenia i ze zgłoszenia. Tak stanowi art. 29 [Prawa budowlanego w tekście ogłoszonym w 2026 roku](https://eli.gov.pl/api/acts/DU/2026/524/text/T/D20260524L.pdf) (Dz. U. poz. 524).
 
 | Element | Do czego należy | Co to oznacza dla ciebie |
 |---|---|---|
-| Ściana nośna, strop, słup | konstrukcja | projekt i formalności w urzędzie |
-| Ściana zewnętrzna, większy otwór okienny | przegroda zewnętrzna | formalności i zgoda właścicieli budynku |
+| Ściana nośna, strop, słup | konstrukcja | naprawa: zgłoszenie, przebudowa w bloku: pozwolenie |
+| Ściana zewnętrzna, większy otwór okienny | przegroda zewnętrzna | jak wyżej i zgoda właścicieli budynku |
 | Ściana działowa | zwykle ani jedno, ani drugie | przeważnie bez urzędu |
 | Tynk, płytki, podłoga | wykończenie | bez formalności budowlanych |
 
-Prawo budowlane zmieniało się w 2026 roku dwa razy, w styczniu i we wrześniu. Dlatego przy pracach innych niż wykończeniowe zadzwoń do wydziału architektury w urzędzie miasta lub starostwie i opisz zakres. Odpowiedź dostaniesz za darmo, a legalizacja samowoli jest kłopotliwa.
+Przepisy budowlane zmieniały się w 2026 roku: nowelizacja ustawy działa od 7 stycznia, a nowe warunki techniczne od 1 grudnia. Dlatego przy pracach innych niż wykończeniowe zadzwoń do wydziału architektury w urzędzie miasta lub starostwie i opisz zakres. Odpowiedź dostaniesz za darmo, a legalizacja samowoli jest kłopotliwa.
 
 Jeżeli dany zakres wymaga zgłoszenia, urząd ma zwykle 21 dni na sprzeciw. Do tego czasu nie zaczynaj robót. W budynku wpisanym do rejestru zabytków potrzebna może być też zgoda konserwatora.
 
@@ -124,7 +124,7 @@ Zapytaj o to administrację przed zamówieniem, bo okna tworzą elewację i regu
 
 ### Kto może wymienić instalację gazową?
 
-Wyłącznie osoba z odpowiednimi uprawnieniami, po uzgodnieniu z administratorem budynku. Przed rozpoczęciem ustal w urzędzie wymaganą procedurę, a po zakończeniu poproś o protokół próby szczelności.
+Wyłącznie osoba z odpowiednimi uprawnieniami, po uzgodnieniu z administratorem budynku. Roboty przy instalacji gazowej w użytkowanym budynku zwykle wymagają zgłoszenia, więc zapytaj w urzędzie o potrzebne dokumenty. Po zakończeniu poproś o protokół próby szczelności.
 
 ### Co grozi za wyburzenie ściany nośnej bez zgody?
 

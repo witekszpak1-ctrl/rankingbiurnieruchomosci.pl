@@ -69,7 +69,7 @@ Nie poprawiaj usterki sam przed oględzinami, chyba że trzeba zatrzymać szkod�
 
 ## Co zrobić, gdy firma nie reaguje?
 
-Wyślij ostateczne wezwanie z nowym terminem i zapowiedzią kolejnego kroku, a potem zbierz niezależną opinię techniczną. Dalsza droga zależy od wartości sprawy.
+Wyślij ostateczne wezwanie z nowym terminem i zapowiedzią kolejnego kroku, a potem zbierz niezależną opinię techniczną. Jeśli budowałeś jako konsument, firma ma 14 dni na odpowiedź na reklamację, a jej brak oznacza uznanie reklamacji (art. 7a ustawy o prawach konsumenta). Dalsza droga zależy od wartości sprawy.
 
 | Krok | Kiedy | Co daje |
 |---|---|---|

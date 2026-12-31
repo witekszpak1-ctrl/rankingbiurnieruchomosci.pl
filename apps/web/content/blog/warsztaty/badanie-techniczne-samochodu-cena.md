@@ -37,7 +37,7 @@ Przykład zakłada, że każde badanie robisz dokładnie w ostatnim dniu. Dziś 
 
 Na stacji zapłacisz zwykłą stawkę, bo dopłaty za spóźnienie nie ma. Ryzyko zaczyna się na drodze. Jazda autem bez ważnego badania może skończyć się mandatem, zatrzymaniem dowodu rejestracyjnego i odholowaniem.
 
-- **Mandat**: Auto Świat w lipcu 2026 r. podawał kwotę do 1 500 zł. Aktualny taryfikator sprawdź na stronie policji, bo źródła podają różne widełki.
+- **Mandat**: licz się z kwotą od 1 500 do 5 000 zł, bo takie widełki podaje Interia. Auto Świat czyta ten sam przepis (art. 94 § 2 Kodeksu wykroczeń) łagodniej i pisze o najwyżej 1 500 zł, więc źródła są tu niezgodne.
 - **Dowód**: po zatrzymaniu trzeba zrobić badanie, żeby go odzyskać.
 - **Autocasco**: ubezpieczyciel może powołać się na brak badania, jeśli tak mówią warunki polisy i stan auta miał wpływ na szkodę.
 - **OC**: ofiara kolizji dostanie odszkodowanie, bo ochrona OC nie znika przez brak badania.

@@ -96,7 +96,7 @@ Pod klucz opłaca się wtedy, gdy Twój czas lub odległość kosztują więcej 
 | Lubisz sam wybierać i kupować | Robocizna u firmy, zakupy po Twojej stronie |
 | Termin jest ważniejszy niż cena | Pod klucz z karą za opóźnienie |
 
-Pamiętaj o ryzyku: przy jednej firmie wszystko zależy od jednej umowy. Gdy wykonawca zniknie, zatrzymują się wszystkie prace. Dlatego płatności dziel na etapy i nie wyprzedzaj wpłatą tego, co już zrobiono. Prawo też przewiduje, że co do zasady wynagrodzenie za dzieło należy się przy oddaniu, a przy pracach oddawanych i rozliczanych częściami po każdej części (art. 642 [Kodeksu cywilnego](https://lexlege.pl/kc/tytul-xv-umowa-o-dzielo/2016/)), chyba że umówicie się inaczej.
+Pamiętaj o ryzyku: przy jednej firmie wszystko zależy od jednej umowy. Gdy wykonawca zniknie, zatrzymują się wszystkie prace. Dlatego płatności dziel na etapy i nie wyprzedzaj wpłatą tego, co już zrobiono. Prawo też przewiduje, że co do zasady wynagrodzenie za dzieło należy się przy oddaniu, a przy pracach oddawanych i rozliczanych częściami po każdej części (art. 642 [Kodeksu cywilnego](https://arslege.pl/kodeks-cywilny/k9/s2016/)), chyba że umówicie się inaczej.
 
 ## Odbiór mieszkania po remoncie pod klucz
 

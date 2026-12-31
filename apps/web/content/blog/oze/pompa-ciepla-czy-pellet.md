@@ -60,7 +60,7 @@ Różnice pojawiają się w pracach dodatkowych. Przy pellecie potrzebny jest sp
 
 ## Ile dopłaci Czyste Powietrze do pelletu i do pompy?
 
-Dotacja na kocioł pelletowy to od 8 200 do 20 500 zł, a na pompę powietrze-woda od 14 080 do 35 200 zł. O poziomie decyduje dochód.
+Dotacja na kocioł pelletowy to od 8 200 do 20 500 zł, a na pompę powietrze-woda od 14 080 do 35 200 zł. O poziomie decyduje dochód, a przy najwyższym także stan domu: zużycie energii użytkowej (EU) musi przekraczać 140 kWh/m2 rocznie.
 
 | Poziom | Pompa powietrze-woda | Pompa gruntowa | Kocioł na pellet |
 |---|---|---|---|

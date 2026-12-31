@@ -100,7 +100,7 @@ Godziny i telefony porównasz też w [ogólnym rankingu lecznic](/ranking). Info
 
 ## Jakie prawa masz przy nocnej wizycie?
 
-Masz prawo znać cenę usługi. Ustawa o informowaniu o cenach nakazuje przedsiębiorcom podawać ją klientom w sposób jednoznaczny, a praktyczne rady dla klientów ma [Urząd Ochrony Konkurencji i Konsumentów](https://archiwum.uokik.gov.pl/aktualnosci.php?news_id=12210). W nagłym przypadku pełnej kwoty często nie da się przewidzieć, ale można podać cenę przyjęcia i najbliższych badań.
+Masz prawo znać cenę usługi. Ustawa o informowaniu o cenach nakazuje przedsiębiorcom podawać ją klientom w sposób jednoznaczny, a zasady przypomina archiwalny poradnik, który przygotował [Urząd Ochrony Konkurencji i Konsumentów](https://archiwum.uokik.gov.pl/aktualnosci.php?news_id=12210). W nagłym przypadku pełnej kwoty często nie da się przewidzieć, ale można podać cenę przyjęcia i najbliższych badań.
 
 Po wizycie weź kartę informacyjną i rozpisany rachunek. Przydadzą się rano u lekarza, który prowadzi Twoje zwierzę, bo pozwolą nie powtarzać badań sprzed kilku godzin.
 

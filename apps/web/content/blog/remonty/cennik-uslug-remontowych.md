@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaki jest cennik usług remontowych w 2026 roku?
 
-W cennikach firm z naszego katalogu mediana to 18 zł/m² za dwukrotne malowanie, 45 zł za gładź i 120 zł za płytki. To sama robocizna i często cena „od”. Widełki, które w lipcu 2026 podał Murator, są wyższe: 25-70 zł, 50-75 zł i 120-180 zł/m² brutto.
+W cennikach firm z naszego katalogu mediana to 18 zł/m² za dwukrotne malowanie, 45 zł za gładź i 120 zł za płytki. To sama robocizna i często cena „od”. Widełki, które w lipcu 2026 podał Murator, są wyższe: 25-70 zł, 50-75 zł i 110-180 zł/m² brutto.
 
 | Praca (robocizna) | Mediana z naszych cenników | Murator, 2026, brutto |
 |---|---|---|

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Przeszczep włosów: Turcja czy Polska, co wychodzi taniej?
 
-Turcja bywa tańsza, ale po doliczeniu podróży i kontroli różnica w naszym przykładzie to tylko 1 300-3 200 zł. Pakiet FUE w Stambule kosztuje mniej więcej 11 500-26 000 zł, a ryczałt w polskiej klinice zaczyna się od 15 000 zł. O bezpieczeństwie decyduje to, kto operuje, nie kraj.
+Turcja bywa tańsza, ale po doliczeniu podróży i kontroli różnica w naszym przykładzie to tylko 1 300-3 200 zł. Pakiet FUE w jednej z dużych grup szpitalnych w Stambule kosztuje około 11 500-26 000 zł, a ryczałt w polskiej klinice zaczyna się od 15 000 zł. O bezpieczeństwie decyduje to, kto operuje, nie kraj.
 
 | Porównanie | Turcja | Polska |
 |---|---|---|
@@ -18,7 +18,7 @@ Turcja bywa tańsza, ale po doliczeniu podróży i kontroli różnica w naszym p
 | Kontrola po zabiegu | zdalnie lub kolejny wyjazd | na miejscu |
 | Gdy coś pójdzie źle | dochodzenie roszczeń za granicą | polskie prawo i sąd |
 
-Turecką cenę bierzemy z cennika dużej grupy szpitalnej ze Stambułu, zaktualizowanego w grudniu 2026. Przeliczyliśmy ją po średnim kursie NBP z 30.12.2026, czyli 4,4368 zł za euro. Polskie ceny pochodzą ze stron klinik w naszym katalogu, stan na 31.12.2026.
+Turecką cenę bierzemy z cennika tylko jednej grupy szpitalnej ze Stambułu, zaktualizowanego w grudniu 2026. Inne kliniki mogą mieć stawki niższe lub wyższe. Przeliczyliśmy ją po średnim kursie NBP z 30.12.2026, czyli 4,4368 zł za euro. Polskie ceny pochodzą ze stron klinik w naszym katalogu, stan na 31.12.2026.
 
 ## Ile kosztuje przeszczep włosów w Polsce?
 

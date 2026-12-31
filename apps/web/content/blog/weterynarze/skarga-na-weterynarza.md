@@ -43,7 +43,7 @@ Zabezpiecz dokumenty i poproś klinikę o wyjaśnienie na piśmie. Część spra
 
 Punkt piąty jest pilny i trudny, ale bez sekcji często nie da się ustalić przyczyny śmierci. Zapytaj uczelnię weterynaryjną albo laboratorium, jak przechować ciało i ile kosztuje badanie.
 
-Zgodnie z [ustawą o zakładach leczniczych](https://api.sejm.gov.pl/eli/acts/DU/2026/1458/text.pdf) opiekun ma prawo do informacji o stanie zdrowia zwierzęcia, metodach leczenia i przewidywanych kosztach. Prawa do kopii całej dokumentacji ustawa nie opisuje jednak wprost. Jeśli klinika odmawia, zażądaj dokumentów pisemnie i zachowaj odpowiedź. Sama odmowa też jest informacją dla rzecznika.
+Zgodnie z [ustawą o zakładach leczniczych](https://api.sejm.gov.pl/eli/acts/DU/2026/1458/text.pdf) opiekun ma prawo do informacji o stanie zdrowia zwierzęcia, metodach leczenia i przewidywanych kosztach. Pozwala też udostępnić mu dokumentację dotyczącą wykonanej usługi, a zakład musi ją trzymać przez 3 lata. O kopiach ustawa nie mówi wprost. Jeśli klinika odmawia, zażądaj dokumentów pisemnie i zachowaj odpowiedź. Sama odmowa też jest informacją dla rzecznika.
 
 ## Treść skargi do rzecznika
 
@@ -72,7 +72,7 @@ Rzecznik wyjaśnia sprawę i albo ją kończy, albo kieruje do sądu lekarsko-we
 | Zawieszenie | zakaz pracy w zawodzie od 3 miesięcy do 3 lat |
 | Pozbawienie prawa | skreślenie, o powrót można się starać dopiero po 10 latach |
 
-Podstawą jest ustawa o zawodzie lekarza weterynarii i izbach lekarsko-weterynaryjnych (tekst jednolity: Dz.U. 2026 poz. 125). Jako pokrzywdzony możesz ustanowić do dwóch pełnomocników: lekarza weterynarii, adwokata lub radcę prawnego. Osoba, która złożyła skargę i której dobro naruszono, może też wnieść kasację do Sądu Najwyższego w ciągu 2 miesięcy od doręczenia orzeczenia Krajowego Sądu.
+Podstawą jest ustawa o zawodzie lekarza weterynarii i izbach lekarsko-weterynaryjnych (tekst jednolity: Dz.U. 2026 poz. 125). Jako pokrzywdzony możesz ustanowić do dwóch pełnomocników: lekarza weterynarii, adwokata lub radcę prawnego. Osoba, która złożyła skargę i której dobro naruszono, może też wnieść kasację do Sądu Najwyższego w ciągu 2 miesięcy od doręczenia orzeczenia Krajowego Sądu. Takie pismo musi podpisać adwokat lub radca prawny.
 
 ## Jakie terminy obowiązują przy skardze na lekarza weterynarii?
 

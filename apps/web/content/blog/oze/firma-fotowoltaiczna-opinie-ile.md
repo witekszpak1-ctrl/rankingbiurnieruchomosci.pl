@@ -87,7 +87,7 @@ Pewności nie zyskasz, ale kilka znaków naraz powinno Cię zatrzymać. Najczęs
 | Autorzy oceniają firmy z całej Polski | nietypowe dla właściciela domu | wejdź w profil autora |
 | Jedynki bez treści od nowych kont | mogą pochodzić od konkurencji | nie licz ich, czytaj resztę |
 
-Kupowanie i sprzedawanie zmyślonych opinii jest w Polsce ścigane jako nieuczciwa praktyka. Prezes UOKiK nakładał już za to kary, o czym pisała [Gazeta Prawna](https://www.gazetaprawna.pl/firma/artykuly/11191249,uokik-falszywe-opinie-w-internecie-kara.html).
+Kupowanie i sprzedawanie zmyślonych opinii jest w Polsce ścigane jako nieuczciwa praktyka. Prezes UOKiK nakładał już za to kary, o czym pisała [Gazeta Prawna](https://www.gazetaprawna.pl/firma-i-prawo/artykuly/8610957,uokik-falszywe-opinie-w-internecie-kara.html).
 
 ## Co zrobić, gdy firma nie ma opinii?
 

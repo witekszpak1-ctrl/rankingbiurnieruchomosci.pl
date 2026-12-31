@@ -28,12 +28,12 @@ Wybór zależy od powodu remontu, a nie od rodzaju prac. Ta sama nowa łazienka 
 |---|---|---|---|
 | Dla kogo | sprzedający przed upływem 5 lat | osoba z niepełnosprawnością lub jej opiekun podatkowy | właściciel domu jednorodzinnego |
 | Czy obejmie mieszkanie | tak | tak | nie |
-| Limit | zależy od przychodu ze sprzedaży | brak kwoty maksymalnej dla adaptacji | 53 000 zł na osobę |
+| Limit | zależy od przychodu ze sprzedaży | dla adaptacji mieszkania nie podano kwoty | 53 000 zł na osobę |
 | Co daje | zwolnienie dochodu z 19% PIT | odliczenie od dochodu | odliczenie od dochodu lub przychodu |
 
 ## Jak działa remont przy sprzedaży mieszkania przed upływem 5 lat?
 
-Dochód ze sprzedaży jest zwolniony w takiej części, w jakiej pieniądze wydasz na własne cele mieszkaniowe, a remont własnego lokalu jest jednym z nich. Na wydanie masz trzy lata, liczone od końca roku, w którym sprzedałeś nieruchomość.
+Dochód ze sprzedaży jest zwolniony w takiej części, w jakiej pieniądze wydasz na własne cele mieszkaniowe, a remont własnego lokalu jest jednym z nich. Na wydanie masz trzy lata, liczone od końca roku, w którym sprzedałeś nieruchomość. Rząd pracuje nad zmianą tej ulgi, więc przed sprzedażą sprawdź zasady obowiązujące w danym roku.
 
 Pięć lat także liczy się od końca roku kalendarzowego, w którym kupiłeś lokal. Po tym czasie sprzedaż prywatna nie podlega PIT i ulga nie jest ci potrzebna.
 
@@ -55,7 +55,7 @@ Odliczysz ją, gdy masz orzeczenie albo utrzymujesz osobę z orzeczeniem, a prze
 | Wymiana pieca lub klimatyzacja | zależy od uzasadnienia i dokumentów |
 | Odmalowanie salonu | mała |
 
-Przygotuj orzeczenie, faktury i krótkie wyjaśnienie, jak każda zmiana ułatwia codzienne życie. Odliczasz tylko to, co zapłaciłeś sam: kwota dofinansowana z PFRON albo zwrócona w inny sposób odpada. Gdy odlicza opiekun, znaczenie ma też roczny dochód osoby, którą utrzymuje, i trzeba sprawdzić limit za dany rok. Zasady są opisane na stronie [podatki.gov.pl](https://www.podatki.gov.pl/ulgi/ulga-rehabilitacyjna-pit/).
+Przygotuj orzeczenie, faktury i krótkie wyjaśnienie, jak każda zmiana ułatwia codzienne życie. Odliczasz tylko to, co zapłaciłeś sam: kwota dofinansowana z PFRON albo zwrócona w inny sposób odpada. Gdy odlicza opiekun, znaczenie ma też roczny dochód osoby, którą utrzymuje: za 2026 rok nie może przekroczyć 23 741,88 zł. Zasady i wyjątki są opisane na stronie [podatki.gov.pl](https://www.podatki.gov.pl/ulgi/ulga-rehabilitacyjna-pit/).
 
 ## Co odliczy właściciel domu jednorodzinnego?
 

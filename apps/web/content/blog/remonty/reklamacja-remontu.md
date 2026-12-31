@@ -14,7 +14,7 @@ Reklamacja remontu jest zwykle możliwa, gdy wada ujawni się w ciągu 2 lat od 
 |---|---|
 | Podstawa | Rękojmia za wady dzieła, art. 638 Kodeksu cywilnego |
 | Czas na wykrycie wady | 2 lata, przy wadach nieruchomości 5 lat |
-| Odpowiedź firmy | 14 dni od otrzymania reklamacji |
+| Odpowiedź firmy | 14 dni od otrzymania reklamacji (art. 7a ustawy o prawach konsumenta) |
 | Czego żądać | Naprawy, obniżenia ceny, przy istotnej wadzie odstąpienia |
 | Forma | Dowolna, najbezpieczniej mail lub list polecony |
 | Bezpłatna pomoc | Rzecznik konsumentów w mieście lub powiecie |
@@ -25,7 +25,7 @@ Opisujemy sytuację osoby prywatnej, która zleciła remont firmie. Stan prawny:
 
 Dla bezpieczeństwa licz 2 lata, bo to termin podstawowy, a pięcioletni dotyczy wad nieruchomości. Czy krzywo położone płytki albo nieszczelna hydroizolacja są już wadą nieruchomości, zależy od rodzaju prac i oceny konkretnej sprawy.
 
-Prace trwale połączone z budynkiem, takie jak instalacje w ścianach, tynki czy posadzki, dają argument za dłuższym terminem. Przy rzeczach ruchomych, na przykład stole na wymiar, stosuje się inne przepisy, z ustawy o prawach konsumenta. Jeżeli od odbioru minęło więcej niż 2 lata, a mniej niż 5, nie zakładaj z góry, że jest za późno. Zapytaj rzecznika konsumentów lub prawnika.
+Remontu nie obejmują przepisy o niezgodności towaru z umową z ustawy o prawach konsumenta, bo towar to w niej rzecz ruchoma. Dlatego przy pracach w mieszkaniu powołujesz się na rękojmię z Kodeksu cywilnego. Prace trwale połączone z budynkiem, takie jak instalacje w ścianach, tynki czy posadzki, dają argument za dłuższym terminem. Inaczej jest przy rzeczach ruchomych, na przykład stole na wymiar: tam działa wspomniana ustawa. Jeżeli od odbioru minęło więcej niż 2 lata, a mniej niż 5, nie zakładaj z góry, że jest za późno. Zapytaj rzecznika konsumentów lub prawnika.
 
 Terminy zapisano w [art. 568 Kodeksu cywilnego](https://lexlege.pl/kc/art-568/). Ten sam artykuł przewiduje, że upływ czasu nie przekreśla roszczeń, gdy wykonawca podstępnie zataił wadę, na przykład przykrył płytkami przeciek, o którym wiedział.
 

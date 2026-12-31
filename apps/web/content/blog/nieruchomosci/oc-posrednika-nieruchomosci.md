@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Czy pośrednik nieruchomości musi mieć OC?
 
-Tak, każdy pośrednik nieruchomości musi mieć OC, a kopię aktualnej polisy dołącza do umowy z tobą. Minimalna suma gwarancyjna to równowartość 25 000 euro, przy kursie z początku 2026 roku około 105 000 zł. Polisa działa, gdy szkoda wynika z błędu pośrednika, a nie z każdej nieudanej transakcji.
+Tak, każdy pośrednik nieruchomości musi mieć OC, a kopię aktualnej polisy dołącza do umowy z tobą. Minimalna suma gwarancyjna to równowartość 25 000 euro, dla polis zawartych w 2026 roku około 105 000 zł. Polisa działa, gdy szkoda wynika z błędu pośrednika, a nie z każdej nieudanej transakcji.
 
 | Pytanie | Krótka odpowiedź |
 |---|---|
@@ -35,7 +35,7 @@ Tabela pokazuje typowe kierunki, a nie gotowe rozstrzygnięcia. O wypłacie decy
 
 ## Czy 25 000 euro wystarczy przy sprzedaży mieszkania?
 
-Na typowy błąd zwykle tak, na utratę całej wartości mieszkania nie. Ustawowe minimum to około 105 000 zł, a do tego jest wspólne dla wszystkich szkód z całego roku ubezpieczenia.
+Na typowy błąd zwykle tak, na utratę całej wartości mieszkania nie. Minimum dla polis z 2026 roku to około 105 000 zł, a do tego jest wspólne dla wszystkich szkód z całego roku ubezpieczenia.
 
 > Przykład umowny: biuro ma polisę minimalną, umownie 105 000 zł. W marcu ubezpieczyciel wypłaca jednemu klientowi 40 000 zł. W październiku ty zgłaszasz stratę 80 000 zł. Z polisy zostało 65 000 zł, więc pozostałych 15 000 zł musisz dochodzić od samego biura.
 
@@ -120,4 +120,4 @@ Składkę opłaca biuro w ramach swojej działalności. Jeżeli w cenniku widzis
 
 ### Jakim kursem przelicza się 25 000 euro?
 
-Według średniego kursu euro ogłaszanego przez NBP, właściwego dla roku zawarcia umowy ubezpieczenia. Przy kursie 4,21 zł z początku stycznia 2026 r. wychodzi 105 250 zł. Dla polis zawartych w 2027 roku kwota będzie trochę inna.
+Według średniego kursu euro, który NBP ogłosił po raz pierwszy w roku zawarcia umowy ubezpieczenia. Dla polis z 2026 roku to kurs z 2 stycznia 2026 r., czyli 4,2156 zł, co daje 105 390 zł. Dla polis z 2027 roku policzy się pierwszy kurs z 2027 roku. Dla orientacji: przy kursie z 30 grudnia 2026 r. (4,4368 zł) minimum wyniosłoby 110 920 zł.
