@@ -9,7 +9,7 @@ on:
       vertical:
         description: "Branża (packages/verticals/<nazwa>) albo all = wszystkie branże po kolei. Harmonogram importuje wszystkie"
         type: choice
-        options: [all, nieruchomosci, rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze]
+        options: [all, nieruchomosci, rachunkowe, oze, remonty, budowlane, warsztaty, przeprowadzki, weterynarze, estetyka]
         default: all
   schedule:
     - cron: "47 * * * *" # co godzinę: opisy z sesji Claude trafiają na stronę najpóźniej po około godzinie
@@ -32,7 +32,7 @@ jobs:
       QUEUE_DIR: ./queue
       # Z harmonogramu inputs jest puste, więc importujemy wszystkie branże (opisy piszą sesje Claude dla każdej z nich).
       VERTICAL: ${{ inputs.vertical || 'all' }}
-      ALL_VERTICALS: "nieruchomosci rachunkowe oze remonty budowlane warsztaty przeprowadzki weterynarze"
+      ALL_VERTICALS: "nieruchomosci rachunkowe oze remonty budowlane warsztaty przeprowadzki weterynarze estetyka"
       # Twardy budżet zapytań LiteScrape na cały przebieg (contacts i google-reviews wszystkich branż razem). Po jego
       # wyczerpaniu nic nie jest wysyłane, a polecenia kończą się bez błędu. Klucz jest w panelu (settings.litescrape).
       LITESCRAPE_RUN_BUDGET: "1500"

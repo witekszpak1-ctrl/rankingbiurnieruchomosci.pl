@@ -89,7 +89,7 @@ describe("zapytania katalogu są ograniczone do branży portalu", () => {
     expect(await runAll()).toEqual([]);
   });
 
-  it.each(["oze", "remonty", "budowlane", "warsztaty", "przeprowadzki", "weterynarze"])("portal %s", async (slug) => {
+  it.each(["oze", "remonty", "budowlane", "warsztaty", "przeprowadzki", "weterynarze", "estetyka"])("portal %s", async (slug) => {
     vi.stubEnv("PORTAL", slug);
     expect(await runAll()).toEqual([]);
     expect(sql.join("\n")).toContain(`slug = '${slug}'`);

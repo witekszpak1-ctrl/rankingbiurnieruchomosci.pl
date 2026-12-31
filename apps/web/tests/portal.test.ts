@@ -26,6 +26,7 @@ import { przeprowadzki } from "../portals/przeprowadzki";
 import { rachunkowe } from "../portals/rachunkowe";
 import { remonty } from "../portals/remonty";
 import { warsztaty } from "../portals/warsztaty";
+import { estetyka } from "../portals/estetyka";
 import { weterynarze } from "../portals/weterynarze";
 
 afterEach(() => {
@@ -293,10 +294,19 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
       units: ["1 klinika", "2 kliniki", "5 klinik", "22 kliniki"],
       schema: "VeterinaryCare",
     },
+    estetyka: {
+      portal: estetyka,
+      phrases: ["1 klinika medycyny estetycznej", "2 kliniki medycyny estetycznej", "5 klinik medycyny estetycznej", "12 klinik medycyny estetycznej", "22 kliniki medycyny estetycznej", "25 klinik medycyny estetycznej"],
+      genOne: "kliniki medycyny estetycznej",
+      datOne: "klinice medycyny estetycznej",
+      locPl: "klinikach medycyny estetycznej",
+      units: ["1 klinika", "2 kliniki", "5 klinik", "22 kliniki"],
+      schema: "MedicalClinic",
+    },
   };
 
   const SCHEMA_ORG_TYPES = new Set([
-    "AccountingService", "AutoRepair", "GeneralContractor", "HomeAndConstructionBusiness", "HVACBusiness", "MovingCompany", "RealEstateAgent", "VeterinaryCare",
+    "AccountingService", "AutoRepair", "GeneralContractor", "HomeAndConstructionBusiness", "HVACBusiness", "MedicalClinic", "MovingCompany", "RealEstateAgent", "VeterinaryCare",
   ]);
 
   const ctx = (n: number) => ({
@@ -324,7 +334,7 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
       expect(existsSync(join(pack, "prompts", "describe.md"))).toBe(true);
     }
     expect(Object.keys(PORTALS).sort()).toEqual(
-      ["budowlane", "nieruchomosci", "oze", "przeprowadzki", "rachunkowe", "remonty", "warsztaty", "weterynarze"],
+      ["budowlane", "estetyka", "nieruchomosci", "oze", "przeprowadzki", "rachunkowe", "remonty", "warsztaty", "weterynarze"],
     );
   });
 
@@ -341,6 +351,7 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
       przeprowadzki: "rankingfirmprzeprowadzkowych.pl",
       weterynarze: "rankinglecznic.pl",
       rachunkowe: "rankingrachunkowych.pl",
+      estetyka: "rankingklinikestetycznych.pl",
     };
     const ascii = (s: string) =>
       s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/\s+/g, "");
@@ -443,7 +454,9 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
 
 describe("licznik WitekCRM", () => {
   it("każdy portal ma własny klucz, ranking nieruchomości zachowuje dotychczasowy", () => {
-    const keys = Object.values(PORTALS).map((p) => p.pulseSite);
+    // estetyka dostanie klucz po wyborze domeny; bez klucza skrypt licznika się nie ładuje (CookieConsent)
+    const keys = Object.values(PORTALS).filter((p) => p.slug !== "estetyka").map((p) => p.pulseSite);
+    expect(PORTALS.estetyka.pulseSite).toBe("");
     expect(keys).toHaveLength(8);
     expect(keys.every((k) => /^ws_[0-9a-f]{16}$/.test(k))).toBe(true);
     expect(new Set(keys).size).toBe(keys.length);
@@ -451,3 +464,24 @@ describe("licznik WitekCRM", () => {
   });
 });
 
+describe("kliniki estetyczne: cztery kategorie bez salonów kosmetycznych", () => {
+  const groupsOf = (s: string) => estetyka.serviceGroups.filter((g) => g.re.test(s)).map((g) => g.key);
+
+  it("grupy usług i filtry miasta to te same cztery kategorie", () => {
+    expect(estetyka.serviceGroups.map((g) => g.key)).toEqual(["aesthetic", "plastic", "derma", "hair"]);
+    const filters = Object.values(estetyka.catalogView.filters).map((f) => f.group).filter(Boolean);
+    expect(filters).toEqual(["aesthetic", "plastic", "derma", "hair"]);
+  });
+
+  it("zabiegi trafiają do właściwej kategorii", () => {
+    expect(groupsOf("botoks")).toEqual(["aesthetic"]);
+    expect(groupsOf("powiększanie ust kwasem hialuronowym")).toEqual(["aesthetic"]);
+    expect(groupsOf("korekcja nosa")).toEqual(["plastic"]);
+    expect(groupsOf("powiększanie piersi")).toEqual(["plastic"]);
+    expect(groupsOf("plastyka powiek")).toEqual(["plastic"]);
+    expect(groupsOf("laserowe usuwanie blizn")).toEqual(["derma"]);
+    expect(groupsOf("przeszczep włosów metodą FUE")).toEqual(["hair"]);
+    expect(groupsOf("manicure hybrydowy")).toEqual([]);
+    expect(groupsOf("fryzjer damski")).toEqual([]);
+  });
+});

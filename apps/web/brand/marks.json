@@ -41,5 +41,11 @@
     "header": { "c": "#12213a", "c2": "#d98f48" }, "footer": { "c": "#12213a", "c2": "#d98f48" },
     "icon": { "bg": "#12213a", "r": 14, "c": "#f3bd86", "c2": "#f3bd86", "scale": 0.82 },
     "ogBg": "#12213a", "ogAccent": "#f3bd86"
+  },
+  "estetyka": {
+    "glyph": "<path d=\"M32 9C18 17 13 27 13 36A19 19 0 0 0 32 55Z\" fill=\"{c}\"/><path d=\"M36 14.5C46.5 21.5 51 29 51 36.5A18 18 0 0 1 36 54.5Z\" fill=\"{c2}\"/>",
+    "header": { "c": "#24232b", "c2": "#c26a7c" }, "footer": { "c": "#ffffff", "c2": "#e3a0ae" },
+    "icon": { "bg": "#24232b", "r": 14, "c": "#ffffff", "c2": "#e3a0ae", "scale": 0.82 },
+    "ogBg": "#24232b", "ogAccent": "#e3a0ae"
   }
 }

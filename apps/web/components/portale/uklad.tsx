@@ -10,7 +10,7 @@ import { currentPortal } from "@/lib/portal";
 /** Blok (klucz) albo grupa bloków w kolumnie/pasie o danej klasie. */
 export type Tree<K extends string> = K | { c: string; n: Tree<K>[] };
 
-type Theme = "rachunkowe" | "oze" | "remonty" | "budowlane" | "warsztaty" | "przeprowadzki" | "weterynarze";
+type Theme = "rachunkowe" | "oze" | "remonty" | "budowlane" | "warsztaty" | "przeprowadzki" | "weterynarze" | "estetyka";
 
 export const THEME = currentPortal().themeId as Theme;
 
@@ -33,6 +33,8 @@ const CITY: Record<Theme, Tree<CityPart>[]> = {
   przeprowadzki: ["head", "top", row("cv-list", "listHead", "filters", "results"), row("cv-media", "photo", "guide"), "stats", "price", "faq", "other"],
   // Miękkie karty: liczby pod zdjęciem, porada na kolorowym polu, dwie kolumny na końcu.
   weterynarze: [row("cv-open", "head", row("cv-side", "photo", "stats")), row("cv-list", "listHead", "filters", "results"), row("cv-tint", "guide"), row("cv-pair", "top", "price"), row("cv-pair", "other", "faq")],
+  // Zdjęcie po prawej, filtry jak zakładki kategorii, lista w dwóch kolumnach, porada obok liczb.
+  estetyka: [row("cv-open", "head", "photo"), row("cv-list", "listHead", "filters", "results"), row("cv-soft", "stats", "guide"), "top", "price", "faq", "other"],
 };
 
 export type FirmPart =
@@ -54,6 +56,8 @@ const FIRM: Record<Theme, Tree<FirmPart>[]> = {
   przeprowadzki: [row("pf-one", "scoreCard", "lead", "about", "services", "prices", "traits", "contact", "reviews", "premium", "offers", "scoreDetail", "similar", "faq", "blog", "audit", "owner")],
   // Formularz po lewej, karty po prawej.
   weterynarze: [row("pf-cols", row("pf-rail", "lead", "contact", "audit"), row("pf-main", "scoreCard", "about", row("pf-half", "services", "traits"), "prices", "reviews", "premium", "offers", "faq", "scoreDetail", "similar", "blog")), "owner"],
+  // Rozkładówka: tytuł każdej części po lewej, treść po prawej, formularz jako szeroki pas.
+  estetyka: [row("pf-duo", "scoreCard", "contact"), row("pf-spread", "about", "services", "prices", "traits", "premium", "offers"), row("pf-band", "lead"), row("pf-spread", "reviews", "scoreDetail", "faq", "similar", "blog", "audit"), "owner"],
 };
 
 export type FooterPart = "about" | "cities" | "catalog" | "firms" | "bottom";
@@ -66,11 +70,12 @@ const FOOTER: Record<Theme, Tree<FooterPart>[]> = {
   warsztaty: [row("wrap ft-cols", "catalog", "firms", "cities", "about"), "bottom"],
   przeprowadzki: [row("wrap ft-axis", "about", "catalog", "firms", "cities"), "bottom"],
   weterynarze: [row("wrap ft-card", "about", row("ft-links", "firms", "catalog")), row("wrap ft-cities", "cities"), "bottom"],
+  estetyka: [row("wrap ft-mast", "about"), row("wrap ft-links", "cities", "catalog", "firms"), "bottom"],
 };
 
 /** Podium na stronie miasta i w rankingu: karty, wąska lista albo duża karta zwycięzcy. */
 export const TOP_VARIANT: Record<Theme, "karty" | "lista" | "duza" | "podium"> = {
-  rachunkowe: "lista", oze: "lista", remonty: "duza", budowlane: "karty", warsztaty: "lista", przeprowadzki: "podium", weterynarze: "lista",
+  rachunkowe: "lista", oze: "lista", remonty: "duza", budowlane: "karty", warsztaty: "lista", przeprowadzki: "podium", weterynarze: "lista", estetyka: "karty",
 };
 
 export const cityTree = () => CITY[THEME];

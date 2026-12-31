@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { budowlane } from "../portals/budowlane";
+import { estetyka } from "../portals/estetyka";
 import { nieruchomosci } from "../portals/nieruchomosci";
 import { oze } from "../portals/oze";
 import { przeprowadzki } from "../portals/przeprowadzki";
@@ -12,7 +13,7 @@ import { warsztaty } from "../portals/warsztaty";
 import { weterynarze } from "../portals/weterynarze";
 import { cardRankingInput, scoreListing, buildParameters } from "@/lib/ranking";
 
-const PORTALS = [budowlane, nieruchomosci, oze, przeprowadzki, rachunkowe, remonty, warsztaty, weterynarze];
+const PORTALS = [budowlane, estetyka, nieruchomosci, oze, przeprowadzki, rachunkowe, remonty, warsztaty, weterynarze];
 
 /** Klucze sekcji "traits:" z pliku branży robota (ostatnia sekcja pliku, klucze z wcięciem dwóch spacji). */
 function workerKeys(vertical: string): string[] {

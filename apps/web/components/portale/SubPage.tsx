@@ -130,6 +130,19 @@ export function SubPage({ children }: { children: ReactNode }) {
           {body}
         </div>
       );
+    case "estetyka":
+      return (
+        <div className="sub wrap">
+          <header className="sub-head">{head}</header>
+          <div className="sub-cols">
+            {body}
+            <aside className="sub-side">
+              <Picture n={3} />
+              {toc}
+            </aside>
+          </div>
+        </div>
+      );
     default:
       return (
         <div className="sub wrap">

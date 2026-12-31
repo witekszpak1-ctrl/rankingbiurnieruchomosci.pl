@@ -16,7 +16,7 @@ from katalog_worker.verticals import load_vertical, verticals_dir
 
 REPO = Path(__file__).resolve().parents[3]
 LONG_DASHES = (chr(0x2013), chr(0x2014))
-OTHERS = ["rachunkowe", "oze", "remonty", "budowlane", "warsztaty", "przeprowadzki", "weterynarze"]
+OTHERS = ["rachunkowe", "oze", "remonty", "budowlane", "warsztaty", "przeprowadzki", "weterynarze", "estetyka"]
 ALL = ["nieruchomosci", *OTHERS]
 
 
@@ -80,6 +80,13 @@ def test_industry_specific_guardrails():
     assert "Nie oceniasz jakości leczenia" in vet
     acc = (verticals_dir() / "rachunkowe" / "prompts" / "describe.md").read_text(encoding="utf-8")
     assert "Nie obiecujesz skutków podatkowych" in acc
+    aes = (verticals_dir() / "estetyka" / "prompts" / "describe.md").read_text(encoding="utf-8")
+    assert "Nie oceniasz jakości leczenia" in aes
+
+
+def test_estetyka_without_paid_ai_measure():
+    """Sam klucz geo_ranking w pakiecie włącza cykliczny płatny pomiar w AI; dopisać dopiero po decyzji właściciela."""
+    assert "\ngeo_ranking" not in (verticals_dir() / "estetyka" / "vertical.yaml").read_text(encoding="utf-8")
 
 
 def test_realestate_daily_unchanged_paths():

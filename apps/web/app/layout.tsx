@@ -44,6 +44,11 @@ if (process.env.PORTAL_THEME_FONTS === "weterynarze") {
   require("@fontsource-variable/figtree");
   require("./portale/weterynarze.css");
 }
+if (process.env.PORTAL_THEME_FONTS === "estetyka") {
+  require("@fontsource-variable/bodoni-moda");
+  require("@fontsource-variable/hanken-grotesk");
+  require("./portale/estetyka.css");
+}
 /* eslint-enable @typescript-eslint/no-require-imports */
 import { CookieConsent } from "@/components/CookieConsent";
 import { SITE_NAME, SITE_URL } from "@/lib/format";

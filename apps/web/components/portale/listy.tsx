@@ -49,6 +49,13 @@ export function RankingList({ firms }: { firms: TopFirm[] }) {
           <div className="rl-cards">{rows(firms.slice(6))}</div>
         </div>
       );
+    case "estetyka":
+      return (
+        <div className="sub-full">
+          <div className="es-duo">{cards(firms.slice(0, 4))}</div>
+          <div className="es-rows">{rows(firms.slice(4))}</div>
+        </div>
+      );
     default:
       return <div className="sub-full rk-table">{rows(firms)}</div>;
   }
