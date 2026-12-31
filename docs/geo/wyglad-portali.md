@@ -16,7 +16,7 @@ bez małych napisów nad nagłówkami.
 | warsztaty | Noc: ciemna strona, bursztyn | Red Hat Display, Instrument Sans | zdjęcie wtapiające się w tło, podium z trzech kart |
 | przeprowadzki | Metropolia: biel, kobalt | Outfit, Plus Jakarta Sans | wszystko na osi, logo na środku, najpierw kroki, potem firmy |
 | weterynarze | Morela: krem, morela, granat | Gabarito, Figtree | zdjęcie z kartą pierwszej lecznicy, zaokrąglone karty |
-| estetyka | Atelier: chłodna biel, grafit, przygaszony róż | Bodoni Moda, Hanken Grotesk | duży tytuł na całą szerokość, dwa zdjęcia różnej wysokości, wykaz czterech kategorii |
+| estetyka | Atelier: chłodna biel, grafit, przygaszony róż | Bodoni Moda, Hanken Grotesk | duży tytuł na całą szerokość, białe karty z miękkim cieniem (31.12.2026, właściciel: „popraw wyglad portalu cienie, ikony, profesjonaanie ma byc”), cztery kategorie z ikonami (`ZabiegIcon.tsx`, Healthicons, MIT), białe logo dostaje ciemny kafelek |
 
 ## Gdzie co jest (apps/web)
 

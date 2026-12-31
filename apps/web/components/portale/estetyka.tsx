@@ -1,17 +1,18 @@
-/** Kliniki estetyczne, styl "Atelier": chłodna biel, grafit i róż, cienkie linie jak w magazynie, wykaz czterech kategorii zabiegów. */
+/** Kliniki estetyczne, styl "Atelier": białe karty z miękkim cieniem na chłodnej bieli, grafit i róż, cztery kategorie z ikonami. */
 import { currentPortal } from "@/lib/portal";
 import { Photo } from "./Photo";
+import { ZabiegIcon, type ZabiegIconName } from "./ZabiegIcon";
 import {
   Checks, citiesHeading, CityLinks, FaqList, FirmCard, FirmRow, type HomeProps, Numbers, OwnerCta, QuickLinks,
   rankingHeading, RankingLinks, SearchForm, StepsList, TitleParts, WhyList, WhyText,
 } from "./wspolne";
 
 /** Cztery kategorie portalu (decyzja właściciela 31.12.2026), w kolejności grup usług z portals/estetyka.ts. */
-const CATEGORIES = [
-  { title: "Medycyna estetyczna", items: ["Toksyna botulinowa", "Kwas hialuronowy", "Mezoterapia"] },
-  { title: "Chirurgia plastyczna", items: ["Nos i powieki", "Piersi", "Liposukcja"] },
-  { title: "Dermatologia i lasery", items: ["Blizny", "Przebarwienia", "Naczynka"] },
-  { title: "Przeszczep włosów", items: ["Metoda FUE", "Metoda FUT", "Konsultacja trychologiczna"] },
+const CATEGORIES: { icon: ZabiegIconName; title: string; items: string[] }[] = [
+  { icon: "estetyczna", title: "Medycyna estetyczna", items: ["Toksyna botulinowa", "Kwas hialuronowy", "Mezoterapia"] },
+  { icon: "chirurgia", title: "Chirurgia plastyczna", items: ["Nos i powieki", "Piersi", "Liposukcja"] },
+  { icon: "skora", title: "Dermatologia i lasery", items: ["Blizny", "Przebarwienia", "Naczynka"] },
+  { icon: "wlosy", title: "Przeszczep włosów", items: ["Metoda FUE", "Metoda FUT", "Konsultacja trychologiczna"] },
 ];
 
 export function EstetykaHome({ cities, stats, top, missing }: HomeProps) {
@@ -31,7 +32,7 @@ export function EstetykaHome({ cities, stats, top, missing }: HomeProps) {
             </div>
           </div>
         </div>
-        <div className="es-pics">
+        <div className="wrap es-pics">
           <Photo n={1} sizes="(max-width: 900px) 100vw, 68vw" priority />
           <Photo n={3} sizes="(max-width: 900px) 40vw, 30vw" />
         </div>
@@ -42,6 +43,9 @@ export function EstetykaHome({ cities, stats, top, missing }: HomeProps) {
           <ul>
             {CATEGORIES.map((c) => (
               <li key={c.title}>
+                <span className="es-tile">
+                  <ZabiegIcon name={c.icon} />
+                </span>
                 <h3>{c.title}</h3>
                 {c.items.map((i) => (
                   <span key={i}>{i}</span>
