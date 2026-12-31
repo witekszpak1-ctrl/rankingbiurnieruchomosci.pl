@@ -29,11 +29,12 @@ function Topic({ topic, domain, branch }: { topic: BlogTopic; domain: string | n
         <summary>
           <span className="blog-title">{topic.title}</span>
           <span className="blog-meta">
-            {branch ? (
-              <><b>{formatInt(topic.phrases.length)}</b> {plural(topic.phrases.length, "fraza", "frazy", "fraz")} <Pill tone="neutral">{branch}</Pill></>
+            {branch && topic.volume === 0 ? (
+              <><b>{formatInt(topic.phrases.length)}</b> {plural(topic.phrases.length, "fraza", "frazy", "fraz")}</>
             ) : (
               <><b>{formatInt(topic.volume)}</b> wyszukiwań / mies.</>
             )}
+            {branch ? <Pill tone="neutral">{branch}</Pill> : null}
             <Pill tone={fit.tone}>{fit.label}</Pill>
             {topic.existingPath ? <Pill tone="brand">{isBlogPath(topic.existingPath) ? "mamy już wpis" : "mamy już stronę"}</Pill> : null}
           </span>
@@ -68,7 +69,7 @@ function Topic({ topic, domain, branch }: { topic: BlogTopic; domain: string | n
   );
 }
 
-/** flyilo: tematy z pliku, podzielone na branże firm. Liczby wyszukiwań są tylko przy części fraz. */
+/** flyilo: tematy z pliku, podzielone na branże firm. Google nie podaje liczby wyszukiwań dla rzadkich fraz. */
 function FlyiloQuestions({ user, f }: { user: Awaited<ReturnType<typeof requireAdmin>>; f: BlogFilters }) {
   const site = TOPIC_SITES[f.portal];
   const topics = flyiloTopics(f.branch);
@@ -77,13 +78,13 @@ function FlyiloQuestions({ user, f }: { user: Awaited<ReturnType<typeof requireA
   const branchName = FLYILO_BRANCHES.find((b) => b.slug === f.branch)?.name ?? "wszystkie branże";
   return (
     <AppShell user={user} current="/admin/seo/blog">
-      <PageHeader eyebrow="SEO" title="Pytania na bloga" sub="Co firmy z różnych branż wpisują w Google o CRM, automatyzacji, fakturach i programach. Frazy są z podpowiedzi Google i z sekcji „Ludzie pytają też”, tematy ułożył Claude Code." />
+      <PageHeader eyebrow="SEO" title="Pytania na bloga" sub="Co firmy z różnych branż wpisują w Google o CRM, automatyzacji, fakturach i programach. Frazy są z podpowiedzi Google i z sekcji „Ludzie pytają też”, liczby wyszukiwań z DataForSEO, tematy ułożył Claude Code." />
       <SeoTabs current="/admin/seo/blog" />
       <SiteNav current={f.portal} own={TOPIC_SITES} href={(slug) => blogHref(f, { portal: slug, page: 1, branch: "" })} />
 
       <div className="g3 mt-16">
         <StatTile icon="quote" label="Tematów na artykuły" value={formatInt(topics.length)} note={`bardzo przydatnych: ${formatInt(topics.filter((t) => t.fit >= 4).length)}`} />
-        <StatTile icon="search" tone="good" label="Fraz z Google" value={formatInt(questions.total)} note={`w tym pytań: ${formatInt(questions.questions)}`} />
+        <StatTile icon="search" tone="good" label="Wyszukiwań miesięcznie" value={formatInt(topics.reduce((s, t) => s + t.volume, 0))} note={`fraz: ${formatInt(questions.total)}, w tym pytań: ${formatInt(questions.questions)}`} />
         <StatTile icon="file" tone="accent" label="Tematy z naszym wpisem" value={formatInt(topics.filter((t) => t.existingPath).length)} note="reszta czeka na artykuł" />
       </div>
 
@@ -103,11 +104,12 @@ function FlyiloQuestions({ user, f }: { user: Awaited<ReturnType<typeof requireA
           <ul className="blog-list">{topics.map((t) => <Topic key={t.id} topic={t} domain={site.domain} branch={t.branch} />)}</ul>
         </Card>
       ) : (
-        <Card flush className="mt-16" title={`Pytania: ${site.name}, ${branchName}`} sub={`Wszystkie zebrane frazy: ${formatInt(questions.total)}. Kreska oznacza, że nie znamy liczby wyszukiwań.`}>
+        <Card flush className="mt-16" title={`Pytania: ${site.name}, ${branchName}`} sub={`Wszystkie zebrane frazy: ${formatInt(questions.total)}. Kreska oznacza, że fraza jest zbyt rzadka i Google nie podaje liczby. Gdy zainteresowanie mocno spadło, jak przy KSeF, liczba jest z ostatnich 3 miesięcy, nie z całego roku.`}>
           <DataTable
             columns={[
               { header: "Co ludzie wpisują", cell: (r: FlyiloQuestion) => <b>{r.keyword}</b> },
               { header: "Wyszukiwań / mies.", num: true, cell: (r) => num(r.volume) },
+              { header: "Trudność", num: true, cell: (r) => num(r.difficulty) },
               { header: "Branża", cell: (r) => r.branch },
               { header: "Temat", cell: (r) => r.topic },
             ]}

@@ -1,10 +1,10 @@
 """Liczby wyszukiwań dla fraz flyilo z zakładki "Pytania na bloga" (apps/geo/lib/dane/pytania-flyilo.json).
 
-Zgoda właściciela w wątku 31.12.2026, koszt ok. 0,4 USD, twardy limit BUDGET_USD. Uruchamiane w kontenerze robota
+Zgoda właściciela w wątku 31.12.2026, koszt 0,18 USD (876 z 2994 fraz ma liczbę), twardy limit BUDGET_USD. Uruchamiane w kontenerze robota
 (tam są dane DataForSEO), wynik (JSON) na wyjściu, postęp na stderr:
 
-    docker cp flyilo_wolumeny.py <robot>:/tmp/ i docker cp pytania-flyilo.json <robot>:/tmp/
-    docker exec <robot> python3 /tmp/flyilo_wolumeny.py /tmp/pytania-flyilo.json > wolumeny.json
+    docker cp pytania-flyilo.json <robot>:/tmp/
+    docker exec -i <robot> python3 - /tmp/pytania-flyilo.json < flyilo_wolumeny.py > wolumeny.json
 
 Płatne: DataForSEO Labs keyword_overview, do 700 fraz na zapytanie. Hasła nigdy nie są wypisywane.
 Wynik wczytuje apps/geo/scripts/flyilo-wolumeny-import.py.
