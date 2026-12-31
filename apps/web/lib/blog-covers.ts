@@ -6,7 +6,8 @@
  */
 import { unstable_cache } from "next/cache";
 
-import { BLOG_POSTS, fmtInt, fmtRate, fmtRating, fmtShare, type BlogCategory } from "./blog";
+import { fmtInt, fmtRate, fmtRating, fmtShare, type BlogCategory } from "./blog";
+import { allPosts } from "./blog-content";
 import {
   buyerStats,
   cityPairs,
@@ -20,6 +21,7 @@ import {
 } from "./blog-stats";
 import { commissionReport } from "./catalog";
 import { inCity } from "./cities";
+import { currentPortal } from "./portal";
 import { PRICE_STAT_MIN } from "./ranking";
 
 export const INK = "#121211";
@@ -97,14 +99,14 @@ export function coverData(): Promise<CoverData> {
 
 /** Wszystkie klucze okładek (do wygenerowania przy wdrożeniu). */
 export async function coverKeys(): Promise<string[]> {
-  const data = await coverData().catch(() => null);
-  return [...BLOG_POSTS.map((p) => p.slug), ...(data?.pairs ?? []).map((p) => `porownanie-${p.slug}`)];
+  const data = currentPortal().features.blogLive ? await coverData().catch(() => null) : null;
+  return [...allPosts().map((p) => p.slug), ...(data?.pairs ?? []).map((p) => `porownanie-${p.slug}`)];
 }
 
 const svg = (body: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${body}</svg>`)}`;
 
 /** Rysunki tematyczne (300x300), linie w kolorze tekstu motywu, wypełnienia w kolorze akcentu. */
-export function iconFor(slug: string, t: CoverTheme): string {
+export function iconFor(slug: string, t: CoverTheme, category?: BlogCategory): string {
   const s = `stroke="${t.fg}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="none"`;
   const a = t.accent === t.fg ? CREAM : t.accent;
   switch (slug) {
@@ -187,6 +189,20 @@ export function iconFor(slug: string, t: CoverTheme): string {
             .join(""),
       );
     default:
-      return svg(`<rect x="40" y="40" width="220" height="220" rx="20" ${s}/>`);
+      // wpisy z content/blog: rysunek według rodzaju wpisu
+      if (category === "Dane")
+        return svg(
+          `<path d="M25 265 H280" ${s}/><rect x="50" y="165" width="50" height="100" fill="${a}" stroke="${t.fg}" stroke-width="10"/>` +
+            `<rect x="125" y="110" width="50" height="155" fill="${t.fg}"/><rect x="200" y="50" width="50" height="215" fill="${a}" stroke="${t.fg}" stroke-width="10"/>`,
+        );
+      if (category === "Porównania")
+        return svg(
+          `<path d="M150 50 V255 M95 260 H205 M50 85 H250" ${s}/><path d="M50 85 L15 175 H85 Z M250 85 L215 175 H285 Z" ${s}/>` +
+            `<path d="M10 175 A40 34 0 0 0 90 175 Z M210 175 A40 34 0 0 0 290 175 Z" fill="${a}" stroke="${t.fg}" stroke-width="10" stroke-linejoin="round"/>`,
+        );
+      return svg(
+        `<rect x="55" y="30" width="190" height="240" rx="16" fill="${a}" stroke="${t.fg}" stroke-width="14"/>` +
+          [90, 145, 200].map((y) => `<path d="M85 ${y} l12 12 l20 -24 M140 ${y} H215" stroke="${t.fg}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join(""),
+      );
   }
 }

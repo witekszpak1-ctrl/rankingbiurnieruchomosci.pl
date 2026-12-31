@@ -10,6 +10,7 @@
  * Plik nie importuje niczego z Node ani z Next, żeby dało się go użyć także w komponentach przeglądarkowych.
  * Opis działania: docs/geo/silnik-branz.md.
  */
+import { LIVE_BLOG_SLUGS } from "./blog-live";
 import { nounForm, type Noun3, type UnitForms } from "./noun";
 import { nieruchomosci } from "../portals/nieruchomosci";
 import { rachunkowe } from "../portals/rachunkowe";
@@ -178,8 +179,10 @@ export type PortalFeatures = {
   offers: boolean;
   /** Kalkulator prowizji w artykule bloga (tylko nieruchomości). */
   commissionCalculator: boolean;
-  /** Blog i porównania miast z blogu. */
+  /** Blog: lista wpisów i wpisy z content/blog/<portal>. */
   blog: boolean;
+  /** Artykuły portalu nieruchomości liczone na żywo (lib/blog.ts) i porównania miast /blog/porownanie. */
+  blogLive: boolean;
   /** Raporty branżowe (np. prowizje biur nieruchomości 2026) i poradniki. */
   reports: boolean;
   /** Wyróżnienia (odznaki) i strona nagród. */
@@ -301,6 +304,8 @@ export function currentPortal(host?: string | null): PortalConfig {
 /** Adresy należące do funkcji, które można wyłączyć w portalu (prefiks ścieżki -> flaga). */
 const FEATURE_PATHS: [string, keyof PortalFeatures][] = [
   ["/oferty", "offers"],
+  ["/blog/porownanie", "blogLive"],
+  ...LIVE_BLOG_SLUGS.map((slug): [string, keyof PortalFeatures] => [`/blog/${slug}`, "blogLive"]),
   ["/blog", "blog"],
   ["/poradnik", "reports"],
   ["/raporty", "reports"],

@@ -1,3 +1,4 @@
+import { LIVE_BLOG_SLUGS } from "@/lib/blog-live";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { homeMeta, cityMeta, firmMeta } from "../lib/meta-texts";
@@ -163,7 +164,7 @@ describe("odmiana z konfiguracji", () => {
     expect(rachunkowe.schema.firmType).toBe("AccountingService");
     expect(rachunkowe.themeId).toBe("rachunkowe");
     expect(rachunkowe.verticalSlug).toBe("rachunkowe");
-    expect(Object.values(rachunkowe.features).every((v) => v === false)).toBe(true);
+    expect(Object.entries(rachunkowe.features).filter(([, v]) => v).map(([k]) => k)).toEqual(["blog"]);
     expect(Object.values(nieruchomosci.features).every((v) => v === true)).toBe(true);
   });
 
@@ -384,7 +385,7 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
     for (const { portal, schema } of Object.values(expected)) {
       expect(portal.schema.firmType).toBe(schema);
       expect(SCHEMA_ORG_TYPES.has(portal.schema.firmType)).toBe(true);
-      expect(Object.values(portal.features).every((v) => v === false)).toBe(true);
+      expect(Object.entries(portal.features).filter(([, v]) => v).map(([k]) => k)).toEqual(["blog"]);
       const dump = JSON.stringify(portal, (_k, v) => (typeof v === "function" ? v.toString() : v instanceof RegExp ? v.source : v));
       expect(dump).not.toMatch(/nieruchomo|pośrednik|prowizj|rachunk|księgow/i);
       expect(dump).not.toMatch(/[\u2013\u2014]/);
@@ -446,7 +447,9 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
   it("adresy funkcji wyłączonych dają 404 także w nowych portalach", () => {
     for (const { portal } of Object.values(expected)) {
       expect(isPathDisabled("/oferty", portal)).toBe(true);
-      expect(isPathDisabled("/blog", portal)).toBe(true);
+      expect(isPathDisabled("/blog", portal)).toBe(false);
+      expect(isPathDisabled("/blog/porownanie/krakow-warszawa", portal)).toBe(true);
+      expect(LIVE_BLOG_SLUGS.every((s) => isPathDisabled(`/blog/${s}`, portal))).toBe(true);
       expect(isPathDisabled("/ranking", portal)).toBe(false);
     }
   });

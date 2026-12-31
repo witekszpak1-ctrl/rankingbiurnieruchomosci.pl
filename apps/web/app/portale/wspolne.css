@@ -713,3 +713,7 @@ html:not([data-theme="nieruchomosci"]) .firm-img .firm-img-front,
 html:not([data-theme="nieruchomosci"]) .firm-img.logo .firm-img-front,
 html:not([data-theme="nieruchomosci"]) .firm-img .firm-img-backdrop { background: transparent; }
 html:not([data-theme="nieruchomosci"]) .firm-img:has(.firm-img-front[data-ok]) .firm-img-fallback { visibility: hidden; }
+
+/* Wpisy bloga i lista wpisów na podstronach (.sub-part): zawsze pełna szerokość, bez łamania długich tabel w dwie kolumny. */
+html:not([data-theme="nieruchomosci"]) .sub-part:has(.blog-h2) { grid-column: 1 / -1; }
+html:not([data-theme="nieruchomosci"]) .sub-part .blog-list { margin-top: 0; }

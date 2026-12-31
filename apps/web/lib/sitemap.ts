@@ -4,7 +4,8 @@
  * osobno. Ten sam indeks czyta robot (katalog indexnow), żeby zgłaszać Bingowi nowe i zmienione adresy.
  */
 
-import { BLOG_PATH, BLOG_POSTS, blogModified, blogPath } from "./blog";
+import { BLOG_PATH, blogPath } from "./blog";
+import { allPosts, blogModified } from "./blog-content";
 import { getBlogOverrides, isHidden, withOverride } from "./blog-overrides";
 import { cityPairs, loadBlogData } from "./blog-stats";
 import { listPublishedPaths, offerCities, type SitemapEntry } from "./catalog";
@@ -71,7 +72,7 @@ export async function sitemapGroups(): Promise<SitemapGroups> {
   // Blog potrzebuje danych tylko w portalu z blogiem (loadBlogData czyta statystyki ofert i prowizji).
   const [entries, blog, blogOverrides, offerCityList] = await Promise.all([
     listPublishedPaths(),
-    portal.features.blog ? loadBlogData().catch(() => null) : Promise.resolve(null),
+    portal.features.blogLive ? loadBlogData().catch(() => null) : Promise.resolve(null),
     portal.features.blog ? getBlogOverrides() : Promise.resolve({}),
     portal.features.offers ? offerCities().catch(() => []) : Promise.resolve([]),
   ]);
@@ -88,11 +89,11 @@ export async function sitemapGroups(): Promise<SitemapGroups> {
     ...Object.entries(INFO_PAGES_MODIFIED)
       .filter(([path]) => !isPathDisabled(path, portal))
       .map(([path, date]) => ({ url: absoluteUrl(path), lastModified: new Date(date) })),
-    // Blog: data zmiany tekstu z lib/blog.ts (liczby odświeżają się codziennie, ale to nie zmiana treści).
+    // Blog: data zmiany tekstu z lib/blog-content.ts (liczby odświeżają się codziennie, ale to nie zmiana treści).
     ...(portal.features.blog
       ? [
           { url: absoluteUrl(BLOG_PATH), lastModified: new Date(blogModified()) },
-          ...BLOG_POSTS.filter((p) => !isHidden(p.slug, blogOverrides))
+          ...allPosts().filter((p) => !isHidden(p.slug, blogOverrides))
             .map((p) => withOverride(p, blogOverrides))
             .map((p) => ({ url: absoluteUrl(blogPath(p.slug)), lastModified: new Date(p.modified) })),
           ...(blog ? cityPairs(blog.cities) : [])

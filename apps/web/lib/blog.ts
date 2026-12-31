@@ -1,6 +1,6 @@
 /**
- * Lista artykułów bloga: jedno źródło dla strony /blog, mapy strony, llms.txt i linków "Czytaj też".
- * Treść artykułów jest w app/blog/<slug>/page.tsx, a liczby w nich pochodzą z lib/blog-stats.ts.
+ * Artykuły portalu nieruchomości z liczbami liczonymi na żywo: treść w app/blog/<slug>/page.tsx, liczby z lib/blog-stats.ts.
+ * Pozostałe wpisy (wszystkie portale) są w content/blog/<portal>/*.md; pełna lista bieżącego portalu: allPosts() w lib/blog-content.ts.
  * Przy zmianie tekstu artykułu zmień `modified` (data trafia do mapy strony i JSON-LD).
  */
 import type { Metadata } from "next";
@@ -121,18 +121,6 @@ export function getPost(slug: string): BlogPost {
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) throw new Error(`Brak artykułu ${slug} w lib/blog.ts`);
   return post;
-}
-
-/** Inne artykuły do "Czytaj też": najpierw z tej samej kategorii. */
-export function relatedPosts(slug: string, limit = 3): BlogPost[] {
-  const self = getPost(slug);
-  const others = BLOG_POSTS.filter((p) => p.slug !== slug);
-  return [...others.filter((p) => p.category === self.category), ...others.filter((p) => p.category !== self.category)].slice(0, limit);
-}
-
-/** Data ostatniej zmiany treści bloga (lista artykułów). */
-export function blogModified(): string {
-  return BLOG_POSTS.reduce((acc, p) => (p.modified > acc ? p.modified : acc), "2026-11-21");
 }
 
 // ----------------------------------------------------------------------------- formatowanie liczb w tekstach

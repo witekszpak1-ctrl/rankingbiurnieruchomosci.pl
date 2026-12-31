@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { BLOG_POSTS, fmtRate, fmtRating, fmtShare, fmtYears, relatedPosts } from "@/lib/blog";
+import { BLOG_POSTS, fmtRate, fmtRating, fmtShare, fmtYears } from "@/lib/blog";
+import { relatedPosts } from "@/lib/blog-content";
 import { nLatGen, nOpiniach, nOpiniami } from "@/lib/plural";
 import {
   CITY_COMPARE_MIN,

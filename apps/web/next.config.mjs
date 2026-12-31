@@ -5,7 +5,7 @@ const nextConfig = {
   // (app/layout.tsx). Wybór portalu w kodzie dalej czyta process.env.PORTAL w czasie działania.
   env: { PORTAL_THEME_FONTS: process.env.PORTAL ?? "" },
   // Czcionki okładek bloga czytane z dysku w route (assets/fonts) muszą trafić do paczki funkcji na Vercelu.
-  outputFileTracingIncludes: { "/blog/okladka/[file]": ["./assets/fonts/**"] },
+  outputFileTracingIncludes: { "/blog/**": ["./assets/fonts/**", "./content/blog/**"], "/**": ["./content/blog/**"] },
   // Widoki strony miasta z parametrami (?cel=, ?filtr=, ?strona=) trafiają do trasy dynamicznej /widok/[city], a /<miasto>
   // bez parametrów zostaje ISR. Przepisanie działa po sprawdzeniu tras statycznych (/ranking?strona=2 nie jest ruszane)
   // i przed trasami dynamicznymi; adres w przeglądarce i dla robotów się nie zmienia (docs/geo/profil-premium.md).
