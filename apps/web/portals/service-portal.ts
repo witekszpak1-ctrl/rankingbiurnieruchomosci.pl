@@ -56,6 +56,9 @@ export type ServicePortalSpec = {
   /** Zaimek przeczący z formą rodzajową: "Żadna z", "Żaden z", "Żadne z". */
   none: string;
   homeHeroLead: string;
+  /** Gdy portal pokazuje też firmy bez potwierdzenia w rejestrze, zdania w sekcji zaufania muszą to mówić. */
+  homeWhyLead?: string;
+  homeWhyRegistry?: string;
   /** Nagłówek sekcji "Jak to działa": "Dobra klinika weterynaryjna w trzech krokach". */
   homeStepsHeading: string;
   /** Kolejność sekcji strony głównej: różna w portalach, żeby nie wyglądały jak ten sam szablon. */
@@ -201,6 +204,8 @@ export function servicePortal(spec: ServicePortalSpec): PortalConfig {
       homeStepsHeading: spec.homeStepsHeading,
       homeSteps: spec.homeSteps,
       homeFaq: homeFaq(t, spec.forFirms, spec.extraFaq),
+      homeWhyLead: spec.homeWhyLead,
+      homeWhyRegistry: spec.homeWhyRegistry,
       homeWhyDaily: `Dane kontaktowe i strony ${t.firm.many} sprawdzamy regularnie.`,
       contractName: spec.contractName,
       leadCta: spec.leadCta,
