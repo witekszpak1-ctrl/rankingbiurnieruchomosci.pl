@@ -100,7 +100,7 @@ export function coverData(): Promise<CoverData> {
 /** Wszystkie klucze okładek (do wygenerowania przy wdrożeniu). */
 export async function coverKeys(): Promise<string[]> {
   const data = currentPortal().features.blogLive ? await coverData().catch(() => null) : null;
-  return [...allPosts().map((p) => p.slug), ...(data?.pairs ?? []).map((p) => `porownanie-${p.slug}`)];
+  return [...(await allPosts()).map((p) => p.slug), ...(data?.pairs ?? []).map((p) => `porownanie-${p.slug}`)];
 }
 
 const svg = (body: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${body}</svg>`)}`;

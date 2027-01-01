@@ -119,7 +119,7 @@ export async function CityView({ slug, view }: { slug: string; view: View }) {
   const [pairLinks, blogOverrides] = features.blog
     ? await Promise.all([blogPairLinks().catch(() => []), getBlogOverrides()])
     : [[], {}];
-  const blogLinks = cityBlogLinks(
+  const blogLinks = await cityBlogLinks(
     city.slug,
     pairLinks,
     new Set(

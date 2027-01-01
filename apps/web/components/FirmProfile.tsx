@@ -125,7 +125,7 @@ export async function FirmProfile({
       .filter(([, o]) => o.hidden)
       .map(([k]) => k),
   );
-  const blogLinks = firmBlogLinks(
+  const blogLinks = await firmBlogLinks(
     {
       slug: listing.slug,
       citySlug: listing.citySlug,

@@ -76,6 +76,7 @@ export async function sitemapGroups(): Promise<SitemapGroups> {
     portal.features.blog ? getBlogOverrides() : Promise.resolve({}),
     portal.features.offers ? offerCities().catch(() => []) : Promise.resolve([]),
   ]);
+  const [posts, modified] = portal.features.blog ? await Promise.all([allPosts(), blogModified()]) : [[], ""];
   const newest = newestDate(entries.map((e) => e.lastModified ?? undefined));
   // Strona główna i lista miast zmieniają się razem z katalogiem; strony informacyjne mają datę zmiany treści.
   const strony: SitemapUrl[] = [
@@ -92,13 +93,13 @@ export async function sitemapGroups(): Promise<SitemapGroups> {
     // Blog: data zmiany tekstu z lib/blog-content.ts (liczby odświeżają się codziennie, ale to nie zmiana treści).
     ...(portal.features.blog
       ? [
-          { url: absoluteUrl(BLOG_PATH), lastModified: new Date(blogModified()) },
-          ...allPosts().filter((p) => !isHidden(p.slug, blogOverrides))
+          { url: absoluteUrl(BLOG_PATH), lastModified: new Date(modified) },
+          ...posts.filter((p) => !isHidden(p.slug, blogOverrides))
             .map((p) => withOverride(p, blogOverrides))
             .map((p) => ({ url: absoluteUrl(blogPath(p.slug)), lastModified: new Date(p.modified) })),
           ...(blog ? cityPairs(blog.cities) : [])
             .filter((p) => !isHidden(`porownanie-${p.slug}`, blogOverrides))
-            .map((p) => ({ url: absoluteUrl(blogPath(`porownanie/${p.slug}`)), lastModified: new Date(blogModified()) })),
+            .map((p) => ({ url: absoluteUrl(blogPath(`porownanie/${p.slug}`)), lastModified: new Date(modified) })),
         ]
       : []),
   ];

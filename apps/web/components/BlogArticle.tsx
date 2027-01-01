@@ -42,7 +42,7 @@ export async function BlogArticle({
   const key = basePost.slug.replace("/", "-");
   if (isHidden(key, overrides)) notFound();
   const post = { ...withOverride({ ...basePost, slug: key }, overrides), slug: basePost.slug };
-  const others = related ? relatedPosts(post.slug).filter((p) => !isHidden(p.slug, overrides)) : [];
+  const others = related ? (await relatedPosts(post.slug)).filter((p) => !isHidden(p.slug, overrides)) : [];
   return (
     <PublicShell>
       <JsonLd

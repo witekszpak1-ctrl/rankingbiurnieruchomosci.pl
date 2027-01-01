@@ -139,6 +139,15 @@ export async function renderBlocks(blocks: Block[]): Promise<ReactNode[]> {
           />,
         );
         break;
+      case "image":
+        out.push(
+          <figure className="blog-figure" key={i}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.url} alt={b.alt} loading="lazy" />
+            {b.caption && <figcaption className="note">{b.caption}</figcaption>}
+          </figure>,
+        );
+        break;
       case "faq":
         out.push(
           <div className="faq" key={i}>

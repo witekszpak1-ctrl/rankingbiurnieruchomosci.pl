@@ -47,7 +47,7 @@ export default async function BlogIndex() {
   const data = live ? await loadBlogData().catch(() => null) : null;
   const overrides = await getBlogOverrides();
   const pairs = (data ? cityPairs(data.cities) : []).filter((p) => !isHidden(`porownanie-${p.slug}`, overrides));
-  const posts = allPosts().filter((p) => !isHidden(p.slug, overrides))
+  const posts = (await allPosts()).filter((p) => !isHidden(p.slug, overrides))
     .map((p) => withOverride(p, overrides))
     .sort((a, b) => (b.published > a.published ? 1 : b.published < a.published ? -1 : 0));
   return (
@@ -65,7 +65,7 @@ export default async function BlogIndex() {
           blogPost: posts.map((p) => ({
             "@type": "BlogPosting",
             headline: p.h1,
-            image: absoluteUrl(coverPath(p.slug)),
+            image: p.image ?? absoluteUrl(coverPath(p.slug)),
             url: absoluteUrl(blogPath(p.slug)),
             datePublished: p.published,
             dateModified: p.modified,
@@ -99,9 +99,9 @@ export default async function BlogIndex() {
               {list.map((p) => (
                 <li key={p.slug}>
                   <Link href={blogPath(p.slug)}>
-                    {live && (
+                    {(live || p.image) && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img className="blog-thumb" src={coverPath(p.slug)} width={1200} height={630} alt="" loading="lazy" />
+                      <img className="blog-thumb" src={p.image ?? coverPath(p.slug)} width={1200} height={630} alt="" loading="lazy" />
                     )}
                     <b>{p.h1}</b>
                     <span>{p.description}</span>
