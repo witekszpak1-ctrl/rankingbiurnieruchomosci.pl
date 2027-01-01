@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 
 import { OperatorContact, OperatorDetails } from "@/components/LegalOperator";
@@ -9,7 +10,7 @@ import { absoluteUrl, CONTACT_EMAIL } from "@/lib/format";
 import { currentPortal, firmPhrase } from "@/lib/portal";
 import { RETENTION_MONTHS } from "@/lib/legal";
 import { unitForms } from "@/lib/unit";
-import { FIRM_MAX, firmFromProfile, KIND_LABEL, MESSAGE_MAX, REQUEST_KINDS } from "@/lib/requests";
+import { findProfile, KIND_LABEL, MESSAGE_MAX, profilePath, REQUEST_KINDS } from "@/lib/requests";
 
 import { submitRequestAction } from "./actions";
 
@@ -23,7 +24,6 @@ export const metadata: Metadata = pageMetadata({
 
 const ERROR_TEXT: Record<string, string> = {
   kind: "Wybierz rodzaj zgłoszenia.",
-  firm: `Napisz, której firmy dotyczy zgłoszenie (od 2 do ${FIRM_MAX} znaków).`,
   nip: "NIP jest nieprawidłowy (10 cyfr i poprawna suma kontrolna). Popraw go albo zostaw pole puste.",
   email: "Podaj poprawny adres e-mail, na który mamy odpowiedzieć.",
   message: `Treść zgłoszenia musi mieć od 10 do ${MESSAGE_MAX} znaków.`,
@@ -38,6 +38,8 @@ export default async function ForCompaniesPage({ searchParams }: Props) {
   const sent = params.sent === "1";
   const errorCode = typeof params.error === "string" ? params.error : "";
   const errorText = ERROR_TEXT[errorCode];
+  // Skąd ktoś przyszedł: profil zapisuje się sam. Błąd bazy nie może zabrać formularza.
+  const profile = await findProfile(profilePath(params.profil, (await headers()).get("referer"), absoluteUrl("/"))).catch(() => null);
 
   return (
     <PublicShell>
@@ -61,6 +63,12 @@ export default async function ForCompaniesPage({ searchParams }: Props) {
         </div>
       )}
       <form action={submitRequestAction}>
+        {profile && (
+          <p>
+            <input type="hidden" name="profil" value={profile.path} />
+            Zgłoszenie z profilu: <b>{profile.name}</b>
+          </p>
+        )}
         <div className="form-row" style={{ display: "block" }}>
           <label htmlFor="kind">Rodzaj zgłoszenia</label>
           <select id="kind" name="kind" required defaultValue="correction">
@@ -70,19 +78,6 @@ export default async function ForCompaniesPage({ searchParams }: Props) {
               </option>
             ))}
           </select>
-        </div>
-        <div className="form-row" style={{ display: "block" }}>
-          <label htmlFor="firm">Której firmy dotyczy zgłoszenie? Podaj link do profilu albo nazwę i miasto</label>
-          <input
-            id="firm"
-            name="firm"
-            autoComplete="off"
-            required
-            minLength={2}
-            maxLength={FIRM_MAX}
-            defaultValue={firmFromProfile(params.profil, absoluteUrl("/").replace(/\/$/, ""))}
-            style={{ width: "100%", maxWidth: 640 }}
-          />
         </div>
         <div className="form-row" style={{ display: "block" }}>
           <label htmlFor="nip">NIP firmy (nieobowiązkowo)</label>

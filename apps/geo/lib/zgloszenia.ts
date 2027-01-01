@@ -22,13 +22,16 @@ export const FORM_LABEL: Record<Source, string> = {
   leads: "zapytanie do firmy z jej profilu",
 };
 
-/** Pierwsza linia wiadomości ze strony „Dla firm” mówi, której firmy dotyczy (zapisuje ją apps/web/lib/requests.ts, FIRM_PREFIX). */
+/** Pierwsza linia wiadomości ze strony „Dla firm” mówi, z którego profilu ją wysłano (dopisuje ją sam portal: apps/web/lib/requests.ts, PROFILE_PREFIX). */
 const FIRM_PREFIX = "Dotyczy profilu: ";
 export function splitMessage(source: Source, message: string | null): { about: string | null; text: string | null } {
   if (source !== "requests" || !message?.startsWith(FIRM_PREFIX)) return { about: null, text: message };
   const [first, ...rest] = message.split("\n");
   return { about: first.slice(FIRM_PREFIX.length).trim() || null, text: rest.join("\n").trim() || null };
 }
+
+/** Gdy ktoś wszedł na „Dla firm” z menu, a nie z profilu firmy. */
+export const NO_PROFILE = "wysłane z formularza ogólnego, nie z profilu";
 
 /** Adres profilu, tylko gdy prowadzi na portal, z którego przyszło zgłoszenie. */
 export function profileUrl(portalUrl: string | null, path: string | null, about: string | null): string | null {
@@ -110,7 +113,7 @@ export function mailContent(items: MailItem[]): { subject: string; lines: string
     const url = profileUrl(i.portalUrl, i.firmPath, about);
     const typed = about && about !== url ? (/@|\d(?:[ -]?\d){6}/.test(about) ? "podany w treści zgłoszenia" : about) : null;
     const name = i.firmName ? `${i.firmName}${i.cityName ? ` (${i.cityName})` : ""}` : typed;
-    const profile = [name, url].filter(Boolean).join(", ") || "nie podano, którego dotyczy";
+    const profile = [name, url].filter(Boolean).join(", ") || NO_PROFILE;
     return `${i.portalName ?? "portal nieznany"}: ${kindLabel(i.source, i.kind)}. Profil: ${profile}. Skąd: ${FORM_LABEL[i.source]}.`;
   });
   return {

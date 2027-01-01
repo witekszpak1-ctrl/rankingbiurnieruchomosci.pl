@@ -12,7 +12,7 @@ import { requireAdmin } from "@/lib/auth";
 import { safely } from "@/lib/master-repo";
 import type { PortalMail } from "@/lib/poczta";
 import { listMailPortals, type Mail, mailsFor } from "@/lib/poczta-repo";
-import { type Filter, FORM_LABEL, inboxHref, kindLabel, nipCheck, parseFilter, profileUrl, SOURCE_LABEL, splitMessage, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
+import { type Filter, FORM_LABEL, inboxHref, kindLabel, NO_PROFILE, nipCheck, parseFilter, profileUrl, SOURCE_LABEL, splitMessage, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
 import { listZgloszenia, loadOpenCounts, MIGRATION_0020_HINT, type Zgloszenie } from "@/lib/zgloszenia-repo";
 
 export const metadata = { title: "Zgłoszenia z portali" };
@@ -55,8 +55,8 @@ function Item({ row, filter, mails, portals }: { row: Zgloszenie; filter: Filter
             <b>{kindLabel(row.source, row.kind)}</b>
           </div>
           <div>
-            Profil: {firm ? (firmUrl ? <a href={firmUrl} target="_blank" rel="noopener noreferrer">{firm}</a> : firm) : <Pill tone="bad">nie podano, którego dotyczy</Pill>}
-            {row.firmName && about && about !== firmUrl ? <span className="muted small"> (w formularzu: {about})</span> : null}
+            Profil: {firm ? (firmUrl ? <a href={firmUrl} target="_blank" rel="noopener noreferrer">{firm}</a> : firm) : <Pill tone="bad">{NO_PROFILE}</Pill>}
+            {row.firmName && about && about !== firmUrl ? <span className="muted small"> (w zgłoszeniu: {about})</span> : null}
           </div>
           {row.source === "claims" && row.portal && row.listingId ? (
             <div className="small"><Link href={`/admin/portale/${row.portal}/firmy/${row.listingId}`}>Karta firmy w naszej bazie</Link></div>

@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { FIRM_MAX, firmFromProfile, isValidNip, MESSAGE_MAX, validateRequestInput } from "../lib/requests";
+import { isValidNip, MESSAGE_MAX, profilePath, validateRequestInput, withProfile } from "../lib/requests";
 
 const valid = {
   kind: "correction",
-  firm: " Biuro  Alfa, Kraków ",
   nip: "123-456-32-18",
   email: " Jan.Kowalski@Przyklad.PL ",
   message: "Proszę o poprawę adresu siedziby firmy.",
@@ -33,7 +32,7 @@ describe("validateRequestInput", () => {
         kind: "correction",
         nip: "1234563218",
         email: "jan.kowalski@przyklad.pl",
-        message: "Dotyczy profilu: Biuro Alfa, Kraków\n\nProszę o poprawę adresu siedziby firmy.",
+        message: "Proszę o poprawę adresu siedziby firmy.",
       },
     });
   });
@@ -46,8 +45,6 @@ describe("validateRequestInput", () => {
   it.each([
     [{ kind: "inne" }, "kind"],
     [{ kind: undefined }, "kind"],
-    [{ firm: " " }, "firm"],
-    [{ firm: "x".repeat(FIRM_MAX + 1) }, "firm"],
     [{ nip: "1234563219" }, "nip"],
     [{ email: "bez-malpy.pl" }, "email"],
     [{ email: "a@b" }, "email"],
@@ -62,16 +59,19 @@ describe("validateRequestInput", () => {
 
   it("liczy treść po obcięciu spacji i ujednoliceniu końców linii", () => {
     const result = validateRequestInput({ ...valid, message: `  Pierwsza linia\r\nDruga linia  ` });
-    expect(result.ok && result.value.message).toBe("Dotyczy profilu: Biuro Alfa, Kraków\n\nPierwsza linia\nDruga linia");
+    expect(result.ok && result.value.message).toBe("Pierwsza linia\nDruga linia");
   });
 
-  it("najdłuższe zgłoszenie mieści się w limicie bazy (2000 znaków)", () => {
-    const result = validateRequestInput({ ...valid, firm: "x".repeat(FIRM_MAX), message: "y".repeat(MESSAGE_MAX) });
-    expect(result.ok && result.value.message.length).toBeLessThanOrEqual(2000);
+  it("dopisuje adres profilu i mieści się w limicie bazy (2000 znaków)", () => {
+    expect(withProfile("Treść", "https://portal.pl/krakow/alfa")).toBe("Dotyczy profilu: https://portal.pl/krakow/alfa\n\nTreść");
+    expect(withProfile("Treść", null)).toBe("Treść");
+    expect(withProfile("y".repeat(MESSAGE_MAX), `https://rankingwarsztatowsamochodowych.pl/${"a".repeat(90)}/${"b".repeat(90)}`).length).toBeLessThanOrEqual(2000);
   });
 
-  it("link z profilu wypełnia pole firmy, a obcy adres nie", () => {
-    expect(firmFromProfile("/krakow/biuro-alfa", "https://portal.pl")).toBe("https://portal.pl/krakow/biuro-alfa");
-    for (const bad of ["//zly.pl/x", "https://zly.pl/a", "/krakow", undefined, ["/a/b"]]) expect(firmFromProfile(bad, "https://portal.pl")).toBe("");
+  it("rozpoznaje profil z linku albo ze strony, z której ktoś przyszedł", () => {
+    const site = "https://portal.pl/";
+    expect(profilePath("/krakow/alfa", null, site)).toBe("/krakow/alfa");
+    expect(profilePath(undefined, "https://portal.pl/krakow/alfa?x=1", site)).toBe("/krakow/alfa");
+    for (const ref of ["https://zly.pl/krakow/alfa", "https://portal.pl/krakow", "https://portal.pl/", "smieci", null]) expect(profilePath("//zly.pl/x", ref, site)).toBeNull();
   });
 });
