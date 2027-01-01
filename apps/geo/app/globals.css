@@ -685,3 +685,14 @@ table.heat td, table.heat th { padding-left: 8px; padding-right: 8px; white-spac
 table.heat td:first-child { white-space: normal; min-width: 200px; }
 tr.hl td { background: var(--sunken); }
 .seg.wrap { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-bottom: 8px; }
+
+/* Poczta portali */
+.mail-reply, .mail-new { margin: 10px 0; }
+.mail-new { margin: 16px 0; }
+.mail-reply > summary, .mail-new > summary, .mail-thread summary { cursor: pointer; font-weight: 600; }
+.mail-reply > form, .mail-new > form { margin-top: 10px; max-width: 720px; }
+.mail-reply textarea, .mail-new textarea { width: 100%; min-width: 0; resize: vertical; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; color: inherit; font: inherit; }
+.error + .card { margin-top: 16px; }
+.mail-thread { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-left: 2px solid var(--line); }
+.mail-thread .msg-body { margin: 6px 0; }
+.mail-err { color: var(--bad, #b42318); font-size: 13px; }

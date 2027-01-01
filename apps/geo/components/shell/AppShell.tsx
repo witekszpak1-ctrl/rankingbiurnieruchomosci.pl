@@ -6,6 +6,7 @@ import { Icon, Logo, type IconName } from "@/components/ui/Icon";
 import { Pill } from "@/components/ui/ui";
 import type { User } from "@/lib/auth";
 import { listPortalNav } from "@/lib/master-repo";
+import { countUnreadMail } from "@/lib/poczta-repo";
 import { countOpen } from "@/lib/zgloszenia-repo";
 import { loadPanelContext, type PanelContext } from "@/lib/panel-repo";
 
@@ -22,9 +23,9 @@ type Item = { href: string; label: string; icon: IconName; badge?: string; alert
 type Group = { title: string; items: Item[] };
 
 /** Grupy nawigacji administratora (Master Dashboard). Pozycje portali pojawiają się tylko w sekcji "Portale". */
-function adminGroups(portalNav: { slug: string; name: string }[], waiting: number): Group[] {
+function adminGroups(portalNav: { slug: string; name: string }[], waiting: number, mails: number): Group[] {
   return [
-    { title: "Pulpit", items: [{ href: "/admin", label: "Przegląd całości", icon: "home" }, { href: "/admin/zgloszenia", label: "Zgłoszenia z portali", icon: "mail", alert: waiting }] },
+    { title: "Pulpit", items: [{ href: "/admin", label: "Przegląd całości", icon: "home" }, { href: "/admin/zgloszenia", label: "Zgłoszenia z portali", icon: "list", alert: waiting }, { href: "/admin/poczta", label: "Poczta portali", icon: "mail", alert: mails }] },
     {
       title: "Portale",
       items: [
@@ -56,11 +57,11 @@ function adminGroups(portalNav: { slug: string; name: string }[], waiting: numbe
   ];
 }
 
-function groups(user: User, ctx: PanelContext | null, current: string, portalNav: { slug: string; name: string }[], waiting: number): Group[] {
+function groups(user: User, ctx: PanelContext | null, current: string, portalNav: { slug: string; name: string }[], waiting: number, mails: number): Group[] {
   // W administracji menu pokazuje tylko grupy administratora i dojście do panelu klienta.
   if (user.isAdmin && current.startsWith("/admin")) {
     return [
-      ...adminGroups(current.startsWith("/admin/portale") ? portalNav : [], waiting),
+      ...adminGroups(current.startsWith("/admin/portale") ? portalNav : [], waiting, mails),
       { title: "Konto", items: [{ href: "/panel", label: "Panel klienta", icon: "chart" }, { href: "/panel/ustawienia", label: "Ustawienia", icon: "settings" }] },
     ];
   }
@@ -80,12 +81,12 @@ function groups(user: User, ctx: PanelContext | null, current: string, portalNav
     { title: "Rozwój", items: [{ href: "/partner/panel", label: "Program partnerski", icon: "gift" }] },
     { title: "Konto", items: [{ href: "/panel/ustawienia", label: "Ustawienia", icon: "settings" }] },
   ];
-  if (user.isAdmin) g.push({ title: "Administracja", items: [{ href: "/admin", label: "Master Dashboard", icon: "shield", alert: waiting }] });
+  if (user.isAdmin) g.push({ title: "Administracja", items: [{ href: "/admin", label: "Master Dashboard", icon: "shield", alert: waiting + mails }] });
   return g;
 }
 
-function Nav({ user, ctx, current, portalNav, waiting }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[]; waiting: number }) {
-  const gs = groups(user, ctx, current, portalNav, waiting);
+function Nav({ user, ctx, current, portalNav, waiting, mails }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[]; waiting: number; mails: number }) {
+  const gs = groups(user, ctx, current, portalNav, waiting, mails);
   return (
     <>
       {gs.map((g) => (
@@ -113,7 +114,7 @@ function Nav({ user, ctx, current, portalNav, waiting }: { user: User; ctx: Pane
   );
 }
 
-function SidebarBody({ user, ctx, current, portalNav, waiting }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[]; waiting: number }) {
+function SidebarBody({ user, ctx, current, portalNav, waiting, mails }: { user: User; ctx: PanelContext | null; current: string; portalNav: { slug: string; name: string }[]; waiting: number; mails: number }) {
   const orgName = ctx?.primary?.name ?? user.name ?? user.email;
   const plan = ctx?.primary?.planName ?? "Free";
   const initial = (orgName.trim()[0] ?? "G").toUpperCase();
@@ -129,7 +130,7 @@ function SidebarBody({ user, ctx, current, portalNav, waiting }: { user: User; c
           <span>Pakiet {plan}</span>
         </div>
       </div>
-      <Nav user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} />
+      <Nav user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} mails={mails} />
       <div className="sidebar-foot">
         <div className="upgrade">
           <b>Pakiety płatne wkrótce</b>
@@ -159,7 +160,7 @@ export async function AppShell({
   } catch {
     ctx = null; // powłoka nie może wywrócić strony, gdy pulpit nie da się policzyć
   }
-  const waiting = user.isAdmin ? await countOpen() : 0;
+  const [waiting, mails] = user.isAdmin ? await Promise.all([countOpen(), countUnreadMail()]) : [0, 0];
   let portalNav: { slug: string; name: string }[] = [];
   if (user.isAdmin && current.startsWith("/admin/portale")) {
     try {
@@ -171,12 +172,12 @@ export async function AppShell({
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Menu główne">
-        <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} />
+        <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} mails={mails} />
       </aside>
       <div className="shell-main">
         <header className="topbar">
-          <MobileNav alert={waiting}>
-            <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} />
+          <MobileNav alert={waiting + mails}>
+            <SidebarBody user={user} ctx={ctx} current={current} portalNav={portalNav} waiting={waiting} mails={mails} />
           </MobileNav>
           <form action={auditFormAction} className="search" role="search">
             <span className="s-ic">

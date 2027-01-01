@@ -13,7 +13,7 @@ const EVERY_MS = 2 * 60_000;
 export type CrmConfig = { base: string; token: string };
 export type SendFn = (c: CrmConfig, subject: string, lines: string[]) => Promise<void>;
 
-const crmSend: SendFn = async (c, subject, lines) => {
+export const crmSend: SendFn = async (c, subject, lines) => {
   const res = await fetch(`${c.base}/api/webhooks/aistats/zgloszenia`, {
     method: "POST",
     headers: { Authorization: `Bearer ${c.token}`, "Content-Type": "application/json" },
