@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { PortalAdminLink, PortalFrame } from "@/components/portal/PortalFrame";
+import { PortalFrame } from "@/components/portal/PortalFrame";
 import { DomainStatus, FirmStatus, Pager, ReadOnlyNote } from "@/components/portal/parts";
 import { type SP } from "@/components/Notice";
 import { Card, DataTable, Pill } from "@/components/ui/ui";
@@ -22,7 +22,7 @@ export default async function PortalFirms({ params, searchParams }: { params: Pr
   const base = `/admin/portale/${slug}/firmy`;
   return (
     <PortalFrame me={me} slug={slug} tab="firmy">
-      {async (portal) => {
+      {async () => {
         const res = await safely(async () => ({ firms: await loadFirms(slug, f), cities: await loadFirmCities(slug) }));
         if (!res.ok) return <p className="error" role="alert">{MIGRATION_0007_HINT}</p>;
         const { firms, cities } = res.value;
@@ -31,7 +31,7 @@ export default async function PortalFirms({ params, searchParams }: { params: Pr
         const href = (p: number) => listHref(base, { status: f.status, miasto: f.city, q: f.q, strona: p });
         return (
           <>
-            <ReadOnlyNote />
+            <ReadOnlyNote>Firmę dodasz, ukryjesz albo usuniesz na jej karcie: kliknij nazwę.</ReadOnlyNote>
             <form method="get" action={base} className="filters">
               <label>Status firmy
                 <select name="status" defaultValue={f.status}>
@@ -51,8 +51,7 @@ export default async function PortalFirms({ params, searchParams }: { params: Pr
               <button type="submit">Filtruj</button>
               {f.status || f.city || f.q ? <Link href={base} className="btn ghost">Wyczyść</Link> : null}
             </form>
-            <Card flush title={`Firmy (${formatInt(firms.total)})`} sub={`Strona ${f.page + 1} z ${pages} (po ${PORTAL_PAGE_SIZE}). Najnowsze na górze.`}
-              actions={<PortalAdminLink portalUrl={portal.url} path="/firms">Lista w panelu portalu</PortalAdminLink>}>
+            <Card flush title={`Firmy (${formatInt(firms.total)})`} sub={`Strona ${f.page + 1} z ${pages} (po ${PORTAL_PAGE_SIZE}). Najnowsze na górze.`}>
               <DataTable
                 columns={[
                   { header: "Firma", cell: (r: (typeof firms.rows)[number]) => <><Link href={`${base}/${r.listingId}`}>{r.firmName}</Link>{r.domainHost ? <div className="muted small">{r.domainHost}</div> : null}{withOwner.ok && withOwner.value.has(r.listingId) ? <div><Pill tone="good">kontakt właściciela</Pill></div> : null}</> },

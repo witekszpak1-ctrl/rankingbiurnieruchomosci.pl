@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AutomatCard } from "@/components/automat/AutomatCard";
 import { StageName } from "@/components/automat/StageName";
 import { PortalFrame } from "@/components/portal/PortalFrame";
-import { ReadOnlyNote } from "@/components/portal/parts";
 import { LineChart } from "@/components/ui/LineChart";
 import { BarList, Card, DataTable, Donut, EmptyState, StatTile } from "@/components/ui/ui";
 import { fillDays, formatDate, formatDateTime, formatShare } from "@/lib/admin-stats";
@@ -52,7 +51,6 @@ async function Overview({ slug, portal }: { slug: string; portal: { published: n
   const base = `/admin/portale/${slug}`;
   return (
     <>
-      <ReadOnlyNote />
       {!d ? <p className="error" role="alert">Nie udało się wczytać danych portalu (widoki z migracji 0005).</p> : null}
       {!x ? <p className="muted small">{MIGRATION_0007_HINT}</p> : null}
 

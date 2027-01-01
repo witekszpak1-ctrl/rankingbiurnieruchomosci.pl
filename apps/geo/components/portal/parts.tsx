@@ -35,6 +35,6 @@ export function Pager({ page, pages, href }: { page: number; pages: number; href
   );
 }
 
-export function ReadOnlyNote({ children }: { children?: React.ReactNode }) {
-  return <p className="ro-note">{children ?? "Podgląd tylko do odczytu. Decyzje (zatwierdzanie, odrzucanie, publikacja) podejmujesz w panelu portalu."}</p>;
+export function ReadOnlyNote({ children }: { children: React.ReactNode }) {
+  return <p className="ro-note">{children}</p>;
 }
