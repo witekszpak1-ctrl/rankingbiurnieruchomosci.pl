@@ -31,7 +31,7 @@ from .details import Details, Page, price_page_urls, read_details, visible_text
 from .discovery import discover
 from .names import better_name, is_bad_name, is_catalog_host, name_from_registry, name_from_titles, registrable_domain, title_segments
 from .city import (
-    SOURCE_LABEL, SOURCE_MAPS, AddressHit, CityDecision, decide_city, is_placeholder_city, known_cities,
+    SOURCE_LABEL, SOURCE_MAPS, SOURCE_MENTION, AddressHit, CityDecision, decide_city, is_placeholder_city, known_cities,
     parse_address_fact,
 )
 from .extract import PageExtraction, _e164, extract_page, merge_extractions
@@ -447,10 +447,12 @@ def city_decision(
     known: dict[tuple[str, ...], str] | None = None,
     brand_name: str = "",
     host: str = "",
+    site_first: bool = False,
 ) -> CityDecision:
     """Miasto wpisu z dowodów na stronach firmy i w rejestrze (kolejność źródeł: katalog_worker/city.py)."""
     hits = [AddressHit(h.postcode, h.city, h.context) for p in pages for h in p.postcodes]
-    return decide_city(registry_city, city_hint, " ".join(p.text for p in pages), hits, known, brand_name, host)
+    return decide_city(registry_city, city_hint, " ".join(p.text for p in pages), hits, known, brand_name, host,
+                       site_first)
 
 
 def listing_city(registry_city: str | None, city_hint: str | None, pages_text: str,
@@ -464,11 +466,11 @@ STRONG_CITY_SOURCES = frozenset({"adres_wyszukiwanie", "rejestr_adres", "rejestr
 
 
 def brand_city_decision(repo: Repo, brand_id: str, city_hint: str | None, brand_name: str,
-                        known: dict[tuple[str, ...], str]) -> CityDecision:
+                        known: dict[tuple[str, ...], str], site_first: bool = False) -> CityDecision:
     """city_decision z danych zapisanych w bazie: adresy z faktów, siedziba z rejestru, tekst faktów."""
     hits = [h for h in (parse_address_fact(r["value"], r["quote"]) for r in repo.brand_address_facts(brand_id)) if h]
     return decide_city(repo.brand_registry_city(brand_id), city_hint, repo.brand_fact_text(brand_id), hits, known,
-                       brand_name, repo.brand_host(brand_id) or "")
+                       brand_name, repo.brand_host(brand_id) or "", site_first)
 
 
 def _brand_name(pages: list[PageExtraction], entity: RegistryEntity | None) -> str | None:
@@ -632,7 +634,8 @@ def stage_verify(ctx: Context, mf: MfVatClient, krs: KrsClient, limit: int = 50)
             legal_entity_id = repo.upsert_legal_entity(entity)
             name = _brand_name(pages, entity)
             brand_id = repo.upsert_brand(legal_entity_id, name)
-            decision = city_decision(entity.city, row["city_hint"], pages, known, name, row["host"])
+            decision = city_decision(entity.city, row["city_hint"], pages, known, name, row["host"],
+                                     ctx.vertical.publication.city_from_site)
             if decision.city:
                 listing_status = "verified" if verification.status == "verified" else "needs_review"
                 listing_id = repo.upsert_listing(brand_id, vertical_id, repo.ensure_city(decision.city), listing_status)
@@ -706,7 +709,8 @@ def stage_reverify(ctx: Context, mf: MfVatClient, krs: KrsClient, limit: int = 1
             repo.conn.commit()
             continue
         decision = city_decision(entity.city, row["city_hint"], pages, known_cities(repo.city_names()),
-                                 _brand_name(pages, entity) or "", row["host"])
+                                 _brand_name(pages, entity) or "", row["host"],
+                                 ctx.vertical.publication.city_from_site)
         if decision.city and verification.status == "verified":
             listing_id = repo.upsert_listing(brand_id, vertical_id, repo.ensure_city(decision.city), "verified")
             repo.set_listing_city_source(listing_id, decision.source)
@@ -1641,8 +1645,10 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
             counts["bad_name"] += 1
             continue
         city_id, city_name = str(row["city_id"]), row["city_name"]
-        decision = brand_city_decision(repo, str(row["brand_id"]), row["city_hint"], row["brand_name"], known)
-        target = decision.city if decision.source in STRONG_CITY_SOURCES else None
+        site_first = ctx.vertical.publication.city_from_site
+        decision = brand_city_decision(repo, str(row["brand_id"]), row["city_hint"], row["brand_name"], known, site_first)
+        strong = STRONG_CITY_SOURCES | {SOURCE_MENTION} if site_first else STRONG_CITY_SOURCES
+        target = decision.city if decision.source in strong else None
         if target and _fold(target) != _fold(city_name):
             target_id = repo.ensure_city(target)
             if repo.brand_has_listing_in_city(str(row["brand_id"]), str(row["vertical_id"]), target_id, str(row["id"])):
@@ -1892,7 +1898,8 @@ def stage_cities_report(ctx: Context, out_dir: str, apply: bool = False) -> dict
     after: Counter = Counter()
     rows_out: list[dict] = []
     rows = repo.primary_listings_for_city_report(ctx.vertical_id)
-    decisions = [brand_city_decision(repo, str(r["brand_id"]), r["city_hint"], r["brand_name"], known) for r in rows]
+    decisions = [brand_city_decision(repo, str(r["brand_id"]), r["city_hint"], r["brand_name"], known,
+                                     ctx.vertical.publication.city_from_site) for r in rows]
     # Kody pocztowe (dwie pierwsze cyfry) miast z wpisów potwierdzonych adresem w obecnym mieście. Przeniesienie
     # z adresem o kodzie spoza tych kodów idzie do przeglądu: "05-084 Leszno" (wieś pod Warszawą) to nie Leszno 64-100.
     city_codes: dict[str, Counter] = {}
