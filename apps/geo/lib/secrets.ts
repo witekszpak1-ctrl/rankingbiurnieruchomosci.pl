@@ -18,6 +18,8 @@ export const PROVIDERS: Provider[] = [
   // Google AI Overview i Bing AI; DataForSEO pyta ChatGPT. Te same konta co w robocie pomiarów.
   { name: "litescrape", label: "LiteScrape", prefix: "", hint: "Ten sam klucz co w panelu kosztów robota (litescrape.com > API keys). Bez niego analiza na żywo nie ruszy.", check: /^[A-Za-z0-9_.:-]{16,256}$/ },
   { name: "dataforseo", label: "DataForSEO (ChatGPT)", prefix: "", hint: "Login i hasło API w jednym polu: login:hasło (panel DataForSEO > API Access). Bez niego analiza pominie ChatGPT.", check: /^[^\s:]{3,254}:[^\s]{6,200}$/ },
+  // Jedna skrzynka, do której trafiają adresy wszystkich portali (/admin/poczta).
+  { name: "poczta", label: "Poczta portali", prefix: "", hint: "Adres skrzynki i jej hasło w jednym polu: adres:hasło. Z niej wychodzą maile wszystkich portali i do niej przychodzą odpowiedzi.", check: /^[^\s:@]{1,64}@[^\s:@]{3,200}:[^\s]{6,200}$/ },
 ];
 
 export function providerByName(name: string): Provider | null {

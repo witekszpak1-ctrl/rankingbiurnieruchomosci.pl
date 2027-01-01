@@ -122,6 +122,19 @@ Decyzja Witka 31.12.2026: wszystko, co ludzie wysyłają na portalach, trafia do
   `contacts`, bo stamtąd telefon trafia na publiczny profil.
 - Nowy portal nie wymaga niczego: zapisuje do tej samej bazy.
 
+## Poczta portali (`/admin/poczta`, migracja `0021_poczta_portali.sql`)
+
+Decyzja Witka 1.01.2027: każdy portal ma własny e-mail w swojej domenie, potwierdzenia i odpowiedzi wychodzą z niego, a zarządza się tym tutaj.
+
+- Adresy: `kontakt@<domena portalu>`, a w rankingu biur nieruchomości `info@` (`lib/poczta.ts`). Wszystkie są przekierowane do jednej skrzynki na SeoHost
+  (`h61.seohost.pl`, zmienna `POCZTA_HOST` pozwala to zmienić). Login i hasło skrzynki wpisuje Witek w Ustawieniach, pole „Poczta portali” (`geo.secrets`).
+- Co 2 minuty (`lib/poczta-serwer.ts`, uruchamia `instrumentation.ts`): potwierdzenia dla nowych zgłoszeń, odbiór poczty, powiadomienie do Witka przez CRM. Skrzynkę
+  czytamy tylko do odczytu.
+- Potwierdzenia mają włącznik na stronie. Dostają je tylko zgłoszenia nowsze niż włączenie, jedno na zgłoszenie, najwyżej 150 na dobę. Treść zmieniamy tylko za zgodą Witka.
+- Odpowiadać można na mail i na zgłoszenie (`/admin/zgloszenia`); odpowiedź człowieka wraca do tego samego zgłoszenia po nagłówku `In-Reply-To`.
+- Dane osobowe: `geo.poczta` czyta tylko administrator. Usuwanie samo: 12 miesięcy przy zapytaniach klientów, 24 pozostałe.
+- Nowy portal: wpisana domena w rejestrze portali, przekierowanie na SeoHost i rekordy DNS (MX, SPF, DKIM, DMARC).
+
 ## Szczegóły portalu (migracja `0007_portal_detail.sql`)
 
 `/admin/portale/<slug>` to sekcja z zakładkami (podgląd tylko do odczytu, te same dane co panel katalogu `apps/web /admin`, ograniczone do branży portalu).
