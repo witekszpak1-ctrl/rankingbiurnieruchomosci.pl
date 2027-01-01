@@ -116,6 +116,11 @@ Decyzja Witka 31.12.2026: wszystko, co ludzie wysyłają na portalach, trafia do
   do tabel, status zmienia funkcja `geo.set_zgloszenie_status` (z wpisem w `audit_log`).
 - Portal wiadomości z `/dla-firm`: kolumna `requests.portal` (migracja katalogu 0026). Starsze przypisujemy po NIP, a bez NIP są jako „Portal nieznany”.
 - Czerwony licznik w menu i na górze = zgłoszenia nowe i w toku.
+- Układ obu skrzynek (Witek 1.01.2027: „zrób porządnie, UX zgodnie z dobrymi praktykami”): lista po lewej, otwarta rozmowa po prawej, na telefonie lista albo rozmowa. Wzór to ekran wiadomości
+  z panelu flyilo („Asystent DM”), przepisany na style AI Stats, bo ta aplikacja nie ma Tailwinda. Wspólne klocki: `components/skrzynka`, logika `lib/skrzynka.ts`, style `.ib-*` w `app/globals.css`.
+- Zakładki „Czekają” i „Zamknięte”, szukanie, filtr portalu i rodzaju. „Załatwione” i „Odrzuć” od razu otwierają następne zgłoszenie, a „Cofnij” przywraca poprzedni stan.
+  Lista pokazuje najwyżej 300 pozycji, starsze znajduje szukanie.
+- „Wyślij i oznacz jako załatwione” zamyka zgłoszenie dopiero po udanej wysyłce. Gdy wysyłka się nie uda, treść zostaje w polu.
 - E-mail o nowych: `lib/zgloszenia-mail.ts`, co 2 minuty, uruchamia go `instrumentation.ts`. Wysyła Witek CRM
   (`POST /api/webhooks/aistats/zgloszenia`), token `CRM_STATS_TOKEN` ten sam co w „Ruch i boty”. Bez niego maili nie ma. W mailu nie ma danych osobowych, tylko portal, formularz, profil firmy i link.
 - Którego profilu dotyczy wiadomość ze strony „Dla firm”: wymagane pole formularza, zapisane jako pierwsza linia treści „Dotyczy profilu: ...” (`apps/web/lib/requests.ts`, odczyt `splitMessage`). Link „Zgłoś korektę” na profilu wypełnia je sam.
@@ -132,6 +137,7 @@ Decyzja Witka 1.01.2027: każdy portal ma własny e-mail w swojej domenie, potwi
 - Co 2 minuty (`lib/poczta-serwer.ts`, uruchamia `instrumentation.ts`): potwierdzenia dla nowych zgłoszeń, odbiór poczty, powiadomienie do Witka przez CRM. Skrzynkę
   czytamy tylko do odczytu.
 - Potwierdzenia mają włącznik na stronie. Dostają je tylko zgłoszenia nowsze niż włączenie, jedno na zgłoszenie, najwyżej 150 na dobę. Treść zmieniamy tylko za zgodą Witka.
+- Zakładki „Odebrane”, „Wysłane” i „Spam”. Mail staje się przeczytany po kliknięciu, a nie wtedy, gdy strona sama pokaże pierwszy z listy. Mail z rozmowy o zgłoszeniu ma link do niego.
 - Odpowiadać można na mail i na zgłoszenie (`/admin/zgloszenia`); odpowiedź człowieka wraca do tego samego zgłoszenia po nagłówku `In-Reply-To`.
 - Dane osobowe: `geo.poczta` czyta tylko administrator. Usuwanie samo: 12 miesięcy przy zapytaniach klientów, 24 pozostałe.
 - Maile z odznaką dla biur z pierwszej trójki (Witek 1.01.2027) prowadzi panel flyilo, a wychodzą stąd, z `info@rankingbiurnieruchomosci.pl` (`/api/poczta/odznaka`). flyilo podaje

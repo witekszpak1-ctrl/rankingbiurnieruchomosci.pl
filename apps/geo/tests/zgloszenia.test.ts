@@ -12,8 +12,8 @@ const config = { base: "https://crm.example.com", token: "t" };
 
 describe("skrzynka zgłoszeń", () => {
   it("czyta filtry z adresu i odrzuca śmieci", () => {
-    expect(parseFilter({ typ: "wlasciciele", stan: "zalatwione", portal: "oze" })).toEqual({ tab: "wlasciciele", source: "claims", open: false, portal: "oze" });
-    expect(parseFilter({ typ: "x", portal: "a'; drop" })).toEqual({ tab: "", source: null, open: true, portal: "" });
+    expect(parseFilter({ typ: "wlasciciele", stan: "zalatwione", portal: "oze" })).toEqual({ tab: "wlasciciele", source: "claims", open: false, portal: "oze", q: "" });
+    expect(parseFilter({ typ: "x", portal: "a'; drop" })).toEqual({ tab: "", source: null, open: true, portal: "", q: "" });
   });
   it("składa adres z filtrami", () => {
     const f = { tab: "firmy", open: true, portal: "oze" };
