@@ -31,7 +31,7 @@ W obu wypadkach umowa pośrednictwa musi mieć formę pisemną lub elektroniczn�
 
 ## Ile kosztuje jedna i druga umowa?
 
-Stawka bywa taka sama, a różni się zakres pracy. W naszym katalogu procent za sprzedaż pokazuje w cennikach 48 biur: mediana najniższych stawek to 2,46%, a połowa mieści się między 2% a 3%. Osobnych stawek dla umów otwartych i wyłącznych biura prawie nie publikują, więc musisz zapytać o obie.
+Stawka bywa taka sama, a różni się zakres pracy. W naszym katalogu procent za sprzedaż pokazuje w cennikach 48 biur: typowa najniższa stawka to 2,46%, a połowa mieści się między 2% a 3%. Osobnych stawek dla umów otwartych i wyłącznych biura prawie nie publikują, więc musisz zapytać o obie.
 
 | Scenariusz przy cenie 600 000 zł | Wyłączność, 2,46% brutto | Otwarta, 2 biura po 2,46% brutto |
 |---|---|---|
@@ -40,7 +40,7 @@ Stawka bywa taka sama, a różni się zakres pracy. W naszym katalogu procent za
 | Dwa biura pokazały lokal tej samej osobie | nie wystąpi | 14 760 zł, a w sporze nawet 29 520 zł |
 | Nikt nie znajduje kupca | zwykle 0 zł | zwykle 0 zł |
 
-To wyliczenie umowne, oparte na medianie z cenników. Ostatni wiersz też sprawdź w dokumencie: niektóre biura zapisują opłatę za przygotowanie oferty albo zwrot kosztów zdjęć, gdy zrezygnujesz przed czasem.
+To wyliczenie umowne, oparte na typowej stawce z cenników. Ostatni wiersz też sprawdź w dokumencie: niektóre biura zapisują opłatę za przygotowanie oferty albo zwrot kosztów zdjęć, gdy zrezygnujesz przed czasem.
 
 ## Kiedy umowa otwarta kończy się dwiema prowizjami?
 
@@ -99,7 +99,7 @@ Zanim podpiszesz cokolwiek, porównaj kilka firm. Poniżej biura z najwyższym w
 
 ## Skąd bierzemy dane
 
-Liczby o stawkach i usługach pochodzą ze stron biur zapisanych w naszym katalogu na dzień 31.12.2026. Cennik ma mało firm, więc mediana opisuje biura otwarte w sprawie cen, a nie cały rynek. Nie mamy danych, która umowa sprzedaje szybciej, dlatego takiej obietnicy tu nie znajdziesz.
+Liczby o stawkach i usługach pochodzą ze stron biur zapisanych w naszym katalogu na dzień 31.12.2026. Cennik ma mało firm, więc ta stawka opisuje biura otwarte w sprawie cen, a nie cały rynek. Nie mamy danych, która umowa sprzedaje szybciej, dlatego takiej obietnicy tu nie znajdziesz.
 
 ## Najczęstsze pytania
 

@@ -1,14 +1,14 @@
 ---
 title: Firma fotowoltaiczna - opinie: ile ich trzeba, by zaufać
-h1: Opinie o firmach fotowoltaicznych: ile głosów wystarczy i co znaczy 5,0
-description: Firma fotowoltaiczna i opinie: od 30 głosów ocenę da się porównać, poniżej 10 niewiele mówi. Sprawdź, ile firm ma 5,0 i jak czytać słabe komentarze.
+h1: Opinie o firmach fotowoltaicznych: ile opinii wystarczy i co znaczy 5,0
+description: Firma fotowoltaiczna i opinie: od 30 opinii ocenę da się porównać, poniżej 10 niewiele mówi. Sprawdź, ile firm ma 5,0 i jak czytać słabe komentarze.
 category: Dane
 keyword: firma fotowoltaiczna opinie
 published: 2026-12-31
 ---
 ## Ile opinii powinna mieć dobra firma fotowoltaiczna?
 
-Firma fotowoltaiczna powinna mieć co najmniej 30 opinii, żeby jej średnią dało się uczciwie porównać z innymi. W naszym katalogu próg ten osiąga lub przekracza 413 z 1108 firm OZE. Od 10 głosów ocena zaczyna coś mówić, a poniżej tej liczby jeden niezadowolony klient potrafi ją wywrócić.
+Co najmniej 30. Od 10 opinii ocena firmy fotowoltaicznej zaczyna coś mówić, ale przy mniejszej liczbie jeden niezadowolony klient potrafi ją wywrócić. 30 opinii ma 413 z 1108 firm OZE w naszym rankingu, więc jest z czego wybierać.
 
 | Liczba opinii | Jak ją traktować | Ile firm w katalogu |
 |---|---|---|
@@ -19,11 +19,11 @@ Firma fotowoltaiczna powinna mieć co najmniej 30 opinii, żeby jej średnią da
 | 100-299 | mocna podstawa | 110 |
 | 300 i więcej | mocna, ale sprawdź ostatni rok | 35 |
 
-Mediana to 27 opinii na firmę, więc wykonawca z trzydziestoma głosami jest już trochę powyżej środka stawki.
+Typowa firma ma 27 opinii, więc wykonawca z trzydziestoma opiniami jest już trochę powyżej środka stawki.
 
 ## Czy ocena 5,0 oznacza najlepszą firmę?
 
-Nie, najczęściej oznacza małą liczbę głosów. Wśród firm z jedną do czterech opinii idealną piątkę ma 84%, a wśród tych z co najmniej 300 opiniami 23%.
+Nie, najczęściej oznacza małą liczbę opinii. Wśród firm z jedną do czterech opinii idealną piątkę ma 84%, a wśród tych z co najmniej 300 opiniami 23%.
 
 [[wykres Odsetek firm z oceną 5,0 według liczby opinii | %]]
 1-4 opinie | 84
@@ -34,7 +34,7 @@ Nie, najczęściej oznacza małą liczbę głosów. Wśród firm z jedną do czt
 300 i więcej | 23
 [[/wykres]]
 
-Ciekawy jest wzrost w grupie 100-299 opinii. Możliwe wyjaśnienie: część firm konsekwentnie prosi o ocenę każdego zadowolonego klienta. Nie da się tego jednak potwierdzić samymi liczbami. Piątka przy 150 głosach nadal jest rzadka i warta uwagi: w całym katalogu ma ją 55 firm z co najmniej 100 opiniami.
+Ciekawy jest wzrost w grupie 100-299 opinii. Możliwe wyjaśnienie: część firm konsekwentnie prosi o ocenę każdego zadowolonego klienta. Nie da się tego jednak potwierdzić samymi liczbami. Piątka przy 150 opiniach nadal jest rzadka i warta uwagi: w całym katalogu ma ją 55 firm z co najmniej 100 opiniami.
 
 ## Jak mocno jedna zła opinia zmienia średnią?
 
@@ -56,7 +56,7 @@ W tej branży 4,8 to poziom, który osiąga większość: ma go lub przekracza 6
 
 | Ocena przy min. 10 opiniach | Firm | Udział | Co zrobić |
 |---|---|---|---|
-| 5,0 | 260 | 38% | sprawdź, ile jest głosów i z jakiego okresu |
+| 5,0 | 260 | 38% | sprawdź, ile jest opinii i z jakiego okresu |
 | 4,8-4,9 | 204 | 30% | przeczytaj najsłabsze opinie |
 | 4,5-4,7 | 122 | 18% | poszukaj powtarzającej się skargi |
 | 4,0-4,4 | 67 | 10% | zapytaj firmę o te sprawy wprost |
@@ -97,21 +97,21 @@ Poproś o kontakt do dwóch klientów, najlepiej takich, u których instalacja d
 
 ## Jak ocena działa w naszym rankingu
 
-Opinie dają najwyżej 12,5 ze 100 punktów, a pełną pulę dostaje firma z oceną 5,0 i co najmniej 30 głosami. Przy 15 opiniach punkty spadają o połowę. Dzięki temu nowa firma z trzema piątkami nie wyprzedza wykonawcy z dużą liczbą dobrych ocen, a sama popularność nie zastępuje rejestru ani jawnych cen. Wynik poszczególnych firm zobaczysz w [rankingu](/ranking).
+Opinie dają najwyżej 12,5 ze 100 punktów, a pełną pulę dostaje firma z oceną 5,0 i co najmniej 30 opiniami. Przy 15 opiniach punkty spadają o połowę. Dzięki temu nowa firma z trzema piątkami nie wyprzedza wykonawcy z dużą liczbą dobrych ocen, a sama popularność nie zastępuje rejestru ani jawnych cen. Wynik poszczególnych firm zobaczysz w [rankingu](/ranking).
 
 ## Jakie dane policzyliśmy
 
-Liczby dotyczą 1108 firm OZE z katalogu, z czego 879 ma ocenę w Google. Stan to koniec grudnia 2026 roku. Średnie i przedziały ocen liczymy dla 681 firm z minimum 10 głosami. Bierzemy pod uwagę średnią i liczbę opinii, nie badamy natomiast, czy konkretny komentarz jest prawdziwy ani kiedy powstał. Do katalogu trafiają tylko firmy ze stroną internetową, dlatego wynik dla całej branży mógłby być inny.
+Liczby dotyczą 1108 firm OZE z katalogu, z czego 879 ma ocenę w Google. Stan to koniec grudnia 2026 roku. Średnie i przedziały ocen liczymy dla 681 firm z minimum 10 opiniami. Bierzemy pod uwagę średnią i liczbę opinii, nie badamy natomiast, czy konkretny komentarz jest prawdziwy ani kiedy powstał. Do katalogu trafiają tylko firmy ze stroną internetową, dlatego wynik dla całej branży mógłby być inny.
 
 ## Najczęstsze pytania
 
 ### Czy 4,9 przy 50 opiniach jest lepsze niż 5,0 przy 12?
 
-Zwykle tak, bo pięćdziesiąt głosów daje dużo pewniejszy obraz. Dwanaście piątek mogło zebrać się po jednym udanym sezonie. Najlepiej porównaj jeszcze daty: opinie z ostatnich dwunastu miesięcy mówią o obecnej ekipie.
+Zwykle tak, bo pięćdziesiąt opinii daje dużo pewniejszy obraz. Dwanaście piątek mogło zebrać się po jednym udanym sezonie. Najlepiej porównaj jeszcze daty: opinie z ostatnich dwunastu miesięcy mówią o obecnej ekipie.
 
 ### Czy firmy z największą liczbą opinii mają lepsze oceny?
 
-Tylko trochę: firmy ze 100-299 opiniami mają średnią 4,82, a te z 10-29 opiniami 4,72. Powyżej 300 głosów średnia wynosi 4,79. Duża liczba opinii daje więc głównie pewność, a niekoniecznie wyższy poziom.
+Tylko trochę: firmy ze 100-299 opiniami mają średnią 4,82, a te z 10-29 opiniami 4,72. Powyżej 300 opinii średnia wynosi 4,79. Duża liczba opinii daje więc głównie pewność, a niekoniecznie wyższy poziom.
 
 ### Czy młode firmy mają gorsze opinie?
 

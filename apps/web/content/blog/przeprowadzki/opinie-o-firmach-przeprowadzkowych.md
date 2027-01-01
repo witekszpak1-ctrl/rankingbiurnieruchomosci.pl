@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile opinii powinna mieć firma przeprowadzkowa, żeby jej zaufać?
 
-Szukaj firmy przeprowadzkowej, która ma co najmniej 30 opinii w Google i średnią 4,8 lub wyższą. Przy tylu głosach jedna zła ocena nie zmienia już obrazu firmy. W naszym katalogu próg 30 opinii osiągają 122 z 280 firm, a 80% z nich ma średnią od 4,8 wzwyż.
+Szukaj firmy przeprowadzkowej, która ma co najmniej 30 opinii w Google i średnią 4,8 lub wyższą. Przy tylu opiniach jedna zła ocena niewiele zmienia. Takich firm nie brakuje: 30 opinii mają 122, a cztery na pięć z nich mają co najmniej 4,8.
 
 | Liczba opinii | Co z niej wynika |
 |---|---|
@@ -48,7 +48,7 @@ Przy dziesięciu opiniach ciągnie ją w dół z 5,0 do 4,6, a przy stu prawie n
 
 ## Czy duża liczba opinii idzie w parze z lepszą oceną?
 
-W naszym katalogu tak, choć różnice są niewielkie. Najsłabiej wypada grupa z najmniejszą liczbą głosów, najlepiej ta z największą.
+W naszym katalogu tak, choć różnice są niewielkie. Najsłabiej wypada grupa z najmniejszą liczbą opinii, najlepiej ta z największą.
 
 | Opinie | Firm | Średnia ocena | Ocena 5,0 | Poniżej 4,0 |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ W naszym katalogu tak, choć różnice są niewielkie. Najsłabiej wypada grupa 
 | 100-299 | 56 | 4,86 | 29% | 0% |
 | 300 i więcej | 12 | 4,96 | 75% | 0% |
 
-Najciekawszy jest pierwszy wiersz. Wśród firm z garstką opinii jest najwięcej piątek w parze z największym odsetkiem ocen fatalnych. Dokładnie tak zachowuje się mała próba: wynik skacze od skrajności do skrajności. Nie twierdzimy, że zbieranie opinii poprawia jakość. Możliwe, że po prostu dobre firmy dłużej działają i mają więcej klientów.
+Najciekawszy jest pierwszy wiersz. Wśród firm z garstką opinii jest najwięcej piątek w parze z największym odsetkiem ocen fatalnych. Tak jest zawsze, gdy opinii jest mało: wynik skacze od skrajności do skrajności. Nie twierdzimy, że zbieranie opinii poprawia jakość. Możliwe, że po prostu dobre firmy dłużej działają i mają więcej klientów.
 
 ## Co czytać w opiniach oprócz gwiazdek?
 
@@ -88,7 +88,7 @@ Zwróć uwagę na wiele piątek dodanych w ciągu kilku dni przez konta bez żad
 
 ## Jak porównać dwie firmy z podobną oceną?
 
-Porównaj je w tej samej kolejności: liczba głosów, świeżość wpisów, treść jedynek, a dopiero na końcu dziesiąte części średniej.
+Porównaj je w tej samej kolejności: liczba opinii, świeżość wpisów, treść jedynek, a dopiero na końcu dziesiąte części średniej.
 
 | Firma | Ocena i liczba opinii | Najnowszy wpis | Wniosek |
 |---|---|---|---|
@@ -108,7 +108,7 @@ W takim przypadku zamień opinie na dokumenty: numer NIP do sprawdzenia, potwier
 
 ## O danych w tym tekście
 
-Oceny i liczby głosów pochodzą z wizytówek Google firm, które mamy w katalogu, i zostały zapisane do 31.12.2026. Razem to ponad 19 tysięcy opinii w firmach z minimum 10 głosami. Nie sprawdzamy, czy każda z nich jest prawdziwa, a tabele pokazują tylko liczby, bez oceny treści. Firmy z mniej niż 10 opiniami trafiły jedynie do porównania grup.
+Oceny i liczby opinii pochodzą z wizytówek Google firm, które mamy w katalogu, i zostały zapisane do 31.12.2026. Razem to ponad 19 tysięcy opinii w firmach z minimum 10 opiniami. Nie sprawdzamy, czy każda z nich jest prawdziwa, a tabele pokazują tylko liczby, bez oceny treści. Firmy z mniej niż 10 opiniami trafiły jedynie do porównania grup.
 
 ## Najczęstsze pytania
 

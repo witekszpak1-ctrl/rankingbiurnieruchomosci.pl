@@ -25,11 +25,11 @@ Firmy wyceniają różne usługi pod tą samą nazwą. Najniższa kwota to częs
 
 Widać to w samych cennikach. Firma z Lublina wycenia dwa pokoje na 370-460 zł, ale od razu zaznacza: z parteru na parter i w 2-3 godziny. Firma z Warszawy za „kompleksową” obsługę 45-50 m² podaje 1 800-2 500 zł, więc zakres jest zapewne dużo szerszy. Obie ceny mogą być uczciwe.
 
-Mediana najniższych podanych kwot wynosi 350 zł dla kawalerki (10 cenników), 570 zł dla dwóch pokoi (9 cenników) i 645 zł dla trzech pokoi (6 cenników). To ceny wejściowe. Do budżetu lepiej wpisać kwotę policzoną z godzin, tak jak niżej.
+Najniższa podana kwota to zwykle 350 zł dla kawalerki (10 cenników), 570 zł dla dwóch pokoi (9 cenników) i 645 zł dla trzech pokoi (6 cenników). To ceny wejściowe. Do budżetu lepiej wpisać kwotę policzoną z godzin, tak jak niżej.
 
 ## Jak samodzielnie policzyć budżet?
 
-Pomnóż przewidywany czas przez stawkę ekipy i dodaj dojazd. Mediana z cenników to 200 zł za godzinę dla auta z dwiema osobami i 250 zł dla auta z trzema.
+Pomnóż przewidywany czas przez stawkę ekipy i dodaj dojazd. Typowa stawka to 200 zł za godzinę dla auta z dwiema osobami i 250 zł dla auta z trzema.
 
 | Mieszkanie | Ekipa i czas (założenie) | Praca | Dojazd (założenie) | Razem |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ Inaczej liczy się też przeprowadzka do innego miasta. Wtedy głównym kosztem 
 
 ## Na ilu cennikach opieramy te kwoty
 
-Kwoty za konkretną wielkość mieszkania lub domu podaje w katalogu kilkanaście firm, a dowolną cenę 121 z 280. To mała próba, dlatego pokazujemy surowe widełki, a nie jedną „średnią krajową”. Nie wiemy też, ile klienci ostatecznie zapłacili, bo cennik jest deklaracją firmy, a nie rachunkiem. Część firm nie zaznacza, czy podaje kwoty brutto.
+Kwoty za konkretną wielkość mieszkania lub domu podaje w katalogu kilkanaście firm, a dowolną cenę 121 z 280. To mało danych, dlatego pokazujemy surowe widełki, a nie jedną „średnią krajową”. Nie wiemy też, ile klienci ostatecznie zapłacili, bo cennik jest deklaracją firmy, a nie rachunkiem. Część firm nie zaznacza, czy podaje kwoty brutto.
 
 ## Najczęstsze pytania
 

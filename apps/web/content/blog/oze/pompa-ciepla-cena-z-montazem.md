@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaka jest cena pompy ciepła z montażem?
 
-Pompa ciepła powietrze-woda z montażem kosztuje najczęściej 25 000-43 000 zł, a gruntowa od 65 000 zł wzwyż. Tak wynika z cenników firm w naszym katalogu, odczytanych na przełomie listopada i grudnia 2026. O kwocie decyduje moc urządzenia, zakres prac w kotłowni i stan instalacji grzewczej w domu.
+Pompa ciepła powietrze-woda z montażem kosztuje najczęściej 25 000-43 000 zł, a gruntowa od 65 000 zł wzwyż. To ceny z cenników firm z końca 2026 roku. Ile zapłacisz, zależy od mocy urządzenia, prac w kotłowni i stanu ogrzewania w domu.
 
 | Rodzaj pompy | Cena z montażem |
 |---|---|

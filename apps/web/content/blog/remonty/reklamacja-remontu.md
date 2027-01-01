@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Reklamacja remontu jest zwykle możliwa, gdy wada ujawni się w ciągu 2 lat od odbioru prac, a przy wadach nieruchomości w ciągu 5 lat. Zgłoś ją od razu po wykryciu, na piśmie i ze zdjęciami. Wykonawca ma 14 dni na odpowiedź konsumentowi, a jego milczenie oznacza uznanie reklamacji.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Podstawa | Rękojmia za wady dzieła, art. 638 Kodeksu cywilnego |
 | Czas na wykrycie wady | 2 lata, przy wadach nieruchomości 5 lat |

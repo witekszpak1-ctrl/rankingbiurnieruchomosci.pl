@@ -8,13 +8,13 @@ published: 2026-12-31
 ---
 ## Która firma remontowa w Krakowie ma dobre opinie?
 
-Dobrze oceniana firma remontowa w Krakowie ma zwykle 4,6-5,0 w Google, bo tyle uzyskało 8 z 9 firm z co najmniej 10 opiniami. Średnia tej grupy to 4,77, najwyższa wśród porównywanych przez nas miast, choć próba jest mała. Pewniejsze są jednak oceny oparte na kilkudziesięciu głosach.
+W Krakowie prawie każda firma remontowa z co najmniej 10 opiniami ma ocenę od 4,6 do 5,0. Średnia to 4,77, najwyższa z trzech porównywanych miast. Takich firm jest jednak tylko 9, więc najbardziej ufaj tym, które zebrały kilkadziesiąt opinii.
 
 | Co wiemy o Krakowie | Wynik |
 |---|---|
 | Firmy remontowe w katalogu | 16 |
 | Mają co najmniej 10 opinii | 9 |
-| Średnia ocena | 4,77 (mała próba) |
+| Średnia ocena | 4,77 (mało danych) |
 | Ocena 4,8 lub wyższa | 5 z 9 |
 | Oferta pod klucz na stronie | 12 z 16 |
 | Konkretne ceny na stronie | 1 z 16 |
@@ -112,7 +112,7 @@ Tego dane nie rozstrzygają, mimo że średnie to 4,77 i 4,64. Porównujemy 9 fi
 
 ### Ile opinii ma typowa firma remontowa z Krakowa?
 
-Wśród 10 firm z jakąkolwiek oceną mediana to 20 opinii. W całym katalogu jest to 11, więc krakowskie wizytówki są trochę bogatsze. Przy wyniku poniżej 10 głosów traktuj gwiazdki jako ciekawostkę i opieraj się na referencjach.
+Typowa krakowska firma z oceną ma 20 opinii. W całym katalogu jest to 11, więc krakowskie wizytówki są trochę bogatsze. Przy wyniku poniżej 10 opinii traktuj gwiazdki jako ciekawostkę i opieraj się na referencjach.
 
 ### Czy w Krakowie dostanę darmową wycenę remontu?
 

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jak wypada Kraków w rankingu biur nieruchomości?
 
-Krakowskie biura nieruchomości mają średnią ocenę 4,64 w Google, a więc nieco poniżej 4,71 dla kraju. Połowa ocenianych firm ma jednak co najmniej 4,8, więc dobrych kandydatów nie brakuje. W rankingu Krakowa mamy 109 biur, a próg 100 opinii i oceny od 4,8 przechodzi 17 z nich.
+Biura nieruchomości w Krakowie mają średnią ocenę 4,64 w Google, trochę niższą niż w całym kraju (4,71). Dobrych jednak nie brakuje: połowa ma co najmniej 4,8. Najmocniejszych, z taką oceną i co najmniej 100 opiniami, jest 17 na 109.
 
 | Co porównujemy | Kraków | Cały kraj |
 |---|---|---|
@@ -16,7 +16,7 @@ Krakowskie biura nieruchomości mają średnią ocenę 4,64 w Google, a więc ni
 | Średnia ocena (od 10 opinii) | 4,64 | 4,71 |
 | Biura z oceną 4,8+ | 50% | 63% |
 | Typowa liczba opinii ocenianego biura | 78 | 50 |
-| Mediana stażu | 7,9 roku | 8,8 roku |
+| Typowy staż | 7,9 roku | 8,8 roku |
 | Cennik lub cena na stronie | 12% | 5% |
 
 ## Które krakowskie biura mają najwięcej punktów?
@@ -45,7 +45,7 @@ Wrocław i Kraków dzieli 0,02 punktu, więc uznajemy je za równe. Od Poznania,
 
 ## Ile opinii mają krakowskie biura?
 
-Typowe oceniane biuro w Krakowie ma 78 opinii, wyraźnie więcej niż w skali kraju (50). Dla ciebie to dobra wiadomość, bo średnia z kilkudziesięciu głosów jest bardziej wiarygodna niż z kilkunastu.
+Typowe oceniane biuro w Krakowie ma 78 opinii, wyraźnie więcej niż w skali kraju (50). Dla ciebie to dobra wiadomość, bo średnia z kilkudziesięciu opinii jest bardziej wiarygodna niż z kilkunastu.
 
 [[wykres Biura w Krakowie według liczby opinii | ]]
 Bez oceny | 23
@@ -86,7 +86,7 @@ Najpierw nazwij swój problem, dopiero potem patrz na gwiazdki. W mieście z wie
 | Kawalerka na wynajem studentom | z obsługą najmu, a nie tylko sprzedaży |
 | Dom pod miastem | z siedzibą bliżej niż w centrum, na przykład w Wieliczce |
 
-W samej Wieliczce mamy 14 biur, ale tylko 5 z nich ma co najmniej 10 opinii (średnia 4,54, mała próba). Przy tak skromnych danych rozmowa i referencje ważą więcej niż ranking.
+W samej Wieliczce mamy 14 biur, ale tylko 5 z nich ma co najmniej 10 opinii (średnia 4,54, mało danych). Przy tak skromnych danych rozmowa i referencje ważą więcej niż ranking.
 
 ## Co sprawdzić w opiniach krakowskiego biura?
 
@@ -125,11 +125,11 @@ Najwyższy wynik punktowy ma firma z pierwszego miejsca tabeli powyżej, ale naj
 
 ### Ile bierze biuro nieruchomości w Krakowie?
 
-W cennikach trzech krakowskich biur, które podają stawkę za sprzedaż, najniższe wartości to 2,0%, 2,0% i 3,69%. To za mała próba na średnią dla miasta. Zapytaj każde biuro o kwotę brutto przy twojej cenie i o to, czy płaci także kupujący.
+W cennikach trzech krakowskich biur, które podają stawkę za sprzedaż, najniższe wartości to 2,0%, 2,0% i 3,69%. To za mało na średnią dla miasta. Zapytaj każde biuro o kwotę brutto przy twojej cenie i o to, czy płaci także kupujący.
 
 ### Czy biuro z 5,0 jest lepsze od biura z 4,8?
 
-Niekoniecznie, bo z 12 krakowskich firm z równym 5,0 tylko 4 mają co najmniej 100 opinii. Ocena 4,8 ze stu kilkudziesięciu głosów mówi o biurze więcej niż idealny wynik z piętnastu.
+Niekoniecznie, bo z 12 krakowskich firm z równym 5,0 tylko 4 mają co najmniej 100 opinii. Ocena 4,8 ze stu kilkudziesięciu opinii mówi o biurze więcej niż idealny wynik z piętnastu.
 
 ### Czy krakowskie biura działają też w innych miastach?
 

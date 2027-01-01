@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaki jest koszt remontu mieszkania 50m2?
 
-Generalny remont mieszkania 50 m² to koszt około 80 tys. zł brutto w średnim standardzie. Tyle wychodzi po przeliczeniu wyceny KB.pl z lutego 2026 i doliczeniu 8% VAT. W wyższym standardzie jeden z cenników z naszego katalogu daje 100-150 tys. zł. Samo odświeżenie, czyli malowanie i podłogi, zamkniesz w 6-30 tys. zł.
+Generalny remont mieszkania 50 m² kosztuje około 80 tys. zł brutto w średnim standardzie, według wyceny KB.pl z lutego 2026 z doliczonym VAT. Wyższy standard to 100-150 tys. zł. Samo odświeżenie, czyli malowanie i podłogi, zamkniesz w 6-30 tys. zł.
 
 | Zakres | Koszt przy 50 m² | Co to za kwota |
 |---|---|---|

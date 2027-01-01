@@ -8,15 +8,15 @@ published: 2026-12-31
 ---
 ## Klinika medycyny estetycznej: ile opinii wystarczy, żeby zaufać ocenie?
 
-Przyjmij, że klinika medycyny estetycznej powinna mieć co najmniej 30 opinii, zanim jej średnia zacznie coś mówić. Przy 10 opiniach jedna jedynka obniża piątkę do 4,64, a przy 100 tylko do 4,96. Typowa klinika w naszym katalogu, licząc te z co najmniej 10 opiniami, ma ich około 78.
+Co najmniej 30. Przy 10 opiniach jedna jedynka obniża ocenę kliniki medycyny estetycznej z 5,0 do 4,64, a przy 100 opiniach tylko do 4,96. Typowa klinika ma około 78 opinii, więc jest z czego wybierać.
 
 | Liczba opinii | Jak czytać ocenę |
 |---|---|
 | Poniżej 10 | Pomiń średnią, przeczytaj same wpisy |
-| 10-29 | Wskazówka, łatwo ją zmienić kilkoma głosami |
+| 10-29 | Wskazówka, łatwo ją zmienić kilkoma opiniami |
 | 30-99 | Rozsądna podstawa do porównania |
 | 100-299 | Stabilny wynik, liczą się najnowsze wpisy |
-| 300 i więcej | Bardzo stabilny, pojedyncze głosy nic nie zmieniają |
+| 300 i więcej | Bardzo stabilny, pojedyncze opinie nic nie zmieniają |
 
 Progi 10 i 30 to nasza umowna zasada, a nie norma prawna ani zalecenie medyczne. Od 30 opinii ocena wchodzi też z pełną wagą do wyniku w naszym zestawieniu klinik.
 
@@ -38,7 +38,7 @@ Najczęściej znaczy tyle, że opinii jest jeszcze niewiele. Wśród klinik z 10
 300 i więcej | 11
 [[/wykres]]
 
-Cała grupa z najwyższą notą liczy 24 kliniki. Tylko 5 z nich zebrało co najmniej 100 opinii. Ocena 4,7 z 250 głosów jest więc informacją mocniejszą niż 5,0 z 14 głosów, choć na liście wygląda gorzej.
+Cała grupa z najwyższą notą liczy 24 kliniki. Tylko 5 z nich zebrało co najmniej 100 opinii. Ocena 4,7 z 250 opinii jest więc informacją mocniejszą niż 5,0 z 14 opinii, choć na liście wygląda gorzej.
 
 ## Jak bardzo jedna zła opinia zmienia średnią?
 
@@ -46,10 +46,10 @@ Zależy to wyłącznie od liczby wcześniejszych ocen. Poniżej umowny przykład
 
 | Opinii przed | Suma ocen po dodaniu jedynki | Nowa średnia | Spadek |
 |---|---|---|---|
-| 10 | 51 z 11 głosów | 4,64 | 0,36 |
-| 30 | 151 z 31 głosów | 4,87 | 0,13 |
-| 100 | 501 ze 101 głosów | 4,96 | 0,04 |
-| 300 | 1501 z 301 głosów | 4,99 | 0,01 |
+| 10 | 51 z 11 opinii | 4,64 | 0,36 |
+| 30 | 151 z 31 opinii | 4,87 | 0,13 |
+| 100 | 501 ze 101 opinii | 4,96 | 0,04 |
+| 300 | 1501 z 301 opinii | 4,99 | 0,01 |
 
 > Przykład w drugą stronę: klinika ma średnią 4,0 z 20 opinii (suma 80). Żeby dojść do 4,5, potrzebuje kolejnych 20 samych piątek: (80 + 100) / 40 = 4,5. Przy 200 opiniach potrzebowałaby ich już 200.
 
@@ -62,7 +62,7 @@ Pojedynczy sygnał niczego nie dowodzi, ale kilka naraz to powód do ostrożnoś
 - Wiele wpisów z kilku dni, a potem miesiące ciszy.
 - Podobne zdania i ta sama pełna nazwa zabiegu w kolejnych opiniach.
 - Autorzy, którzy w krótkim czasie ocenili firmy z odległych miast.
-- Same gwiazdki bez treści przy niewielkiej liczbie głosów.
+- Same gwiazdki bez treści przy niewielkiej liczbie opinii.
 - Pochwały efektu wystawione tego samego dnia, w którym był zabieg.
 - Zachęta w recepcji typu „rabat za piątkę”.
 

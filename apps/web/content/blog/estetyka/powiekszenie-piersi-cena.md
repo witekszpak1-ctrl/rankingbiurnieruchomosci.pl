@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Powiększenie piersi: jaka jest cena operacji z implantami?
 
-Powiększenie piersi implantami kosztuje w cennikach klinik od 16 000 do 35 000 zł, a środkowa cena wyjściowa to 26 200 zł. Z jednoczesnym podniesieniem piersi rachunek rośnie do 31 000-39 000 zł. Implant nie jest wszczepiany raz na całe życie, więc trzeba liczyć się z kosztem kolejnej operacji.
+Powiększenie piersi implantami kosztuje od 16 000 do 35 000 zł, najczęściej około 26 200 zł. Razem z podniesieniem piersi to 31 000-39 000 zł. Implant nie jest wszczepiany raz na całe życie, więc licz się z kosztem kolejnej operacji.
 
 | Operacja | Zakres cen | Środkowa cena wyjściowa | Ile cenników |
 |---|---|---|---|
@@ -96,7 +96,7 @@ W prywatnym cenniku rekonstrukcja kosztuje w jednej z klinik od 18 000 do 40 000
 
 ## Źródło i granice danych
 
-Pięć cenników to próba, która pozwala pokazać rząd wielkości, ale nie średnią dla kraju. Pochodzą z naszego katalogu, w którym usługi związane z piersiami wymienia 21 klinik, a kwoty podaje tylko część z nich. Nie wiemy, ile pacjentki zapłaciły w rzeczywistości. Zasady pracy z danymi: [metodologia](/metodologia).
+Pięć cenników pokazuje, jakiej ceny się spodziewać, ale to za mało na średnią dla kraju. Pochodzą z naszego katalogu, w którym usługi związane z piersiami wymienia 21 klinik, a kwoty podaje tylko część z nich. Nie wiemy, ile pacjentki zapłaciły w rzeczywistości. Zasady pracy z danymi: [metodologia](/metodologia).
 
 ## Najczęstsze pytania
 

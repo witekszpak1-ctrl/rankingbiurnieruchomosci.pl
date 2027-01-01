@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Pompa ciepła: jak czytać ranking firm i wybrać instalatora?
 
-Z rankingu firm od pomp ciepła wybierz trzy, które przed wyceną policzą straty ciepła Twojego domu. W naszym katalogu pompy wprost wymieniają 464 firmy, a 99 z nich ma ocenę od 4,8, co najmniej 30 opinii i wpis w rejestrze. Wykonawcę dobierającego moc „z metrażu” odrzuć bez względu na cenę.
+Wybierz z rankingu trzy firmy, które przed wyceną pompy ciepła policzą, ile ciepła traci Twój dom. Szukaj takich z oceną od 4,8, co najmniej 30 opiniami i wpisem w rejestrze, jest ich 99. Kto dobiera moc „z metrażu”, odpada bez względu na cenę.
 
 | Co sprawdzić | Dobry znak | Zły znak |
 |---|---|---|
@@ -142,4 +142,4 @@ Wygodnie jest wiosną lub latem, bo dom nie potrzebuje wtedy ogrzewania i można
 
 ### Czy firma z oceną 5,0 jest pewnym wyborem?
 
-Nie, zwłaszcza gdy ma tylko kilka głosów. Wśród firm od pomp z co najmniej 10 opiniami idealną ocenę ma 111 z 307, czyli ponad jedna trzecia. O wyborze powinny przesądzić obliczenia, referencje i umowa.
+Nie, zwłaszcza gdy ma tylko kilka opinii. Wśród firm od pomp z co najmniej 10 opiniami idealną ocenę ma 111 z 307, czyli ponad jedna trzecia. O wyborze powinny przesądzić obliczenia, referencje i umowa.

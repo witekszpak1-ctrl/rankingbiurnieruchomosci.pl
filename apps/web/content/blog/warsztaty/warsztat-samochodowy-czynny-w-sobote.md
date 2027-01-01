@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile jest warsztatów samochodowych czynnych w sobotę?
 
-Pracę w sobotę podaje na swojej stronie 59 z 318 sprawdzonych warsztatów, czyli 19%. Zadzwoń w środku tygodnia, bo soboty bywają krótsze i szybko się zapełniają. Laweta jest częstsza (31% stron), a auto zastępcze rzadsze (15%).
+Pracę w sobotę podaje na stronie co piąty warsztat samochodowy. Zadzwoń w środku tygodnia, bo soboty bywają krótsze i szybko się zapełniają. Lawetę ma prawie co trzeci warsztat, a auto zastępcze co siódmy.
 
 | Udogodnienie | Ile stron o nim pisze | Udział |
 |---|---|---|
@@ -140,4 +140,4 @@ Tak, wiele warsztatów się na to zgadza, o ile ma strzeżony lub zamknięty pla
 
 ### W którym mieście najłatwiej o sobotni warsztat?
 
-Tego nie da się uczciwie rozstrzygnąć na naszych danych. W Warszawie podają to dwie firmy, w Poznaniu jedna, a przy kilkunastu warsztatach w mieście taka różnica nic nie znaczy.
+Tego nie da się rozstrzygnąć na naszych danych. W Warszawie podają to dwie firmy, w Poznaniu jedna, a przy kilkunastu warsztatach w mieście taka różnica nic nie znaczy.

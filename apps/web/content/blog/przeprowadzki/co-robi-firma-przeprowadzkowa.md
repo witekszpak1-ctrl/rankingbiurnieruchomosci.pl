@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Czy firma przeprowadzkowa pakuje rzeczy klienta?
 
-Tak, pakowanie rzeczy oferuje na swojej stronie 52% firm przeprowadzkowych z naszego katalogu, czyli 145 z 279 sprawdzonych. Zwykle to osobna pozycja albo droższy pakiet, a nie część podstawowej ceny. Jeśli nie zamówisz go wprost, ekipa przyjedzie po spakowane kartony, a zabezpieczy głównie meble.
+Tak, pakowanie oferuje co druga firma przeprowadzkowa. Zwykle płacisz za nie osobno albo wybierasz droższy pakiet. Jeśli nie zamówisz go wprost, ekipa przyjedzie po spakowane kartony, a zabezpieczy głównie meble.
 
 | Usługa | Ile firm o niej pisze | Czy zwykle dopłacasz |
 |---|---|---|

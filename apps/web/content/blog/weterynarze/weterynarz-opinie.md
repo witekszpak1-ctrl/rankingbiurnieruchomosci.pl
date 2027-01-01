@@ -1,26 +1,26 @@
 ---
-title: Weterynarz opinie - ile głosów wystarczy, by zaufać ocenie?
+title: Weterynarz opinie - ile opinii wystarczy, by zaufać ocenie?
 h1: Opinie o weterynarzu: jak je czytać i kiedy ocena coś znaczy
-description: Weterynarz i opinie w liczbach: szukaj co najmniej 100 głosów i oceny od 4,7. Pełną piątkę ma tylko 5% klinik, a żadna z nich nie zebrała 300 opinii.
+description: Weterynarz i opinie w liczbach: szukaj co najmniej 100 opinii i oceny od 4,7. Pełną piątkę ma tylko 5% klinik, a żadna z nich nie zebrała 300 opinii.
 category: Dane
 keyword: weterynarz opinie
 published: 2026-12-31
 ---
 ## Ile opinii powinien mieć dobry weterynarz?
 
-Szukaj weterynarza, który ma co najmniej 100 opinii i ocenę 4,7 lub wyższą. To realny próg, bo w naszym katalogu typowa klinika zebrała 278 głosów. Przy mniej niż 30 opiniach średnia jest chwiejna: jedna zła recenzja potrafi ją zmienić o ponad jedną dziesiątą.
+Szukaj weterynarza, który ma co najmniej 100 opinii i ocenę 4,7 lub wyższą. To nie jest dużo, bo typowa klinika ma 278 opinii. Gdy jest ich mniej niż 30, jedna zła opinia wyraźnie zmienia ocenę.
 
 | Liczba opinii | Jak traktować ocenę |
 |---|---|
 | do 9 | za mało, żeby cokolwiek wnioskować |
 | 10-29 | wstępna wskazówka, przeczytaj wszystkie |
-| 30-99 | przyzwoita próba dla małego gabinetu |
+| 30-99 | całkiem dobrze jak na mały gabinet |
 | 100-299 | ocena jest już stabilna |
 | 300 i więcej | bardzo stabilna, patrz na najnowsze wpisy |
 
 ## Czy ocena 5,0 u weterynarza jest wiarygodna?
 
-Bywa, ale prawie zawsze oznacza małą liczbę głosów. W katalogu mamy 13 klinik z pełną piątką na 257 porównanych. Ta z największą liczbą opinii ma ich 245, a połowa zebrała mniej niż 90.
+Bywa, ale prawie zawsze oznacza małą liczbę opinii. W katalogu mamy 13 klinik z pełną piątką na 257 porównanych. Ta z największą liczbą opinii ma ich 245, a połowa zebrała mniej niż 90.
 
 | Liczba opinii | Kliniki | Z oceną 5,0 | Z oceną 4,8+ |
 |---|---|---|---|
@@ -29,9 +29,9 @@ Bywa, ale prawie zawsze oznacza małą liczbę głosów. W katalogu mamy 13 klin
 | 100-299 | 92 | 5% | 41% |
 | 300 i więcej | 124 | 0% | 27% |
 
-Widać wyraźny wzór: im więcej głosów, tym rzadziej idealny wynik. Nie dlatego, że większe kliniki gorzej leczą. Przy kilkuset pacjentach zawsze trafi się ktoś, komu nie spodobała się kolejka, rachunek albo smutne zakończenie choroby.
+Widać wyraźny wzór: im więcej opinii, tym rzadziej idealny wynik. Nie dlatego, że większe kliniki gorzej leczą. Przy kilkuset pacjentach zawsze trafi się ktoś, komu nie spodobała się kolejka, rachunek albo smutne zakończenie choroby.
 
-Dlatego 4,8 z 400 opinii jest mocniejszym sygnałem niż 5,0 z 15. W całym katalogu 34 kliniki mają jednocześnie co najmniej 300 głosów i ocenę od 4,8 w górę.
+Dlatego 4,8 z 400 opinii jest mocniejszym sygnałem niż 5,0 z 15. W całym katalogu 34 kliniki mają jednocześnie co najmniej 300 opinii i ocenę od 4,8 w górę.
 
 ## Jak jedna jedynka zmienia średnią?
 
@@ -44,7 +44,7 @@ Bardzo mocno przy kilkunastu opiniach i prawie wcale przy kilkuset. Policzyliśm
 | 4,8 z 100 opinii | 4,76 | -0,04 |
 | 4,6 z 500 opinii | 4,59 | -0,01 |
 
-Działa to też w drugą stronę. Kto ma niską ocenę i dużo głosów, długo będzie ją odrabiał, nawet jeśli się poprawił.
+Działa to też w drugą stronę. Kto ma niską ocenę i dużo opinii, długo będzie ją odrabiał, nawet jeśli się poprawił.
 
 > Przykład umowny: klinika ma 4,4 z 50 opinii i chce dojść do 4,7. Potrzebuje do tego 50 nowych piątek z rzędu, bo (50 x 4,4 + 50 x 5) : 100 = 4,7. Przy 300 opiniach potrzebowałaby ich 300. Dlatego przy dużych klinikach ważniejsze od średniej są wpisy z ostatnich miesięcy.
 
@@ -112,7 +112,7 @@ Porównuj więc podobne z podobnym. Ośrodek z nocnym dyżurem i oceną 4,4 wypa
 
 Na jedną klinikę wystarczy pięć minut, jeśli robisz to w stałej kolejności.
 
-1. Spójrz na liczbę głosów i dopiero potem na średnią.
+1. Spójrz na liczbę opinii i dopiero potem na średnią.
 2. Włącz sortowanie od najnowszych i przeczytaj wpisy z ostatnich sześciu miesięcy.
 3. Użyj wyszukiwarki w opiniach i wpisz swoją sprawę, na przykład „kastracja”, „królik” albo „cena”.
 4. Przeczytaj trzy najgorsze recenzje i zobacz, czy klinika odpowiedziała.
@@ -122,9 +122,9 @@ Szczególnie przydatny jest krok drugi. Klinika mogła zmienić właściciela, z
 
 ## Jak liczyliśmy i czego nie oceniamy?
 
-Wzięliśmy średnie i liczby opinii z Map Google dla 292 klinik z katalogu, stan z końca grudnia 2026. Ocenę ma 260 z nich, a do porównań weszło 257, które zebrały co najmniej 10 głosów. Razem to ponad 110 tysięcy opinii.
+Wzięliśmy średnie i liczby opinii z Map Google dla 292 klinik z katalogu, stan z końca grudnia 2026. Ocenę ma 260 z nich, a do porównań weszło 257, które zebrały co najmniej 10 opinii. Razem to ponad 110 tysięcy opinii.
 
-Treści opinii nie cytujemy ani nie oceniamy. Nie wiemy też, ile z nich jest prawdziwych. W naszym rankingu opinie dają około 16 punktów na 100, a ich waga rośnie do 30 głosów, żeby kilka piątek nie wynosiło nikogo na szczyt. Zasady są opisane w [metodologii](/metodologia).
+Treści opinii nie cytujemy ani nie oceniamy. Nie wiemy też, ile z nich jest prawdziwych. W naszym rankingu opinie dają około 16 punktów na 100, a ich waga rośnie do 30 opinii, żeby kilka piątek nie wynosiło nikogo na szczyt. Zasady są opisane w [metodologii](/metodologia).
 
 ## Najczęstsze pytania
 
@@ -134,7 +134,7 @@ Nie musi być. W katalogu 32 kliniki nie mają oceny, na przykład dlatego, że 
 
 ### Ile opinii ma największa klinika w katalogu?
 
-Blisko 3 000. Kliniki z ponad tysiącem głosów są 24, a ich średnia ocena to 4,38, czyli mniej niż w każdej innej grupie wielkości.
+Blisko 3 000. Kliniki z ponad tysiącem opinii są 24, a ich średnia ocena to 4,38, czyli mniej niż w każdej innej grupie wielkości.
 
 ### Czy warto wystawić opinię po wizycie?
 

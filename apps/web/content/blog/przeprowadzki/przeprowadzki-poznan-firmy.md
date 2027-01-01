@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Przeprowadzki w Poznaniu: ile kosztują i jak oceniane są firmy?
 
-Przeprowadzki w Poznaniu kosztują od około 200 zł za godzinę, jeśli zamawiasz auto i dwie osoby do noszenia. W naszym katalogu jest 15 poznańskich firm. Dwanaście z nich ma co najmniej 10 opinii w Google, a ich średnia wynosi 4,76, czyli nieco mniej niż 4,84 w całym katalogu.
+Przeprowadzki w Poznaniu kosztują od około 200 zł za godzinę za auto i dwie osoby do noszenia. Poznańskie firmy mają średnią ocenę 4,76 w Google, trochę niższą niż w całej Polsce (4,84). W rankingu jest ich 15.
 
 | Poznań w skrócie | Wartość |
 |---|---|
@@ -36,12 +36,12 @@ Mówią, że wybór jest solidny, ale mniej „piątkowy” niż w Warszawie. Ty
 | Poznań | 12 | 4,76 | 67% |
 | Warszawa | 32 | 4,87 | 81% |
 | Kraków | 15 | 4,77 | 60% |
-| Wrocław (mała próba) | 7 | 4,74 | 71% |
+| Wrocław (mało danych) | 7 | 4,74 | 71% |
 | Cały katalog | 167 | 4,84 | 77% |
 
 Poznań, Kraków i Wrocław wypadają podobnie, bo różnice między nimi nie przekraczają 0,03. Przy Wrocławiu zachowaj dodatkową ostrożność: siedem firm to za mało na mocne wnioski. Nie wiemy też, skąd bierze się przewaga Warszawy. Może to być jakość usług, ale równie dobrze częstsze proszenie klientów o opinię.
 
-W praktyce ocena 4,7 z kilkudziesięciu głosów to w Poznaniu normalny, dobry wynik. Połowa ocenianych firm ma tu więcej niż 53 opinie, a cztery przekroczyły setkę.
+W praktyce ocena 4,7 z kilkudziesięciu opinii to w Poznaniu normalny, dobry wynik. Połowa ocenianych firm ma tu więcej niż 53 opinie, a cztery przekroczyły setkę.
 
 ## Ile kosztuje ekipa z samochodem w Poznaniu?
 

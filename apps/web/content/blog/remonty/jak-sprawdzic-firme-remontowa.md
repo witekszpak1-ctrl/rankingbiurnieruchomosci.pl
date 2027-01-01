@@ -70,7 +70,7 @@ do 3 lat | 20
 20 lat i więcej | 12
 [[/wykres]]
 
-Mediana stażu to 7,6 roku, a najstarszy wpis pochodzi z 1996 roku. Skąd niższe oceny weteranów? Tego dane nie mówią. Możliwe, że starsze wizytówki zebrały opinie z wielu lat, a młodsze firmy pilnują ocen od pierwszego klienta.
+Typowy staż to 7,6 roku, a najstarszy wpis pochodzi z 1996 roku. Skąd niższe oceny weteranów? Tego dane nie mówią. Możliwe, że starsze wizytówki zebrały opinie z wielu lat, a młodsze firmy pilnują ocen od pierwszego klienta.
 
 > Data wpisu to nie zawsze początek pracy. Ktoś mógł prowadzić działalność przez dekadę i dopiero w 2024 roku założyć spółkę. Zapytaj wprost: „Od kiedy ta ekipa pracuje w tym składzie?”.
 

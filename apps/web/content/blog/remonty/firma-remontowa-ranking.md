@@ -8,14 +8,14 @@ published: 2026-12-31
 ---
 ## Która firma remontowa jest najlepsza według rankingu?
 
-Jednej najlepszej firmy remontowej nie ma, ale w naszym katalogu 60 z 90 firm z co najmniej 10 opiniami ma ocenę 4,8 lub wyższą. Średnia dla tej grupy wynosi 4,73. Najwyżej ocenione miasto to Kraków z wynikiem 4,77, choć różnica do Poznania jest zbyt mała, żeby coś przesądzać.
+Jednej najlepszej firmy remontowej nie ma, ale jest w czym wybierać: ocenę 4,8 lub wyższą ma 60 firm. Średnia w kraju to 4,73. Najlepiej wypada Kraków ze średnią 4,77, zaraz za nim jest Poznań.
 
 | Pytanie | Odpowiedź z danych |
 |---|---|
 | Ile firm porównujemy | 255, z tego 90 z oceną od 10 opinii |
 | Średnia ocena Google | 4,73 |
 | Firmy z oceną 4,8 i wyższą | 67% |
-| Miasto z najwyższą średnią | Kraków: 4,77 (mała próba) |
+| Miasto z najwyższą średnią | Kraków: 4,77 (mało danych) |
 | Województwo z najwyższą średnią | małopolskie: 4,78 (14 firm) |
 | Firmy z ceną na stronie | 14% |
 
@@ -33,9 +33,9 @@ Najwyższą średnią ma Kraków, przed Poznaniem i Warszawą, ale w każdym z t
 
 | Miasto | Firmy w katalogu | Z oceną od 10 opinii | Średnia ocena | Udział ocen 4,8+ |
 |---|---|---|---|---|
-| Kraków | 16 | 9 (mała próba) | 4,77 | 56% |
-| Poznań | 12 | 6 (mała próba) | 4,73 | 67% |
-| Warszawa | 16 | 5 (mała próba) | 4,64 | 40% |
+| Kraków | 16 | 9 (mało danych) | 4,77 | 56% |
+| Poznań | 12 | 6 (mało danych) | 4,73 | 67% |
+| Warszawa | 16 | 5 (mało danych) | 4,64 | 40% |
 | Łódź | 8 | 3 | za mało danych | - |
 | Szczecin | 6 | 1 | za mało danych | - |
 | Luboń | 5 | 1 | za mało danych | - |
@@ -44,16 +44,16 @@ Między Krakowem a Poznaniem jest 0,04 punktu, czyli w praktyce remis. Warszawa 
 
 ## Jak wypada ranking województw?
 
-W województwach, gdzie próba jest wystarczająca, prowadzi małopolskie ze średnią 4,78. Śląskie i wielkopolskie mają po 4,71, więc są praktycznie na tym samym poziomie. Pozostałe regiony mają mniej niż 10 ocenianych firm.
+W województwach, gdzie firm z opiniami jest dość, prowadzi małopolskie ze średnią 4,78. Śląskie i wielkopolskie mają po 4,71, więc są praktycznie na tym samym poziomie. Pozostałe regiony mają mniej niż 10 ocenianych firm.
 
 | Województwo | Firmy | Z oceną od 10 opinii | Średnia | Wniosek |
 |---|---|---|---|---|
-| małopolskie | 27 | 14 | 4,78 | próba wystarczająca |
-| śląskie | 27 | 12 | 4,71 | próba wystarczająca |
-| wielkopolskie | 28 | 10 | 4,71 | próba na granicy |
-| mazowieckie | 23 | 8 | 4,75 | mała próba |
-| łódzkie | 18 | 7 | 4,57 | mała próba |
-| dolnośląskie | 17 | 5 | 4,80 | mała próba |
+| małopolskie | 27 | 14 | 4,78 | dość danych |
+| śląskie | 27 | 12 | 4,71 | dość danych |
+| wielkopolskie | 28 | 10 | 4,71 | na granicy |
+| mazowieckie | 23 | 8 | 4,75 | mało danych |
+| łódzkie | 18 | 7 | 4,57 | mało danych |
+| dolnośląskie | 17 | 5 | 4,80 | mało danych |
 
 Dolnośląskie ma na papierze najlepszy wynik, ale stoi za nim pięć firm. Dlatego nie nazywamy go zwycięzcą.
 

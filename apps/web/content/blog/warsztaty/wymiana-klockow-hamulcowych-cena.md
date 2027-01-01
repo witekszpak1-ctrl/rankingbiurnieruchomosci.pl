@@ -8,15 +8,15 @@ published: 2026-12-31
 ---
 ## Jaka jest cena wymiany klocków hamulcowych?
 
-Cena wymiany klocków hamulcowych na jednej osi to najczęściej 140-160 zł za robociznę, bez części. Tyle wynika z 11 cenników warsztatów w naszym katalogu, w których pełny zakres sięga od 50 do 200 zł. Wymiana razem z tarczami kosztuje 250-320 zł. Tył bywa droższy, zwłaszcza z elektrycznym hamulcem postojowym.
+Wymiana klocków hamulcowych na jednej osi kosztuje najczęściej 140-160 zł za robociznę, bez części. Razem z tarczami to 250-320 zł. Tył bywa droższy, zwłaszcza z elektrycznym hamulcem postojowym.
 
 | Praca na jednej osi | Robocizna | Liczba cenników |
 |---|---|---|
-| Klocki, przód lub bez podania osi | 50-200 zł, mediana 150 zł | 11 |
-| Klocki, tył | 150-250 zł, mediana 170 zł | 5 |
-| Klocki i tarcze, przód lub bez podania osi | 250-320 zł, mediana 280 zł | 3 |
+| Klocki, przód lub bez podania osi | 50-200 zł, zwykle 150 zł | 11 |
+| Klocki, tył | 150-250 zł, zwykle 170 zł | 5 |
+| Klocki i tarcze, przód lub bez podania osi | 250-320 zł, zwykle 280 zł | 3 |
 | Klocki tył z elektrycznym hamulcem | od 180 zł | 1 |
-| Szczęki w bębnach | 120-280 zł, mediana 180 zł | 4 |
+| Szczęki w bębnach | 120-280 zł, zwykle 180 zł | 4 |
 
 ## Skąd tak duża różnica między warsztatami?
 
@@ -118,7 +118,7 @@ Prawo wymaga sprawnych hamulców, a ich skuteczność mierzy się na stacji kont
 
 ## Jak policzyliśmy te stawki
 
-Wzięliśmy wszystkie pozycje o klockach z cenników, które warsztaty z katalogu publikują na swoich stronach (odczyt od końca listopada do początku grudnia 2026 r.). Gdy cennik nie wskazywał osi, zaliczyliśmy cenę do pierwszego wiersza. Dla cen „od” użyliśmy dolnej kwoty, więc rzeczywiste rachunki mogą być wyższe. Część firm nie pisze wprost, że to sama praca, ale kwoty na to wskazują, więc potwierdź zakres. Przy trzech do pięciu cennikach mediana jest tylko orientacją. Inne warsztaty w okolicy znajdziesz w [rankingu](/ranking).
+Wzięliśmy wszystkie pozycje o klockach z cenników, które warsztaty z katalogu publikują na swoich stronach (odczyt od końca listopada do początku grudnia 2026 r.). Gdy cennik nie wskazywał osi, zaliczyliśmy cenę do pierwszego wiersza. Dla cen „od” użyliśmy dolnej kwoty, więc rzeczywiste rachunki mogą być wyższe. Część firm nie pisze wprost, że to sama praca, ale kwoty na to wskazują, więc potwierdź zakres. Przy trzech do pięciu cennikach typowa cena jest tylko orientacyjna. Inne warsztaty w okolicy znajdziesz w [rankingu](/ranking).
 
 ## Najczęstsze pytania
 

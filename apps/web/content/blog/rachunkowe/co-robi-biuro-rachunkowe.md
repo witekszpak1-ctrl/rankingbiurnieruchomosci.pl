@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Co robi biuro rachunkowe dla małej firmy?
 
-Biuro rachunkowe księguje faktury, liczy podatki i składki, wysyła deklaracje oraz prowadzi kadry, a ty dostarczasz dokumenty i płacisz podatek. Tak wygląda podstawowy abonament. Zakładanie firmy, sprawozdania, korekty i udział w kontroli to zwykle dodatki. W naszym katalogu kadry i płace podaje na stronie 82% biur.
+Biuro rachunkowe księguje faktury, liczy podatki i składki oraz wysyła deklaracje. Ty dostarczasz dokumenty i płacisz podatek. Kadry i płace prowadzą cztery biura na pięć. Za założenie firmy, sprawozdania, korekty i pomoc przy kontroli zwykle dopłacasz.
 
 | Zadanie | Kto je robi |
 |---|---|
@@ -56,7 +56,7 @@ Raz w roku dochodzą zeznanie, PIT-11 dla pracowników i rozliczenie składki zd
 
 Za czynności, które nie powtarzają się co miesiąc albo zależą od liczby osób. Wyciągnęliśmy z cenników w katalogu stawki, które pojawiają się co najmniej kilka razy:
 
-| Dodatek | Mediana | Rozpiętość | Cenniki |
+| Dodatek | Typowa cena | Rozpiętość | Cenniki |
 |---|---|---|---|
 | Kadry i płace, osoba na miesiąc | 50 zł | 15-150 zł | 51 |
 | Roczny PIT | 120 zł | 15-300 zł | 25 |
@@ -117,7 +117,7 @@ Fundacje i stowarzyszenia wymienia tylko 11 biur z 520, a likwidację firm 13. P
 
 ## Metoda: usługi i dopłaty
 
-Zestawienie obejmuje 613 biur, z czego 520 miało na stronie listę usług, a 164 jakąkolwiek cenę. Stan danych to 31.12.2026. Jeden cennik liczymy raz, biorąc podaną stawkę początkową. Brak usługi na liście nie dowodzi, że biuro jej nie świadczy, a przy sześciu cennikach mediana jest tylko przybliżeniem.
+Zestawienie obejmuje 613 biur, z czego 520 miało na stronie listę usług, a 164 jakąkolwiek cenę. Stan danych to 31.12.2026. Jeden cennik liczymy raz, biorąc podaną stawkę początkową. Brak usługi na liście nie dowodzi, że biuro jej nie świadczy, a przy sześciu cennikach typowa cena jest tylko przybliżeniem.
 
 ## Najczęstsze pytania
 
@@ -127,7 +127,7 @@ Może to robić, jeśli tak się umówicie i nadasz mu uprawnienie do wystawiani
 
 ### Czy biuro rozlicza roczny PIT właściciela?
 
-Tak, to jedna z częstszych usług, zwykle płatna osobno. W 25 cennikach mediana wynosi 120 zł. Rozliczenie z małżonkiem, ulgami albo dochodem z zagranicy bywa droższe.
+Tak, to jedna z częstszych usług, zwykle płatna osobno. Zwykle kosztuje 120 zł (25 cenników). Rozliczenie z małżonkiem, ulgami albo dochodem z zagranicy bywa droższe.
 
 ### Czym różni się księgowa od doradcy podatkowego?
 

@@ -75,7 +75,7 @@ O praktykę zapytaj konkretnie. Ilu klientów prowadzi osoba, która dostanie tw
 
 ## Czy długi staż biura jest gwarancją jakości?
 
-Nie, ale zmniejsza ryzyko, że firma zniknie w środku roku podatkowego. W katalogu mediana stażu wynosi 11 lat, a ponad połowa biur z datą w rejestrze działa co najmniej dekadę.
+Nie, ale zmniejsza ryzyko, że firma zniknie w środku roku podatkowego. W katalogu typowy staż wynosi 11 lat, a ponad połowa biur z datą w rejestrze działa co najmniej dekadę.
 
 | Staż | Udział biur | Średnia ocena |
 |---|---|---|

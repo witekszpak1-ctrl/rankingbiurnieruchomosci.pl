@@ -1,14 +1,14 @@
 ---
 title: Firma budowlana: opinie. Ile ich trzeba, by zaufać?
 h1: Ile opinii powinna mieć dobra firma budowlana i co znaczy ocena 5,0
-description: Firma budowlana i opinie: szukaj co najmniej 10, a najlepiej 30 głosów. Połowa ocenianych firm ma ich najwyżej 14, a ocena 5,0 często stoi na kilku.
+description: Firma budowlana i opinie: szukaj co najmniej 10, a najlepiej 30 opinii. Połowa ocenianych firm ma ich najwyżej 14, a ocena 5,0 często stoi na kilku.
 category: Dane
 keyword: firma budowlana opinie
 published: 2026-12-31
 ---
 ## Ile opinii powinna mieć firma budowlana, żeby ocena coś znaczyła?
 
-Firma budowlana powinna mieć co najmniej 10 opinii, a wygodnie ocenia się ją od około 30. Poniżej dziesięciu głosów jeden niezadowolony klient zmienia całą średnią. W naszym katalogu co najmniej 10 opinii ma 135 z 287 firm, a co najmniej 30 tylko 67.
+Co najmniej 10, a najlepiej 30 lub więcej. Przy kilku opiniach jeden niezadowolony klient zmienia całą ocenę firmy. Tyle opinii ma niewiele firm budowlanych: 10 zebrała mniej więcej co druga, a 30 co czwarta.
 
 | Liczba opinii | Co z niej wynika | Ile firm w katalogu |
 |---|---|---|
@@ -18,11 +18,11 @@ Firma budowlana powinna mieć co najmniej 10 opinii, a wygodnie ocenia się ją 
 | 30-99 | solidna podstawa | 58 |
 | 100 i więcej | rzadkość w tej branży | 9 |
 
-Budowa domu trwa długo, więc nawet dobra ekipa zbiera kilka opinii rocznie. Mediana wśród ocenianych firm to 14. Jeśli trafisz na wykonawcę z 40 opiniami, ma ich więcej niż trzy czwarte konkurentów.
+Budowa domu trwa długo, więc nawet dobra ekipa zbiera kilka opinii rocznie. Typowa firma ma 14 opinii. Jeśli trafisz na wykonawcę z 40 opiniami, ma ich więcej niż trzy czwarte konkurentów.
 
 ## Co znaczy ocena 5,0 u wykonawcy?
 
-Najczęściej znaczy, że opinii jest mało. Z 78 firm z idealną oceną aż 46 ma mniej niż 10 głosów, a tylko 13 zebrało ich co najmniej 30.
+Najczęściej znaczy, że opinii jest mało. Z 78 firm z idealną oceną aż 46 ma mniej niż 10 opinii, a tylko 13 zebrało ich co najmniej 30.
 
 [[wykres Odsetek firm z oceną 5,0 według liczby opinii | %]]
 1-9 opinii | 58
@@ -33,9 +33,9 @@ Najczęściej znaczy, że opinii jest mało. Z 78 firm z idealną oceną aż 46 
 
 Im więcej klientów się wypowiada, tym trudniej o same piątki. To naturalne: przy kilkudziesięciu budowach ktoś w końcu trafi na opóźnioną dostawę albo spór o poprawkę. Dlatego 4,8 przy 60 opiniach bywa mocniejszym sygnałem niż 5,0 przy trzech.
 
-> Przykład umowny. Żeby porównać oceny z różną liczbą głosów, dodaj każdej firmie 20 „przeciętnych” opinii ze średnią branży 4,65. Firma A (5,0 z 3 opinii): (3 x 5,0 + 20 x 4,65) : 23 = 4,70. Firma B (4,8 z 60 opinii): (60 x 4,8 + 20 x 4,65) : 80 = 4,76. Po wyrównaniu wygrywa firma B.
+> Przykład umowny. Żeby porównać oceny z różną liczbą opinii, dodaj każdej firmie 20 „przeciętnych” opinii ze średnią branży 4,65. Firma A (5,0 z 3 opinii): (3 x 5,0 + 20 x 4,65) : 23 = 4,70. Firma B (4,8 z 60 opinii): (60 x 4,8 + 20 x 4,65) : 80 = 4,76. Po wyrównaniu wygrywa firma B.
 
-To tylko sposób na uczciwsze porównanie, a nie wzór, z którego korzysta Google. Dwadzieścia dodanych głosów działa jak hamulec: przy małej liczbie opinii ciągnie wynik do średniej branży, a przy dużej prawie go nie rusza. Możesz policzyć to w telefonie dla trzech firm z Twojej listy.
+To tylko sposób na uczciwsze porównanie, a nie wzór, z którego korzysta Google. Dwadzieścia dodanych opinii działa jak hamulec: przy małej liczbie opinii ciągnie wynik do średniej branży, a przy dużej prawie go nie rusza. Możesz policzyć to w telefonie dla trzech firm z Twojej listy.
 
 ## Jak bardzo jedna zła opinia psuje średnią?
 
@@ -54,7 +54,7 @@ Wniosek jest praktyczny: firmy z oceną 4,3 i sześcioma opiniami nie skreślaj 
 
 ## Jaka ocena jest w tej branży normalna?
 
-Normalna ocena mieści się między 4,5 a 4,9: taki wynik ma ponad połowa porównywalnych firm. Średnia to 4,65.
+Normalna ocena mieści się między 4,5 a 4,9: taki wynik ma ponad połowa firm z co najmniej 10 opiniami. Średnia to 4,65.
 
 | Ocena (co najmniej 10 opinii) | Firmy | Udział |
 |---|---|---|
@@ -64,9 +64,9 @@ Normalna ocena mieści się między 4,5 a 4,9: taki wynik ma ponad połowa poró
 | 4,0-4,4 | 19 | 14% |
 | poniżej 4,0 | 8 | 6% |
 
-Najsłabiej wypadają firmy z kilkoma głosami. W grupie z 1-9 opiniami aż 20% ma ocenę poniżej 4,0, a wśród tych z 30-99 opiniami tylko 5%. Skrajne wyniki, i te świetne, i te fatalne, najczęściej biorą się więc z małej liczby ocen.
+Najsłabiej wypadają firmy z kilkoma opiniami. W grupie z 1-9 opiniami aż 20% ma ocenę poniżej 4,0, a wśród tych z 30-99 opiniami tylko 5%. Skrajne wyniki, i te świetne, i te fatalne, najczęściej biorą się więc z małej liczby ocen.
 
-Połowa porównywalnych firm ma 4,8 lub więcej. Jeżeli zawęzisz listę do nich i dołożysz warunek 30 opinii, w całym katalogu zostaną 33 firmy. To dobra długa lista na start, z której wybierzesz te pracujące w Twojej okolicy.
+Połowa firm z co najmniej 10 opiniami ma 4,8 lub więcej. Jeżeli zawęzisz listę do nich i dołożysz warunek 30 opinii, w całym katalogu zostaną 33 firmy. To dobra długa lista na start, z której wybierzesz te pracujące w Twojej okolicy.
 
 ## Jak czytać opinie o firmie budowlanej?
 
@@ -99,7 +99,7 @@ Najlepszy test jest prosty. Poproś firmę o numer telefonu do dwóch klientów,
 
 ## Skąd mamy dane o opiniach?
 
-Liczby pochodzą z publicznych profili Google 214 firm budowlanych, które mają ocenę, na 287 zebranych w katalogu do 31.12.2026. Porównania ocen robimy dopiero od 10 głosów. Nie sprawdzamy, czy autor opinii naprawdę był klientem, i nie wiemy, jakiej usługi dotyczyła. W samym [rankingu firm budowlanych](/ranking) opinie są tylko jedną z części wyniku, obok danych z rejestrów i informacji ze strony.
+Liczby pochodzą z publicznych profili Google 214 firm budowlanych, które mają ocenę, na 287 zebranych w katalogu do 31.12.2026. Porównania ocen robimy dopiero od 10 opinii. Nie sprawdzamy, czy autor opinii naprawdę był klientem, i nie wiemy, jakiej usługi dotyczyła. W samym [rankingu firm budowlanych](/ranking) opinie są tylko jedną z części wyniku, obok danych z rejestrów i informacji ze strony.
 
 Jeśli chcesz sprawdzić firmę także poza gwiazdkami, przejdź do instrukcji [jak sprawdzić firmę budowlaną](/blog/jak-sprawdzic-firme-budowlana) w publicznych rejestrach.
 
@@ -107,7 +107,7 @@ Jeśli chcesz sprawdzić firmę także poza gwiazdkami, przejdź do instrukcji [
 
 ### Czy firma z oceną poniżej 4,0 odpada?
 
-Przy co najmniej 10 opiniach to mocny powód do ostrożności, bo taki wynik ma tylko 8 ze 135 porównywalnych firm. Jeśli mimo to ją rozważasz, poproś o wyjaśnienie najcięższych zarzutów i obejrzyj dwie budowy.
+Przy co najmniej 10 opiniach to mocny powód do ostrożności, bo taki wynik ma tylko 8 ze 135 firm. Jeśli mimo to ją rozważasz, poproś o wyjaśnienie najcięższych zarzutów i obejrzyj dwie budowy.
 
 ### Ile opinii mają najbardziej oceniane firmy?
 

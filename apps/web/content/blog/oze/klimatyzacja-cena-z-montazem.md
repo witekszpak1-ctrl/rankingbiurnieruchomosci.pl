@@ -1,19 +1,19 @@
 ---
 title: Klimatyzacja: cena z montażem do mieszkania i domu 2026
 h1: Ile kosztuje klimatyzacja z montażem? Ceny z 20 jawnych cenników
-description: Klimatyzacja: cena z montażem dla jednego pokoju to najczęściej 3 200-3 900 zł, mediana 3 500 zł. Sprawdź dopłaty za metry, pompkę i multisplit w tabelach.
+description: Klimatyzacja: cena z montażem dla jednego pokoju to najczęściej 3 200-3 900 zł, zwykle 3 500 zł. Sprawdź dopłaty za metry, pompkę i multisplit w tabelach.
 category: Dane
 keyword: klimatyzacja cena z montażem
 published: 2026-12-31
 ---
 ## Jaka jest cena klimatyzacji z montażem?
 
-Klimatyzacja z montażem kosztuje najczęściej 3 200-3 900 zł za jeden klimatyzator ścienny, a mediana to 3 500 zł. Tak wychodzi z 20 cenników firm w naszym katalogu z grudnia 2026. Są to ceny startowe: droższa marka, dłuższa trasa rur albo pompka skroplin potrafią podnieść rachunek o ponad tysiąc złotych.
+Klimatyzacja z montażem kosztuje najczęściej 3 200-3 900 zł za jeden klimatyzator ścienny. To ceny na start z 20 cenników z grudnia 2026. Droższa marka, dłuższa trasa rur albo pompka skroplin mogą podnieść rachunek o ponad tysiąc złotych.
 
 | Co kupujesz | Cena w cennikach |
 |---|---|
 | Split do pokoju, najtańsza oferta | 2 500 zł |
-| Split do pokoju, mediana | 3 500 zł |
+| Split do pokoju (typowo) | 3 500 zł |
 | Split do pokoju, najdroższa oferta | 8 700 zł |
 | Multisplit, dwa pokoje | 6 000-7 900 zł |
 | Montaż własnego klimatyzatora | 1 200-1 800 zł |
@@ -98,15 +98,15 @@ Różnica między najtańszą i najdroższą ofertą w samej Warszawie to 1 320 
 
 ## Czy opłaca się kupić urządzenie samemu?
 
-Zakup w sklepie i osobny montaż rzadko daje duży zysk. Firmy z katalogu biorą za założenie powierzonego klimatyzatora 1 200-1 800 zł, z medianą 1 450 zł, i nie odpowiadają za wady samego sprzętu.
+Zakup w sklepie i osobny montaż rzadko daje duży zysk. Firmy z katalogu biorą za założenie powierzonego klimatyzatora 1 200-1 800 zł, zwykle 1 450 zł, i nie odpowiadają za wady samego sprzętu.
 
-Policz przykład z Białegostoku, gdzie cennik rozdziela obie pozycje: urządzenie 3,5 kW kosztuje tam od 2 350 zł, a montaż z trasą do 3 m od 1 800 zł. Razem 4 150 zł, czyli więcej niż mediana gotowych zestawów. Do tego usługa z materiałem ma zwykle niższą stawkę VAT niż urządzenie kupione osobno w sklepie.
+Policz przykład z Białegostoku, gdzie cennik rozdziela obie pozycje: urządzenie 3,5 kW kosztuje tam od 2 350 zł, a montaż z trasą do 3 m od 1 800 zł. Razem 4 150 zł, czyli więcej niż typowy gotowy zestaw. Do tego usługa z materiałem ma zwykle niższą stawkę VAT niż urządzenie kupione osobno w sklepie.
 
 Samodzielny montaż odpada z innego powodu. Podłączanie obiegu z czynnikiem z grupy F-gazów wymaga certyfikatu, o czym przypomina [Urząd Dozoru Technicznego](https://www.udt.gov.pl/180-szwo-i-f-gazy?start=5). Bez niego ryzykujesz karę i utratę gwarancji.
 
 ## Skąd mamy te kwoty?
 
-Kwoty zebraliśmy ze stron firm w naszym katalogu, a odczyt pochodzi z listopada i grudnia 2026. Na 1108 firm tylko 62 pokazują jakąkolwiek cenę, w tym 20 podaje cenę splitu z montażem. Mediana mówi więc o firmach, które nie boją się pokazać stawek, a nie o całym rynku. Ceny „od” traktuj jako dolną granicę. Tam, gdzie był przedział, wzięliśmy jego początek.
+Kwoty zebraliśmy ze stron firm w naszym katalogu, a odczyt pochodzi z listopada i grudnia 2026. Na 1108 firm tylko 62 pokazują jakąkolwiek cenę, w tym 20 podaje cenę splitu z montażem. Typowa cena mówi więc o firmach, które nie boją się pokazać stawek, a nie o całym rynku. Ceny „od” traktuj jako dolną granicę. Tam, gdzie był przedział, wzięliśmy jego początek.
 
 Za jawny cennik firma dostaje u nas punkty, a jak dokładnie, wyjaśnia [opis metody](/metodologia).
 

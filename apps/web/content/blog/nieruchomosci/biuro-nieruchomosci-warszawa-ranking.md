@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Które biuro nieruchomości w Warszawie wybrać z rankingu?
 
-Zacznij od 34 warszawskich biur, które mają ocenę co najmniej 4,8 i minimum 100 opinii w Google. To około 15% z 227 firm w naszym rankingu Warszawy. Z tej grupy wybierz trzy działające w twojej dzielnicy i porównaj ich umowy, bo same oceny już ich nie różnią.
+Zacznij od 34 warszawskich biur nieruchomości, które mają ocenę co najmniej 4,8 i minimum 100 opinii w Google. Wybierz z nich trzy działające w twojej dzielnicy i porównaj umowy, bo oceny mają już prawie takie same.
 
 | Warszawa w skrócie | Wynik |
 |---|---|
@@ -16,7 +16,7 @@ Zacznij od 34 warszawskich biur, które mają ocenę co najmniej 4,8 i minimum 1
 | Z co najmniej 10 opiniami | 143 |
 | Średnia ocena | 4,72 (kraj: 4,71) |
 | Z oceną 4,8 lub wyższą | 62% ocenianych |
-| Mediana stażu | 8,7 roku |
+| Typowy staż | 8,7 roku |
 | Z ceną albo cennikiem na stronie | 12% (kraj: 5%) |
 
 ## Kto jest najwyżej w rankingu Warszawy?
@@ -74,7 +74,7 @@ Brak wzmianki nie oznacza braku usługi. Szczególnie dotyczy to OC, które poś
 
 ## Ile bierze biuro w Warszawie według jawnych cenników?
 
-Osiem warszawskich biur podaje na stronie stawkę procentową za sprzedaż mieszkania lub domu, a jej mediana to 2,0% ceny. Najniższa wynosi 1,0%, najwyższa 4,9%. To mała próba i stawki z cenników, a nie z podpisanych umów, dlatego traktuj ją jako punkt startu do rozmowy.
+Osiem warszawskich biur podaje na stronie stawkę procentową za sprzedaż mieszkania lub domu, najczęściej około 2,0% ceny. Najniższa wynosi 1,0%, najwyższa 4,9%. To tylko kilka cenników, a nie podpisane umowy, dlatego traktuj tę stawkę jako punkt startu do rozmowy.
 
 | Cena mieszkania | Prowizja 2,0% | Prowizja 2,0% + 23% VAT | Prowizja 3,0% |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Zadaj wszystkim te same pytania i zapisz odpowiedzi obok siebie. W tak dużym mi
 
 Liczby pochodzą z katalogu portalu i opisują stan z 31 grudnia 2026 r. Obejmują firmy z główną siedzibą w Warszawie, które mają własną stronę. Biuro z oddziałami w kilku miastach liczymy raz.
 
-Średnią ocen policzyliśmy dla 143 firm, a medianę stażu dla 128, których NIP zgadza się z rejestrem. Dane nie mówią, ile transakcji zawarło biuro, jak szybko sprzedaje ani jak pracuje dany agent. Status VAT firmy sprawdzisz w [wykazie podatników prowadzonym przez KAS](https://www.gov.pl/web/kas/jak-korzystac-z-wykazu).
+Średnią ocen policzyliśmy dla 143 firm, a typowy staż dla 128, których NIP zgadza się z rejestrem. Dane nie mówią, ile transakcji zawarło biuro, jak szybko sprzedaje ani jak pracuje dany agent. Status VAT firmy sprawdzisz w [wykazie podatników prowadzonym przez KAS](https://www.gov.pl/web/kas/jak-korzystac-z-wykazu).
 
 ## Najczęstsze pytania
 

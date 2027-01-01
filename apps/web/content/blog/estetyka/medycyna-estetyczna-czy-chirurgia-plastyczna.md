@@ -93,7 +93,7 @@ Na 147 odczytanych stronach z naszego katalogu 62 kliniki, czyli 42%, podają ch
 | Gdańsk | 14 | 36% |
 | Poznań | 12 | 17% |
 
-Liczby pochodzą z 31.12.2026 i opisują to, co placówki same napisały na stronach. Próby w miastach są niewielkie, a brak informacji nie wyklucza, że chirurg w klinice przyjmuje. Zestawienie przyda się raczej jako podpowiedź, że w części miast trzeba dłużej szukać miejsca, w którym ten sam zespół doradzi zabieg i operację.
+Liczby pochodzą z 31.12.2026 i opisują to, co placówki same napisały na stronach. W miastach sprawdziliśmy po kilka lub kilkanaście klinik, a brak informacji nie wyklucza, że chirurg w klinice przyjmuje. Zestawienie przyda się raczej jako podpowiedź, że w części miast trzeba dłużej szukać miejsca, w którym ten sam zespół doradzi zabieg i operację.
 
 ## Kiedy lepiej wstrzymać się z obiema opcjami?
 

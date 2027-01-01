@@ -1,20 +1,20 @@
 ---
 title: Firma przeprowadzkowa Kraków - oceny, staż i ceny
 h1: Która firma przeprowadzkowa w Krakowie ma staż, a która najlepsze oceny
-description: Firma przeprowadzkowa w Krakowie: 23 firmy, średnia ocena 4,77 i mediana stażu 12,6 roku. Kawalerka w cennikach od 270 zł, dwa pokoje od 390 zł. Zobacz.
+description: Firma przeprowadzkowa w Krakowie: 23 firmy, średnia ocena 4,77 i typowy staż 12,6 roku. Kawalerka w cennikach od 270 zł, dwa pokoje od 390 zł. Zobacz.
 category: Dane
 keyword: firma przeprowadzkowa kraków
 published: 2026-12-31
 ---
 ## Jaką firmę przeprowadzkową w Krakowie wybrać i ile zapłacisz?
 
-Firma przeprowadzkowa w Krakowie weźmie od 270 zł za kawalerkę i od 390 zł za dwa pokoje, jeśli wierzyć najniższym stawkom z cenników. W naszym katalogu są 23 krakowskie firmy. Szukaj takiej z oceną co najmniej 4,8, bo ma ją 9 z 15 firm z 10 lub większą liczbą opinii.
+Przeprowadzka w Krakowie kosztuje od 270 zł za kawalerkę i od 390 zł za dwa pokoje. To najniższe ceny z cenników, więc końcowy rachunek bywa wyższy. Szukaj firmy przeprowadzkowej z oceną co najmniej 4,8: w Krakowie jest ich 9.
 
 | Kraków w skrócie | Wartość |
 |---|---|
 | Firm w katalogu | 23 |
 | Średnia ocena (15 firm od 10 opinii) | 4,77 |
-| Mediana stażu w rejestrze (11 firm) | 12,6 roku |
+| Typowy staż w rejestrze (11 firm) | 12,6 roku |
 | Jawna cena na stronie | 39% firm |
 | Kawalerka, cena początkowa | od 270 do 350 zł |
 | Mieszkanie dwupokojowe, cena początkowa | od 390 do 500 zł |
@@ -52,7 +52,7 @@ Różni się na trzy sposoby: krakowskie firmy mają dłuższy staż, nieco niż
 | Firmy w katalogu | 23 | 50 |
 | Średnia ocena | 4,77 | 4,87 |
 | Udział ocen 4,8 i wyższych | 60% | 81% |
-| Mediana stażu | 12,6 roku | 7 lat |
+| Typowy staż | 12,6 roku | 7 lat |
 | Jawna cena | 39% | 60% |
 
 Dziesiąta część gwiazdki to mało, ale w tej branży prawie wszyscy mieszczą się między 4,5 a 5,0. Nie łącz jednak niższej średniej z dłuższym stażem. Staż znamy tylko dla 11 firm z Krakowa i 23 z Warszawy, a na oceny wpływa wiele innych rzeczy. Dane o stolicy omawiamy w tekście [Przeprowadzki Warszawa](/blog/przeprowadzki-warszawa-ranking).
@@ -113,13 +113,13 @@ Do każdej wyślij ten sam opis i zdjęcia. Jeśli dwie wyceny są podobne, a tr
 
 ## Jak liczyliśmy i czego nie wiemy
 
-Zestawienie obejmuje krakowskich przewoźników, których mamy w bazie 31.12.2026, czyli tych z działającą stroną internetową. Nie widzimy ekip ogłaszających się wyłącznie w serwisach z ogłoszeniami. Ceny pochodzą ze stron firm i nie sprawdzaliśmy, ile klienci zapłacili naprawdę. Mediana stażu opiera się na dacie wpisu do KRS lub rejestracji VAT.
+Zestawienie obejmuje krakowskich przewoźników, których mamy w bazie 31.12.2026, czyli tych z działającą stroną internetową. Nie widzimy ekip ogłaszających się wyłącznie w serwisach z ogłoszeniami. Ceny pochodzą ze stron firm i nie sprawdzaliśmy, ile klienci zapłacili naprawdę. Typowy staż opiera się na dacie wpisu do KRS lub rejestracji VAT.
 
 ## Najczęstsze pytania
 
 ### Ile opinii mają krakowskie firmy przeprowadzkowe?
 
-Połowa ocenianych firm ma co najmniej 67 opinii, a sześć przekroczyło setkę. Najwięcej głosów ma firma z 515 opiniami i średnią 5,0. Razem w Krakowie zebrano ich ponad półtora tysiąca.
+Połowa ocenianych firm ma co najmniej 67 opinii, a sześć przekroczyło setkę. Najwięcej opinii ma firma z 515 opiniami i średnią 5,0. Razem w Krakowie zebrano ich ponad półtora tysiąca.
 
 ### Czy w Krakowie da się przeprowadzić w nocy?
 

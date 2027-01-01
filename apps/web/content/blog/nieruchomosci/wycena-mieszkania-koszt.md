@@ -64,10 +64,10 @@ Porównaj lokal z rzeczywistymi transakcjami, a nie z ogłoszeniami. Od 13 luteg
 1. Zbierz 6-10 ogłoszeń z tej samej okolicy, o podobnym metrażu, piętrze i standardzie.
 2. Odrzuć najtańsze i najdroższe.
 3. Znajdź w rejestrze ceny z aktów notarialnych dla tej samej ulicy lub osiedla i zapisz ich daty.
-4. Policz medianę ceny za metr i pomnóż przez swoją powierzchnię.
+4. Policz typową cenę za metr (środkową z listy) i pomnóż przez swoją powierzchnię.
 5. Skoryguj o rzeczy, których nie widać w średniej: brak windy, hałas, remont, miejsce postojowe.
 
-> Przykład umowny: mediana 10 400 zł/m² i 48 m² dają 499 200 zł. Czwarte piętro bez windy obniża Twoje oczekiwania o 5%, czyli o 24 960 zł. Zostaje około 474 000 zł jako punkt do rozmowy.
+> Przykład umowny: 10 400 zł/m² i 48 m² dają 499 200 zł. Czwarte piętro bez windy obniża Twoje oczekiwania o 5%, czyli o 24 960 zł. Zostaje około 474 000 zł jako punkt do rozmowy.
 
 Procent korekty w przykładzie jest umowny. Poproś biuro, by podało własny i pokazało, z czego wynika.
 
@@ -107,7 +107,7 @@ Rozsądny plan przy typowym mieszkaniu wygląda tak: kalkulator, własne porówn
 
 ## Co wiemy z cenników, a czego nie
 
-Ceny odczytaliśmy ze stron biur w naszym katalogu na dzień 31.12.2026. Wyceny pokazuje w cenniku tylko kilka firm, dlatego podajemy przykłady, bez mediany. Rzeczoznawcy działający samodzielnie, bez biura nieruchomości, nie są w katalogu, więc zapytaj też dwóch z nich o ofertę.
+Ceny odczytaliśmy ze stron biur w naszym katalogu na dzień 31.12.2026. Wyceny pokazuje w cenniku tylko kilka firm, dlatego podajemy tylko przykłady. Rzeczoznawcy działający samodzielnie, bez biura nieruchomości, nie są w katalogu, więc zapytaj też dwóch z nich o ofertę.
 
 ## Najczęstsze pytania
 

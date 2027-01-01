@@ -8,9 +8,9 @@ published: 2026-12-31
 ---
 ## Jaka jest cena za m2 malowania mieszkania?
 
-Dwukrotne malowanie mieszkania kosztuje w cennikach firm z naszego katalogu przeważnie 15-21 zł za m² ściany lub sufitu, bez farby. Mediana z 17 cenników to 18 zł. W dużych miastach stawki są wyższe: Murator w lutym 2026 podał 22-30 zł w Łodzi i 30-50 zł w Warszawie.
+Dwukrotne malowanie mieszkania kosztuje zwykle 15-21 zł za m² ściany lub sufitu, bez farby. W dużych miastach jest drożej: Murator w lutym 2026 podał 22-30 zł w Łodzi i 30-50 zł w Warszawie.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Stawka środkowa w katalogu | 18 zł/m², robocizna |
 | Najniższa i najwyższa stawka „od” | 7 i 35 zł/m² |
@@ -69,7 +69,7 @@ Drzwi i grzejniki to oddzielne pozycje. W naszych cennikach pomalowanie drzwi ko
 
 ## Malować od razu czy najpierw zrobić gładź?
 
-Maluj od razu, jeśli ściany są równe i nic się nie łuszczy, bo gładź podnosi koszt robocizny ponad trzykrotnie. Z 18 zł robi się 63 zł za metr, licząc według median z katalogu.
+Maluj od razu, jeśli ściany są równe i nic się nie łuszczy, bo gładź podnosi koszt robocizny ponad trzykrotnie. Z 18 zł robi się 63 zł za metr, licząc według typowych cen.
 
 Prosty test: po zmroku przyłóż latarkę do ściany i świeć wzdłuż niej. Jeśli widzisz fale i rysy, które ci przeszkadzają, farba ich nie ukryje, a satynowa jeszcze je podkreśli. Matowa jest pod tym względem łagodniejsza.
 
@@ -104,7 +104,7 @@ W wiadomości napisz:
 
 Poproś o jedną cenę za całość i osobno o stawkę za dodatkową warstwę. Przy odbiorze obejrzyj ściany w dzień, przy bocznym świetle, i sprawdź styk z sufitem, okolice gniazdek oraz miejsca za grzejnikami. Zapisz uwagi na kartce i przyklej ją w pokoju. Poprawki farbą z tego samego wiadra robi się najłatwiej od razu.
 
-## Skąd mamy medianę 18 zł
+## Skąd mamy cenę 18 zł
 
 Wzięliśmy 17 firm, które na swojej stronie pokazują cenę zwykłego malowania ścian za metr. Pominęliśmy elewacje, farby olejne i malowanie proszkowe. Gdy firma podaje zakres, do wyliczenia wchodzi jego początek. Jedna z firm liczy trzy warstwy, pozostałe dwie albo nie piszą ile.
 

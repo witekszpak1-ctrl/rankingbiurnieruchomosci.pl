@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Które województwa mają najlepiej oceniane firmy OZE?
 
-Najwyższą średnią ocenę firm OZE wśród województw ma podlaskie: 4,87 przy 16 porównywanych firmach. Dalej są lubelskie i podkarpackie, oba po 4,80. Najniżej wypada świętokrzyskie z wynikiem 4,57. Średnia całego katalogu wynosi 4,76, więc większość regionów leży bardzo blisko siebie.
+Najlepiej oceniane są firmy OZE z województwa podlaskiego, ze średnią 4,87 w Google. Dalej są lubelskie i podkarpackie, oba po 4,80. Najniżej wypada świętokrzyskie z oceną 4,57. Średnia w kraju to 4,76, więc większość województw jest bardzo blisko siebie.
 
 | Miejsce w tabeli ocen | Województwo | Średnia | Firm z oceną |
 |---|---|---|---|
@@ -60,7 +60,7 @@ W mniejszych regionach nie ograniczaj się do własnego województwa. Ekipa zza 
 
 ## Czy w dużych miastach firmy są lepiej oceniane?
 
-Nie, w dziesięciu miastach z największą liczbą ocenionych firm średnia wynosi 4,75, a w pozostałych miejscowościach 4,77. To podobny poziom. Duże miasta wygrywają za to liczbą opinii: mediana to 40 na firmę wobec 25 gdzie indziej.
+Nie, w dziesięciu miastach z największą liczbą ocenionych firm średnia wynosi 4,75, a w pozostałych miejscowościach 4,77. To podobny poziom. Duże miasta wygrywają za to liczbą opinii: typowa firma ma ich 40, a gdzie indziej 25.
 
 | Miasto | Średnia ocena | Firm z oceną |
 |---|---|---|
@@ -98,7 +98,7 @@ Brak cennika nie jest zarzutem wobec firmy. Koszt instalacji zależy od dachu, b
 
 ## Gdzie działają firmy z najdłuższym stażem?
 
-Najdłużej w rejestrze są firmy z dolnośląskiego, z medianą 10,0 lat. Po około 9 lat mają podkarpackie, świętokrzyskie i wielkopolskie. Najmłodsze są w lubelskim: połowa wpisała się do rejestru najwyżej 4,1 roku temu.
+Najdłużej w rejestrze są firmy z dolnośląskiego, zwykle 10,0 lat. Po około 9 lat mają podkarpackie, świętokrzyskie i wielkopolskie. Najmłodsze są w lubelskim: połowa wpisała się do rejestru najwyżej 4,1 roku temu.
 
 Zestaw to z ocenami, a zobaczysz, że staż sam niczego nie gwarantuje. Lubelskie z najmłodszymi firmami ma średnią 4,80, dolnośląskie z najstarszymi 4,66. W całym katalogu firmy istniejące ponad 20 lat mają średnią 4,54, a te do 3 lat 4,87. Może to wynikać z wielu przyczyn, na przykład z tego, że starsze firmy zbierały opinie dłużej i o różnych usługach.
 
@@ -127,7 +127,7 @@ Potraktuj średnią regionu jako tło, a decyzję oprzyj na ocenie konkretnego w
 - W regionie z dużym rozrzutem ocen czytaj najpierw opinie z jedną i dwiema gwiazdkami.
 - Wszędzie sprawdzaj ważność uprawnień. Dla klimatyzacji i pomp ciepła Urząd Dozoru Technicznego prowadzi bezpłatne rejestry certyfikowanych osób i firm, co opisuje [poradnik GLOBENERGIA z 2026 roku](https://globenergia.pl/klimatyzacji-nie-moze-zamontowac-kazdy-sprawdz-instalatora-zanim-zaplacisz/).
 
-Ile głosów powinna mieć firma, żeby jej ocenie zaufać, wyjaśniamy w tekście o [opiniach o firmach fotowoltaicznych](/blog/firma-fotowoltaiczna-opinie-ile).
+Ile opinii powinna mieć firma, żeby jej ocenie zaufać, wyjaśniamy w tekście o [opiniach o firmach fotowoltaicznych](/blog/firma-fotowoltaiczna-opinie-ile).
 
 ## Czego nie widać w tej tabeli
 
@@ -145,7 +145,7 @@ Tak, wykonawcy nie są przypisani do regionów i wielu z nich pracuje w kilku wo
 
 ### Ile jest firm OZE w całym katalogu?
 
-1108 firm z własną stroną internetową, z czego 681 ma co najmniej 10 opinii. Razem zebrały ponad 61 tysięcy głosów w Google. Nie jest to pełny spis branży, bo nie obejmuje wykonawców bez strony.
+1108 firm z własną stroną internetową, z czego 681 ma co najmniej 10 opinii. Razem zebrały ponad 61 tysięcy opinii w Google. Nie jest to pełny spis branży, bo nie obejmuje wykonawców bez strony.
 
 ### Jaka różnica średnich coś znaczy?
 

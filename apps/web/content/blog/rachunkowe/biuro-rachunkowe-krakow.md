@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile kosztuje biuro rachunkowe w Krakowie?
 
-Biuro rachunkowe w Krakowie obsłuży małą firmę na KPiR lub ryczałcie za 70-298 zł miesięcznie, licząc stawki początkowe z pięciu cenników. Środkowa z nich to 159 zł. Księgi spółki zaczynają się od 280 zł, ale w pakietach z pełniejszym zakresem od 860 zł. Kwoty odczytaliśmy ze stron firm.
+Biuro rachunkowe w Krakowie weźmie od małej firmy na KPiR lub ryczałcie 70-298 zł miesięcznie, zwykle około 159 zł. Księgi spółki zaczynają się od 280 zł, a z pełniejszym zakresem od 860 zł. To ceny „od” z cenników pięciu biur.
 
 | Usługa w Krakowie | Stawka początkowa | Ile cenników |
 |---|---|---|
@@ -93,7 +93,7 @@ Bardzo nierówne pod względem liczby: jedna firma ma 1 091 opinii i ocenę 4,9,
 | Trzy kolejne | 2-6 | 5,0 |
 | Cztery ostatnie | brak | - |
 
-Żadne ocenione biuro nie spada poniżej 4,8, co wygląda świetnie, ale przy dwóch czy sześciu głosach nic jeszcze nie znaczy. Ile opinii wystarczy, żeby ocenie wierzyć, tłumaczymy w tekście o [opiniach o biurach rachunkowych](/blog/biuro-rachunkowe-opinie).
+Żadne ocenione biuro nie spada poniżej 4,8, co wygląda świetnie, ale przy dwóch czy sześciu opiniach nic jeszcze nie znaczy. Ile opinii wystarczy, żeby ocenie wierzyć, tłumaczymy w tekście o [opiniach o biurach rachunkowych](/blog/biuro-rachunkowe-opinie).
 
 ## Co krakowskie biura podają na stronach?
 

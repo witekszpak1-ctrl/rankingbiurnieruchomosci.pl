@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile kosztuje powiększanie ust?
 
-Powiększanie ust kwasem hialuronowym kosztuje najczęściej 1 000-1 350 zł, a środkowa cena z 20 cenników klinik to 1 200 zł. Najtańsza pozycja to 900 zł, najdroższa 1 800 zł. Kwota dotyczy zwykle ampułki 1 ml, a rozpuszczenie preparatu, gdy jest potrzebne, wyceniane jest osobno.
+Powiększanie ust kwasem hialuronowym kosztuje najczęściej 1 000-1 350 zł. Najtańszy zabieg, jaki znaleźliśmy w cennikach klinik, to 900 zł, a najdroższy 1 800 zł. Cena dotyczy zwykle ampułki 1 ml. Rozpuszczenie preparatu, gdy jest potrzebne, płacisz osobno.
 
 | Pozycja | Cena w cennikach |
 |---|---|

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaka firma fotowoltaiczna w Warszawie jest warta sprawdzenia?
 
-Firma fotowoltaiczna z Warszawy warta sprawdzenia ma ocenę od 4,8, co najmniej 30 opinii i potwierdzony wpis w rejestrze. Z 55 stołecznych firm OZE w naszym katalogu spełnia to 10. Średnia ocena w mieście wynosi 4,69, więc jest nieco niższa niż w całym katalogu, gdzie sięga 4,76.
+Taka, która ma ocenę od 4,8, co najmniej 30 opinii i potwierdzony wpis w rejestrze. W Warszawie te warunki spełnia 10 z 55 firm. Średnia ocena firmy fotowoltaicznej w mieście to 4,69, trochę mniej niż w całej Polsce (4,76).
 
 | Warszawa w liczbach | Wynik |
 |---|---|
@@ -29,7 +29,7 @@ Nie każda z tych firm montuje panele. Część zajmuje się głównie klimatyza
 
 ## Dlaczego jedna duża liczba opinii zniekształca obraz miasta?
 
-Jedna warszawska firma zebrała 3 669 z 6 437 wszystkich opinii, czyli 57%. Suma opinii w mieście mówi więc głównie o niej, a nie o typowym instalatorze. Mediana to 29 opinii na firmę, a 21 firm nie ma ich wcale.
+Jedna warszawska firma zebrała 3 669 z 6 437 wszystkich opinii, czyli 57%. Suma opinii w mieście mówi więc głównie o niej, a nie o typowym instalatorze. Typowa firma ma 29 opinii, a 21 firm nie ma ich wcale.
 
 | Liczba opinii | Firm w Warszawie | Co z tego wynika |
 |---|---|---|
@@ -88,7 +88,7 @@ Miasto prowadzi dotacje dla mieszkańców na lokalne źródła energii odnawialn
 
 ## Jak długo działają firmy ze stolicy?
 
-Połowa z 39 firm z potwierdzoną datą jest w rejestrze co najmniej 7,9 roku. Pięć ma mniej niż 3 lata, a piętnaście ponad 10 lat. To rozkład bardzo podobny do całego katalogu, gdzie mediana wynosi 7,8 roku.
+Połowa z 39 firm z potwierdzoną datą jest w rejestrze co najmniej 7,9 roku. Pięć ma mniej niż 3 lata, a piętnaście ponad 10 lat. To rozkład bardzo podobny do całego katalogu, gdzie typowa firma działa 7,8 roku.
 
 Pamiętaj, że to data wpisu do KRS albo rejestracji VAT. Ktoś mógł montować instalacje wcześniej jako jednoosobowa działalność, a potem założyć spółkę. Bywa też odwrotnie: stara spółka dopiero niedawno zajęła się panelami. Zapytaj więc wprost, od którego roku firma robi fotowoltaikę.
 
@@ -129,7 +129,7 @@ Trzy porównywalne wyceny zwykle wystarczą, a pięć to rozsądne maksimum. Prz
 
 ### Czy ocena 4,5 dyskwalifikuje firmę?
 
-Nie, zwłaszcza gdy stoi za nią kilkaset albo kilka tysięcy głosów. Sprawdź, czego dotyczą słabsze opinie. Skargi na opóźniony telefon to coś innego niż powtarzające się opisy przeciekającego dachu.
+Nie, zwłaszcza gdy stoi za nią kilkaset albo kilka tysięcy opinii. Sprawdź, czego dotyczą słabsze opinie. Skargi na opóźniony telefon to coś innego niż powtarzające się opisy przeciekającego dachu.
 
 ### Czy mogę założyć panele na balkonie w bloku?
 

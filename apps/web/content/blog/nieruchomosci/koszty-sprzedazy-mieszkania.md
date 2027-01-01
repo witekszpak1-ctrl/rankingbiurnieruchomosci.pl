@@ -41,7 +41,7 @@ Od 550 zł do ponad 32 000 zł, zależnie od dwóch pytań: czy korzystasz z biu
 
 > Skąd podatek: mieszkanie kupione za 430 000 zł, przy zakupie zapłacono 12 000 zł udokumentowanych kosztów. Dochód to 550 000 - 13 530 - 430 000 - 12 000 = 94 470 zł. Z tego 19% daje 17 949 zł.
 
-To wyliczenie umowne. Stawka 2,46% jest medianą najniższych stawek w cennikach 48 biur z katalogu. Zauważ, że prowizja obniża dochód do opodatkowania, więc w trzecim wariancie część wydatku na biuro wraca w niższym podatku.
+To wyliczenie umowne. Stawka 2,46% to typowa najniższa stawka w cennikach 48 biur z katalogu. Zauważ, że prowizja obniża dochód do opodatkowania, więc w trzecim wariancie część wydatku na biuro wraca w niższym podatku.
 
 ## Ile kosztuje biuro nieruchomości i co dostajesz w cenie?
 

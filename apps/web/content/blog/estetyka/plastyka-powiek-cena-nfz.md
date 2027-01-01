@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Plastyka powiek: jaka jest cena w 2026 roku?
 
-Plastyka powiek górnych kosztuje najczęściej 4 900-5 500 zł, a dolnych 6 100-7 500 zł, według cenników klinik. Wszystkie cztery powieki podczas jednej operacji to środkowo 11 000 zł. Bezpłatnie na NFZ można ją zrobić tylko ze wskazań zdrowotnych, przede wszystkim gdy opadająca skóra ogranicza pole widzenia.
+Plastyka powiek górnych kosztuje najczęściej 4 900-5 500 zł, a dolnych 6 100-7 500 zł. Za wszystkie cztery powieki podczas jednej operacji zapłacisz około 11 000 zł. Na NFZ zrobisz ją tylko ze wskazań zdrowotnych, przede wszystkim gdy opadająca skóra ogranicza pole widzenia.
 
 | Zakres operacji | Środkowa cena | Najniższa i najwyższa | Ile cenników |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Ceny odczytaliśmy 31.12.2026. Gdy klinika podała przedział, na przykład 5 50
 
 Bo operacja dolnych jest zwykle trudniejsza i dłuższa. Przy górnych chirurg najczęściej usuwa nadmiar skóry przez cięcie ukryte w załamaniu. Przy dolnych pracuje blisko brzegu powieki lub od strony spojówki, a problemem częściej są przepukliny tłuszczowe niż sama skóra.
 
-W odczytanych cennikach mediana dla dolnych jest o 1 900 zł wyższa niż dla górnych. Cenę podnoszą też dodatki:
+W cennikach operacja dolnych powiek jest zwykle o 1 900 zł droższa niż górnych. Cenę podnoszą też dodatki:
 
 - usunięcie przepuklin tłuszczowych lub ich przesunięcie, w jednym cenniku dopłata 1 000 zł,
 - uniesienie lub umocowanie brwi razem z powiekami górnymi: w trzech cennikach od 5 100 do 11 000 zł za całość,
@@ -38,10 +38,10 @@ Zwykle tak, bo dwie osobne operacje kosztują więcej niż jedna wspólna. Liczy
 | Wariant | Rachunek | Kwota |
 |---|---|---|
 | Dwie osobne operacje | 5 350 + 7 250 zł | 12 600 zł |
-| Jedna operacja łączona | mediana 5 cenników | 11 000 zł |
+| Jedna operacja łączona | typowa cena z 5 cenników | 11 000 zł |
 | Różnica | 12 600 - 11 000 zł | 1 600 zł |
 
-To zestawienie median, a nie oferta. W pojedynczych klinikach rachunek bywa inny. Jedna z nich życzy sobie za cztery powieki 12 000 zł, czyli dokładnie sumę 4 000 zł za górne i 8 000 zł za dolne, bez żadnego rabatu.
+To zestawienie typowych cen, a nie oferta. W pojedynczych klinikach rachunek bywa inny. Jedna z nich życzy sobie za cztery powieki 12 000 zł, czyli dokładnie sumę 4 000 zł za górne i 8 000 zł za dolne, bez żadnego rabatu.
 
 ## Kiedy plastyka powiek jest na NFZ?
 

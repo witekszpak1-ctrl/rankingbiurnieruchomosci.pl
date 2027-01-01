@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaki serwis hybryd wybrać?
 
-Do oleju, opon i zawieszenia hybrydy wystarczy dobry warsztat ogólny, a do baterii, falownika i pomarańczowych przewodów potrzebujesz firmy przygotowanej do pracy pod wysokim napięciem. Zapytaj o przeszkolone osoby, sposób odłączania napięcia i doświadczenie z twoim modelem. Hybrydy lub elektryki wymienia na stronie tylko 8 z 318 warsztatów w naszym katalogu.
+Olej, opony i zawieszenie w hybrydzie zrobi dobry zwykły warsztat. Do baterii, falownika i pomarańczowych przewodów szukaj serwisu hybryd, który pracuje pod wysokim napięciem. Zapytaj o przeszkolone osoby i doświadczenie z twoim modelem. Takich warsztatów jest mało, więc zacznij szukać wcześniej.
 
 | Co trzeba zrobić | Kto wystarczy |
 |---|---|

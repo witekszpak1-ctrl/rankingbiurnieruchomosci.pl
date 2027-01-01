@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Czy firma remontowa ma obowiązek pokazać cennik?
 
-Cennik firmy remontowej ma na stronie tylko 14% wykonawców, czyli 36 z 255 w naszym katalogu. Prace wycenia się zwykle po oględzinach, dlatego brak stawek w internecie nie jest niczym dziwnym. Cenę, zakres i VAT musisz jednak poznać przed zleceniem, najlepiej na piśmie.
+Na stronie internetowej mało kto to robi: cennik firmy remontowej znajdziesz u co siódmego wykonawcy. Remont wycenia się zwykle po obejrzeniu mieszkania. Cenę, zakres prac i VAT musisz jednak poznać przed zleceniem, najlepiej na piśmie.
 
 | Co sprawdziliśmy | Wynik |
 |---|---|
@@ -44,14 +44,14 @@ Ceny częściej pokazują firmy młodsze. Wśród tych do 3 lat robi to 26% (5 z
 
 Połowa firm maluje za 18 zł za m2 albo mniej, a za ułożenie płytek środkowa stawka to 120 zł. Najciekawszy jest jednak rozstrzał: za tę samą nazwę pracy jedna firma chce kilka razy więcej niż inna.
 
-| Pozycja | Ile cenników | Najniższa stawka | Mediana | Najwyższa stawka |
+| Pozycja | Ile cenników | Najniższa stawka | Typowa cena | Najwyższa stawka |
 |---|---|---|---|---|
 | Malowanie ścian, za m2 | 17 | 7 zł | 18 zł | 50 zł |
 | Gładź, za m2 | 9 | 25 zł | 45 zł | 85 zł |
 | Płytki w typowym formacie, za m2 | 14 | 70 zł | 120 zł | 260 zł |
 | Najtańszy pakiet za m2 mieszkania | 10 | 400 zł | 850 zł | 1 490 zł |
 
-Gdy firma podaje widełki, do mediany bierzemy dolną kwotę, a w ostatniej kolumnie pokazujemy górną. Przy pakietach liczymy tylko najtańszy wariant każdej firmy. Pakiety mieszają samą robociznę z ofertami, w których są materiały, więc 400 zł i 1 490 zł nie opisują tej samej usługi. Dokładniejsze omówienie robocizny znajdziesz w tekście [cennik usług remontowych](/blog/cennik-uslug-remontowych).
+Gdy firma podaje widełki, do typowej ceny bierzemy dolną kwotę, a w ostatniej kolumnie pokazujemy górną. Przy pakietach liczymy tylko najtańszy wariant każdej firmy. Pakiety mieszają samą robociznę z ofertami, w których są materiały, więc 400 zł i 1 490 zł nie opisują tej samej usługi. Dokładniejsze omówienie robocizny znajdziesz w tekście [cennik usług remontowych](/blog/cennik-uslug-remontowych).
 
 ## Co naprawdę znaczy cena „od”?
 
@@ -101,7 +101,7 @@ Kosztorys przed pracami wprost obiecuje na stronie 32 z 253 firm. Darmową wycen
 
 ## Na czym oparliśmy liczby?
 
-Zebraliśmy ceny, które firmy same opublikowały na swoich stronach, i odczytaliśmy je w listopadzie i grudniu 2026. Dwie pozycje z Poznania mają identyczny cennik, dlatego przy medianach liczymy go raz. Nie wiemy, kiedy firma ostatnio zmieniała stawki, a najniższe z nich mogą pochodzić sprzed lat. Nie są to też ceny transakcyjne. Pokazują, od czego firma zaczyna rozmowę. Średnia ocena firm z cennikiem opiera się na 10 wizytówkach, więc różnicy 0,09 nie traktuj jako reguły. Aktualne profile wykonawców przejrzysz w [rankingu firm](/ranking).
+Zebraliśmy ceny, które firmy same opublikowały na swoich stronach, i odczytaliśmy je w listopadzie i grudniu 2026. Dwie pozycje z Poznania mają identyczny cennik, dlatego liczymy go raz. Nie wiemy, kiedy firma ostatnio zmieniała stawki, a najniższe z nich mogą pochodzić sprzed lat. Nie są to też ceny transakcyjne. Pokazują, od czego firma zaczyna rozmowę. Średnia ocena firm z cennikiem opiera się na 10 wizytówkach, więc różnicy 0,09 nie traktuj jako reguły. Aktualne profile wykonawców przejrzysz w [rankingu firm](/ranking).
 
 ## Najczęstsze pytania
 

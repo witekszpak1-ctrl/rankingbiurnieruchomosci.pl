@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaki staż powinna mieć firma budowlana?
 
-Rozsądne minimum przy budowie domu to około 5 lat stażu firmy budowlanej, bo tyle trwa zwykle rękojmia za budynek. W naszym katalogu mediana wynosi 9,7 roku. Młodszej firmy nie skreślaj, ale poproś o więcej dowodów: budowy, polisę OC i doświadczenie kierownika.
+Przy budowie domu szukaj firmy budowlanej, która działa co najmniej 5 lat, bo tyle zwykle odpowiada za wady budynku. Połowa firm w naszym rankingu ma staż dłuższy niż 9,7 roku. Młodszej nie skreślaj, ale poproś o adresy budów, polisę OC i dane kierownika.
 
 | Staż w rejestrze | Firmy w katalogu | Co zrobić |
 |---|---|---|
@@ -24,16 +24,16 @@ Pięć lat to praktyczna granica, a nie wymóg z przepisów. Chodzi o to, że fi
 
 Nie. Najniższą średnią, 4,50, mają w naszych danych firmy z ponad dwudziestoletnim stażem, a najwyższą te między 5 a 10 lat.
 
-| Staż | Średnia ocena | Porównywalne firmy |
+| Staż | Średnia ocena | Firmy z min. 10 opiniami |
 |---|---|---|
 | poniżej 5 lat | 4,63 | 15 |
 | 5-10 lat | 4,76 | 25 |
 | 10-20 lat | 4,66 | 29 |
 | 20 lat i więcej | 4,50 | 24 |
 
-Dlaczego tak jest, z samych liczb nie wynika. Starsza firma mogła zebrać opinie z wielu lat, obsługiwać też inwestorów przemysłowych albo mieć kilka ekip o różnym poziomie. Najstarsze firmy mają przy tym zwykle więcej głosów: mediana to 29 opinii, a w grupie 5-10 lat 11. Różnica w ocenach jest więc wskazówką, a nie wyrokiem.
+Dlaczego tak jest, z samych liczb nie wynika. Starsza firma mogła zebrać opinie z wielu lat, obsługiwać też inwestorów przemysłowych albo mieć kilka ekip o różnym poziomie. Najstarsze firmy mają przy tym zwykle więcej opinii: zwykle 29, a w grupie 5-10 lat tylko 11. Różnica w ocenach jest więc wskazówką, a nie wyrokiem.
 
-Grupa poniżej 5 lat dobrze pokazuje, jak łatwo się pomylić. Firmy do 3 lat mają średnią 4,86, a te od 3 do 5 lat tylko 4,30. Wygląda to jak przepaść, ale chodzi o 9 i 6 firm, czyli bardzo małe próby. Po połączeniu wychodzi zwykłe 4,63.
+Grupa poniżej 5 lat dobrze pokazuje, jak łatwo się pomylić. Firmy do 3 lat mają średnią 4,86, a te od 3 do 5 lat tylko 4,30. Wygląda to jak przepaść, ale chodzi o 9 i 6 firm, czyli bardzo mało. Po połączeniu wychodzi zwykłe 4,63.
 
 ## Jak rozkłada się wiek firm budowlanych?
 

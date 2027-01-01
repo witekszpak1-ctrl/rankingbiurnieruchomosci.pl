@@ -8,13 +8,13 @@ published: 2026-12-31
 ---
 ## Ile kosztuje i jak oceniany jest mechanik samochodowy w Warszawie?
 
-Wymiana oleju z filtrem kosztuje w stołecznych cennikach 120-130 zł, a klocków hamulcowych z przodu 150 zł, zwykle bez części. Oceniane warsztaty mają średnio 4,69 w Google, ale to wynik zaledwie ośmiu firm. Ceny na stronie pokazują trzy z trzynastu warsztatów, które mamy w katalogu.
+Mechanik samochodowy w Warszawie wymieni olej z filtrem za 120-130 zł, a przednie klocki hamulcowe za 150 zł, zwykle bez części. Warszawskie warsztaty mają średnią ocenę 4,69 w Google. Ceny na stronie pokazuje mało który, więc zadzwoń do dwóch lub trzech.
 
 | Warszawa w skrócie | Liczba |
 |---|---|
 | Warsztaty w katalogu | 13 |
 | Z co najmniej 10 opiniami | 8 |
-| Średnia ocena (mała próba) | 4,69 |
+| Średnia ocena (mało danych) | 4,69 |
 | Firmy z oceną 4,8 lub wyższą | 3 z 8 |
 | Najwięcej opinii w jednej firmie | 377 |
 | Firmy z cenami na stronie | 3 z 13 |
@@ -62,7 +62,7 @@ Pod adresem [warsztaty w Warszawie](/warszawa) zobaczysz wszystkie stołeczne fi
 
 ## Czy oceny warszawskich mechaników są wiarygodne?
 
-Tam, gdzie stoi za nimi ponad sto głosów, można na nich polegać bardziej, a w Warszawie taką próbę ma pięć firm. Ich noty mieszczą się między 4,4 a 4,8. Dwie firmy z idealną piątką mają po kilkanaście opinii.
+Tam, gdzie stoi za nimi ponad sto opinii, można na nich polegać bardziej, a w Warszawie tyle ma ich pięć firm. Ich noty mieszczą się między 4,4 a 4,8. Dwie firmy z idealną piątką mają po kilkanaście opinii.
 
 | Liczba opinii | Ile firm | Oceny |
 |---|---|---|

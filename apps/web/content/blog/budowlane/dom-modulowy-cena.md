@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaka jest cena domu modułowego?
 
-Cena startowa domu modułowego to w cennikach z naszego katalogu około 1 980-3 410 zł za metr. To kwoty dla 19 modeli dwóch firm, a nie koszt gotowego domu. Do ceny trzeba zwykle doliczyć fundament, przyłącza i brakujący zakres wykończenia, dlatego poproś o kosztorys do zamieszkania.
+Dom modułowy kosztuje na start około 1 980-3 410 zł za metr. Tak wyceniają go dwie firmy, które pokazują cenniki 19 modeli. To jeszcze nie jest cena gotowego domu: dojdzie fundament, przyłącza i często część wykończenia, więc od razu proś o wycenę do zamieszkania.
 
 | Powierzchnia modelu | Cena startowa za m2 | Cena startowa domu |
 |---|---|---|
@@ -113,7 +113,7 @@ Zapytaj też bank, czy sfinansuje raty przed montażem. Część banków wymaga 
 
 Ceny pochodzą z publicznych stron firm w naszym katalogu i opisują stan znany nam 31.12.2026. Z 287 firm budowlanych jakąkolwiek cenę pokazuje 19, a ceny konkretnych domów modułowych znaleźliśmy tylko u dwóch.
 
-To próba zbyt mała na średnią albo medianę rynku. Pokazuje jednak rozpiętość stawek „od” i to, jak bardzo wynik zależy od metrażu. Wykonawców różnych technologii znajdziesz w [rankingu](/ranking).
+To za mało, żeby podać średnią cenę na rynku. Pokazuje jednak rozpiętość stawek „od” i to, jak bardzo wynik zależy od metrażu. Wykonawców różnych technologii znajdziesz w [rankingu](/ranking).
 
 ## Najczęstsze pytania
 

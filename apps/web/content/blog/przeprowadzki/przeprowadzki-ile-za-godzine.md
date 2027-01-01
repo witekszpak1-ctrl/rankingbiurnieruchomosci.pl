@@ -17,7 +17,7 @@ Za godzinę przeprowadzki z autem i dwiema osobami do noszenia zapłacisz najcz�
 | Auto i 3 osoby do pracy | 250 zł/h | 215-278 zł/h | 99-400 zł/h |
 | Kilometr poza miastem | 2,50 zł | 2-3 zł | 1,20-4 zł |
 
-„Środek” to mediana: połowa firm liczy mniej, połowa więcej. „Typowy zakres” obejmuje środkową połowę cenników.
+„Środek” oznacza, że połowa firm liczy mniej, połowa więcej. „Typowy zakres” obejmuje środkową połowę cenników.
 
 ## Skąd są te stawki?
 
@@ -27,9 +27,9 @@ Są dwa zastrzeżenia. Część cenników podaje kwoty netto, a część w ogól
 
 ## Czy w dużych miastach godzina jest droższa?
 
-Prostej reguły nie ma: za auto i dwie osoby środek wynosi od 170 zł w Szczecinie do 290 zł w Trójmieście, a Warszawa z kwotą 210 zł jest blisko całego kraju. Próby są małe, od 3 do 10 cenników, więc traktuj to jako orientację, a nie ranking miast.
+Prostej reguły nie ma: za auto i dwie osoby środek wynosi od 170 zł w Szczecinie do 290 zł w Trójmieście, a Warszawa z kwotą 210 zł jest blisko całego kraju. Danych jest mało, od 3 do 10 cenników, więc traktuj to jako orientację, a nie ranking miast.
 
-| Miasto (z okolicą) | Cenników | Auto i 2 osoby, mediana | Rozpiętość |
+| Miasto (z okolicą) | Cenników | Auto i 2 osoby (typowo) | Rozpiętość |
 |---|---|---|---|
 | Warszawa | 10 | 210 zł/h | 80-289 zł/h |
 | Wrocław | 4 | 200 zł/h | 180-200 zł/h |

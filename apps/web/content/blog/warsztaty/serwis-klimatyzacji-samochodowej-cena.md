@@ -8,11 +8,11 @@ published: 2026-12-31
 ---
 ## Jaka jest cena serwisu klimatyzacji samochodowej?
 
-Cena serwisu klimatyzacji samochodowej to najczęściej 180-200 zł za obsługę urządzeniem, a czynnik bywa liczony osobno od grama. Z czynnikiem zapłacisz zwykle więcej: w naszych przykładach 399-700 zł przy uzupełnieniu 500 gramów. Ozonowanie lub dezynfekcja kosztuje od 50 zł, a filtr kabinowy doliczysz do rachunku.
+Serwis klimatyzacji samochodowej kosztuje najczęściej 180-200 zł, a czynnik często płacisz osobno, od grama. Uzupełnienie 500 gramów podnosi rachunek do 399-700 zł. Ozonowanie lub dezynfekcja to od 50 zł, do tego filtr kabinowy.
 
 | Element rachunku | Cena w katalogu | Liczba cenników |
 |---|---|---|
-| Obsługa układu lub napełnienie | 120-200 zł, mediana ok. 200 zł | 8 |
+| Obsługa układu lub napełnienie | 120-200 zł, zwykle ok. 200 zł | 8 |
 | Czynnik R134a, 100 g | 40-45 zł | 2 |
 | Czynnik R1234yf, 100 g | 40-100 zł | 2 |
 | Ozonowanie albo dezynfekcja | 50 zł | 2 |

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jak znaleźć weterynarza od zwierząt egzotycznych?
 
-Szukaj weterynarza, który na stronie wymienia zwierzęta egzotyczne, i zapytaj przez telefon o swój gatunek. W naszym katalogu robi to 56 z 292 klinik, czyli 19%. Samo słowo „egzotyczne” to za mało: ktoś świetny od królików może nigdy nie leczyć węża ani papugi.
+Szukaj weterynarza, który na stronie wymienia zwierzęta egzotyczne, robi to co piąta klinika. Potem zadzwoń i zapytaj o swój gatunek. Ktoś świetny od królików może nigdy nie leczyć węża ani papugi.
 
 | Twoje zwierzę | O co zapytać najpierw |
 |---|---|
@@ -39,7 +39,7 @@ W naszym katalogu najwięcej jest ich w Warszawie (5) i we Wrocławiu (3). Łąc
 | Lublin | 1 | 2 |
 | Katowice | 1 | 2 |
 
-Po jednej takiej placówce mają też między innymi Kielce, Rybnik, Zielona Góra, Piła, Biała Podlaska i Zamość. Adresy sprawdzisz w [spisie miast](/miasta). W Krakowie żadna z pięciu klinik z katalogu nie wpisała egzotyków na stronę, co przy tak małej próbie nie znaczy, że w mieście ich nie leczą.
+Po jednej takiej placówce mają też między innymi Kielce, Rybnik, Zielona Góra, Piła, Biała Podlaska i Zamość. Adresy sprawdzisz w [spisie miast](/miasta). W Krakowie żadna z pięciu klinik z katalogu nie wpisała egzotyków na stronę, co przy tak małej liczbie nie znaczy, że w mieście ich nie leczą.
 
 ## Jaka specjalizacja świadczy o doświadczeniu?
 

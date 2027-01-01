@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Tak, każdy pośrednik nieruchomości musi mieć OC, a kopię aktualnej polisy dołącza do umowy z tobą. Minimalna suma gwarancyjna to równowartość 25 000 euro, dla polis zawartych w 2026 roku około 105 000 zł. Polisa działa, gdy szkoda wynika z błędu pośrednika, a nie z każdej nieudanej transakcji.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Czy OC jest obowiązkowe | tak, z ustawy o gospodarce nieruchomościami |
 | Minimalna suma | 25 000 euro, na jedno i wszystkie zdarzenia w ciągu 12 miesięcy |

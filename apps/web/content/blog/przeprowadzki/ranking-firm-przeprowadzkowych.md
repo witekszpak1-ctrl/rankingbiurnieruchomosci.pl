@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jak wypada ranking firm przeprowadzkowych w Polsce?
 
-W naszym rankingu firm przeprowadzkowych jest 280 firm, a średnia ocena w Google wynosi 4,84. Liczymy ją dla 167 firm, które mają co najmniej 10 opinii. Najwyższą średnią ma województwo pomorskie (4,92), za nim mazowieckie (4,89). Cenę na swojej stronie pokazuje 43% firm.
+Firmy przeprowadzkowe w Polsce mają średnią ocenę 4,84 w Google. Najlepiej wypada województwo pomorskie (4,92), a zaraz za nim mazowieckie (4,89). W rankingu jest 280 firm, a ceny na swojej stronie pokazuje 43% z nich.
 
 | Cały katalog | Wartość |
 |---|---|
@@ -16,7 +16,7 @@ W naszym rankingu firm przeprowadzkowych jest 280 firm, a średnia ocena w Googl
 | Firmy z oceną opartą na 10+ opiniach | 167 |
 | Średnia ocena tych firm | 4,84 |
 | Firmy z oceną 5,0 | 66 (40%) |
-| Mediana stażu w rejestrze | 8,4 roku |
+| Typowy staż w rejestrze | 8,4 roku |
 | Firmy z ceną na stronie | 121 (43%) |
 
 ## Które firmy są na szczycie listy?
@@ -51,7 +51,7 @@ W pomorskim, gdzie średnia wynosi 4,92, a 92% porównywanych firm ma co najmnie
 
 Między trzema środkowymi regionami nie ma realnej różnicy. Ciekawszy jest kujawsko-pomorski przykład: średnia jest przyzwoita, ale próg 4,8 przekracza tylko 55% firm, bo firmy z równym 5,0 z Bydgoszczy i Torunia równoważą tam te z wynikiem 4,6-4,7.
 
-W dolnośląskim (8 firm, średnia 4,78), zachodniopomorskim (7 firm, 4,91) i łódzkim (7 firm, 4,74) to mała próba. Podajemy te liczby tylko dla orientacji. W pozostałych województwach ocen jest za mało, żeby cokolwiek porównywać.
+W dolnośląskim (8 firm, średnia 4,78), zachodniopomorskim (7 firm, 4,91) i łódzkim (7 firm, 4,74) firm z opiniami jest za mało na pewny wynik. Podajemy te liczby tylko dla orientacji. W pozostałych województwach ocen jest za mało, żeby cokolwiek porównywać.
 
 ## Które miasto ma największy wybór firm?
 
@@ -68,7 +68,7 @@ Gdańsk | 8
 Łódź | 7
 [[/wykres]]
 
-Tylko trzy miasta mają dość ocen do uczciwego porównania.
+Tylko trzy miasta mają dość ocen, żeby je porównać.
 
 | Miasto | Średnia ocena | Ocena 4,8+ | Suma opinii | Cena na stronie |
 |---|---|---|---|---|

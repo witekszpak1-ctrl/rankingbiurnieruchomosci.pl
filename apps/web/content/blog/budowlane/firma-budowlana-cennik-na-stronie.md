@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Czy firma budowlana podaje cennik na stronie?
 
-Zwykle nie: cenę albo cennik pokazuje 19 z 287 firm budowlanych w naszym katalogu, czyli 7%. Tylko około połowa z nich podaje cenę domu lub stanu surowego, reszta wycenia wykończenie, meble albo pojedyncze prace. Po konkretną kwotę trzeba więc wysłać zapytanie z projektem.
+Zwykle nie. Ceny pokazuje tylko 7% firm budowlanych, czyli 19 z 287, które sprawdziliśmy. Co druga z nich podaje cenę domu lub stanu surowego, reszta wycenia wykończenie, meble albo pojedyncze prace. Po konkretną kwotę trzeba wysłać firmie projekt.
 
 | Co firmy podają na stronie | Udział | Liczba firm |
 |---|---|---|
@@ -54,7 +54,7 @@ Uważaj na cenniki ze słowem „od”. Jedna z firm podaje montaż pokrycia z b
 
 W naszych danych tak, choć nie wiadomo, co jest przyczyną. Sprawdziliśmy siedem rodzajów informacji: stan surowy, realizacje, projekty, domy pod klucz, darmową wycenę, gwarancję i kosztorys.
 
-| Ile z 7 informacji jest na stronie | Firmy | Średnia ocena | Porównywalne firmy |
+| Ile z 7 informacji jest na stronie | Firmy | Średnia ocena | Firmy z min. 10 opiniami |
 |---|---|---|---|
 | 0-1 | 135 | 4,48 | 45 |
 | 2-3 | 105 | 4,71 | 61 |
@@ -62,7 +62,7 @@ W naszych danych tak, choć nie wiadomo, co jest przyczyną. Sprawdziliśmy sied
 
 Możliwe, że porządne firmy lepiej opisują ofertę. Możliwe też, że klient, który wiedział, na co się pisze, rzadziej bywa rozczarowany. Nie wyciągaj z tego wniosku, że sama rozbudowana strona gwarantuje dobrą budowę.
 
-Czy firmy z cennikiem są lepiej oceniane? Nie da się tego uczciwie powiedzieć, bo tylko 8 z nich ma co najmniej 10 opinii.
+Czy firmy z cennikiem są lepiej oceniane? Nie da się tego powiedzieć, bo tylko 8 z nich ma co najmniej 10 opinii.
 
 ## O co dopytać, gdy cennik jest niepełny?
 
@@ -95,7 +95,7 @@ Jeśli firma odpowiada jedną kwotą bez opisu, dopytaj raz. Gdy drugi raz przyc
 
 ## Pochodzenie cen i ograniczenia
 
-Ceny i informacje odczytaliśmy ze stron 287 firm budowlanych, które mamy w katalogu na koniec 2026 roku. Są to deklaracje firm, których nikt nie sprawdzał w umowach. Brak wzmianki o gwarancji czy kosztorysie znaczy tylko tyle, że nie znaleźliśmy jej na stronie. Przy cenach domów mamy zwykle po jednej firmie na rodzaj usługi, dlatego nie liczymy z nich mediany.
+Ceny i informacje odczytaliśmy ze stron 287 firm budowlanych, które mamy w katalogu na koniec 2026 roku. Są to deklaracje firm, których nikt nie sprawdzał w umowach. Brak wzmianki o gwarancji czy kosztorysie znaczy tylko tyle, że nie znaleźliśmy jej na stronie. Przy cenach domów mamy zwykle po jednej firmie na rodzaj usługi, dlatego nie podajemy typowej ceny.
 
 ## Najczęstsze pytania
 

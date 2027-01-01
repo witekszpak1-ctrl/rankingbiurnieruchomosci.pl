@@ -59,12 +59,12 @@ Kosmetolodzy i ich organizacje nie zgadzają się z częścią tej wykładni, wi
 
 ## Ile kosztuje wizyta u dermatologa i u kosmetologa?
 
-W cennikach klinik z naszego katalogu konsultacja dermatologiczna kosztuje najczęściej 240-300 zł, a mediana z 22 placówek to 280 zł. Konsultacja kosmetologiczna jest tańsza: w ośmiu cennikach, w których ją znaleźliśmy, kosztuje od 100 do 200 zł, z medianą 150 zł. To mała próba, więc traktuj ją orientacyjnie.
+W cennikach klinik z naszego katalogu konsultacja dermatologiczna kosztuje najczęściej 240-300 zł, zwykle 280 zł. Konsultacja kosmetologiczna jest tańsza: w ośmiu cennikach, w których ją znaleźliśmy, kosztuje od 100 do 200 zł, zwykle 150 zł. To tylko kilka cenników, więc traktuj tę kwotę orientacyjnie.
 
-| Wizyta | Mediana | Zakres | Cenników |
+| Wizyta | Typowa cena | Zakres | Cenników |
 |---|---|---|---|
 | Konsultacja dermatologiczna | 280 zł | 200-500 zł | 22 |
-| Konsultacja kosmetologiczna | 150 zł | 100-200 zł | 8 (mała próba) |
+| Konsultacja kosmetologiczna | 150 zł | 100-200 zł | 8 (mało danych) |
 
 > Przykład umowny: płacisz 150 zł za konsultację kosmetologiczną i 4 razy po 250 zł za zabiegi na „trudną cerę”, razem 1 150 zł. Jeśli okaże się, że to choroba wymagająca leków, i tak dopłacisz 280 zł za dermatologa. Wizyta u lekarza na początku kosztowałaby mniej i skróciła drogę do leczenia.
 

@@ -79,7 +79,7 @@ Kot powinien być zdrowy, spokojny i bezpiecznie przewieziony. Zostaw transporte
 
 Powiedz o wymiotach, kichaniu, braku apetytu i reakcjach po wcześniejszych dawkach. Lekarz najpierw bada kota, a potem decyduje, czy szczepić. Odroczenie wizyty nie jest stratą czasu, jeśli zwierzę choruje.
 
-Dla kota bojącego się podróży rozwiązaniem bywa lekarz w domu. Wizyty domowe podaje na stronie 50 z 292 lecznic w naszym katalogu (17%), a we Wrocławiu 29% z 14 firm. To dane ze stron z końca 2026 r., przy niewielkiej próbie dla miasta. Adresy znajdziesz na stronie [Wrocław](/wroclaw).
+Dla kota bojącego się podróży rozwiązaniem bywa lekarz w domu. Wizyty domowe podaje na stronie 50 z 292 lecznic w naszym katalogu (17%), a we Wrocławiu 29% z 14 firm. To dane ze stron z końca 2026 r., dla każdego miasta tylko kilka klinik. Adresy znajdziesz na stronie [Wrocław](/wroclaw).
 
 ## Szczepić dalej czy najpierw sprawdzić przeciwciała?
 

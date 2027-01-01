@@ -52,7 +52,7 @@ Kwota 1 619 zł to najniższa cena z grudniowego przeglądu Muratora, który odn
 
 ## Co jest tańsze na starcie?
 
-Ceny wejścia są zbliżone: kocioł na pellet z montażem jedna z firm w naszym katalogu wycenia od 22 100 zł, a pompy powietrzne zaczynają się od 22 000 zł. To jeden cennik kotła i sześć cenników pomp, więc próba jest mała.
+Ceny wejścia są zbliżone: kocioł na pellet z montażem jedna z firm w naszym katalogu wycenia od 22 100 zł, a pompy powietrzne zaczynają się od 22 000 zł. To jeden cennik kotła i sześć cenników pomp, więc danych jest mało.
 
 Różnice pojawiają się w pracach dodatkowych. Przy pellecie potrzebny jest sprawny komin z wkładem odpornym na kondensat, wentylacja kotłowni i miejsce na opał. Przy pompie dochodzi fundament, czasem mocniejsze przyłącze prądu za 2 000-5 000 zł oraz zasobnik ciepłej wody.
 

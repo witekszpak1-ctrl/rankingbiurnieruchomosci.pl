@@ -93,7 +93,7 @@ Wygrać powinna ta, która najlepiej pasuje do największego ryzyka w Twojej prz
 | Kryterium | Punkty | Kiedy dać maksimum |
 |---|---|---|
 | Koszt całości | 0-3 | niski i z górnym limitem |
-| Opinie | 0-3 | 4,8+ z co najmniej 30 głosów |
+| Opinie | 0-3 | 4,8+ z co najmniej 30 opinii |
 | Dokumenty | 0-2 | NIP się zgadza, jest polisa |
 | Zakres usług | 0-1 | ma wszystko, czego potrzebujesz |
 | Kontakt | 0-1 | odpowiada konkretnie i na piśmie |

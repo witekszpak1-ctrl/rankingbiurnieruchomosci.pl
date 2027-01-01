@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jak czytać cennik warsztatu samochodowego?
 
-Traktuj go jako cenę samej robocizny dla typowego auta, dopóki warsztat nie potwierdzi, że kwota obejmuje części i VAT. Ceny na stronie podaje tylko 40 z 319 warsztatów w naszym katalogu. Wiele kwot zaczyna się od słowa „od”, więc cennik daje punkt wyjścia do rozmowy, a nie gotowy rachunek.
+Cena w cenniku warsztatu samochodowego to zwykle sama robocizna dla typowego auta. Zapytaj, czy obejmuje części i VAT. Często zaczyna się od słowa „od”, więc traktuj ją jako punkt wyjścia do rozmowy. Ceny na stronie pokazuje tylko co ósmy warsztat.
 
 | Zapis w cenniku | Co zwykle znaczy |
 |---|---|
@@ -51,7 +51,7 @@ Nawet czterokrotnie, jeśli porównujesz same liczby z różnych miast. Zebrali�
 | Diagnostyka komputerowa | 9 | 80 zł | 100 zł | 200 zł |
 | Serwis klimatyzacji | 8 | 120 zł | 200 zł | 200 zł |
 
-„Środek” to mediana: połowa cenników jest niżej, połowa wyżej. Przy zapisie „od” braliśmy kwotę początkową, dlatego rzeczywiste rachunki będą często wyższe. Przy klimatyzacji podobne ceny nie znaczą, że zakres jest ten sam. Jedna firma wlicza czynnik, inna sprzedaje go na gramy.
+„Środek” oznacza, że połowa cenników jest niżej, połowa wyżej. Przy zapisie „od” braliśmy kwotę początkową, dlatego rzeczywiste rachunki będą często wyższe. Przy klimatyzacji podobne ceny nie znaczą, że zakres jest ten sam. Jedna firma wlicza czynnik, inna sprzedaje go na gramy.
 
 Bardzo niska cena bywa zachętą do kupna części na miejscu. Wymiana oleju za 50 zł może się skończyć takim samym rachunkiem jak ta za 130 zł, jeśli olej będzie droższy.
 
@@ -110,7 +110,7 @@ W miejscu, gdzie obsługuje klientów, tak: cennik usług powinien być tam wido
 
 Strona internetowa to osobna sprawa i wiele zakładów cennika tam nie umieszcza. Na miejscu możesz jednak poprosić o wskazanie cennika lub stawki za godzinę, zanim cokolwiek zlecisz.
 
-## O próbie cenników
+## Skąd są te ceny
 
 Ceny pochodzą z witryn 40 warsztatów z katalogu, zapisanych między końcem listopada a początkiem grudnia 2026 roku. Do tabeli z czterema usługami trafiło od 8 do 11 firm z różnych miast, bo każda publikuje coś innego. W pozycjach, przy których zapisywaliśmy informację o podatku, prawie zawsze jej brakowało: 50 razy na 54. Nie mamy danych o kwotach z faktur, więc nie wiemy, ile klienci płacą w rzeczywistości. Aktualne firmy z twojej okolicy znajdziesz przez [listę miast](/miasta).
 

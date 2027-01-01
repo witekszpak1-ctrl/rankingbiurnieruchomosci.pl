@@ -8,11 +8,11 @@ published: 2026-12-31
 ---
 ## Jaka jest cena za m2 układania płytek w 2026 roku?
 
-Układanie płytek w zwykłym formacie kosztuje w cennikach firm z naszego katalogu przeważnie 100-120 zł za m² samej robocizny. Murator w lipcu 2026 podaje 120-180 zł brutto na ścianach i 110-180 zł na podłodze. Przy dużym formacie i mozaice stawki rosną do 200-320 zł, a czasem wyżej.
+Układanie zwykłych płytek kosztuje najczęściej 100-120 zł za m² samej robocizny. Murator w lipcu 2026 podaje więcej: 120-180 zł brutto na ścianach i 110-180 zł na podłodze. Duży format i mozaika to już 200-320 zł, a czasem więcej.
 
 | Rodzaj pracy | Cena za m², robocizna | Skąd |
 |---|---|---|
-| Typowy format, katalog | 120 zł (mediana) | 14 cenników |
+| Typowy format, katalog | zwykle 120 zł | 14 cenników |
 | Ściany, średni format | 120-180 zł brutto | Murator, 07.2026 |
 | Podłoga, średni format | 110-180 zł brutto | Murator, 07.2026 |
 | Duży i bardzo duży format | 200-320 zł brutto | Murator, 07.2026 |
