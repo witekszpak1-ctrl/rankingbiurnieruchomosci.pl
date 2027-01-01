@@ -113,4 +113,6 @@ traits:
   ubezpieczenie_oc:
     - 'ubezpiecz\w+\s+(?:\w+\s+){0,3}(?-i:OC)\b'
     - 'polis\w+\s+(?:\w+\s+){0,2}(?-i:OC)\b'
+    - '!\boc\s+(?:dla\s+)?(?:najemc|lokator|w\s+[żz]yciu)'   # polisa najemcy, nie biura
+    - '!po[śs]redni\w+\s+(?:\w+\s+){0,2}(?:musi|powin)'   # zdanie o zawodzie, nie o firmie
     - 'ubezpiecze\w+\s+odpowiedzialno[śs]ci\s+cywilnej'

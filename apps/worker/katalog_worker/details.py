@@ -29,6 +29,7 @@ _PRICE_ANCHOR = re.compile(r"cennik|^\s*(?:nasze\s+)?ceny\b|^\s*stawki\b|price ?
 # Strony, które o cenach tylko piszą: wpisy, poradniki, dotacje, regulaminy, ogłoszenia.
 _NOT_PRICE = re.compile(
     r"blog|aktualno|artyku|porad|/news|polityk|regulamin|prywatn|dotacj|dofinansow|kredyt|ofert[ay]/|"
+    r"ceny?-(?:mieszka|nieruchomosc|dom[oó]w|dzia[lł]|transakc|ofertow|za-m)|"  # statystyki cen nieruchomości
     r"kontakt|ogloszen|nieruchomosc\.|/property|/listing|szukaj", re.I)
 _SKIP_FILE = re.compile(r"\.(?:jpe?g|png|gif|webp|svg|pdf|zip|docx?|xlsx?|mp4)(?:\?|$)", re.I)
 
@@ -96,8 +97,12 @@ def _label(text: str) -> str:
     return label
 
 
+# "Mediana ceny za m² w Warszawie 15 810 zł" to statystyka rynku, nie stawka firmy.
+_STATISTIC = re.compile(r"\bmedian\w*|\b[śs]redni\w*\s+cen\w*\s+(?:\w+\s+){0,2}(?:za\s+m|mieszka|nieruchomo|dom[oó]w|dzia[lł])", re.I)
+
+
 def _good_label(label: str) -> bool:
-    return (3 <= len(label) <= 90 and len(re.findall(r"[^\W\d_]", label)) >= 3 and not _PRICE.search(label)
+    return not _STATISTIC.search(label) and (3 <= len(label) <= 90 and len(re.findall(r"[^\W\d_]", label)) >= 3 and not _PRICE.search(label)
             and not label[0].isdigit() and not _BUTTON.match(label))
 
 
