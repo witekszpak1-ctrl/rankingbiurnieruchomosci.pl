@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { setZgloszenieStatusAction } from "@/app/admin/actions";
+import { MailThread, ReplyForm } from "@/components/poczta/parts";
 import { Notice, one, type SP } from "@/components/Notice";
 import { SubmissionStatus } from "@/components/portal/parts";
 import { AppShell } from "@/components/shell/AppShell";
@@ -9,6 +10,8 @@ import { Card, EmptyState, PageHeader, Pill, Segmented } from "@/components/ui/u
 import { formatDateTime } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
 import { safely } from "@/lib/master-repo";
+import type { PortalMail } from "@/lib/poczta";
+import { listMailPortals, type Mail, mailsFor } from "@/lib/poczta-repo";
 import { type Filter, inboxHref, kindLabel, nipCheck, parseFilter, SOURCE_LABEL, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
 import { listZgloszenia, loadOpenCounts, MIGRATION_0020_HINT, type Zgloszenie } from "@/lib/zgloszenia-repo";
 
@@ -36,7 +39,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Item({ row, filter }: { row: Zgloszenie; filter: Filter }) {
+function Item({ row, filter, mails, portals }: { row: Zgloszenie; filter: Filter; mails: Mail[]; portals: PortalMail[] }) {
   const back = inboxHref(filter);
   const nip = nipCheck(row.nip, row.registryNip);
   const open = row.status === "new" || row.status === "in_progress";
@@ -70,6 +73,8 @@ function Item({ row, filter }: { row: Zgloszenie; filter: Filter }) {
         )}
       </dl>
       <p className="msg-body">{row.message ?? <span className="muted">Bez wiadomości.</span>}</p>
+      <MailThread mails={mails} />
+      <ReplyForm portals={portals} portal={row.portal} back={back} source={row.source} id={row.id} />
       <div className="msg-act">
         {row.handledAt ? <span className="muted small">Zamknięte {formatDateTime(row.handledAt)}</span> : null}
         {open ? (
@@ -90,6 +95,8 @@ export default async function AdminZgloszenia({ searchParams }: { searchParams: 
   const sp = await searchParams;
   const f = parseFilter(sp);
   const res = await safely(async () => ({ counts: await loadOpenCounts(), rows: await listZgloszenia(f) }));
+  // Bez migracji 0021 skrzynka działa jak dotąd, tylko bez odpowiadania.
+  const mailRes = await safely(async () => ({ portals: await listMailPortals(), mails: await mailsFor(res.ok ? res.value.rows : []) }));
   const counts = res.ok ? res.value.counts : [];
   const waiting = (source: string | null, portal = f.portal) =>
     counts.filter((c) => (!source || c.source === source) && (!portal || (c.portal ?? UNKNOWN_PORTAL) === portal)).reduce((s, c) => s + c.n, 0);
@@ -103,7 +110,7 @@ export default async function AdminZgloszenia({ searchParams }: { searchParams: 
         title="Zgłoszenia z portali"
         sub="Wszystko, co ludzie wysłali na portalach rankingowych: zgłoszenia właścicieli, wiadomości od firm i zapytania klientów. Po odpowiedzi oznacz zgłoszenie jako załatwione, wtedy zniknie z licznika."
       />
-      <Notice error={one(sp.error)} />
+      <Notice error={one(sp.error)} ok={one(sp.ok)} />
       {!res.ok ? (
         <EmptyState icon="database" title="Skrzynka nie jest jeszcze gotowa">{MIGRATION_0020_HINT}</EmptyState>
       ) : (
@@ -128,7 +135,7 @@ export default async function AdminZgloszenia({ searchParams }: { searchParams: 
             </nav>
           ) : null}
           {res.value.rows.length ? (
-            <div className="msg-list">{res.value.rows.map((r) => <Item key={r.source + r.id} row={r} filter={f} />)}</div>
+            <div className="msg-list">{res.value.rows.map((r) => <Item key={r.source + r.id} row={r} filter={f} mails={mailRes.ok ? mailRes.value.mails.get(r.source + r.id) ?? [] : []} portals={mailRes.ok ? mailRes.value.portals : []} />)}</div>
           ) : (
             <EmptyState icon={f.open ? "check" : "mail"} title={f.open ? "Nic nie czeka" : "Brak zamkniętych zgłoszeń"}>
               {f.open ? "Gdy ktoś wyśle formularz na którymś z portali, zobaczysz to tutaj." : "Tu trafiają zgłoszenia załatwione i odrzucone."}

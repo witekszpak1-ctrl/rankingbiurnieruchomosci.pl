@@ -103,6 +103,10 @@ export type PortalTexts = {
   homeFaq: { q: string; a: string }[];
   /** Punkt "Codzienna aktualizacja" w sekcji "Dlaczego nam zaufać". */
   homeWhyDaily: string;
+  /** Zdanie pod "Sprawdzamy, zanim pokażemy", gdy portal pokazuje też firmy bez potwierdzenia w rejestrze. */
+  homeWhyLead?: string;
+  /** Opis punktu "Dane z rejestrów" w tym samym przypadku. */
+  homeWhyRegistry?: string;
   /** Nazwa umowy z firmą w zastrzeżeniach o cenach: "umowa pośrednictwa". */
   contractName: string;
   /** Przycisk i nagłówek formularza zapytania: "Zapytaj o ofertę". */

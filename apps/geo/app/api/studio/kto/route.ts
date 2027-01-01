@@ -1,6 +1,7 @@
 import { adminMenu } from "@/components/shell/AppShell";
 import { currentUser } from "@/lib/auth";
 import { countOpen } from "@/lib/zgloszenia-repo";
+import { countUnreadMail } from "@/lib/poczta-repo";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,6 @@ export async function GET(): Promise<Response> {
   const user = await currentUser();
   if (!user) return Response.json({ error: "Zaloguj się" }, { status: 401, headers });
   if (!user.isAdmin) return Response.json({ error: "Tylko administrator" }, { status: 403, headers });
-  const waiting = await countOpen();
-  return Response.json({ email: user.email, name: user.name ?? "", menu: adminMenu([], waiting), waiting }, { headers });
+  const [waiting, mails] = await Promise.all([countOpen(), countUnreadMail()]);
+  return Response.json({ email: user.email, name: user.name ?? "", menu: adminMenu([], waiting, mails), waiting }, { headers });
 }
