@@ -331,6 +331,14 @@ export function isPathDisabled(pathname: string, portal: PortalConfig = currentP
   return feature !== null && !portal.features[feature];
 }
 
+/**
+ * Adres zarządzania portalem w AI Stats (Witek 1.01.2027: „te portale nie musza miec swoich adminow”). Zamiast własnego /admin portal
+ * odsyła tam. Panel zostaje tylko w portalu nieruchomości: są w nim wspólne dla wszystkich limity i klucz API, teksty miast i oferty.
+ */
+export function externalAdminUrl(portal: PortalConfig = currentPortal()): string | null {
+  return portal.slug === DEFAULT_PORTAL_SLUG ? null : `https://aistats.pl/admin/portale/${portal.slug}`;
+}
+
 // ----------------------------------------------------------------------------- odmiana i frazy z konfiguracji
 
 export { nounForm };

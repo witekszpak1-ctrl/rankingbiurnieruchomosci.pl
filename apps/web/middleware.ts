@@ -3,7 +3,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { reportHit } from "./lib/analytics-edge";
 import { internalOrigin } from "./lib/internal-origin";
 import { GONE_HTML, isCandidatePath, pathStatus } from "./lib/path-status";
-import { isPathDisabled } from "./lib/portal";
+import { externalAdminUrl, isPathDisabled } from "./lib/portal";
 import { reportBot } from "./lib/pulse-bots";
 import { SESSION_COOKIE, verifySession } from "./lib/session";
 
@@ -38,6 +38,9 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     reportHit(request, event);
     return NextResponse.next();
   }
+  // Portale zarządzane z AI Stats nie mają własnego panelu. Akcje serwerowe i logowanie też tu trafiają, więc niczego nie zapiszą.
+  const moved = externalAdminUrl();
+  if (moved) return NextResponse.redirect(moved, 303);
   if (pathname === "/admin/login") return NextResponse.next();
 
   const secret = process.env.ADMIN_SESSION_SECRET;

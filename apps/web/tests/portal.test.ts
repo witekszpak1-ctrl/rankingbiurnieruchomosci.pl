@@ -8,6 +8,7 @@ import {
   capitalize,
   currentPortal,
   expertPhrase,
+  externalAdminUrl,
   featureForPath,
   isPathDisabled,
   nFirmPhrase,
@@ -497,5 +498,13 @@ describe("adres kontaktowy portalu", () => {
   it("bez domeny i w rankingu biur zostaje zmienna albo adres z konfiguracji", () => {
     expect(contactEmail("kontakt@tbd.invalid", "https://tbd.invalid", "a@b.pl")).toBe("a@b.pl");
     expect(contactEmail("info@rankingbiurnieruchomosci.pl", "https://rankingbiurnieruchomosci.pl")).toBe("info@rankingbiurnieruchomosci.pl");
+  });
+});
+
+describe("panel portalu", () => {
+  it("tylko portal nieruchomości ma własny panel, pozostałe odsyłają do AI Stats", () => {
+    const own = Object.values(PORTALS).filter((p) => externalAdminUrl(p) === null).map((p) => p.slug);
+    expect(own).toEqual(["nieruchomosci"]);
+    expect(externalAdminUrl(PORTALS.weterynarze)).toBe("https://aistats.pl/admin/portale/weterynarze");
   });
 });
