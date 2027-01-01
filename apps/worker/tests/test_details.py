@@ -145,3 +145,20 @@ def test_details_stage_retries_only_a_few_unopened_sites_per_run():
     counts = stage_details(SimpleNamespace(repo=repo, vertical_id="v"), Down())
     assert counts["home_failed"] == 3 + DETAILS_RETRIES == len(marked)
     assert marked[:3] == ["0", "1", "2"]  # nowe firmy zawsze, przed ponawianymi
+
+
+def test_market_statistics_are_not_a_price_list():
+    url = f"{BASE.rstrip('/')}/ceny-mieszkan-warszawa/"
+    assert price_page_urls([(url, "Ceny mieszkań")], BASE) == []
+    assert not is_price_page(url, "Mediana 15 810 zł, Mokotów 17 200 zł, Wola 16 900 zł, Ursus 13 100 zł")
+    rows = price_rows("<table><tr><td>Mediana ceny za m² w Warszawie</td><td>15 810 zł</td></tr>"
+                      "<tr><td>Analiza ceny mieszkania</td><td>500 zł</td></tr></table>")
+    assert [r["label"] for r in rows] == ["Analiza ceny mieszkania"]
+    assert price_page_urls([(f"{BASE.rstrip('/')}/ceny/", "Ceny")], BASE)
+
+
+def test_insurance_of_tenants_or_of_the_profession_is_not_a_feature():
+    patterns = {"oc": load_vertical("nieruchomosci").traits["ubezpieczenie_oc"]}
+    for text in ("Pośrednik musi za to mieć obowiązkowe ubezpieczenie OC", "MENU UBEZPIECZENIE OC NAJEMCY KONTAKT"):
+        assert find_features([Page(BASE, text)], patterns) == [], text
+    assert find_features([Page(BASE, "Nasze biuro posiada ubezpieczenie OC pośrednika")], patterns)
