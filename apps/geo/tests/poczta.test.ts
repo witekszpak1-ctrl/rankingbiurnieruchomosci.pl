@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("../lib/db", () => ({ query: vi.fn(async () => []) }));
 
 import { confirmation, isAutomatic, parseLogin, portalAddress, portalFrom, portalOf } from "../lib/poczta";
-import { parseIncoming } from "../lib/poczta-serwer";
+import { missingUids, parseIncoming } from "../lib/poczta-serwer";
 
 const oze = { slug: "oze", name: "Prąd i Ciepło", domain: "rankingfirmoze.pl" };
 const biura = { slug: "nieruchomosci", name: "Ranking", domain: "rankingbiurnieruchomosci.pl" };
@@ -41,4 +41,8 @@ describe("poczta portali", () => {
     expect(find).toHaveBeenCalledWith(["<abc@rankingfirmoze.pl>"], "jan@firma.pl");
     expect(m).toMatchObject({ portal: "oze", from: "jan@firma.pl", fromName: "Jan", subject: "Pytanie żółw", body: "Dzień dobry", source: "leads", sourceId: "s1", status: "new" });
   });
+});
+
+it("dociąga tylko starsze maile, których nie ma jeszcze w bazie", () => {
+  expect(missingUids([7, 3, 5, 9, 12], 9, "77", new Set(["77-5", "76-3"]))).toEqual([3, 7, 9]);
 });

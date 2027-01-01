@@ -15,6 +15,8 @@ const HOST = process.env.POCZTA_HOST || "h61.seohost.pl";
 const EVERY_MS = 2 * 60_000;
 const FIRST_DAYS = 14;
 const MAX_PER_RUN = 100;
+/** Od kiedy dociągamy starsze maile (portale ruszyły w listopadzie 2026). */
+const OLDER_SINCE = new Date("2026-11-01T00:00:00Z");
 
 const login = async () => parseLogin(await getSecret(POCZTA_SECRET));
 /** Czy hasło do skrzynki jest zapisane i da się je odczytać. */
@@ -127,6 +129,44 @@ export async function fetchMail(): Promise<repo.NewMail[]> {
   return fresh;
 }
 
+/** Które maile ze skrzynki trzeba dociągnąć: już minięte przez zwykły odbiór i jeszcze niezapisane w bazie. */
+export const missingUids = (found: number[], lastUid: number, validity: string, saved: Set<string>) =>
+  found.filter((u) => u <= lastUid && !saved.has(`${validity}-${u}`)).sort((a, b) => a - b);
+
+/**
+ * Dociąga maile starsze niż pierwszy odbiór (FIRST_DAYS), bo biura pisały na info@ przed podłączeniem skrzynki. Tylko odczyt,
+ * bez powiadomień. Nie rusza stanu zwykłego odbioru. Zwraca liczbę dopisanych albo null, gdy trzeba spróbować później.
+ */
+export async function fetchOlderMail(): Promise<number | null> {
+  const auth = await login();
+  const { uidValidity, lastUid } = await repo.mailState();
+  if (!auth || !uidValidity || !lastUid) return null;
+  let n = 0;
+  const client = new ImapFlow({ host: HOST, port: 993, secure: true, auth, logger: false, connectionTimeout: 20_000, socketTimeout: 60_000 });
+  client.on("error", () => {});
+  try {
+    await client.connect();
+    const lock = await client.getMailboxLock("INBOX", { readOnly: true });
+    try {
+      if (!client.mailbox || String(client.mailbox.uidValidity) !== uidValidity) return null;
+      const found = (await client.search({ since: OLDER_SINCE }, { uid: true })) || [];
+      const uids = missingUids(found, lastUid, uidValidity, await repo.savedBoxKeys());
+      const portals = uids.length ? await repo.listMailPortals() : [];
+      for (let i = 0; i < uids.length; i += MAX_PER_RUN) {
+        for await (const msg of client.fetch(uids.slice(i, i + MAX_PER_RUN), { uid: true, source: true }, { uid: true })) {
+          if (msg.source && (await repo.insertMail({ ...(await parseIncoming(msg.source, portals)), boxKey: `${uidValidity}-${msg.uid}` }))) n++;
+        }
+      }
+    } finally {
+      lock.release();
+    }
+    await client.logout().catch(() => {});
+    return n;
+  } finally {
+    client.close();
+  }
+}
+
 /** Powiadomienie do Witka tą samą drogą co o zgłoszeniach. Bez treści i adresu nadawcy, te są tylko w panelu. */
 async function notify(mails: repo.NewMail[]): Promise<void> {
   const config = crmStatsConfig();
@@ -142,6 +182,7 @@ const g = globalThis as unknown as { __pocztaTimer?: NodeJS.Timeout };
 export function startPoczta(): void {
   if (g.__pocztaTimer) return;
   let day = "";
+  let older = false;
   const step = async (name: string, fn: () => Promise<unknown>) => {
     try { await fn(); } catch (e) {
       const code = e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code) : "";
@@ -151,6 +192,11 @@ export function startPoczta(): void {
   const round = async () => {
     await step("potwierdzenia", sendConfirmations);
     await step("odbiór", async () => notify(await fetchMail()));
+    if (!older) await step("starsze maile", async () => {
+      const n = await fetchOlderMail();
+      older = n !== null;
+      if (n) console.log(`[poczta] dociągnięte starsze maile: ${n}`);
+    });
     const today = new Date().toISOString().slice(0, 10);
     if (day !== today) await step("usuwanie starych", async () => { await repo.purgeOldMail(); day = today; });
     g.__pocztaTimer = setTimeout(round, EVERY_MS);
