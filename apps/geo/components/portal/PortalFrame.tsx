@@ -17,8 +17,8 @@ export function validSlug(slug: string): boolean {
 
 /**
  * Wspólna rama stron szczegółów portalu: powłoka, nagłówek z przyciskami (portal, panel portalu) i zakładki.
- * Zakładki to osobne adresy (/admin/portale/<slug>/firmy itd.). Wszystko jest podglądem tylko do odczytu: decyzje
- * (zatwierdzanie, odrzucanie, publikacja) zostają w panelu samego portalu.
+ * Zakładki to osobne adresy (/admin/portale/<slug>/firmy itd.). Decyzje (firmy, domeny, miasta)
+ * zapisują akcje z app/admin/actions.ts przez funkcje bazy (lib/portal-zarzadzanie.ts).
  */
 export async function PortalFrame({ me, slug, tab, children, eyebrowExtra }: { me: User; slug: string; tab: string; children: (portal: NonNullable<Awaited<ReturnType<typeof getPortal>>>) => ReactNode | Promise<ReactNode>; eyebrowExtra?: ReactNode }) {
   if (!validSlug(slug)) notFound();
@@ -34,7 +34,7 @@ export async function PortalFrame({ me, slug, tab, children, eyebrowExtra }: { m
       <PageHeader
         eyebrow={<><Link href="/admin/portale">Portale</Link>{eyebrowExtra}</>}
         title={portal?.name ?? slug}
-        sub={portal ? <><Pill tone={portalTone(portal.status)} dot>{PORTAL_STATUS_LABEL[portal.status]}</Pill> {portal.domain ?? "brak domeny"}{portal.notes ? `. ${portal.notes}` : ""} Dane tego portalu z katalogu firm, tylko do odczytu.</> : undefined}
+        sub={portal ? <><Pill tone={portalTone(portal.status)} dot>{PORTAL_STATUS_LABEL[portal.status]}</Pill> {portal.domain ?? "brak domeny"}{portal.notes ? `. ${portal.notes}` : ""}</> : undefined}
         actions={
           <>
             {adminUrl ? <a className="btn sm" href={adminUrl} target="_blank" rel="noopener noreferrer">Otwórz panel portalu</a> : null}

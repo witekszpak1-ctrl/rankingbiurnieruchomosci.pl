@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PortalAdminLink, PortalFrame } from "@/components/portal/PortalFrame";
-import { classificationLabel, DomainStatus, FirmStatus, ReadOnlyNote, SubmissionStatus } from "@/components/portal/parts";
+import { setFirmStatusAction } from "@/app/admin/actions";
+import { Notice, one, type SP } from "@/components/Notice";
+import { PortalFrame } from "@/components/portal/PortalFrame";
+import { classificationLabel, DomainStatus, FirmStatus, SubmissionStatus } from "@/components/portal/parts";
 import { Card, DataTable, StatTile } from "@/components/ui/ui";
 import { formatDate, formatDateTime, UUID_RE } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
@@ -15,8 +17,9 @@ export const dynamic = "force-dynamic";
 
 const KIND_LABEL: Record<string, string> = { jdg: "jednoosobowa działalność", spolka: "spółka", inne: "inna forma" };
 
-export default async function PortalFirm({ params }: { params: Promise<{ slug: string; id: string }> }) {
+export default async function PortalFirm({ params, searchParams }: { params: Promise<{ slug: string; id: string }>; searchParams: SP }) {
   const { slug, id } = await params;
+  const sp = await searchParams;
   const me = await requireAdmin(`/admin/portale/${slug}/firmy/${id}`);
   if (!UUID_RE.test(id)) notFound();
   const base = `/admin/portale/${slug}`;
@@ -32,15 +35,33 @@ export default async function PortalFirm({ params }: { params: Promise<{ slug: s
         const factsTotal = facts.reduce((s, x) => s + x.n, 0);
         return (
           <>
-            <ReadOnlyNote>Karta firmy tylko do odczytu. Publikację, odrzucenie i zatwierdzenie domeny wykonasz w panelu portalu.</ReadOnlyNote>
+            <Notice error={one(sp.error)} ok={one(sp.ok)} />
             <h2 className="sec" style={{ marginTop: 0 }}>{firm.firmName} <span className="muted small">{firm.cityName}</span></h2>
             <p>
               <FirmStatus status={firm.status} />{" "}
-              <PortalAdminLink portalUrl={portal.url} path={`/firms/${firm.listingId}`}>Otwórz firmę w panelu portalu</PortalAdminLink>{" "}
               {firm.status === "published" && firm.listingSlug && portal.url ? (
                 <a className="btn ghost sm" href={`${portal.url.replace(/\/+$/, "")}/${firm.citySlug}/${firm.listingSlug}`} target="_blank" rel="noopener noreferrer">Profil na portalu</a>
               ) : null}
             </p>
+            <form action={setFirmStatusAction} className="decide">
+              <input type="hidden" name="slug" value={slug} />
+              <input type="hidden" name="item" value={firm.listingId} />
+              <input type="hidden" name="back" value={`${base}/firmy/${firm.listingId}`} />
+              {firm.status === "published" ? (
+                <>
+                  <button className="btn ghost sm" name="action" value="unpublish">Ukryj z katalogu</button>
+                  <button className="btn ghost sm danger" name="action" value="reject">Usuń z katalogu</button>
+                </>
+              ) : firm.status === "rejected" || firm.status === "removed" ? (
+                <span className="muted small">Firma jest usunięta z katalogu.</span>
+              ) : (
+                <>
+                  <label className="small"><input type="checkbox" name="force" value="1" /> dodaj mimo braków</label>
+                  <button className="btn sm" name="action" value="publish">Dodaj do katalogu</button>
+                  <button className="btn ghost sm danger" name="action" value="reject">Usuń z katalogu</button>
+                </>
+              )}
+            </form>
             <div className="g4">
               <StatTile label="Opublikowana" value={formatDate(firm.publishedAt)} note={`dodana ${formatDate(firm.createdAt)}`} />
               <StatTile label="Zebrane informacje" value={formatInt(firm.factsCount)} note={`ceny: ${formatInt(firm.pricesCount)}`} />
@@ -82,7 +103,7 @@ export default async function PortalFirm({ params }: { params: Promise<{ slug: s
                 />
               </Card>
             </div>
-            <Card flush className="mt-16" title="Domeny firmy" sub="Weryfikacja i klasyfikacja z powodami (jak w panelu portalu)">
+            <Card flush className="mt-16" title="Domeny firmy" sub="Weryfikacja i klasyfikacja z powodami">
               <DataTable
                 columns={[
                   { header: "Domena", cell: (d: (typeof domains)[number]) => (d.canonicalUrl ? <a href={d.canonicalUrl} target="_blank" rel="noopener noreferrer nofollow">{d.host}</a> : d.host) },

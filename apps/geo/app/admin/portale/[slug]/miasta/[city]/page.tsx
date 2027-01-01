@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PortalAdminLink, PortalFrame } from "@/components/portal/PortalFrame";
-import { classificationLabel, DomainStatus, FirmStatus, ReadOnlyNote } from "@/components/portal/parts";
+import { PortalFrame } from "@/components/portal/PortalFrame";
+import { classificationLabel, DomainStatus, FirmStatus } from "@/components/portal/parts";
 import { Card, DataTable, StatTile } from "@/components/ui/ui";
 import { formatDate } from "@/lib/admin-stats";
 import { requireAdmin } from "@/lib/auth";
@@ -19,7 +19,7 @@ export default async function PortalCity({ params }: { params: Promise<{ slug: s
   const base = `/admin/portale/${slug}`;
   return (
     <PortalFrame me={me} slug={slug} tab="miasta" eyebrowExtra={<> / <Link href={`${base}/miasta`}>Miasta</Link></>}>
-      {async (portal) => {
+      {async () => {
         const res = await safely(async () => {
           const progress = (await loadCityProgress(slug)).find((c) => c.slug === citySlug) ?? null;
           const firms = await loadCityFirms(slug, citySlug);
@@ -32,9 +32,7 @@ export default async function PortalCity({ params }: { params: Promise<{ slug: s
         const name = progress?.name ?? firms[0]?.cityName ?? citySlug;
         return (
           <>
-            <ReadOnlyNote />
             <h2 className="sec" style={{ marginTop: 0 }}>{name}</h2>
-            <p><PortalAdminLink portalUrl={portal.url} path="/cities">Miasta w panelu portalu</PortalAdminLink></p>
             <div className="g4">
               <StatTile label="Firm w katalogu" value={formatInt(progress?.published ?? firms.filter((f) => f.status === "published").length)} />
               <StatTile label="W przygotowaniu" value={formatInt(progress?.preparing ?? 0)} />

@@ -12,6 +12,10 @@ import { EMAIL_RE } from "@/lib/email";
 import { portalAddress, replySubject, withSignature } from "@/lib/poczta";
 import { getMail, getZgloszenieTarget, listMailPortals, setConfirmations, setMailStatus } from "@/lib/poczta-repo";
 import { sendPortalMail } from "@/lib/poczta-serwer";
+import {
+  addCity, CITY_ACTIONS, cleanPrompt, FIRM_ACTIONS, isCityAction, isFirmAction, setCityQueue, setDescribePrompt, setDomainDecision, setFirmStatus,
+} from "@/lib/portal-zarzadzanie";
+import { loadFirm } from "@/lib/portal-detail-repo";
 import { isSource, TARGET_STATUSES } from "@/lib/zgloszenia";
 import { setZgloszenieStatus } from "@/lib/zgloszenia-repo";
 
@@ -116,4 +120,79 @@ export async function setConfirmationsAction(form: FormData): Promise<void> {
   await requireAdmin("/admin/poczta");
   await setConfirmations(field(form, "on") === "1");
   redirect("/admin/poczta");
+}
+
+// Pole z identyfikatorem nazywa się „item”, nie „id”: React gubi wartość klikniętego przycisku, gdy formularz ma pole o nazwie „id”.
+const SLUG_RE = /^[a-z0-9-]{2,40}$/;
+const NO_MIGRATION = "Zapis nie powiódł się (czy migracja 0022 jest zastosowana?).";
+
+/** Powrót na stronę portalu z tymi samymi filtrami; obcy adres z formularza jest ignorowany. */
+function portalBack(form: FormData, slug: string, fallback: string) {
+  const root = `/admin/portale/${slug}/`;
+  const wanted = field(form, "back", 300);
+  const [path, search = ""] = wanted.split("?");
+  const back = path.startsWith(root) && /^[a-z0-9/-]+$/.test(path) ? path : root + fallback;
+  return (key: "ok" | "error", text: string): never => {
+    const params = new URLSearchParams(back === path ? search : "");
+    params.delete("ok");
+    params.delete("error");
+    params.set(key, text);
+    redirect(`${back}?${params}`);
+  };
+}
+
+/** Firma w portalu: do katalogu, ukryta albo usunięta. Na stronie portalu widać to po najwyżej 5 minutach. */
+export async function setFirmStatusAction(form: FormData): Promise<void> {
+  const me = await requireAdmin("/admin/portale");
+  const slug = field(form, "slug", 40);
+  if (!SLUG_RE.test(slug)) redirect("/admin/portale");
+  const id = field(form, "item");
+  const action = field(form, "action", 20);
+  const go = portalBack(form, slug, "firmy");
+  if (!UUID_RE.test(id) || !isFirmAction(action)) return go("error", "Niepoprawna firma.");
+  let error: string | null;
+  try {
+    const firm = await loadFirm(slug, id);
+    error = firm ? await setFirmStatus(slug, id, action, firm.firm.firmName, field(form, "force") === "1", me.email) : "Nie znaleziono firmy w tym portalu.";
+  } catch {
+    error = NO_MIGRATION;
+  }
+  go(error ? "error" : "ok", error ?? `${FIRM_ACTIONS[action]} Na portalu widać to po najwyżej 5 minutach.`);
+}
+
+export async function setDomainDecisionAction(form: FormData): Promise<void> {
+  const me = await requireAdmin("/admin/portale");
+  const slug = field(form, "slug", 40);
+  if (!SLUG_RE.test(slug)) redirect("/admin/portale");
+  const id = field(form, "item");
+  const decision = field(form, "decision", 10);
+  const go = portalBack(form, slug, "domeny");
+  if (!UUID_RE.test(id) || (decision !== "approve" && decision !== "reject")) return go("error", "Niepoprawna domena.");
+  const error = await setDomainDecision(slug, id, decision === "approve", me.email).catch(() => NO_MIGRATION);
+  go(error ? "error" : "ok", error ?? (decision === "approve" ? "Strona zatwierdzona." : "Strona odrzucona."));
+}
+
+export async function setCityQueueAction(form: FormData): Promise<void> {
+  const me = await requireAdmin("/admin/portale");
+  const slug = field(form, "slug", 40);
+  if (!SLUG_RE.test(slug)) redirect("/admin/portale");
+  const go = portalBack(form, slug, "miasta");
+  const action = field(form, "action", 10);
+  if (action === "add") {
+    const name = field(form, "name", 60).replace(/\s+/g, " ");
+    const error = await addCity(slug, name, me.email).catch(() => NO_MIGRATION);
+    return go(error ? "error" : "ok", error ?? `Miasto ${name} jest na liście, szukanie włączone.`);
+  }
+  const id = field(form, "item");
+  if (!UUID_RE.test(id) || !isCityAction(action)) return go("error", "Niepoprawne miasto.");
+  const error = await setCityQueue(slug, id, action, me.email).catch(() => NO_MIGRATION);
+  go(error ? "error" : "ok", error ?? CITY_ACTIONS[action]);
+}
+
+export async function setDescribePromptAction(form: FormData): Promise<void> {
+  const me = await requireAdmin("/admin/prompt");
+  const reset = field(form, "action", 10) === "reset";
+  const text = reset ? null : cleanPrompt(field(form, "text", 25_000));
+  const error = await setDescribePrompt(text, me.email).catch(() => NO_MIGRATION);
+  redirect(`/admin/prompt?${error ? "error" : "ok"}=${encodeURIComponent(error ?? (reset ? "Przywrócono wersję domyślną." : "Zapisano. Nowy prompt działa od najbliższej sesji pisania opisów."))}`);
 }

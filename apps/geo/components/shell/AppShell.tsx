@@ -39,6 +39,8 @@ function adminGroups(portalNav: { slug: string; name: string }[], waiting: numbe
         { href: "/admin/harmonogram", label: "Harmonogram", icon: "list" },
         { href: "/admin/robot", label: "Robot i kolejki", icon: "bolt" },
         { href: "/admin/koszty", label: "Koszty API", icon: "wallet" },
+        { href: "/admin/prompt", label: "Prompt opisów", icon: "quote" },
+        { href: "/admin/historia", label: "Historia zmian", icon: "list" },
       ],
     },
     { title: "Widoczność AI", items: [{ href: "/admin/widocznosc", label: "Widoczność w AI", icon: "sparkle" }, { href: "/admin/analizy", label: "Analizy na żywo", icon: "bolt" }] },

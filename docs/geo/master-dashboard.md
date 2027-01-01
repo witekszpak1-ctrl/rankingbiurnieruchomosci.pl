@@ -137,10 +137,14 @@ Decyzja Witka 1.01.2027: każdy portal ma własny e-mail w swojej domenie, potwi
 
 ## Szczegóły portalu (migracja `0007_portal_detail.sql`)
 
-`/admin/portale/<slug>` to sekcja z zakładkami (podgląd tylko do odczytu, te same dane co panel katalogu `apps/web /admin`, ograniczone do branży portalu).
+`/admin/portale/<slug>` to sekcja z zakładkami (te same dane co panel katalogu `apps/web /admin`, ograniczone do branży portalu).
 Ramka `components/portal/PortalFrame.tsx` daje przyciski "Otwórz panel portalu" (`<adres portalu>/admin`), "Portal" i "Vercel"; w tabelach są odnośniki
 do odpowiednich miejsc w panelu portalu (lista firm, karta firmy, miasta, znalezione strony, kolejka weryfikacji, automat, zapytania, zgłoszenia, wiadomości, oferty).
-Decyzje (zatwierdzanie, odrzucanie, publikacja, kolejka miast) zostają w panelu portalu.
+Decyzje podejmuje się tutaj (od 1.01.2027, `db/geo/0022_zarzadzanie_portalami.sql`, `lib/portal-zarzadzanie.ts`): karta firmy (dodaj, ukryj, usuń z katalogu),
+`/domeny` (zatwierdź, odrzuć), `/miasta` (nowe miasto, następne, dokładnie, włącz, wyłącz), `/admin/prompt` (prompt opisów), `/admin/historia` (kto, co, kiedy).
+Rola `geo_app` nie pisze do tabel katalogu: zapis idzie przez funkcje bazy, każda zostawia wpis w `audit_log`. Strona portalu odświeża się po najwyżej 5 minutach.
+W formularzu z kilkoma przyciskami nie nazywaj pola „id”: React gubi wtedy wartość klikniętego przycisku.
+W panelu portalu zostają: blog, limity API, tekst na stronie miasta i podgląd ofert.
 
 | Adres | Zawartość |
 |---|---|
