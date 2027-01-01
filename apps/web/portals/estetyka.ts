@@ -74,6 +74,9 @@ export const estetyka = servicePortal({
     { title: "Porównaj ceny i informacje", text: "Profil pokazuje zabiegi i ceny, które klinika sama podaje na swojej stronie, dane z rejestru oraz ocenę z Map Google." },
     { title: "Umów konsultację z lekarzem", text: "Zadzwoń albo wyślij zapytanie. O tym, czy zabieg jest dla Ciebie, decyduje lekarz po badaniu i rozmowie, a nie miejsce w rankingu." },
   ],
+  homeWhyLead:
+    "Sprawdzamy stronę kliniki i szukamy jej danych w rejestrach publicznych. Jeśli nie udało się ich potwierdzić, widać to na profilu.",
+  homeWhyRegistry: "NIP ze strony porównujemy z KRS i wykazem VAT. Wynik jest na profilu kliniki.",
   methodologyNote:
     "Ranking nie ocenia jakości leczenia, efektów zabiegów ani kwalifikacji lekarzy i nie zastępuje porady lekarskiej. Opisuje wyłącznie dane ze stron placówek, z rejestrów publicznych i z Map Google: staż, jawność cennika, zakres zabiegów, informacje dla pacjenta i opinie. Salonów kosmetycznych nie ma w katalogu.",
   extraFaq: [

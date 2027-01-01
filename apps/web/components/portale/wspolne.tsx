@@ -163,14 +163,15 @@ export function WhyText() {
     <>
       <h2>Sprawdzamy, zanim pokażemy</h2>
       <p className="ph-lead">
-        {`Do katalogu trafiają tylko ${u.pl.nom}, których stronę i dane potwierdziliśmy w rejestrach publicznych.`}
+        {portal.texts.homeWhyLead ??
+          `Do katalogu trafiają tylko ${u.pl.nom}, których stronę i dane potwierdziliśmy w rejestrach publicznych.`}
       </p>
     </>
   );
 }
 
 const WHY: { icon: IconName; title: string; text: string }[] = [
-  { icon: "shield", title: "Dane z rejestrów", text: "NIP, nazwa i adres zgodne z KRS lub wykazem VAT." },
+  { icon: "shield", title: "Dane z rejestrów", text: portal.texts.homeWhyRegistry ?? "NIP, nazwa i adres zgodne z KRS lub wykazem VAT." },
   { icon: "scale", title: "Jawna metodologia", text: "Każdy punkt w rankingu ma opisane źródło i wagę." },
   { icon: "ban", title: "Bez płatnych pozycji", text: "Kolejność nie zależy od pieniędzy." },
   { icon: "refresh", title: "Codzienna aktualizacja", text: portal.texts.homeWhyDaily },
