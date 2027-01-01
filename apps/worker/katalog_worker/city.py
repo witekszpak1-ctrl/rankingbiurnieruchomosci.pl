@@ -89,6 +89,10 @@ _ABBREVIATIONS = {"wlkp": "wielkopolski", "wielkop": "wielkopolski", "maz": "maz
                   "opol": "opolski", "tryb": "trybunalski", "swietokrz": "swietokrzyski"}
 
 
+# Angielskie nazwy w adresach na stronach ("00-001 Warsaw"): bez tego powstaje osobne miasto "Warsaw".
+_ENGLISH_NAMES = {"warsaw": "warszawa", "cracow": "krakow"}
+
+
 def _expand_in_text(words: list[str]) -> list[str]:
     """Skróty nazw w treści strony ("Gorzów Wlkp."). Bez "lub": w zwykłym tekście to spójnik, nie "Lubelski"."""
     return [w if w == "lub" else _ABBREVIATIONS.get(w, w) for w in words]
@@ -121,7 +125,7 @@ def _offices(hits: Iterable[AddressHit]) -> list[tuple[str, list[str], str]]:
         for i, tok in enumerate(tokens(hit.city)):
             if tok in _ADDRESS_STOP_WORDS:
                 break
-            city_tokens.append(_ABBREVIATIONS.get(tok, tok) if i > 0 else tok)
+            city_tokens.append(_ABBREVIATIONS.get(tok, tok) if i > 0 else _ENGLISH_NAMES.get(tok, tok))
         if city_tokens and city_tokens[0] not in PLACEHOLDER_CITY_WORDS:
             out.append((hit.postcode, city_tokens[:3], hit.city))
     return out
@@ -234,7 +238,7 @@ def decide_city(
         code, raw = next(((c, r) for c, o, r in with_codes if _city_key(o, known) == best), (None, ""))
         name = _display_name(list(best), known)
         words = re.split(r"[\s,]+", raw.strip())
-        if tuple(best) not in known and len(words) >= len(best):
+        if tuple(best) not in known and fold(words[0]) not in _ENGLISH_NAMES and len(words) >= len(best):
             name = " ".join(w[:1].upper() + w[1:] for w in words[: len(best)])  # pisownia z adresu, z polskimi znakami
         decision = CityDecision(name, SOURCE_ADDRESS, postcode=code)
     elif hint_mentioned():

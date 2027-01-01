@@ -28,3 +28,9 @@ def test_only_clinics_have_the_switch():
     assert load_vertical("estetyka").publication.city_from_site is True
     for slug in ("nieruchomosci", "rachunkowe", "weterynarze"):
         assert load_vertical(slug).publication.city_from_site is False
+
+
+def test_english_city_name_in_address_is_the_polish_city():
+    hits = [AddressHit("00-001", "Warsaw", "ul. Prosta 1, 00-001 Warsaw")]
+    assert decide_city(None, "Warszawa", "", hits, KNOWN).city == "Warszawa"
+    assert decide_city(None, None, "", hits, KNOWN).city == "Warszawa"
