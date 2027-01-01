@@ -3,7 +3,7 @@
 import { requestScope } from "./admin-scope";
 import { isUndefinedColumn } from "./analytics";
 import { query } from "./db";
-import { verticalSlug } from "./vertical-scope";
+import { verticalIdSql, verticalSlug } from "./vertical-scope";
 
 export const REQUEST_KINDS = ["correction", "removal", "other"] as const;
 export type RequestKind = (typeof REQUEST_KINDS)[number];
@@ -39,36 +39,53 @@ export function isValidNip(nip: string): boolean {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
- * Której firmy dotyczy zgłoszenie (Witek 1.01.2027: „musisz pisać, jakiego profilu to jest”). Zapisujemy to jako pierwszą linię
- * treści, bo tabela requests nie ma na to kolumny. Czyta ją skrzynka AI Stats: apps/geo/lib/zgloszenia.ts (splitMessage).
+ * Z którego profilu wysłano formularz „Dla firm” (Witek 1.01.2027: „wystarczy, że będziemy wiedzieć, z którego formularza został
+ * wysłany”). Ustalamy to sami, nadawca niczego nie podaje. Zapis to pierwsza linia treści, bo tabela requests nie ma na to
+ * kolumny. Czyta ją skrzynka AI Stats: apps/geo/lib/zgloszenia.ts (splitMessage).
  */
-export const FIRM_PREFIX = "Dotyczy profilu: ";
-export const FIRM_MAX = 200;
-/** Baza przyjmuje 2000 znaków razem z linią o firmie. */
+export const PROFILE_PREFIX = "Dotyczy profilu: ";
+/** Baza przyjmuje 2000 znaków razem z linią o profilu. */
 export const MESSAGE_MAX = 1700;
 
-/** Ścieżka profilu z linku „Zgłoś korektę” (?profil=/miasto/firma) zamieniona na pełny adres. Cokolwiek innego = puste. */
-export function firmFromProfile(profil: unknown, siteUrl: string): string {
-  return typeof profil === "string" && /^\/[a-z0-9-]{1,90}\/[a-z0-9-]{1,90}$/.test(profil) && siteUrl.length + profil.length <= FIRM_MAX ? siteUrl + profil : "";
+const PROFILE_PATH = /^\/([a-z0-9-]{1,90})\/([a-z0-9-]{1,90})$/;
+
+/** Ścieżka profilu: z linku (?profil=/miasto/firma), a bez niego ze strony, z której ktoś przeszedł do formularza. */
+export function profilePath(profil: unknown, referer: string | null, siteUrl: string): string | null {
+  if (typeof profil === "string" && PROFILE_PATH.test(profil)) return profil;
+  try {
+    const from = new URL(referer ?? "");
+    return from.host === new URL(siteUrl).host && PROFILE_PATH.test(from.pathname) ? from.pathname : null;
+  } catch {
+    return null;
+  }
 }
 
-/** `message` zawiera już linię o firmie. */
+/** Profil z bazy, więc adres innej podstrony (np. wpisu bloga) albo zmyślony nie przejdzie. */
+export async function findProfile(path: string | null): Promise<{ name: string; path: string } | null> {
+  const m = path?.match(PROFILE_PATH);
+  if (!m) return null;
+  const rows = await query<{ name: string }>(
+    `select b.name from listings l join brands b on b.id = l.brand_id join cities c on c.id = l.city_id
+      where c.slug = $1 and l.slug = $2 and l.status = 'published' and l.vertical_id = ${verticalIdSql()} limit 1`,
+    [m[1], m[2]],
+  );
+  return rows[0] ? { name: rows[0].name, path: m[0] } : null;
+}
+
+export const withProfile = (message: string, url: string | null) => (url ? `${PROFILE_PREFIX}${url}\n\n${message}` : message);
+
 export type RequestInput = { kind: RequestKind; nip: string | null; email: string; message: string };
-export type ErrorCode = "kind" | "firm" | "nip" | "email" | "message";
+export type ErrorCode = "kind" | "nip" | "email" | "message";
 export type Validation = { ok: true; value: RequestInput } | { ok: false; code: ErrorCode };
 
 export function validateRequestInput(raw: {
   kind?: unknown;
-  firm?: unknown;
   nip?: unknown;
   email?: unknown;
   message?: unknown;
 }): Validation {
   const kind = String(raw.kind ?? "");
   if (!(REQUEST_KINDS as readonly string[]).includes(kind)) return { ok: false, code: "kind" };
-
-  const firm = String(raw.firm ?? "").trim().replace(/\s+/g, " ");
-  if (firm.length < 2 || firm.length > FIRM_MAX) return { ok: false, code: "firm" };
 
   const nip = String(raw.nip ?? "").replace(/[\s-]/g, "");
   if (nip && !isValidNip(nip)) return { ok: false, code: "nip" };
@@ -79,7 +96,7 @@ export function validateRequestInput(raw: {
   const message = String(raw.message ?? "").replace(/\r\n/g, "\n").trim();
   if (message.length < 10 || message.length > MESSAGE_MAX) return { ok: false, code: "message" };
 
-  return { ok: true, value: { kind: kind as RequestKind, nip: nip || null, email, message: `${FIRM_PREFIX}${firm}\n\n${message}` } };
+  return { ok: true, value: { kind: kind as RequestKind, nip: nip || null, email, message } };
 }
 
 export async function countRecentRequests(email: string): Promise<{ total: number; byEmail: number }> {

@@ -17,7 +17,7 @@ import { safely } from "@/lib/master-repo";
 import { portalAddress, type PortalMail } from "@/lib/poczta";
 import { listMailPortals, type Mail, mailsFor, markRead } from "@/lib/poczta-repo";
 import { itemKey, neighbour, parseItem, snippet, threadState } from "@/lib/skrzynka";
-import { type Filter, FORM_LABEL, inboxHref, kindLabel, nipCheck, parseFilter, profileUrl, splitMessage, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
+import { type Filter, FORM_LABEL, inboxHref, kindLabel, NO_PROFILE, nipCheck, parseFilter, profileUrl, splitMessage, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
 import { getZgloszenie, LIST_LIMIT, listZgloszenia, loadOpenCounts, MIGRATION_0020_HINT, type Zgloszenie } from "@/lib/zgloszenia-repo";
 
 export const metadata = { title: "Zgłoszenia z portali" };
@@ -85,9 +85,9 @@ function Detail({ row, filter, mails, fresh, portals, nextKey }: { row: Zgloszen
               <>
                 {firm.url ? <a href={firm.url} target="_blank" rel="noopener noreferrer">Otwórz na portalu</a> : <span>{firm.name}</span>}
                 {row.source === "claims" && row.portal && row.listingId ? <Link href={`/admin/portale/${row.portal}/firmy/${row.listingId}`}>Karta w naszej bazie</Link> : null}
-                {row.firmName && firm.about && firm.about !== firm.url ? <span className="muted">w formularzu: {firm.about}</span> : null}
+                {row.firmName && firm.about && firm.about !== firm.url ? <span className="muted">w zgłoszeniu: {firm.about}</span> : null}
               </>
-            ) : <Pill tone="bad">nie podano, którego dotyczy</Pill>}
+            ) : <span className="muted">{NO_PROFILE}</span>}
           </Field>
         </dl>
         <div className="ib-thread">

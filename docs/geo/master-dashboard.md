@@ -123,7 +123,7 @@ Decyzja Witka 31.12.2026: wszystko, co ludzie wysyłają na portalach, trafia do
 - „Wyślij i oznacz jako załatwione” zamyka zgłoszenie dopiero po udanej wysyłce. Gdy wysyłka się nie uda, treść zostaje w polu.
 - E-mail o nowych: `lib/zgloszenia-mail.ts`, co 2 minuty, uruchamia go `instrumentation.ts`. Wysyła Witek CRM
   (`POST /api/webhooks/aistats/zgloszenia`), token `CRM_STATS_TOKEN` ten sam co w „Ruch i boty”. Bez niego maili nie ma. W mailu nie ma danych osobowych, tylko portal, formularz, profil firmy i link.
-- Którego profilu dotyczy wiadomość ze strony „Dla firm”: wymagane pole formularza, zapisane jako pierwsza linia treści „Dotyczy profilu: ...” (`apps/web/lib/requests.ts`, odczyt `splitMessage`). Link „Zgłoś korektę” na profilu wypełnia je sam.
+- Z którego profilu jest wiadomość ze strony „Dla firm”: portal ustala to sam (link `?profil=` albo strona, z której ktoś przyszedł), a nadawca niczego nie podaje. Zapis: pierwsza linia treści „Dotyczy profilu: ...” (`apps/web/lib/requests.ts`, odczyt `splitMessage`). Wejście z menu = „wysłane z formularza ogólnego”, wtedy firmę rozpoznajemy po NIP i treści.
 - Kontakt od właściciela: karta firmy i lista firm pokazują imię, telefon i e-mail ze zgłoszeń (bez odrzuconych i próśb o usunięcie). Nigdy nie wpisujemy go do
   `contacts`, bo stamtąd telefon trafia na publiczny profil.
 - Nowy portal nie wymaga niczego: zapisuje do tej samej bazy.

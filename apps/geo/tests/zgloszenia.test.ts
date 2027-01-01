@@ -42,7 +42,7 @@ describe("e-mail o zgłoszeniach", () => {
     expect(line(`Dotyczy profilu: ${url}\n\nTajna treść`)).toContain(`Profil: ${url}. Skąd: formularz na stronie „Dla firm”.`);
     expect(line("Dotyczy profilu: Biuro Beta, Gdynia\n\nTajna treść")).toContain("Profil: Biuro Beta, Gdynia.");
     expect(line("Dotyczy profilu: jan@firma.pl\n\nx")).toContain("podany w treści zgłoszenia");
-    expect(line("Proszę usunąć wpis")).toContain("nie podano, którego dotyczy");
+    expect(line("Proszę usunąć wpis")).toContain("nie z profilu");
     expect(line("Dotyczy profilu: Biuro Beta\n\nTajna treść")).not.toContain("Tajna");
     expect(splitMessage("requests", "Dotyczy profilu: Beta\n\nA\nB")).toEqual({ about: "Beta", text: "A\nB" });
   });
