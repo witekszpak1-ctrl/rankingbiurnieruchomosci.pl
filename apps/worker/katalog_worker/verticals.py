@@ -89,6 +89,9 @@ class PublicationConfig(BaseModel):
     # Miasto ze strony firmy (adres, potem wzmianka o mieście wyszukiwania) przed siedzibą z rejestru. Dla branż, w których
     # siedziba to często mieszkanie albo biuro rachunkowe (gabinety lekarzy). Domyślnie rejestr pierwszy, jak dotąd.
     city_from_site: bool = False
+    # Wyrażenie regularne (bez rozróżniania wielkości liter): wpis, którego opis do niego pasuje, nie jest publikowany.
+    # Kliniki: salony kosmetyczne (decyzja właściciela 31.12.2026: na portalu ich nie ma).
+    exclude_description: str | None = None
 
 
 class RankingConfig(BaseModel):

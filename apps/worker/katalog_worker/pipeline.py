@@ -1634,7 +1634,8 @@ def stage_publish_ready(ctx: Context, limit: int = 200) -> dict:
         return {}  # żaden wpis tej branży nie ma zwalidowanego opisu: bramka nie przepuści nic, nie liczymy reszty
     min_facts = int(repo.setting("publish_min_facts", 6))
     counts: Counter = Counter()
-    rows = repo.listings_ready_to_publish(min_facts, limit, vertical_id, require_checks=publish_requires_checks(ctx))
+    rows = repo.listings_ready_to_publish(min_facts, limit, vertical_id, require_checks=publish_requires_checks(ctx),
+                                           exclude_description=ctx.vertical.publication.exclude_description)
     if not rows:
         return {}
     known = known_cities(repo.city_names())
