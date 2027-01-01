@@ -459,10 +459,8 @@ describe("portale 3-8 (oze, remonty, budowlane, warsztaty, przeprowadzki, wetery
 
 describe("licznik WitekCRM", () => {
   it("każdy portal ma własny klucz, ranking nieruchomości zachowuje dotychczasowy", () => {
-    // estetyka dostanie klucz po wyborze domeny; bez klucza skrypt licznika się nie ładuje (CookieConsent)
-    const keys = Object.values(PORTALS).filter((p) => p.slug !== "estetyka").map((p) => p.pulseSite);
-    expect(PORTALS.estetyka.pulseSite).toBe("");
-    expect(keys).toHaveLength(8);
+    const keys = Object.values(PORTALS).map((p) => p.pulseSite);
+    expect(keys).toHaveLength(9);
     expect(keys.every((k) => /^ws_[0-9a-f]{16}$/.test(k))).toBe(true);
     expect(new Set(keys).size).toBe(keys.length);
     expect(PORTALS.nieruchomosci.pulseSite).toBe("ws_65be8380404a2bd8");

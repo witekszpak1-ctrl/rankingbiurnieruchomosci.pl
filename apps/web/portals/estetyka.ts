@@ -9,7 +9,7 @@ import { servicePortal } from "./service-portal";
 
 export const estetyka = servicePortal({
   slug: "estetyka",
-  pulseSite: "", // licznik WitekCRM: klucz dopisujemy po podłączeniu domeny
+  pulseSite: "ws_da8ad4ee0cc10716", // licznik WitekCRM tej strony
   brand: "Ranking Klinik Estetycznych",
   siteName: "Ranking klinik estetycznych",
   shortName: "RK",
