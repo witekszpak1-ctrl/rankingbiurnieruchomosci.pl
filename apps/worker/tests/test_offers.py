@@ -331,3 +331,33 @@ def test_rent_word_in_card_title_marks_price_as_monthly():
 
     card = BeautifulSoup('<div><h3>Wrocław Lokal użytkowy - Wynajem</h3><b class="cena">2 900 zł</b></div>', "lxml").div
     assert price_from_card(card, "https://biuro.pl/oferta/FW020053") == (2900.0, "PLN", "month")
+
+
+def test_price_per_square_metre_is_not_the_offer_price():
+    cards = "".join(f"""<div class="oferta"><div class="ofe-img"><a href="mieszkania-na-sprzedaz-67m2-katowice-o11514{i}5">
+      <img src="x.jpg"></a></div><h2>Katowice, Ligota mieszkanie na sprzedaż</h2>
+      <div class="propertiesRow cenazamsup2sup"><b>Cena za m<sup>2</sup></b><div>11 881,04 zł</div></div>
+      <div class="cena"><div class="mainPrice"><span>cena</span> 799 000 <span>zł</span></div></div></div>""" for i in range(3))
+    offers, _ = extract_offers(page(cards), "https://biuro.pl/oferty/mieszkania/sprzedaz")
+    assert [o.price_amount for o in offers] == [799000.0] * 3
+
+
+def test_jsonld_offers_take_missing_price_from_card():
+    items, cards = [], []
+    for i in range(3):
+        url = f"https://biuro.pl/oferty/pruszkow/mieszkanie-pruszkow-40-m2-002{i}/"
+        items.append(f'{{"@type":"ListItem","url":"{url}","name":"Mieszkanie Pruszków, 40 m2"}}')
+        cards.append(f'<a class="card" href="{url}"><h3>Mieszkanie Pruszków</h3><div class="card__price">2 500 zł/mies.</div></a>')
+    html = page(f'<script type="application/ld+json">{{"@type":"ItemList","itemListElement":[{",".join(items)}]}}</script>' + "".join(cards))
+    offers, method = extract_offers(html, "https://biuro.pl/oferty/")
+    assert method == "jsonld"
+    assert [(o.price_amount, o.price_period) for o in offers] == [(2500.0, "month")] * 3
+
+
+def test_guides_about_flats_are_not_offers():
+    guides = "".join(f'<div class="box"><h3><a href="/{s}/">{t}</a></h3></div>' for s, t in (
+        ("koszty-zakupu-mieszkania", "Koszty zakupu mieszkania"), ("jak-sprzedac-mieszkanie", "Jak sprzedać mieszkanie"),
+        ("umowa-najmu-mieszkania", "Umowa najmu mieszkania"), ("odbior-mieszkania-od-dewelopera", "Odbiór mieszkania")))
+    assert extract_offers(page(guides), "https://biuro.pl/") == ([], None)
+    materials = "".join(f'<a href="material,dom-na-sprzedaz-na-co-uwazac,{260 + i}.html">Dom na sprzedaż: na co uważać {i}</a>' for i in range(4))
+    assert extract_offers(page(materials), "https://biuro.pl/") == ([], None)

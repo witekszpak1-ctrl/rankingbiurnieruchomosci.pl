@@ -10,7 +10,7 @@ export const CITY_RANKING_MIN = 5; // poniżej tej liczby firm pokazujemy listę
 export const PRICE_STAT_MIN = 3; // minimalna próba do publikacji mediany prowizji
 
 const PARAMETER_DEFS = [
-  { key: "rejestr", label: "Potwierdzenie w rejestrze", whenMissing: "0 punktów: brak potwierdzenia to wynik sprawdzenia", description: "Firma potwierdzona w KRS albo w wykazie podatników VAT (NIP ze strony zgodny z rejestrem). Firmy bez potwierdzenia są w katalogu, ale niżej w rankingu." },
+  { key: "rejestr", label: "Potwierdzenie w rejestrze", whenMissing: "0 punktów: brak potwierdzenia to wynik sprawdzenia", description: "Firma potwierdzona w KRS, CEIDG albo w wykazie podatników VAT (NIP ze strony albo podany przez firmę, zgodny z rejestrem). Firmy bez potwierdzenia są w katalogu, ale niżej w rankingu." },
   { key: "staz", label: "Staż w rejestrze", whenMissing: "pomijany (brak daty wpisu do rejestru)", description: "Lata od wpisu do rejestru (pełna punktacja od 15 lat)." },
   { key: "jawnosc_cennika", label: "Jawność cennika", whenMissing: "0 punktów: strona nie podaje cen", description: "Firma publikuje ceny usług na swojej stronie (przy opisie usług albo na osobnej stronie z cennikiem)." },
   { key: "spojnosc_danych", label: "Spójność danych", whenMissing: "pomijany (brak wyniku weryfikacji)", description: "Zgodność strony firmy z danymi rejestrów (NIP, nazwa, adres)." },
@@ -38,10 +38,11 @@ export const PARAMETERS: Parameter[] = buildParameters(currentPortal().ranking.w
 
 /** Wersja metodologii i historia zmian (strona /metodologia). Każda zmiana wag lub parametrów dostaje wpis. */
 export const METHODOLOGY = {
-  version: "1.2",
+  version: "1.3",
   published: "2026-11-10",
-  modified: "2026-11-30",
+  modified: "2027-01-01",
   changes: [
+    { version: "1.3", date: "2027-01-01", text: "Potwierdzenie w rejestrze także na podstawie numeru NIP podanego nam przez firmę i wpisu w CEIDG (jednoosobowe firmy spoza wykazu VAT). Wagi bez zmian." },
     { version: "1.2", date: "2026-11-30", text: "Nowy parametr „Informacje dla klienta” (lista zależy od branży i jest widoczna na profilu). Jawność cennika obejmuje także cennik na osobnej podstronie firmy." },
     { version: "1.1", date: "2026-11-14", text: `Wagi pokazane jako udział w 100 punktach (bez zmiany wyników), opis parametrów pomijanych i ocenianych na 0, przykład wyliczenia dla prawdziwego ${unitForms().sg.gen}, opinie z Google na profilach.` },
     { version: "1.0", date: "2026-11-10", text: `Pierwsza wersja: potwierdzenie w rejestrze, staż, jawność cennika, spójność danych, zakres usług, opinie w Google${currentPortal().features.offers ? ", aktualne oferty" : ""}.` },

@@ -61,13 +61,13 @@ export default async function MethodologyPage() {
       <div className="answer">
         <strong>W skrócie</strong>
         <p>
-          Do katalogu trafiają {firmPhrase("few")}{` z własną stroną internetową. ${u.cap(u.pl.nom)}, których NIP ze strony zgadza się z rejestrem publicznym, oznaczamy jako potwierdzone. ${u.cap(u.pl.nom)} bez takiego potwierdzenia (najczęściej brak NIP na stronie) też publikujemy, ale z wyraźnym oznaczeniem i niżej w rankingu. Wynik liczymy z mierzalnych parametrów ze strony firmy, rejestrów i Map Google. Płatność nie wpływa na pozycję.`}
+          Do katalogu trafiają {firmPhrase("few")}{` z własną stroną internetową. ${u.cap(u.pl.nom)}, których NIP (ze strony albo podany nam przez firmę) zgadza się z rejestrem publicznym, oznaczamy jako potwierdzone. ${u.cap(u.pl.nom)} bez takiego potwierdzenia (najczęściej brak NIP na stronie) też publikujemy, ale z wyraźnym oznaczeniem i niżej w rankingu. Wynik liczymy z mierzalnych parametrów ze strony firmy, rejestrów i Map Google. Płatność nie wpływa na pozycję.`}
         </p>
       </div>
 
       <h2>Skąd bierzemy dane</h2>
       <ul className="plain">
-        <li>Rejestry publiczne: KRS (Ministerstwo Sprawiedliwości) i wykaz podatników VAT (Ministerstwo Finansów).</li>
+        <li>Rejestry publiczne: KRS (Ministerstwo Sprawiedliwości), wykaz podatników VAT (Ministerstwo Finansów), a na zgłoszenie firmy także CEIDG.</li>
         <li>Oficjalna strona internetowa firmy: {texts.siteDataList}.</li>
         <li>{`Mapy Google: średnia ocena i liczba opinii, jeśli ${u.sg.nom} ma tam profil.`}</li>
       </ul>
@@ -80,7 +80,7 @@ export default async function MethodologyPage() {
         <li>Znajdujemy kandydata na oficjalną stronę i odrzucamy katalogi, portale ogłoszeniowe, artykuły i strony niezwiązane z branżą.</li>
         <li>Odczytujemy z niej NIP i sprawdzamy go w rejestrach (suma kontrolna, status podmiotu, nazwa, adres).</li>
         <li>
-          {`Gdy NIP ze strony zgadza się z rejestrem, ${u.sg.nom} jest oznaczon${u.by("e", "a", "y")} jako potwierdzon${u.by("e", "a", "y")} w rejestrze. Firmy wykreślone lub nieaktywne w rejestrze odrzucamy.`}
+          {`Gdy NIP ze strony albo podany nam przez firmę zgadza się z rejestrem, ${u.sg.nom} jest oznaczon${u.by("e", "a", "y")} jako potwierdzon${u.by("e", "a", "y")} w rejestrze. Firmy wykreślone lub nieaktywne w rejestrze odrzucamy.`}
         </li>
         <li>
           {`Gdy strona nie podaje NIP albo dane nie zgadzają się z rejestrem, ${u.sg.acc} publikujemy z oznaczeniem „bez potwierdzenia w rejestrze”. Nie dostaje wtedy punktów za potwierdzenie w rejestrze ani za staż, a ${u.his} opis opiera się wyłącznie na stronie ${u.sg.gen}.`}
