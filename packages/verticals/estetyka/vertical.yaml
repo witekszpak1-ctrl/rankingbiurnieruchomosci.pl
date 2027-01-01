@@ -65,6 +65,8 @@ search:
 publication:
   city_from_site: true   # lekarze często rejestrują firmę w domu, więc miasto bierzemy najpierw ze strony kliniki
   min_facts: 6
+  # Opis nazywa firmę salonem kosmetycznym, urody albo piękności: nie publikujemy. Salon optyczny czy fryzjerski nie pasuje.
+  exclude_description: 'salon(em|ie|u)?\s+(kosmetyczn|urody|piękności|kosmetologi)'
 
 pricing:
   services:

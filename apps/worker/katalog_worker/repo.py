@@ -828,19 +828,27 @@ class Repo:
 
     def listings_ready_to_publish(
         self, min_facts: int, limit: int, vertical_id: str | None = None, require_checks: bool = False,
+        exclude_description: str | None = None,
     ) -> list[dict]:
         """Wpisy spełniające bramkę publikacji: domena zweryfikowana, zwalidowany opis, minimum faktów.
 
         require_checks (nowe branże): dodatkowo firma ma za sobą próbę odczytu logo i zdjęcia (brands.image_checked_at,
         ustawia je krok contacts także gdy nic nie znalazł) i próbę sprawdzenia ocen Google (wiersz google_places).
         Bramka pyta o próbę, nie o wynik (decyzja właściciela z 30.11.2026): nieudane sprawdzenie nie blokuje dodania,
-        oceny dojdą przy ponownej próbie."""
+        oceny dojdą przy ponownej próbie.
+
+        exclude_description: wpisy z opisem pasującym do wyrażenia pomijamy (publication.exclude_description)."""
         checks = (
             """and b.image_checked_at is not null
                  and exists (select 1 from google_places g where g.brand_id = b.id)"""
             if require_checks else ""
         )
         listing_scope, listing_params = ("true", ()) if vertical_id is None else ("l.vertical_id = %s", (str(vertical_id),))
+        excluded, excluded_params = ("", ())
+        if exclude_description:
+            excluded = """and coalesce((select x.body::text from descriptions x where x.brand_id = b.id
+                       and x.status <> 'rejected' order by x.version desc limit 1), '') !~* %s"""
+            excluded_params = (exclude_description,)
         return self.conn.execute(
             f"""select l.id, l.vertical_id, l.city_id, l.slug, c.name as city_name, b.id as brand_id, b.name as brand_name,
                       (select d.city_hint from domains d where d.brand_id = b.id
@@ -858,9 +866,10 @@ class Repo:
                        order by x.version desc limit 1) = 'validated'
                  and (select count(*) from facts f where f.brand_id = b.id and f.is_current) >= %s
                  {checks}
+                 {excluded}
                  and {listing_scope}
                order by l.created_at limit %s""",
-            (min_facts, *listing_params, limit),
+            (min_facts, *excluded_params, *listing_params, limit),
         ).fetchall()
 
     def brand_has_listing_in_city(self, brand_id: str, vertical_id: str, city_id: str, except_listing_id: str) -> bool:
