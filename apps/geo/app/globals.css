@@ -328,6 +328,9 @@ h3.sec { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transfo
   background: none; border: 0; box-shadow: none; width: 100%; text-align: left; justify-content: flex-start; white-space: normal;
 }
 .nav-a:hover, .nav-btn:hover { background: var(--sunken); color: var(--ink); }
+/* Długie domeny portali łamią się w menu zamiast wychodzić poza kartę i ściskać ikonę. */
+.nav-a { min-width: 0; overflow-wrap: anywhere; }
+.nav-a svg { flex: none; }
 .nav-a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; }
 .nav-a .badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: var(--r-pill); background: var(--brand); color: var(--on-brand); }
 /* Czerwony licznik: ktoś czeka na odpowiedź (zgłoszenia z portali). */

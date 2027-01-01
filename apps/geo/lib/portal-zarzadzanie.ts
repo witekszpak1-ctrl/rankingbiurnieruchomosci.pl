@@ -57,7 +57,7 @@ export type AuditRow = { id: string; at: Date; actor: string; action: string; en
 
 export async function loadAuditLog(limit = 200): Promise<AuditRow[]> {
   return query<AuditRow>(
-    `select id::text, at, actor, action, entity_name as "entityName", entity_type as "entityType" from geo.v_audit_log order by id desc limit $1`,
+    `select id::text, at, actor, action, entity_name as "entityName", entity_type as "entityType" from geo.v_audit_log order by at desc, id desc limit $1`,
     [limit],
   );
 }
