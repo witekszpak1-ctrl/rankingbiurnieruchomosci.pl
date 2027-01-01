@@ -361,3 +361,12 @@ def test_guides_about_flats_are_not_offers():
     assert extract_offers(page(guides), "https://biuro.pl/") == ([], None)
     materials = "".join(f'<a href="material,dom-na-sprzedaz-na-co-uwazac,{260 + i}.html">Dom na sprzedaż: na co uważać {i}</a>' for i in range(4))
     assert extract_offers(page(materials), "https://biuro.pl/") == ([], None)
+
+
+def test_base_href_of_page_is_used_for_relative_links():
+    cards = "".join(
+        f'<div class="card"><a href="mieszkania-na-sprzedaz-tychy-o115149{i}"><h3>Mieszkanie Tychy {40 + i} m2</h3></a>'
+        f"<p>{350 + i} 000 zł</p></div>" for i in range(4))
+    html = f'<html><head><base href="https://biuro.pl/"></head><body>{cards}</body></html>'
+    offers, _ = extract_offers(html, "https://biuro.pl/oferty/mieszkania/")
+    assert [o.url for o in offers] == [f"https://biuro.pl/mieszkania-na-sprzedaz-tychy-o115149{i}" for i in range(4)]

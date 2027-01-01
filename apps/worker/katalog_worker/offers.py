@@ -247,6 +247,19 @@ def _absolute(href: str, base_url: str) -> str | None:
     return urlunsplit((parts.scheme, parts.netloc, parts.path or "/", parts.query, ""))
 
 
+def _parse(html: str, page_url: str) -> BeautifulSoup:
+    """Strona z linkami przeliczonymi według <base href>, tak jak liczy je przeglądarka. Bez <base> nic nie zmienia."""
+    soup = BeautifulSoup(html, "lxml")
+    base = soup.find("base", href=True)
+    if base is None:
+        return soup
+    base_url = _absolute(str(base["href"]), page_url)
+    if base_url:
+        for anchor in soup.find_all("a", href=True):
+            anchor["href"] = _absolute(str(anchor["href"]), base_url) or anchor["href"]
+    return soup
+
+
 def _candidate(url: str, base_domain: str, page_key: str) -> bool:
     """Czy adres może być ofertą: ta sama domena, nie strona główna ani strona systemowa."""
     if registrable_domain(url) != base_domain:
@@ -556,7 +569,7 @@ def offers_from_links(soup: BeautifulSoup, page_url: str) -> list[Offer]:
 
 def describe_link_groups(html: str, page_url: str, top: int = 3) -> list[dict]:
     """Diagnostyka strony bez ofert: największe grupy linków (wzorzec, liczba, udział nieruchomości, przykład)."""
-    soup = BeautifulSoup(html, "lxml")
+    soup = _parse(html, page_url)
     for tag in soup(["script", "style", "noscript", "template"]):
         tag.decompose()
     anchors = len(soup.find_all("a", href=True))
@@ -609,7 +622,7 @@ def _best_title(titles: list[str]) -> str:
 
 
 def extract_offers(html: str, page_url: str) -> tuple[list[Offer], str | None]:
-    soup = BeautifulSoup(html, "lxml")
+    soup = _parse(html, page_url)
     offers = offers_from_jsonld(soup, page_url)
     if len(offers) >= MIN_OFFERS:
         _fill_missing_prices(offers, soup, page_url)
@@ -624,7 +637,7 @@ def extract_offers(html: str, page_url: str) -> tuple[list[Offer], str | None]:
 
 def offer_index_urls(html: str, page_url: str, limit: int = 3) -> list[str]:
     """Najbardziej obiecujące podstrony z listą ofert (np. /oferty, "Nasze oferty"), najlepsze pierwsze."""
-    soup = BeautifulSoup(html, "lxml")
+    soup = _parse(html, page_url)
     base_domain = registrable_domain(page_url)
     page_key = canonical_url(page_url)
     scored: dict[str, tuple[int, str]] = {}
