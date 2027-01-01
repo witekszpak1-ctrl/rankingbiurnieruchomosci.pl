@@ -108,11 +108,10 @@ export async function BlogArticle({
   );
 }
 
-/** Ramka "W skrócie" z odpowiedzią na pytanie z tytułu (pierwszy akapit dla czytelnika i wyszukiwarki). */
+/** Ramka z odpowiedzią na pytanie z tytułu (pierwszy akapit dla czytelnika i wyszukiwarki). */
 export function ShortAnswer({ children }: { children: React.ReactNode }) {
   return (
     <div className="answer">
-      <strong>W skrócie</strong>
       <p>{children}</p>
     </div>
   );
