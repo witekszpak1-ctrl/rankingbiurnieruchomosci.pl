@@ -42,11 +42,11 @@ export function profileUrl(portalUrl: string | null, path: string | null, about:
 }
 
 /** Nazwy zakładek; klucz to wartość `typ` w adresie. */
-export const TABS: { key: string; source: Source | null; label: string }[] = [
-  { key: "", source: null, label: "Wszystkie" },
-  { key: "wlasciciele", source: "claims", label: "Właściciele" },
-  { key: "firmy", source: "requests", label: "Wiadomości od firm" },
-  { key: "klienci", source: "leads", label: "Zapytania klientów" },
+export const TABS: { key: string; source: Source | null; label: string; /** Krótko, nad wąską listą. */ short: string }[] = [
+  { key: "", source: null, label: "Wszystkie", short: "Wszystkie" },
+  { key: "wlasciciele", source: "claims", label: "Właściciele", short: "Właściciele" },
+  { key: "firmy", source: "requests", label: "Wiadomości od firm", short: "Firmy" },
+  { key: "klienci", source: "leads", label: "Zapytania klientów", short: "Klienci" },
 ];
 
 /** Statusy, na które wolno zmienić dany rodzaj (te same ograniczenia ma baza). */
@@ -66,7 +66,7 @@ export function nipCheck(given: string | null, registry: string | null): { text:
   return given === registry ? { text: "zgodny z rejestrem", tone: "good" } : { text: `inny niż w rejestrze (${registry})`, tone: "bad" };
 }
 
-export type Filter = { tab: string; source: Source | null; open: boolean; portal: string };
+export type Filter = { tab: string; source: Source | null; open: boolean; portal: string; /** Szukany tekst. */ q: string };
 
 type Raw = Record<string, string | string[] | undefined>;
 const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
@@ -77,16 +77,20 @@ export const UNKNOWN_PORTAL = "nieznany";
 export function parseFilter(sp: Raw): Filter {
   const tab = TABS.find((t) => t.key === str(sp.typ)) ?? TABS[0];
   const portal = str(sp.portal);
-  return { tab: tab.key, source: tab.source, open: str(sp.stan) !== "zalatwione", portal: /^[a-z0-9-]{2,40}$/.test(portal) ? portal : "" };
+  return { tab: tab.key, source: tab.source, open: str(sp.stan) !== "zalatwione", portal: /^[a-z0-9-]{2,40}$/.test(portal) ? portal : "", q: str(sp.q).trim().slice(0, 80) };
 }
 
 /** Adres skrzynki z filtrami; `patch` zmienia wybrane, puste wartości znikają z adresu. */
-export function inboxHref(f: Pick<Filter, "tab" | "open" | "portal">, patch: Partial<Pick<Filter, "tab" | "open" | "portal">> = {}): string {
+type HrefFilter = Pick<Filter, "tab" | "open" | "portal"> & { q?: string; /** Otwarte zgłoszenie (itemKey). */ id?: string; /** Otwarte tylko obok listy, na telefonie zostaje lista. */ obok?: string };
+export function inboxHref(f: HrefFilter, patch: Partial<HrefFilter> = {}): string {
   const v = { ...f, ...patch };
   const q = new URLSearchParams();
   if (v.tab) q.set("typ", v.tab);
   if (!v.open) q.set("stan", "zalatwione");
   if (v.portal) q.set("portal", v.portal);
+  if (v.q) q.set("q", v.q);
+  if (v.id) q.set("id", v.id);
+  if (v.obok) q.set("obok", v.obok);
   const s = q.toString();
   return `/admin/zgloszenia${s ? `?${s}` : ""}`;
 }

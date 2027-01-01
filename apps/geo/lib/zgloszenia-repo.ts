@@ -17,21 +17,26 @@ export type Zgloszenie = {
 /** Czekające = wszystko, czego nikt nie zamknął (nowe i w toku). */
 const OPEN = "z.status in ('new', 'in_progress')";
 
-export async function listZgloszenia(f: Filter, limit = 300): Promise<Zgloszenie[]> {
+const SELECT = `select z.source, z.id, z.portal, ${portalLabelSql()} as "portalName", p.url as "portalUrl", z.kind, z.status, z.name, z.role, z.email,
+            z.phone, z.nip, z.message, z.created_at as "createdAt", z.handled_at as "handledAt", z.firm_name as "firmName",
+            z.listing_id as "listingId", z.city_name as "cityName", z.firm_path as "firmPath", z.registry_nip as "registryNip"
+       from geo.v_zgloszenia z left join geo.portals p on p.slug = z.portal`;
+
+export const LIST_LIMIT = 300;
+
+export async function listZgloszenia(f: Filter, limit = LIST_LIMIT): Promise<Zgloszenie[]> {
   const params: unknown[] = [];
   const where = [f.open ? OPEN : `not (${OPEN})`];
   if (f.source) { params.push(f.source); where.push(`z.source = $${params.length}`); }
   if (f.portal === UNKNOWN_PORTAL) where.push("z.portal is null");
   else if (f.portal) { params.push(f.portal); where.push(`z.portal = $${params.length}`); }
+  if (f.q) { params.push(f.q); where.push(`strpos(lower(concat_ws(' ', z.firm_name, z.city_name, z.name, z.email, z.phone, z.nip, z.message)), lower($${params.length})) > 0`); }
   params.push(limit);
-  return query<Zgloszenie>(
-    `select z.source, z.id, z.portal, ${portalLabelSql()} as "portalName", p.url as "portalUrl", z.kind, z.status, z.name, z.role, z.email,
-            z.phone, z.nip, z.message, z.created_at as "createdAt", z.handled_at as "handledAt", z.firm_name as "firmName",
-            z.listing_id as "listingId", z.city_name as "cityName", z.firm_path as "firmPath", z.registry_nip as "registryNip"
-       from geo.v_zgloszenia z left join geo.portals p on p.slug = z.portal
-      where ${where.join(" and ")} order by z.created_at desc limit $${params.length}`,
-    params,
-  );
+  return query<Zgloszenie>(`${SELECT} where ${where.join(" and ")} order by z.created_at desc limit $${params.length}`, params);
+}
+
+export async function getZgloszenie(source: Source, id: string): Promise<Zgloszenie | null> {
+  return (await query<Zgloszenie>(`${SELECT} where z.source = $1 and z.id = $2`, [source, id]))[0] ?? null;
 }
 
 /**

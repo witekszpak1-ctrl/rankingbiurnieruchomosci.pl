@@ -69,8 +69,37 @@ export async function markSent(id: string, messageId: string | null, error: stri
 export type Box = "odebrane" | "wyslane" | "spam";
 const BOX: Record<Box, string> = { odebrane: "direction = 'in' and status <> 'spam'", wyslane: "direction = 'out'", spam: "status = 'spam'" };
 
-export async function listMails(box: Box, portal: string, limit = 100): Promise<Mail[]> {
-  return query<Mail>(`select ${COLS} from geo.poczta where ${BOX[box]} and ($1 = '' or portal = $1) order by created_at desc limit $2`, [portal, limit]);
+/** Lista maili; treść jest skrócona, całą daje getMail. */
+export async function listMails(box: Box, portal: string, q = "", limit = 200): Promise<Mail[]> {
+  return query<Mail>(
+    `select ${COLS.replace("subject, body,", "subject, left(body, 400) as body,")} from geo.poczta
+      where ${BOX[box]} and ($1 = '' or portal = $1)
+        and ($2 = '' or strpos(lower(concat_ws(' ', from_addr, from_name, to_addr, subject, body)), lower($2)) > 0)
+      order by created_at desc limit $3`,
+    [portal, q, limit],
+  );
+}
+
+/** Korespondencja, do której należy mail: całe zgłoszenie albo wymiana z tym samym adresem na tym samym portalu. Od najstarszych. */
+export async function conversation(mail: Mail): Promise<Mail[]> {
+  const rows = mail.source
+    ? await query<Mail>(`select ${COLS} from geo.poczta where source = $1 and source_id = $2 order by created_at desc limit 30`, [mail.source, mail.sourceId])
+    : await query<Mail>(
+        `select ${COLS} from geo.poczta where source is null and portal is not distinct from $1 and lower(case direction when 'in' then from_addr else to_addr end) = lower($2)
+           and (status <> 'spam' or id = $3) order by created_at desc limit 30`,
+        [mail.portal, mail.direction === "in" ? mail.from : mail.to, mail.id],
+      );
+  return (rows.some((m) => m.id === mail.id) ? rows : [...rows, mail]).reverse();
+}
+
+/** Otwarcie rozmowy: jej nowe maile są przeczytane. */
+export async function markRead(ids: string[]): Promise<void> {
+  if (ids.length) await query(`update geo.poczta set status = 'read' where id = any($1::uuid[]) and direction = 'in' and status = 'new'`, [ids]);
+}
+
+export async function unreadByPortal(): Promise<Map<string, number>> {
+  const rows = await query<{ portal: string; n: number }>(`select coalesce(portal, '') as portal, count(*)::int as n from geo.poczta where direction = 'in' and status = 'new' group by 1`);
+  return new Map(rows.map((r) => [r.portal, r.n]));
 }
 
 export async function getMail(id: string): Promise<Mail | null> {
