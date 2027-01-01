@@ -20,11 +20,18 @@ const login = async () => parseLogin(await getSecret(POCZTA_SECRET));
 /** Czy hasło do skrzynki jest zapisane i da się je odczytać. */
 export const mailReady = async () => Boolean(await login().catch(() => null));
 
+/** Czy można wysyłać: hasło jest zapisane, a ostatni odbiór poczty (to samo hasło) udał się w ostatnich 15 minutach. */
+export async function mailWorks(now = new Date()): Promise<boolean> {
+  if (!(await mailReady())) return false;
+  const s = await repo.mailState();
+  return !s.error && Boolean(s.lastOk && now.getTime() - s.lastOk.getTime() < 15 * 60_000);
+}
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const html = (text: string) =>
   `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222">${text.split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
 
-type Out = { portal: PortalMail; to: string; subject: string; text: string; kind: "potwierdzenie" | "odpowiedz" | "mail"; source?: Source | null; sourceId?: string | null; inReplyTo?: string | null; actor?: string | null };
+type Out = { portal: PortalMail; to: string; subject: string; text: string; kind: "potwierdzenie" | "odpowiedz" | "mail"; source?: Source | null; sourceId?: string | null; inReplyTo?: string | null; actor?: string | null; /** Gotowy wygląd zamiast zwykłego tekstu. */ html?: string; /** Inna nazwa nadawcy przy tym samym adresie portalu. */ fromName?: string; unsubscribe?: string };
 
 /** Wysyła mail z adresu portalu i zapisuje go w bazie. Zwraca błąd do pokazania albo null. Zapis jest przed wysyłką, więc nic nie pójdzie dwa razy. */
 export async function sendPortalMail(m: Out): Promise<string | null> {
@@ -35,7 +42,7 @@ export async function sendPortalMail(m: Out): Promise<string | null> {
   });
   if (!id) return null;
   try {
-    const raw = await smtpSend({ host: HOST, port: 465, ...auth }, { from: portalFrom(m.portal), to: m.to, subject: m.subject, text: m.text, html: html(m.text), inReplyTo: m.inReplyTo });
+    const raw = await smtpSend({ host: HOST, port: 465, ...auth }, { from: m.fromName ? `${m.fromName} <${portalAddress(m.portal)}>` : portalFrom(m.portal), to: m.to, subject: m.subject, text: m.text, html: m.html ?? html(m.text), inReplyTo: m.inReplyTo, unsubscribe: m.unsubscribe });
     await repo.markSent(id, raw.match(/^Message-ID: (.+)$/m)?.[1].trim() ?? null, null);
     return null;
   } catch (e) {
