@@ -69,6 +69,34 @@ export async function sendConfirmations(): Promise<number> {
   return n;
 }
 
+const PAUSE_MS = 5000;
+
+/** Wysyła odpowiedzi zatwierdzone w bazie, po jednej. Pierwszy błąd kończy rundę i wstrzymuje resztę do następnej. Zwraca liczbę wysłanych. */
+export async function sendApproved(pauseMs = PAUSE_MS): Promise<number> {
+  const auth = await login();
+  if (!auth) return 0;
+  const portals = new Map((await repo.listMailPortals()).map((p) => [p.slug, p]));
+  let n = 0;
+  for (let m = await repo.claimApproved(); m; m = await repo.claimApproved()) {
+    const portal = portals.get(m.portal);
+    if (!portal) {
+      await repo.markSent(m.id, null, "Portal nie ma adresu e-mail.");
+      return n;
+    }
+    try {
+      const raw = await smtpSend({ host: HOST, port: 465, ...auth }, { from: portalFrom(portal), to: m.to, subject: m.subject, text: m.body, html: html(m.body), inReplyTo: m.inReplyTo });
+      await repo.markSent(m.id, raw.match(/^Message-ID: (.+)$/m)?.[1].trim() ?? null, null);
+      n++;
+    } catch (e) {
+      await repo.markSent(m.id, null, e instanceof SmtpError ? e.message : "Wysyłka nie powiodła się.");
+      console.error("[poczta] zatwierdzona odpowiedź nie wyszła");
+      return n;
+    }
+    await new Promise((r) => setTimeout(r, pauseMs));
+  }
+  return n;
+}
+
 const addresses = (a: AddressObject | AddressObject[] | undefined) => (Array.isArray(a) ? a : a ? [a] : []).flatMap((x) => x.value.map((v) => v.address ?? ""));
 
 /** Zamienia surowy mail na wiersz bazy. Bez portalu w odbiorcach i bez wątku portal zostaje pusty. */
@@ -191,6 +219,7 @@ export function startPoczta(): void {
   };
   const round = async () => {
     await step("potwierdzenia", sendConfirmations);
+    await step("zatwierdzone odpowiedzi", () => sendApproved());
     await step("odbiór", async () => notify(await fetchMail()));
     if (!older) await step("starsze maile", async () => {
       const n = await fetchOlderMail();

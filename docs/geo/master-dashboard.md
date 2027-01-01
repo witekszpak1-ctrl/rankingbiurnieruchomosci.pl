@@ -139,6 +139,8 @@ Decyzja Witka 1.01.2027: każdy portal ma własny e-mail w swojej domenie, potwi
 - Potwierdzenia mają włącznik na stronie. Dostają je tylko zgłoszenia nowsze niż włączenie, jedno na zgłoszenie, najwyżej 150 na dobę. Treść zmieniamy tylko za zgodą Witka.
 - Zakładki „Odebrane”, „Wysłane” i „Spam”. Mail staje się przeczytany po kliknięciu, a nie wtedy, gdy strona sama pokaże pierwszy z listy. Mail z rozmowy o zgłoszeniu ma link do niego.
 - Odpowiadać można na mail i na zgłoszenie (`/admin/zgloszenia`); odpowiedź człowieka wraca do tego samego zgłoszenia po nagłówku `In-Reply-To`.
+- Zatwierdzone odpowiedzi (`sendApproved`): gdy Witek zatwierdzi kilka odpowiedzi naraz, wpisujemy je do `geo.poczta` jako `out`, `odpowiedz`, status `error` z opisem `APPROVED`
+  (`lib/poczta-repo.ts`). Aplikacja wysyła je po jednej, co 5 sekund, każdą raz. Wiersz z tym opisem wychodzi sam w ciągu 2 minut, więc wpisujemy go dopiero po zgodzie Witka.
 - Dane osobowe: `geo.poczta` czyta tylko administrator. Usuwanie samo: 12 miesięcy przy zapytaniach klientów, 24 pozostałe.
 - Maile z odznaką dla biur z pierwszej trójki (Witek 1.01.2027) prowadzi panel flyilo, a wychodzą stąd, z `info@rankingbiurnieruchomosci.pl` (`/api/poczta/odznaka`). flyilo podaje
   jednorazowy numer, a AI Stats samo odbiera treść z flyilo.com, więc nie ma wspólnego klucza i nikt obcy nic tędy nie wyśle. Wysyłka czeka, aż hasło jest wpisane i odbiór poczty działa.

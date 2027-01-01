@@ -159,6 +159,32 @@ export async function getZgloszenieTarget(source: Source, id: string): Promise<{
   return (await query<{ email: string; portal: string | null; firmName: string | null }>(`select email, portal, firm_name as "firmName" from geo.v_zgloszenia where source = $1 and id = $2`, [source, id]))[0] ?? null;
 }
 
+/** Odpowiedź przygotowana w bazie i zatwierdzona przez Witka: wiersz ze statusem „error” i tym opisem. Nowy status wymagałby zmiany schematu. */
+export const APPROVED = "zatwierdzone, czeka na wysłanie";
+
+export type Approved = { id: string; portal: string; to: string; subject: string; body: string; inReplyTo: string | null };
+
+/**
+ * Bierze jedną zatwierdzoną odpowiedź i od razu oznacza ją jako wysyłaną, więc nie wyjdzie dwa razy, także przy dwóch kopiach aplikacji.
+ * Pomija tę, której treść już poszła na ten sam adres z tego samego portalu.
+ */
+export async function claimApproved(): Promise<Approved | null> {
+  const rows = await query<Approved>(
+    `update geo.poczta p set status = 'sending', error = null
+      where p.status = 'error' and p.id = (
+        select q.id from geo.poczta q
+         where q.direction = 'out' and q.kind = 'odpowiedz' and q.status = 'error' and q.error = $1 and q.portal is not null
+           and not exists (select 1 from geo.poczta d where d.id <> q.id and d.direction = 'out' and d.status in ('sending', 'sent') and d.portal = q.portal
+                            and lower(d.to_addr) = lower(q.to_addr) and d.subject = q.subject and d.body = q.body)
+         order by q.created_at, q.id limit 1 for update skip locked)
+      returning p.id, p.portal, p.to_addr as "to", p.subject, p.body,
+        (select i.message_id from geo.poczta i where p.source is null and i.direction = 'in' and i.portal = p.portal and lower(i.from_addr) = lower(p.to_addr)
+          order by i.created_at desc limit 1) as "inReplyTo"`,
+    [APPROVED],
+  );
+  return rows[0] ?? null;
+}
+
 export async function purgeOldMail(): Promise<void> {
   await query(`delete from geo.poczta where created_at < now() - case when source = 'leads' then interval '12 months' else interval '24 months' end`);
 }
