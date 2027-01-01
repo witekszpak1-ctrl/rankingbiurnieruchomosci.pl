@@ -94,16 +94,26 @@ export async function suppressEmail(email: string, reason: "unsubscribe" | "manu
   return true;
 }
 
+export type PlaceEntry = { wpis: string; dowod: CityProof | null };
+
 /**
- * Wpisy z 1. miejsca, do których wolno napisać, z dowodem, że biuro naprawdę jest w tym mieście. Na listach części
+ * Wpisy z pierwszej trójki, do których wolno napisać, z dowodem, że biuro naprawdę jest w tym mieście. Na listach części
  * miejscowości są biura z całej Polski (nazwa miejscowości to zwykłe słowo, np. "Red", "Gaj"), a takiej firmie nie
- * piszemy, że wygrała ranking miasta, w którym jej nie ma.
+ * piszemy, że ma miejsce w rankingu miasta, w którym jej nie ma. `miejsca` to tylko 1. miejsca (z nich korzysta wysyłka),
+ * `dalsze` to 2. i 3. miejsca, a `podsumowanie` to liczniki z podglądu /admin/wyroznienia-mail.
  */
-export async function firstPlaces(): Promise<{ wpis: string; dowod: CityProof | null }[]> {
-  const { queue } = await loadAwardMailData();
-  const may = new Set(queue.filter((r) => r.place === 1).map((r) => r.brandId));
-  const first = pickCityLeaders((await listPublishedCards()) as AwardCard[]).flatMap((c) =>
-    c.leaders.filter((l) => l.position === 1 && l.slug && may.has(l.brandId)).map((l) => ({ wpis: `${c.citySlug}/${l.slug}`, city: c.cityName, id: l.listingId })),
+export async function awardPlaces(): Promise<{
+  miejsca: PlaceEntry[];
+  dalsze: (PlaceEntry & { miejsce: number })[];
+  podsumowanie: { trojka: number; doWyslania: number; pominiete: number };
+}> {
+  const { laureates, queue, skipped } = await loadAwardMailData();
+  const may = new Set(queue.map((r) => r.brandId));
+  const firstMay = new Set(queue.filter((r) => r.place === 1).map((r) => r.brandId));
+  const entries = pickCityLeaders((await listPublishedCards()) as AwardCard[]).flatMap((c) =>
+    c.leaders
+      .filter((l) => l.slug && (l.position === 1 ? firstMay : may).has(l.brandId))
+      .map((l) => ({ wpis: `${c.citySlug}/${l.slug}`, miejsce: l.position, city: c.cityName, id: l.listingId })),
   );
   const rows = await query<{ id: string; source: string | null; registry: string | null; addresses: string[] }>(
     `select l.id, l.city_source as source, le.registered_address ->> 'city' as registry,
@@ -111,11 +121,16 @@ export async function firstPlaces(): Promise<{ wpis: string; dowod: CityProof | 
                        where f.brand_id = l.brand_id and f.is_current and f.type in ('address', 'address_hint')), '{}') as addresses
        from listings l join brands b on b.id = l.brand_id left join legal_entities le on le.id = b.legal_entity_id
       where l.id = any($1::uuid[])`,
-    [first.map((f) => f.id)],
+    [entries.map((e) => e.id)],
   );
   const byId = new Map(rows.map((r) => [r.id, r]));
-  return first.map(({ wpis, city, id }) => {
+  const all = entries.map(({ wpis, miejsce, city, id }) => {
     const r = byId.get(id);
-    return { wpis, dowod: r ? cityProof(city, r) : null };
+    return { wpis, miejsce, dowod: r ? cityProof(city, r) : null };
   });
+  return {
+    miejsca: all.filter((e) => e.miejsce === 1).map(({ wpis, dowod }) => ({ wpis, dowod })),
+    dalsze: all.filter((e) => e.miejsce > 1),
+    podsumowanie: { trojka: laureates, doWyslania: queue.length, pominiete: skipped.length },
+  };
 }
