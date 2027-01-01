@@ -144,7 +144,8 @@ Decyzje podejmuje się tutaj (od 1.01.2027, `db/geo/0022_zarzadzanie_portalami.s
 `/domeny` (zatwierdź, odrzuć), `/miasta` (nowe miasto, następne, dokładnie, włącz, wyłącz), `/admin/prompt` (prompt opisów), `/admin/historia` (kto, co, kiedy).
 Rola `geo_app` nie pisze do tabel katalogu: zapis idzie przez funkcje bazy, każda zostawia wpis w `audit_log`. Strona portalu odświeża się po najwyżej 5 minutach.
 W formularzu z kilkoma przyciskami nie nazywaj pola „id”: React gubi wtedy wartość klikniętego przycisku.
-W panelu portalu zostają: blog, limity API, tekst na stronie miasta i podgląd ofert.
+Własny panel `/admin` ma już tylko rankingbiurnieruchomosci.pl (wspólne limity i klucz API, tekst na stronie miasta, oferty). `/admin` pozostałych
+portali odsyła do `aistats.pl/admin/portale/<slug>` (`externalAdminUrl` w `apps/web/lib/portal.ts`).
 
 | Adres | Zawartość |
 |---|---|

@@ -25,8 +25,8 @@ export async function PortalFrame({ me, slug, tab, children, eyebrowExtra }: { m
   const pres = await safely(() => getPortal(slug));
   if (pres.ok && !pres.value) notFound();
   const portal = pres.ok ? pres.value : null;
-  // Logowanie do panelu portalu wymaga HTTPS (kopie testowe bez domeny są po HTTP).
-  const adminUrl = portal?.url?.startsWith("https://") ? portalAdminUrl(portal.url) : null;
+  // Własny panel ma już tylko portal nieruchomości (limity i klucz API, teksty miast, oferty); pozostałe odsyłają tutaj.
+  const adminUrl = slug === "nieruchomosci" && portal?.url?.startsWith("https://") ? portalAdminUrl(portal.url) : null;
   const tabs = portalTabs(slug);
   const content = portal ? await children(portal) : null;
   return (
@@ -52,9 +52,9 @@ export async function PortalFrame({ me, slug, tab, children, eyebrowExtra }: { m
   );
 }
 
-/** Odnośnik do tego samego miejsca w panelu portalu (np. karta firmy); brak adresu portalu = brak odnośnika. */
+/** Odnośnik do panelu portalu, tylko tam, gdzie panel jeszcze jest (portal nieruchomości). */
 export function PortalAdminLink({ portalUrl, path, children }: { portalUrl: string | null | undefined; path: string; children: ReactNode }) {
-  const href = portalAdminUrl(portalUrl, path);
+  const href = portalUrl?.includes("rankingbiurnieruchomosci.pl") ? portalAdminUrl(portalUrl, path) : null;
   if (!href) return null;
   return <a className="btn ghost sm" href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
