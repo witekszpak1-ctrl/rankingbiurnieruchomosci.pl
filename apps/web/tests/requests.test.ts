@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { isValidNip, validateRequestInput } from "../lib/requests";
+import { FIRM_MAX, firmFromProfile, isValidNip, MESSAGE_MAX, validateRequestInput } from "../lib/requests";
 
 const valid = {
   kind: "correction",
+  firm: " Biuro  Alfa, Kraków ",
   nip: "123-456-32-18",
   email: " Jan.Kowalski@Przyklad.PL ",
   message: "Proszę o poprawę adresu siedziby firmy.",
@@ -32,7 +33,7 @@ describe("validateRequestInput", () => {
         kind: "correction",
         nip: "1234563218",
         email: "jan.kowalski@przyklad.pl",
-        message: "Proszę o poprawę adresu siedziby firmy.",
+        message: "Dotyczy profilu: Biuro Alfa, Kraków\n\nProszę o poprawę adresu siedziby firmy.",
       },
     });
   });
@@ -45,12 +46,14 @@ describe("validateRequestInput", () => {
   it.each([
     [{ kind: "inne" }, "kind"],
     [{ kind: undefined }, "kind"],
+    [{ firm: " " }, "firm"],
+    [{ firm: "x".repeat(FIRM_MAX + 1) }, "firm"],
     [{ nip: "1234563219" }, "nip"],
     [{ email: "bez-malpy.pl" }, "email"],
     [{ email: "a@b" }, "email"],
     [{ email: `${"x".repeat(250)}@b.pl` }, "email"],
     [{ message: "krótko" }, "message"],
-    [{ message: "x".repeat(2001) }, "message"],
+    [{ message: "x".repeat(MESSAGE_MAX + 1) }, "message"],
     [{ message: "   \n  " }, "message"],
   ])("odrzuca %j z kodem %s", (override, code) => {
     const result = validateRequestInput({ ...valid, ...override });
@@ -59,6 +62,16 @@ describe("validateRequestInput", () => {
 
   it("liczy treść po obcięciu spacji i ujednoliceniu końców linii", () => {
     const result = validateRequestInput({ ...valid, message: `  Pierwsza linia\r\nDruga linia  ` });
-    expect(result.ok && result.value.message).toBe("Pierwsza linia\nDruga linia");
+    expect(result.ok && result.value.message).toBe("Dotyczy profilu: Biuro Alfa, Kraków\n\nPierwsza linia\nDruga linia");
+  });
+
+  it("najdłuższe zgłoszenie mieści się w limicie bazy (2000 znaków)", () => {
+    const result = validateRequestInput({ ...valid, firm: "x".repeat(FIRM_MAX), message: "y".repeat(MESSAGE_MAX) });
+    expect(result.ok && result.value.message.length).toBeLessThanOrEqual(2000);
+  });
+
+  it("link z profilu wypełnia pole firmy, a obcy adres nie", () => {
+    expect(firmFromProfile("/krakow/biuro-alfa", "https://portal.pl")).toBe("https://portal.pl/krakow/biuro-alfa");
+    for (const bad of ["//zly.pl/x", "https://zly.pl/a", "/krakow", undefined, ["/a/b"]]) expect(firmFromProfile(bad, "https://portal.pl")).toBe("");
   });
 });

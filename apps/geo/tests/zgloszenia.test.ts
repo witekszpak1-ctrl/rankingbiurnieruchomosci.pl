@@ -3,11 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 const repo = vi.hoisted(() => ({ claimUnmailed: vi.fn(), releaseUnmailed: vi.fn() }));
 vi.mock("../lib/zgloszenia-repo", () => repo);
 
-import { inboxHref, mailContent, newCountText, nipCheck, parseFilter } from "../lib/zgloszenia";
+import { inboxHref, mailContent, newCountText, nipCheck, parseFilter, splitMessage } from "../lib/zgloszenia";
 import { crmStatsConfig } from "../lib/crm-traffic";
 import { sendNewZgloszenia } from "../lib/zgloszenia-mail";
 
-const item = { source: "claims" as const, id: "1", kind: "claim", portalName: "rankingrachunkowych.pl", firmName: "Biuro Alfa", cityName: "Kraków" };
+const item = { source: "claims" as const, id: "1", kind: "claim", portalName: "rankingrachunkowych.pl", firmName: "Biuro Alfa", cityName: "Kraków", portalUrl: "https://rankingrachunkowych.pl/", firmPath: "/krakow/biuro-alfa", message: null };
 const config = { base: "https://crm.example.com", token: "t" };
 
 describe("skrzynka zgłoszeń", () => {
@@ -34,7 +34,17 @@ describe("e-mail o zgłoszeniach", () => {
   it("mówi, z jakiego portalu i której firmy", () => {
     const m = mailContent([item]);
     expect(m.subject).toBe("1 nowe zgłoszenie: rankingrachunkowych.pl");
-    expect(m.lines).toEqual(["rankingrachunkowych.pl: zgłoszenie właściciela, przejęcie profilu, Biuro Alfa (Kraków)"]);
+    expect(m.lines).toEqual(["rankingrachunkowych.pl: przejęcie profilu. Profil: Biuro Alfa (Kraków), https://rankingrachunkowych.pl/krakow/biuro-alfa. Skąd: formularz właściciela na profilu firmy."]);
+  });
+  it("wiadomość ze strony „Dla firm” mówi, którego profilu dotyczy, i nie wynosi kontaktów ani treści", () => {
+    const line = (message: string) => mailContent([{ ...item, source: "requests", kind: "removal", firmName: null, cityName: null, firmPath: null, message }]).lines[0];
+    const url = "https://rankingrachunkowych.pl/krakow/biuro-alfa";
+    expect(line(`Dotyczy profilu: ${url}\n\nTajna treść`)).toContain(`Profil: ${url}. Skąd: formularz na stronie „Dla firm”.`);
+    expect(line("Dotyczy profilu: Biuro Beta, Gdynia\n\nTajna treść")).toContain("Profil: Biuro Beta, Gdynia.");
+    expect(line("Dotyczy profilu: jan@firma.pl\n\nx")).toContain("podany w treści zgłoszenia");
+    expect(line("Proszę usunąć wpis")).toContain("nie podano, którego dotyczy");
+    expect(line("Dotyczy profilu: Biuro Beta\n\nTajna treść")).not.toContain("Tajna");
+    expect(splitMessage("requests", "Dotyczy profilu: Beta\n\nA\nB")).toEqual({ about: "Beta", text: "A\nB" });
   });
   it("bez tokenu CRM nic nie rezerwuje", async () => {
     expect(crmStatsConfig({})).toBeNull();

@@ -98,7 +98,8 @@ export async function claimUnmailed(limit = 100): Promise<(MailItem & { id: stri
      ), taken as (
        insert into geo.zgloszenia_mail (source, id) select source, id from fresh on conflict do nothing returning source, id
      )
-     select z.source, z.id, z.kind, ${portalLabelSql()} as "portalName", z.firm_name as "firmName", z.city_name as "cityName"
+     select z.source, z.id, z.kind, ${portalLabelSql()} as "portalName", z.firm_name as "firmName", z.city_name as "cityName",
+            p.url as "portalUrl", z.firm_path as "firmPath", z.message
        from taken t join geo.v_zgloszenia z on z.source = t.source and z.id = t.id left join geo.portals p on p.slug = z.portal
       order by z.created_at desc`,
     [limit],
