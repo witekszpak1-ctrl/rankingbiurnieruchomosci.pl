@@ -110,6 +110,9 @@ blocklist:
   moment.pl: marketplace
   estheticon.pl: directory
   rynekestetyczny.pl: media
+  lekarz-nfz.pl: directory
+  nafundusz.pl: directory
+  salony-weselne.pl: directory
 
 # Propozycja wag startowych (suma 100), do strojenia na pilocie. Parametry bez danych są pomijane, wagi renormalizowane.
 # Żaden parametr nie ocenia leczenia ani efektów zabiegów. Płatność nie wpływa na wynik.

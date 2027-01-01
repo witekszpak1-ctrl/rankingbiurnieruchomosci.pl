@@ -12,6 +12,9 @@ import tldextract
 _EXTRA_SUFFIXES = (
     "wroc.pl", "krakow.pl", "poznan.pl", "gdansk.pl", "gda.pl", "gdynia.pl", "sopot.pl", "lodz.pl",
     "lublin.pl", "torun.pl", "kielce.pl", "zielona-gora.pl", "wawa.pl",
+    "inowroclaw.pl", "krasnik.pl", "grudziadz.com", "raciborz.com.pl", "koscian.net",
+    # hosting i kreatory stron: każda firma ma tam własną subdomenę
+    "hostingasp.pl", "tilda.ws", "igabinet.pl",
 )
 
 # Lista sufiksów jest dołączona do biblioteki, bez pobierania z sieci.

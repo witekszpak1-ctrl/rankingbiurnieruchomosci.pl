@@ -45,6 +45,7 @@ from .urls import canonical_url, pick_pages, registrable_domain, is_legal_url, p
 from .validate import validate_result
 from .verify import Verification, _page_names, name_similarity, verify_domain
 from .verticals import VerticalConfig
+from .zle_loga import is_bad_logo
 
 _CONTACT_RE = re.compile(r"kontakt|contact", re.I)
 _FACT_METHOD = {"meta_description": "meta", "site_title": "meta", "address": "jsonld", "address_hint": "regex"}
@@ -1209,6 +1210,8 @@ def is_foreign_logo(url: str, page_url: str) -> bool:
     """Czy obrazek wygląda na logo innej firmy lub instytucji, a nie firmy, do której należy strona."""
     name = unicodedata.normalize("NFKD", urlsplit(url).path.rsplit("/", 1)[-1].lower())
     name = "".join(c for c in name if not unicodedata.combining(c))
+    if is_bad_logo(url):
+        return True
     if "/plugins/" in urlsplit(url).path:  # grafiki wtyczek WordPressa, np. ikona dostępności
         return True
     flat = re.sub(r"[^a-z0-9]", "", name)
