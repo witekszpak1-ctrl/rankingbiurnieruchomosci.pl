@@ -26,6 +26,7 @@ describe("poczta portali", () => {
   });
   it("rozpoznaje portal i nie myli podobnych domen", () => {
     expect(portalOf(["Ktoś <kontakt@rankingfirmoze.pl>"], [biura, oze])?.slug).toBe("oze");
+    expect(portalOf(["kontakt@rankingfirmoze.pl", "info@rankingbiurnieruchomosci.pl"], [biura, oze])?.slug).toBe("oze"); // przekierowanie do wspólnej skrzynki
     expect(portalOf(["x@rankingfirmoze.pl.evil.com"], [oze])).toBeNull();
   });
   it("automaty nie czekają na odpowiedź", () => {

@@ -42,10 +42,17 @@ export function confirmation(p: PortalMail, source: Source, firm: string | null)
   return { subject: t.subject.slice(0, 200), text: withSignature(p, `Dzień dobry,\n\n${t.body}\n\n${more}`) };
 }
 
-/** Portal, do którego przyszedł mail: po domenie w adresach odbiorcy (Do, DW i nagłówki przekierowania). */
+/**
+ * Portal, do którego przyszedł mail: po domenie w adresach odbiorcy (Do, DW i nagłówki przekierowania).
+ * Liczy się kolejność adresów, bo nagłówki przekierowania zawsze mają też wspólną skrzynkę (info@ portalu biur).
+ */
 export function portalOf(recipients: string[], portals: PortalMail[]): PortalMail | null {
   const domains = recipients.flatMap((r) => [...r.toLowerCase().matchAll(/@([a-z0-9.-]+)/g)].map((m) => m[1]));
-  return portals.find((p) => domains.includes(p.domain.toLowerCase())) ?? null;
+  for (const d of domains) {
+    const portal = portals.find((p) => p.domain.toLowerCase() === d);
+    if (portal) return portal;
+  }
+  return null;
 }
 
 /** Zwroty, autoodpowiedzi i raporty: zapisujemy, ale nie liczą się jako czekające i nie powiadamiają. */
