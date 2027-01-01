@@ -19,7 +19,7 @@ Toksyna botulinowa to lek na receptę, który czasowo osłabia mięsień, a kwas
 | Jak długo działa | zwykle 3-4 miesiące | zwykle kilka do kilkunastu miesięcy |
 | Czy można cofnąć | nie, efekt mija sam | tak, enzymem, na decyzję lekarza |
 
-Ceny to mediany z cenników klinik w naszym katalogu, stan na 31.12.2026. Czas działania jest orientacyjny i różni się między osobami, preparatami i miejscami podania.
+Ceny to typowe stawki z cenników klinik w naszym katalogu, stan na 31.12.2026. Czas działania jest orientacyjny i różni się między osobami, preparatami i miejscami podania.
 
 ## Dlaczego nie da się ich stosować zamiennie?
 
@@ -55,7 +55,7 @@ Gdy w cenniku stoi „od”, liczyliśmy niższą kwotę. Większe dawki, na prz
 
 Przy powtarzaniu zabiegu koszt roczny toksyny zwykle przewyższa koszt wypełniacza, choć pojedyncza wizyta jest tańsza. Decyduje częstotliwość, której nikt nie może z góry zagwarantować.
 
-> Przykład umowny, liczony na medianach: trzy okolice toksyny co cztery miesiące to 3 × 1 325 zł = 3 975 zł rocznie. Jeden mililitr kwasu hialuronowego raz w roku to 1 100 zł, a dwa oddzielne zabiegi po 1 ml to 2 200 zł.
+> Przykład na typowych cenach: trzy okolice toksyny co cztery miesiące to 3 × 1 325 zł = 3 975 zł rocznie. Jeden mililitr kwasu hialuronowego raz w roku to 1 100 zł, a dwa oddzielne zabiegi po 1 ml to 2 200 zł.
 
 Powtarzanie nie jest obowiązkowe. Jeśli zrezygnujesz, mięsień stopniowo wraca do pracy, a żel się wchłania. Zanim zaczniesz, zapytaj lekarza o najdłuższą rozsądną przerwę, a nie o najkrótszą możliwą.
 

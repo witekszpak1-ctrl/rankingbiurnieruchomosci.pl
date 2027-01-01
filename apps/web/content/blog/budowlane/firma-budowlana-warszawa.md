@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaka firma budowlana w Warszawie ma najlepsze oceny?
 
-Najwyższą ocenę, 5,0 przy co najmniej 10 opiniach, mają w Warszawie 2 firmy budowlane z naszego katalogu. Porównywalnych firm jest 11, a ich średnia wynosi 4,59. Sama gwiazdka nie wystarczy: jedna z ocen 5,0 stoi na 52 opiniach, druga tylko na 10.
+Dwie firmy budowlane w Warszawie mają ocenę 5,0 w Google. Jedna zebrała 52 opinie, druga tylko 10, więc ta pierwsza piątka jest warta więcej. Średnia ocena warszawskich firm to 4,59.
 
 | Co sprawdziliśmy w Warszawie | Wynik |
 |---|---|
@@ -17,7 +17,7 @@ Najwyższą ocenę, 5,0 przy co najmniej 10 opiniach, mają w Warszawie 2 firmy 
 | Średnia ocena tych firm | 4,59 |
 | Firmy z oceną 4,8 lub wyższą | 4 z 11 |
 | Najniższa ocena w tej grupie | 4,1 |
-| Mediana stażu w rejestrach | 7,7 roku |
+| Typowy staż w rejestrach | 7,7 roku |
 | Firmy z ceną albo cennikiem na stronie | 3 z 19 |
 
 Tak wygląda aktualna czołówka stołecznego rankingu. Kolejność zależy od całego wyniku punktowego, a nie od samej oceny Google.
@@ -26,7 +26,7 @@ Tak wygląda aktualna czołówka stołecznego rankingu. Kolejność zależy od c
 
 ## Jak rozkładają się oceny warszawskich firm?
 
-Siedem z 11 porównywalnych firm ma ocenę 4,5 lub wyższą, a pozostałe cztery mieszczą się między 4,1 a 4,3. Zestawienie pomija firmy, które zebrały mniej niż 10 opinii.
+Siedem z 11 firm z co najmniej 10 opiniami ma ocenę 4,5 lub wyższą, a pozostałe cztery mieszczą się między 4,1 a 4,3. Zestawienie pomija firmy, które zebrały mniej niż 10 opinii.
 
 | Ocena Google | Liczba firm | Jak to czytać |
 |---|---|---|
@@ -37,7 +37,7 @@ Siedem z 11 porównywalnych firm ma ocenę 4,5 lub wyższą, a pozostałe cztery
 
 W całym katalogu średnia dla branży to 4,65, zatem stolica wypada podobnie, trochę niżej. Przy 11 firmach jedna mocno krytykowana ekipa potrafi przesunąć średnią miasta, dlatego nie traktuj tej różnicy jako dowodu, że w Warszawie buduje się gorzej.
 
-Ważniejsza od średniej jest liczba głosów. Tylko 3 warszawskie firmy mają ponad 30 opinii: ich oceny to 4,2, 4,9 i 5,0. Pozostałe 8 firm, których nie ma w tabeli, ma mniej niż 10 opinii albo nie ma ich wcale. To nie jest zarzut. Firma, która stawia kilka domów rocznie, zbiera opinie dużo wolniej niż warsztat czy restauracja.
+Ważniejsza od średniej jest liczba opinii. Tylko 3 warszawskie firmy mają ponad 30 opinii: ich oceny to 4,2, 4,9 i 5,0. Pozostałe 8 firm, których nie ma w tabeli, ma mniej niż 10 opinii albo nie ma ich wcale. To nie jest zarzut. Firma, która stawia kilka domów rocznie, zbiera opinie dużo wolniej niż warsztat czy restauracja.
 
 Dobrze widać to na skrajach listy. Najczęściej oceniana warszawska firma ma 70 opinii i średnią 4,2, a jedna z dwóch firm z oceną 5,0 ma ich dokładnie 10. Pierwszą znasz lepiej, choć wygląda gorzej. Jeżeli obie trafią na Twoją krótką listę, zadaj im te same pytania i nie skreślaj żadnej na podstawie samej średniej.
 
@@ -106,11 +106,11 @@ Zestawienie obejmuje warszawskie firmy z naszego katalogu, które mają własną
 
 ### Ile lat działają firmy budowlane w Warszawie?
 
-Połowa z 16 firm z datą w rejestrze ma ponad 7,7 roku stażu. Najstarszy wpis ma ponad 33 lata, najmłodszy kilka miesięcy. Dla całego katalogu mediana to 9,7 roku.
+Połowa z 16 firm z datą w rejestrze ma ponad 7,7 roku stażu. Najstarszy wpis ma ponad 33 lata, najmłodszy kilka miesięcy. W całym kraju typowa firma działa 9,7 roku.
 
 ### Czy ocena 4,2 przy 70 opiniach jest zła?
 
-Nie musi być zła, bo 70 głosów pokazuje pełniejszy obraz niż 10 samych piątek. Przeczytaj opinie z jedną i dwiema gwiazdkami i sprawdź, czy dotyczą tego samego problemu, na przykład terminów albo poprawek.
+Nie musi być zła, bo 70 opinii pokazuje pełniejszy obraz niż 10 samych piątek. Przeczytaj opinie z jedną i dwiema gwiazdkami i sprawdź, czy dotyczą tego samego problemu, na przykład terminów albo poprawek.
 
 ### Ile ofert zebrać przed budową domu pod Warszawą?
 

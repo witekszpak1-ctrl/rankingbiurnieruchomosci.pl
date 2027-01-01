@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Auto zastępcze z OC sprawcy przysługuje, gdy nie możesz jeździć swoim samochodem przez cudzą winę i naprawdę go potrzebujesz. Dotyczy to też osób prywatnych. Ubezpieczyciel sprawcy zwraca celowe i ekonomicznie uzasadnione koszty najmu auta podobnej klasy, zwykle za cały rzeczywisty czas naprawy.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Kto płaci | Ubezpieczyciel sprawcy |
 | Na jak długo przy naprawie | Rzeczywisty czas naprawy, bez zwłoki z Twojej winy |

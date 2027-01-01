@@ -92,7 +92,6 @@ export async function renderBlocks(blocks: Block[]): Promise<ReactNode[]> {
       case "answer":
         out.push(
           <div className="answer" key={i}>
-            <strong>Krótka odpowiedź</strong>
             <p>{inline(b.text)}</p>
           </div>,
         );
@@ -137,6 +136,15 @@ export async function renderBlocks(blocks: Block[]): Promise<ReactNode[]> {
             rows={b.rows}
             format={(v) => `${v.toLocaleString("pl-PL", { maximumFractionDigits: 2 })}${b.unit ? (b.unit === "%" ? "%" : ` ${b.unit}`) : ""}`}
           />,
+        );
+        break;
+      case "image":
+        out.push(
+          <figure className="blog-figure" key={i}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.url} alt={b.alt} loading="lazy" />
+            {b.caption && <figcaption className="note">{b.caption}</figcaption>}
+          </figure>,
         );
         break;
       case "faq":

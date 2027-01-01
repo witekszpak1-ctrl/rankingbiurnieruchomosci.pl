@@ -106,30 +106,30 @@ describe("linki do bloga w serwisie", () => {
   ];
   const base = { slug: "alfa", citySlug: "krakow", hasPublicPrices: true, services: ["wynajem mieszkań"], googleRating: 5, googleCount: 4, registryYears: 20, citiesCount: 1 };
 
-  it("profil: najpierw artykuły pasujące do biura, plus porównanie jego miasta", () => {
-    const items = firmBlogLinks(base, pairs, new Set());
+  it("profil: najpierw artykuły pasujące do biura, plus porównanie jego miasta", async () => {
+    const items = await firmBlogLinks(base, pairs, new Set());
     expect(items).toHaveLength(4);
     expect(items[0].href).toBe("/blog/sprzedaz-mieszkania-z-biurem-czy-samemu");
     expect(items[1].href).toBe("/blog/prowizja-za-wynajem-mieszkania");
     expect(items[3].href).toMatch(/^\/blog\/porownanie\/.*krakow/);
-    expect(firmBlogLinks(base, pairs, new Set())).toEqual(items);
+    expect(await firmBlogLinks(base, pairs, new Set())).toEqual(items);
   });
 
-  it("pomija ukryte wpisy i porównania", () => {
-    const items = firmBlogLinks(base, pairs, new Set(["sprzedaz-mieszkania-z-biurem-czy-samemu", "porownanie-warszawa-czy-krakow", "porownanie-krakow-czy-gdansk"]));
+  it("pomija ukryte wpisy i porównania", async () => {
+    const items = await firmBlogLinks(base, pairs, new Set(["sprzedaz-mieszkania-z-biurem-czy-samemu", "porownanie-warszawa-czy-krakow", "porownanie-krakow-czy-gdansk"]));
     expect(items.some((i) => i.href.includes("sprzedaz-mieszkania"))).toBe(false);
     expect(items.some((i) => i.href.includes("porownanie"))).toBe(false);
   });
 
-  it("miasto: porównania z tym miastem i artykuły o miastach", () => {
-    const items = cityBlogLinks("krakow", pairs, new Set());
+  it("miasto: porównania z tym miastem i artykuły o miastach", async () => {
+    const items = await cityBlogLinks("krakow", pairs, new Set());
     expect(items.filter((i) => i.href.includes("porownanie"))).toHaveLength(2);
     expect(items.some((i) => i.href === "/blog/oceny-biur-nieruchomosci-w-miastach")).toBe(true);
-    expect(cityBlogLinks("szczecin", pairs, new Set()).some((i) => i.href.includes("porownanie"))).toBe(false);
+    expect((await cityBlogLinks("szczecin", pairs, new Set())).some((i) => i.href.includes("porownanie"))).toBe(false);
   });
 
-  it("strona główna: najnowsze wpisy według daty z panelu", () => {
-    const items = latestBlogLinks(new Set(), 3, (p) => (p.slug === "najdluzej-dzialajace-biura-nieruchomosci" ? "2027-01-01" : p.published));
+  it("strona główna: najnowsze wpisy według daty z panelu", async () => {
+    const items = await latestBlogLinks(new Set(), 3, (p) => (p.slug === "najdluzej-dzialajace-biura-nieruchomosci" ? "2027-01-01" : p.published));
     expect(items[0].href).toBe("/blog/najdluzej-dzialajace-biura-nieruchomosci");
     expect(items).toHaveLength(3);
   });

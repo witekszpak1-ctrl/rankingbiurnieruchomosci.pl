@@ -37,7 +37,7 @@ Wywóz, utylizację albo opróżnianie lokali wymienia w usługach 95 z 280 firm
 
 ## Ile kosztuje opróżnienie mieszkania lub piwnicy?
 
-Mieszkanie do opróżnienia firmy wyceniają na start od 250 do 1 500 zł, a mediana siedmiu cenników to 1 000 zł. Piwnica lub garaż to zwykle 400-600 zł, o ile nie jest zapełniona po sufit.
+Mieszkanie do opróżnienia firmy wyceniają na start od 250 do 1 500 zł, a typowa cena z siedmiu cenników to 1 000 zł. Piwnica lub garaż to zwykle 400-600 zł, o ile nie jest zapełniona po sufit.
 
 - Mieszkanie: od 250, 600, 900, 1 000, 1 000, 1 200 i 1 500 zł. Kwota 1 200 zł dotyczyła 40 m².
 - Mieszkanie z pełnym wyposażeniem i zawartością szaf: około 2 500 zł w jednym cenniku.

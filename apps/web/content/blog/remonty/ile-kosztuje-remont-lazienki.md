@@ -24,7 +24,7 @@ Uważaj na „netto” i „brutto”. Jeśli całość robi firma z VAT 8%, 17,
 
 Nie, mała łazienka jest tylko trochę tańsza, bo ścian do obłożenia ubywa wolniej niż podłogi. Toaleta, umywalka, prysznic i podejścia wodne kosztują tyle samo w 3 m² co w 6 m².
 
-Policzyliśmy powierzchnię płytek dla prostych, prostokątnych łazienek o wysokości 2,5 m, z płytkami do sufitu i jednymi drzwiami. Stawka 120 zł/m² to mediana z 14 cenników w naszym katalogu.
+Policzyliśmy powierzchnię płytek dla prostych, prostokątnych łazienek o wysokości 2,5 m, z płytkami do sufitu i jednymi drzwiami. Stawka 120 zł/m² to typowa cena z 14 cenników w naszym katalogu.
 
 | Podłoga | Płytki razem (ściany i podłoga) | Samo układanie po 120 zł/m² |
 |---|---|---|
@@ -54,7 +54,7 @@ Punkty instalacyjne liczyliśmy z materiałem, resztę jako samą robociznę. Je
 
 ## Ile biorą za łazienkę firmy z naszego katalogu?
 
-Cenę za metr łazienki podaje sześć firm z naszego katalogu, a stawki startowe wynoszą od 873 do 2 700 zł/m². Środek tej grupy to 1 500 zł/m². Mała próba, więc nie traktuj jej jak średniej dla kraju.
+Cenę za metr łazienki podaje sześć firm z naszego katalogu, a stawki startowe wynoszą od 873 do 2 700 zł/m². Środek tej grupy to 1 500 zł/m². To tylko kilka cen, więc nie traktuj tej kwoty jak średniej dla kraju.
 
 Większość nie wyjaśnia, co jest w cenie. Jedna z firm pisze o robociźnie z drobnymi materiałami, inna o samej bazie robocizny, kolejna podaje kwotę za metr podłogi. Jest też firma, która zamiast metrów ma jedną cenę: 9 000 zł za łazienkę od skucia po montaż lustra.
 

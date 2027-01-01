@@ -1,19 +1,19 @@
 ---
 title: Firma remontowa - opinie: ile ich trzeba i co znaczy ocena 5,0
 h1: Opinie o firmach remontowych pod lupą: kiedy można im zaufać
-description: Opinie o firmie remontowej zaczynają coś mówić od 10-20 głosów. Ocenę 5,0 ma 39% firm z co najmniej 10 opiniami, ale tylko 8 z nich zebrało 30 i więcej.
+description: Opinie o firmie remontowej zaczynają coś mówić od 10-20 opinii. Ocenę 5,0 ma 39% firm z co najmniej 10 opiniami, ale tylko 8 z nich zebrało 30 i więcej.
 category: Dane
 keyword: firma remontowa opinie
 published: 2026-12-31
 ---
 ## Ile opinii powinna mieć dobra firma remontowa?
 
-Firma remontowa powinna mieć co najmniej 10 opinii, żeby jej ocena cokolwiek mówiła, a od 30 głosów wynik jest już dość stabilny. W naszym katalogu mediana to tylko 11 opinii. Dlatego 4,8 z sześćdziesięciu głosów jest zwykle mocniejszym argumentem niż 5,0 z pięciu.
+Co najmniej 10, a najlepiej 30. Typowa firma remontowa ma tylko 11 opinii, więc nie patrz na samą ocenę: 4,8 z sześćdziesięciu opinii mówi więcej niż 5,0 z pięciu.
 
 | Liczba opinii | Jak traktować ocenę |
 |---|---|
 | Brak | Sprawdź rejestr, realizacje i referencje |
-| 1-9 | Ciekawostka, jeden głos zmienia wszystko |
+| 1-9 | Ciekawostka, jedna opinia zmienia wszystko |
 | 10-29 | Można porównywać, ale ostrożnie |
 | 30-49 | Dość wiarygodny obraz |
 | 50 i więcej | Pojedyncza ocena prawie nic nie zmienia |
@@ -22,7 +22,7 @@ Mało opinii w tej branży jest normalne. Zakład fryzjerski obsługuje w miesi�
 
 ## Co naprawdę znaczy ocena 5,0?
 
-Ocena 5,0 najczęściej oznacza niedużą liczbę opinii, a nie bezbłędną firmę. Wśród firm z co najmniej 10 głosami ma ją 35 z 90. Tylko 8 z tych 35 zebrało 30 lub więcej opinii, a najwyższa liczba przy pełnych pięciu gwiazdkach to 65.
+Ocena 5,0 najczęściej oznacza niedużą liczbę opinii, a nie bezbłędną firmę. Wśród firm z co najmniej 10 opiniami ma ją 35 z 90. Tylko 8 z tych 35 zebrało 30 lub więcej opinii, a najwyższa liczba przy pełnych pięciu gwiazdkach to 65.
 
 | Liczba opinii | Firmy | Średnia ocena | Mają 5,0 | Poniżej 4,0 |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Ocena 5,0 najczęściej oznacza niedużą liczbę opinii, a nie bezbłędną fir
 | 30-49 | 13 | 4,82 | 38% | 0% |
 | 50 i więcej | 22 | 4,75 | 14% | 0% |
 
-Widać dwie rzeczy. Im więcej głosów, tym rzadziej zdarza się czysta piątka. Jednocześnie znikają bardzo niskie wyniki: żadna z 35 firm z co najmniej 30 opiniami nie zeszła poniżej 4,0.
+Widać dwie rzeczy. Im więcej opinii, tym rzadziej zdarza się czysta piątka. Jednocześnie znikają bardzo niskie wyniki: żadna z 35 firm z co najmniej 30 opiniami nie zeszła poniżej 4,0.
 
 [[wykres Odsetek firm z oceną 5,0 według liczby opinii | %]]
 1-9 opinii | 69
@@ -54,11 +54,11 @@ Przy pięciu opiniach jedna „jedynka” ścina ocenę z 5,0 do 4,33, a przy st
 | 50 | 4,92 | 0,08 |
 | 100 | 4,96 | 0,04 |
 
-Z tego samego powodu ocena 4,3 przy ośmiu głosach może być skutkiem jednego lub dwóch sporów. Przy osiemdziesięciu głosach za takim wynikiem stoi już kilkanaście niezadowolonych osób albo więcej.
+Z tego samego powodu ocena 4,3 przy ośmiu opiniach może być skutkiem jednego lub dwóch sporów. Przy osiemdziesięciu opiniach za takim wynikiem stoi już kilkanaście niezadowolonych osób albo więcej.
 
 ## Która firma jest lepsza: 5,0 z 11 opinii czy 4,9 ze 106?
 
-Ostrożniej postawić na 4,9 ze 106 opinii. Możesz to policzyć prostym sposobem: dopisz każdej firmie 20 umownych głosów ze średnią branży, u nas 4,73. Mała liczba opinii przestaje wtedy dawać sztuczną przewagę.
+Ostrożniej postawić na 4,9 ze 106 opinii. Możesz to policzyć prostym sposobem: dopisz każdej firmie 20 umownych opinii ze średnią branży, u nas 4,73. Mała liczba opinii przestaje wtedy dawać sztuczną przewagę.
 
 | Firma (umowna) | Ocena i opinie | Wynik po korekcie |
 |---|---|---|
@@ -67,9 +67,9 @@ Ostrożniej postawić na 4,9 ze 106 opinii. Możesz to policzyć prostym sposobe
 | C | 5,0 z 65 | 4,94 |
 | D | 4,5 ze 147 | 4,53 |
 
-> Rachunek dla firmy A: (11 x 5,0 + 20 x 4,73) / 31 = 149,6 / 31 = 4,83. Dwadzieścia dopisanych głosów to nasze założenie, ale przy dziesięciu wynik jest podobny: 4,87 dla A i 4,89 dla B.
+> Rachunek dla firmy A: (11 x 5,0 + 20 x 4,73) / 31 = 149,6 / 31 = 4,83. Dwadzieścia dopisanych opinii to nasze założenie, ale przy dziesięciu wynik jest podobny: 4,87 dla A i 4,89 dla B.
 
-Różnica między A i B wynosi 0,04, więc obie są w praktyce blisko siebie. Metoda chroni głównie przed sytuacją, w której firma z czterema głosami wyprzedza taką, którą oceniło sto osób.
+Różnica między A i B wynosi 0,04, więc obie są w praktyce blisko siebie. Metoda chroni głównie przed sytuacją, w której firma z czterema opiniami wyprzedza taką, którą oceniło sto osób.
 
 ## Co zrobić, gdy dwie firmy mają podobne oceny?
 

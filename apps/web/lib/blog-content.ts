@@ -2,11 +2,13 @@
  * Wpisy bloga trzymane jako pliki: content/blog/<portal>/<slug>.md (nagłówek "klucz: wartość" między liniami ---, potem
  * treść w Markdownie, składnia w lib/blog-markdown.ts). Każdy portal widzi tylko swój katalog. Portal nieruchomości ma
  * oprócz nich osiem artykułów z liczbami liczonymi na żywo (BLOG_POSTS w lib/blog.ts, flaga blogLive).
+ * Wpisy przejęte przez Content Studio (aistats.pl) idą przed plikami: lib/blog-feed.ts.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { BLOG_POSTS, type BlogCategory, type BlogPost } from "./blog";
+import { loadFeed } from "./blog-feed";
 import { currentPortal } from "./portal";
 import { seedOf } from "./pair-content";
 
@@ -53,24 +55,28 @@ export function readPosts(portal: string): ContentPost[] {
 
 const cache = new Map<string, ContentPost[]>();
 
-export function contentPosts(): ContentPost[] {
+/** Wpisy z plików i z Content Studio. Plik, którego adres zna panel, przestaje się liczyć: treść, data i ukrycie są wtedy z panelu. */
+export async function contentPosts(): Promise<ContentPost[]> {
   const { slug, features } = currentPortal();
   if (!features.blog) return [];
   let posts = cache.get(slug);
   if (!posts) cache.set(slug, (posts = readPosts(slug)));
-  return posts;
+  const feed = await loadFeed(slug);
+  if (!feed) return posts;
+  const known = new Set([...feed.known, ...feed.posts.map((p) => p.slug)]);
+  return [...feed.posts, ...posts.filter((p) => !known.has(p.slug))];
 }
 
 /** Wszystkie wpisy bieżącego portalu. */
-export function allPosts(): BlogPost[] {
-  return [...(currentPortal().features.blogLive ? BLOG_POSTS : []), ...contentPosts()];
+export async function allPosts(): Promise<BlogPost[]> {
+  return [...(currentPortal().features.blogLive ? BLOG_POSTS : []), ...(await contentPosts())];
 }
 
-export const findContentPost = (slug: string): ContentPost | null => contentPosts().find((p) => p.slug === slug) ?? null;
+export const findContentPost = async (slug: string): Promise<ContentPost | null> => (await contentPosts()).find((p) => p.slug === slug) ?? null;
 
 /** Inne artykuły do "Czytaj też": najpierw ta sama kategoria, zestaw zależny od adresu wpisu (każdy wpis dostaje linki). */
-export function relatedPosts(slug: string, limit = 3): BlogPost[] {
-  const posts = allPosts();
+export async function relatedPosts(slug: string, limit = 3): Promise<BlogPost[]> {
+  const posts = await allPosts();
   const self = posts.find((p) => p.slug === slug);
   const others = posts.filter((p) => p.slug !== slug);
   const rotate = (list: BlogPost[]) => {
@@ -81,6 +87,6 @@ export function relatedPosts(slug: string, limit = 3): BlogPost[] {
 }
 
 /** Data ostatniej zmiany treści bloga (lista artykułów). */
-export function blogModified(): string {
-  return allPosts().reduce((acc, p) => (p.modified > acc ? p.modified : acc), "2026-11-21");
+export async function blogModified(): Promise<string> {
+  return (await allPosts()).reduce((acc, p) => (p.modified > acc ? p.modified : acc), "2026-11-21");
 }

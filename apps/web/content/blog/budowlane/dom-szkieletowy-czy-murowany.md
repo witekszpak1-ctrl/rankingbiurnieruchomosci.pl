@@ -100,7 +100,7 @@ Najważniejszy test to wizyta na budowie przed zamknięciem ścian, kiedy widać
 5. Wpisz test szczelności oraz termin usunięcia nieszczelności do umowy.
 6. Sprawdź, czy gwarancja obejmuje konstrukcję, dach i instalacje osobno.
 
-W naszym katalogu domy szkieletowe pojawiają się na liście usług 24 z 287 firm (stan na 31.12.2026). Liczymy tylko firmy, które same tak opisały ofertę, więc brak tego słowa nie wyklucza doświadczenia. Spośród nich 14 ma co najmniej 10 opinii Google, ze średnią 4,75 wobec 4,65 dla wszystkich ocenionych firm. Próba jest niewielka, więc nie jest to dowód wyższej jakości. Wszystkich wykonawców zobaczysz w [rankingu](/ranking).
+W naszym katalogu domy szkieletowe pojawiają się na liście usług 24 z 287 firm (stan na 31.12.2026). Liczymy tylko firmy, które same tak opisały ofertę, więc brak tego słowa nie wyklucza doświadczenia. Spośród nich 14 ma co najmniej 10 opinii Google, ze średnią 4,75 wobec 4,65 dla wszystkich ocenionych firm. Danych jest mało, więc nie jest to dowód wyższej jakości. Wszystkich wykonawców zobaczysz w [rankingu](/ranking).
 
 Jeżeli rozważasz gotowe segmenty z fabryki, przeczytaj także o [cenach domów modułowych](/blog/dom-modulowy-cena). Rozbicie kosztów szkieletu publikuje [KB.pl](https://kb.pl/aktualnosci/budowa-domu/ile-kosztuje-budowa-domu-szkieletowego-w-2026/).
 

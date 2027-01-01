@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jaka jest cena transportu pianina w mieście?
 
-Transport pianina kosztuje w cennikach firm przeprowadzkowych od 350 do 700 zł, a środkowa wartość to około 550 zł. Fortepian wyceniany jest od 600 lub 800 zł. Kwoty dotyczą przewozu w jednym mieście, a schody bez windy, zakręty na klatce i dalsza trasa podnoszą rachunek.
+Transport pianina w jednym mieście kosztuje od 350 do 700 zł, najczęściej około 550 zł. Za fortepian zapłacisz od 600-800 zł wzwyż. Schody bez windy, zakręty na klatce i dłuższa trasa podnoszą rachunek.
 
 | Usługa | Cena z cenników | Na czym oparta |
 |---|---|---|

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile wynosi cena przeglądu klimatyzacji?
 
-Przegląd klimatyzacji domowej kosztuje zwykle 200-380 zł za jeden klimatyzator, a mediana z ośmiu cenników to 300 zł. Za pełne czyszczenie z odgrzybianiem zapłacisz zwykle 300-600 zł. Każda kolejna jednostka wewnętrzna podnosi rachunek o około 100 zł. Większość firm zaleca wizytę raz w roku, najlepiej wiosną.
+Przegląd klimatyzacji domowej kosztuje zwykle 200-380 zł za jeden klimatyzator. Za pełne czyszczenie z odgrzybianiem zapłacisz 300-600 zł, a za każdą kolejną jednostkę około 100 zł więcej. Przegląd rób raz w roku, najlepiej wiosną.
 
 | Usługa | Cena z cenników |
 |---|---|
@@ -100,7 +100,7 @@ Serwis i przeglądy ma w ofercie na stronie 611 firm z katalogu, czyli 56%. Wśr
 
 ### Ile kosztuje przegląd pompy ciepła?
 
-Od 300 do 600 zł, tak wynika z dwóch cenników w naszej bazie: jeden podaje ten przedział, drugi 553,50 zł. Próba jest mała, więc potraktuj to jako punkt wyjścia do rozmowy. Przy pompie producent zwykle też wymaga corocznej wizyty.
+Od 300 do 600 zł, tak wynika z dwóch cenników w naszej bazie: jeden podaje ten przedział, drugi 553,50 zł. Danych jest mało, więc potraktuj to jako punkt wyjścia do rozmowy. Przy pompie producent zwykle też wymaga corocznej wizyty.
 
 ### Ile trwa przegląd jednego klimatyzatora?
 

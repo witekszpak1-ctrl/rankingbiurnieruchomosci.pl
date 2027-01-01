@@ -22,6 +22,9 @@ import { SlashFocus } from "./SlashFocus";
 type Item = { href: string; label: string; icon: IconName; badge?: string; alert?: number };
 type Group = { title: string; items: Item[] };
 
+/** Content Studio wszystkich portali: osobna aplikacja pod tym adresem (next.config.mjs, rewrites), więc link jest zwykły, bez <Link>. */
+const STUDIO_HREF = "/admin/content-studio/blog";
+
 /** Grupy nawigacji administratora (Master Dashboard). Pozycje portali pojawiają się tylko w sekcji "Portale". */
 function adminGroups(portalNav: { slug: string; name: string }[], waiting: number, mails: number): Group[] {
   return [
@@ -33,6 +36,7 @@ function adminGroups(portalNav: { slug: string; name: string }[], waiting: numbe
         ...portalNav.map((p): Item => ({ href: `/admin/portale/${p.slug}`, label: p.name, icon: "building" })),
       ],
     },
+    { title: "Treści", items: [{ href: STUDIO_HREF, label: "Content Studio", icon: "file" }] },
     {
       title: "Dane",
       items: [
@@ -59,14 +63,17 @@ function adminGroups(portalNav: { slug: string; name: string }[], waiting: numbe
   ];
 }
 
+/** Całe menu administratora. Bierze je też Content Studio (/api/studio/kto), żeby w obu aplikacjach było takie samo. */
+export function adminMenu(portalNav: { slug: string; name: string }[], waiting: number, mails: number): Group[] {
+  return [
+    ...adminGroups(portalNav, waiting, mails),
+    { title: "Konto", items: [{ href: "/panel", label: "Panel klienta", icon: "chart" }, { href: "/panel/ustawienia", label: "Ustawienia", icon: "settings" }] },
+  ];
+}
+
 function groups(user: User, ctx: PanelContext | null, current: string, portalNav: { slug: string; name: string }[], waiting: number, mails: number): Group[] {
   // W administracji menu pokazuje tylko grupy administratora i dojście do panelu klienta.
-  if (user.isAdmin && current.startsWith("/admin")) {
-    return [
-      ...adminGroups(current.startsWith("/admin/portale") ? portalNav : [], waiting, mails),
-      { title: "Konto", items: [{ href: "/panel", label: "Panel klienta", icon: "chart" }, { href: "/panel/ustawienia", label: "Ustawienia", icon: "settings" }] },
-    ];
-  }
+  if (user.isAdmin && current.startsWith("/admin")) return adminMenu(current.startsWith("/admin/portale") ? portalNav : [], waiting, mails);
   const d = ctx?.domain ? `/audyt/${encodeURIComponent(ctx.domain)}` : "/audyt";
   const done = ctx ? ctx.steps.filter((s) => s.done).length : 0;
   const total = ctx ? ctx.steps.length : 0;
@@ -94,14 +101,21 @@ function Nav({ user, ctx, current, portalNav, waiting, mails }: { user: User; ct
       {gs.map((g) => (
         <div className="nav-group" key={g.title}>
           <div className="nav-title">{g.title}</div>
-          {g.items.map((i) => (
-            <Link key={i.label + i.href} href={i.href} className="nav-a" aria-current={i.href === current ? "page" : undefined}>
-              <Icon name={i.icon} size={18} />
-              {i.label}
-              {i.badge ? <span className="badge">{i.badge}</span> : null}
-              {i.alert ? <span className="badge alert" aria-label={`czeka: ${i.alert}`}>{i.alert > 99 ? "99+" : i.alert}</span> : null}
-            </Link>
-          ))}
+          {g.items.map((i) => {
+            const inside = (
+              <>
+                <Icon name={i.icon} size={18} />
+                {i.label}
+                {i.badge ? <span className="badge">{i.badge}</span> : null}
+                {i.alert ? <span className="badge alert" aria-label={`czeka: ${i.alert}`}>{i.alert > 99 ? "99+" : i.alert}</span> : null}
+              </>
+            );
+            return i.href === STUDIO_HREF ? (
+              <a key={i.href} href={i.href} className="nav-a">{inside}</a>
+            ) : (
+              <Link key={i.label + i.href} href={i.href} className="nav-a" aria-current={i.href === current ? "page" : undefined}>{inside}</Link>
+            );
+          })}
           {g.title === "Konto" ? (
             <form action={logoutAction}>
               <button type="submit" className="nav-btn">

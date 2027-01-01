@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Czy cennik kliniki medycyny estetycznej pokazuje cenę, którą zapłacisz?
 
-Zwykle tylko w przybliżeniu, bo cennik kliniki medycyny estetycznej często zawiera kwoty „od” albo widełki. Ma je 71 ze 104 cenników, które odczytaliśmy, czyli 68%. Ostateczną cenę poznasz po konsultacji, bo zależy od zakresu zabiegu, ilości preparatu i tego, co klinika dolicza osobno.
+Zwykle tylko w przybliżeniu. Dwie na trzy kliniki medycyny estetycznej podają w cenniku kwoty „od” albo widełki. Dokładną cenę poznasz po konsultacji, bo zależy od zakresu zabiegu, ilości preparatu i tego, co klinika dolicza osobno.
 
 | Co widzisz w cenniku | Co to zwykle znaczy | O co dopytać |
 |---|---|---|

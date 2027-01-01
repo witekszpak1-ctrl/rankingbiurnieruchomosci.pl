@@ -44,11 +44,11 @@ Ustawa o rachunkowości mówi o sprzedaży towarów, produktów i operacjach fin
 
 ## Ile kosztuje przejście na pełną księgowość?
 
-Abonament w biurze rośnie zwykle niemal trzykrotnie. W naszym katalogu mediana cen wyjściowych to 225 zł miesięcznie za KPiR i 600 zł za pełne księgi. Firma na progu limitu ma jednak dużo dokumentów i zapłaci według indywidualnej wyceny.
+Abonament w biurze rośnie zwykle niemal trzykrotnie. Typowa cena na start to 225 zł miesięcznie za KPiR i 600 zł za pełne księgi. Firma na progu limitu ma jednak dużo dokumentów i zapłaci według indywidualnej wyceny.
 
 | Koszt | KPiR | Pełne księgi |
 |---|---|---|
-| Mediana stawki „od”, miesięcznie | 225 zł | 600 zł |
+| Typowa stawka „od”, miesięcznie | 225 zł | 600 zł |
 | To samo w skali roku | 2 700 zł | 7 200 zł |
 | Polityka rachunkowości, jednorazowo | nie dotyczy | 500-880 zł w cennikach |
 | Sprawozdanie finansowe, co roku | nie dotyczy | zwykle 500-1 500 zł |

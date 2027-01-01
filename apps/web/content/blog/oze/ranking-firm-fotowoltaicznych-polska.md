@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Jakie są najlepsze firmy fotowoltaiczne w Polsce?
 
-Najlepsze firmy fotowoltaiczne w Polsce łączą ocenę co najmniej 4,8, minimum 30 opinii i potwierdzony wpis w rejestrze. W naszym katalogu 1108 firm OZE wszystkie trzy warunki spełnia 209. Jeśli dołożysz do tego serwis i gwarancję opisane na stronie, zostaje ich 40, czyli mniej niż 4%.
+Najlepsze firmy fotowoltaiczne mają ocenę co najmniej 4,8, minimum 30 opinii i potwierdzony wpis w rejestrze. W Polsce znaleźliśmy takich 209 na 1108. Tylko 40 z nich opisuje też na stronie serwis i gwarancję.
 
 | Warunek | Ile firm z 1108 | Udział |
 |---|---|---|
@@ -53,8 +53,8 @@ Największa różnica to jawne ceny: w pierwszej setce podaje je 44% firm, a wś
 |---|---|---|
 | Ceny na stronie | 44% | 2% |
 | Średnia ocena (od 10 opinii) | 4,83 | 4,75 |
-| Mediana liczby opinii | 59 | 25 |
-| Mediana stażu w rejestrze | 10,0 lat | 7,6 roku |
+| Typowa liczba opinii | 59 | 25 |
+| Typowy staż w rejestrze | 10,0 lat | 7,6 roku |
 | Gwarancja opisana na stronie | 54% | 21% |
 | Uprawnienia opisane na stronie | 41% | 17% |
 
@@ -113,7 +113,7 @@ Dane tego nie rozstrzygają: firmy z największą liczbą opinii, od 300 wzwyż,
 
 ### Ile firm w katalogu ma ocenę poniżej 4,0?
 
-28 z 681 firm, które zebrały co najmniej 10 opinii, czyli około 4%. Tak niska średnia przy kilkudziesięciu głosach to powód, żeby przeczytać opinie bardzo uważnie, zanim poprosisz o wycenę.
+28 z 681 firm, które zebrały co najmniej 10 opinii, czyli około 4%. Tak niska średnia przy kilkudziesięciu opiniach to powód, żeby przeczytać opinie bardzo uważnie, zanim poprosisz o wycenę.
 
 ### Dlaczego znanej mi firmy nie ma na liście?
 

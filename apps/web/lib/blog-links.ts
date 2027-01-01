@@ -49,8 +49,8 @@ export type FirmContext = {
 };
 
 /** Do 3 artykułów dopasowanych do biura i jedno porównanie jego miasta z innym. */
-export function firmBlogLinks(f: FirmContext, pairs: PairLink[], hidden: Set<string>, limit = 3): BlogLinkItem[] {
-  const pool = allPosts().filter((p) => !hidden.has(p.slug));
+export async function firmBlogLinks(f: FirmContext, pairs: PairLink[], hidden: Set<string>, limit = 3): Promise<BlogLinkItem[]> {
+  const pool = (await allPosts()).filter((p) => !hidden.has(p.slug));
   const has = (slug: string) => pool.some((p) => p.slug === slug);
   const wanted: string[] = [];
   const add = (slug: string, when: boolean) => when && has(slug) && !wanted.includes(slug) && wanted.push(slug);
@@ -68,12 +68,12 @@ export function firmBlogLinks(f: FirmContext, pairs: PairLink[], hidden: Set<str
 }
 
 /** Porównania miasta z innymi (do 3) i dwa artykuły z danymi o miastach. */
-export function cityBlogLinks(citySlug: string, pairs: PairLink[], hidden: Set<string>): BlogLinkItem[] {
+export async function cityBlogLinks(citySlug: string, pairs: PairLink[], hidden: Set<string>): Promise<BlogLinkItem[]> {
   const seed = seedOf(citySlug);
   const own = pairs.filter((p) => (p.a.slug === citySlug || p.b.slug === citySlug) && !hidden.has(`porownanie-${p.slug}`));
   const start = own.length ? seed % own.length : 0;
   const pairItems = [...own.slice(start), ...own.slice(0, start)].slice(0, 3).map(pairItem);
-  const pool = allPosts().filter((p) => !hidden.has(p.slug));
+  const pool = (await allPosts()).filter((p) => !hidden.has(p.slug));
   const posts = fill(
     ["oceny-biur-nieruchomosci-w-miastach", "biura-nieruchomosci-w-najwiekszych-miastach"].filter((s) => pool.some((p) => p.slug === s)),
     pool.filter((p) => p.category === "Poradnik"),
@@ -84,8 +84,8 @@ export function cityBlogLinks(citySlug: string, pairs: PairLink[], hidden: Set<s
 }
 
 /** Najnowsze wpisy (strona główna). */
-export function latestBlogLinks(hidden: Set<string>, limit = 3, published: (p: BlogPost) => string = (p) => p.published): BlogLinkItem[] {
-  return allPosts().filter((p) => !hidden.has(p.slug))
+export async function latestBlogLinks(hidden: Set<string>, limit = 3, published: (p: BlogPost) => string = (p) => p.published): Promise<BlogLinkItem[]> {
+  return (await allPosts()).filter((p) => !hidden.has(p.slug))
     .sort((a, b) => (published(b) > published(a) ? 1 : published(b) < published(a) ? -1 : a.slug.localeCompare(b.slug)))
     .slice(0, limit)
     .map(postItem);

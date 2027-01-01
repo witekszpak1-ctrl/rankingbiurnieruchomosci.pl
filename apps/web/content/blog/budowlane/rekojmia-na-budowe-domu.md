@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Rękojmia na budowę domu trwa zwykle 5 lat i obejmuje wady stwierdzone przed upływem tego czasu, licząc od odbioru. Działa z mocy prawa, więc firma nie musi jej obiecać. Gwarancja jest osobna i zależy od tego, co wykonawca wpisał w umowie lub dokumencie gwarancyjnym.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Jak długo trwa | co do zasady 5 lat od odbioru |
 | Kto odpowiada | firma, z którą masz umowę |

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## ASO czy niezależny warsztat: co się bardziej opłaca?
 
-Niezależny warsztat zwykle jest tańszy przy obsłudze i typowych naprawach, a ASO wybierz do bezpłatnej naprawy gwarancyjnej i akcji serwisowej. Godzina pracy mechanika kosztuje w naszych cennikach 130-250 zł, a w ASO popularnych marek około 200-480 zł brutto. Sam przegląd poza ASO nie powinien odbierać gwarancji producenta.
+Przy zwykłych naprawach i przeglądach tańszy jest niezależny warsztat. Godzina pracy mechanika kosztuje tam 130-250 zł, a w ASO popularnych marek około 200-480 zł brutto. ASO wybierz do bezpłatnej naprawy gwarancyjnej i akcji serwisowej. Sam przegląd poza ASO nie powinien odebrać ci gwarancji producenta.
 
 | Kryterium | ASO | Niezależny warsztat |
 |---|---|---|

@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Przeprowadzki w Warszawie: ranking, oceny i stawki, czyli kogo brać pod uwagę?
 
-Najpierw patrz na firmy z oceną co najmniej 4,8 i minimum 30 opiniami. Ranking przeprowadzek w Warszawie obejmuje u nas 50 firm, z czego 32 mają 10 lub więcej opinii w Google, a ich średnia to 4,87. Cennik na stronie pokazuje 60% firm, więc trzy wyceny do porównania zbierzesz szybko.
+Bierz pod uwagę firmy z oceną co najmniej 4,8 i minimum 30 opiniami. Przeprowadzki w Warszawie są oceniane bardzo dobrze, średnio na 4,87. Ceny na stronie pokazuje 60% firm, więc trzy wyceny do porównania zbierzesz szybko.
 
 | Warszawa w skrócie | Wartość |
 |---|---|
@@ -16,7 +16,7 @@ Najpierw patrz na firmy z oceną co najmniej 4,8 i minimum 30 opiniami. Ranking 
 | Średnia ocena (firmy od 10 opinii) | 4,87 |
 | Firmy z oceną 4,8 lub wyższą | 26 z 32 (81%) |
 | Jawna cena albo cennik | 60% firm |
-| Mediana stażu w rejestrze | 7 lat (23 firmy) |
+| Typowy staż w rejestrze | 7 lat (23 firmy) |
 | Auto i dwie osoby, za godzinę | najczęściej 150-250 zł |
 
 ## Które firmy przeprowadzkowe w Warszawie są teraz najwyżej?
@@ -44,7 +44,7 @@ Trzynaście firm przekroczyło setkę opinii, a rekordzista ma ich 739 przy śre
 | Co widzisz | Jak to czytać |
 |---|---|
 | 5,0 z 12 opinii | dobry start, ale jedna słaba ocena obniży średnią do około 4,7 |
-| 4,9 ze 150 opinii | mocniejszy sygnał niż okrągła piątka z kilkunastu głosów |
+| 4,9 ze 150 opinii | mocniejszy sygnał niż okrągła piątka z kilkunastu opinii |
 | 4,4 z 80 opinii | przeczytaj najniższe oceny i sprawdź, czego dotyczą |
 | brak ocen | oprzyj się na rejestrze, umowie i polisie |
 

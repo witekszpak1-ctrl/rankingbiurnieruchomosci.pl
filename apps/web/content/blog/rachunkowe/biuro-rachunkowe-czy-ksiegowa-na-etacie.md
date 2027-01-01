@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Biuro rachunkowe czy księgowa na etacie: co jest tańsze?
 
-Biuro rachunkowe jest tańsze dla większości małych firm, bo księgowa na etacie kosztuje około 9 229 zł miesięcznie. Tyle wynosi pensja 7 660 zł brutto ze składkami pracodawcy w 2027 r. Pełna księgowość w biurze zaczyna się od mediany 600 zł. Etat zyskuje sens przy setkach dokumentów miesięcznie albo codziennej potrzebie raportów.
+Dla większości małych firm tańsze jest biuro rachunkowe. Księgowa na etacie kosztuje około 9 229 zł miesięcznie (7 660 zł brutto i składki w 2027 r.), a pełna księgowość w biurze zwykle od 600 zł. Etat ma sens przy setkach dokumentów miesięcznie albo gdy codziennie potrzebujesz raportów.
 
 | Cecha | Biuro rachunkowe | Księgowa na etacie |
 |---|---|---|
@@ -18,13 +18,13 @@ Biuro rachunkowe jest tańsze dla większości małych firm, bo księgowa na eta
 | Odpowiedzialność za błąd | według umowy, często z polisą OC | ograniczona przez Kodeks pracy |
 | Zmiana wykonawcy | wypowiedzenie umowy | rekrutacja i okres wypowiedzenia |
 
-Ceny biur to mediany stawek „od” z cenników w naszym katalogu. Koszt etatu policzyliśmy dla stanowisk od młodszej księgowej do starszej specjalistki.
+Ceny biur to typowe stawki „od” z cenników w naszym katalogu. Koszt etatu policzyliśmy dla stanowisk od młodszej księgowej do starszej specjalistki.
 
 ## Ile kosztuje księgowa na etacie w 2027 roku?
 
-Pracodawca dopłaca do pensji około 20,48%, więc mediana 7 660 zł brutto oznacza wydatek 9 228,77 zł miesięcznie. Pensje pochodzą z Ogólnopolskiego Badania Wynagrodzeń Sedlak & Sedlak, które [Infor opisał w sierpniu 2026 r.](https://ksiegowosc.infor.pl/vademecum/ksiegowi-rewidenci/7595821,wynagrodzenia-ksiegowych-w-2026-roku-podwyzki-dla-nielicznych.html)
+Pracodawca dopłaca do pensji około 20,48%, więc typowa pensja 7 660 zł brutto oznacza wydatek 9 228,77 zł miesięcznie. Pensje pochodzą z Ogólnopolskiego Badania Wynagrodzeń Sedlak & Sedlak, które [Infor opisał w sierpniu 2026 r.](https://ksiegowosc.infor.pl/vademecum/ksiegowi-rewidenci/7595821,wynagrodzenia-ksiegowych-w-2026-roku-podwyzki-dla-nielicznych.html)
 
-| Stanowisko | Mediana brutto | Koszt pracodawcy miesięcznie | Koszt rocznie |
+| Stanowisko | Typowa pensja brutto | Koszt pracodawcy miesięcznie | Koszt rocznie |
 |---|---|---|---|
 | Młodsza księgowa | 6 500 zł | 7 831 zł | ok. 94 000 zł |
 | Księgowa | 7 660 zł | 9 229 zł | ok. 110 700 zł |
@@ -50,7 +50,7 @@ Nie podajemy tu jednej kwoty, bo zależy od programu i wielkości firmy. Poproś
 Pod samym względem ceny biuro może wygrywać nawet przy 600 dokumentach miesięcznie. Jedyny cennik w katalogu, który sięga tak daleko, wycenia 301-350 dokumentów na 3 600 zł, a 551-600 na 6 000 zł, czyli wciąż mniej niż 9 229 zł.
 
 [[wykres Miesięczny koszt: biuro i etat | zł]]
-Pełne księgi, mediana | 600
+Pełne księgi (typowo) | 600
 Do 100 dokumentów | 1500
 301-350 dokumentów | 3600
 551-600 dokumentów | 6000
@@ -116,7 +116,7 @@ Kwoty z cenników zebraliśmy na stronach firm od 29 listopada do 8 grudnia 2026
 
 ### Czy księgowa na pół etatu to dobry kompromis?
 
-4 614 zł miesięcznie kosztowałaby połowa etatu przy medianie 7 660 zł brutto, czyli nadal wielokrotnie więcej niż abonament dla małej spółki. Sprawdza się, gdy potrzebujesz kogoś w firmie przez kilka godzin dziennie.
+4 614 zł miesięcznie kosztowałaby połowa etatu przy pensji 7 660 zł brutto, czyli nadal wielokrotnie więcej niż abonament dla małej spółki. Sprawdza się, gdy potrzebujesz kogoś w firmie przez kilka godzin dziennie.
 
 ### Czy można zatrudnić księgową na zlecenie lub B2B?
 
@@ -124,7 +124,7 @@ Tak, jeśli sama organizuje pracę i nie działa pod stałym kierownictwem jak p
 
 ### Czy firma jednoosobowa potrzebuje własnej księgowej?
 
-Zwykle nie, bo KPiR w biurze zaczyna się od mediany 225 zł miesięcznie. Etat byłby kilkadziesiąt razy droższy. Alternatywą dla biura jest raczej program do samodzielnej księgowości.
+Zwykle nie, bo KPiR w biurze kosztuje od około 225 zł miesięcznie. Etat byłby kilkadziesiąt razy droższy. Alternatywą dla biura jest raczej program do samodzielnej księgowości.
 
 ### Czy biuro może przysłać księgową do siedziby firmy?
 

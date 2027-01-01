@@ -74,7 +74,7 @@ async function coverFor(key: string): Promise<Cover | null> {
       pair,
     };
   }
-  const post = allPosts().find((p) => p.slug === key);
+  const post = (await allPosts()).find((p) => p.slug === key);
   if (!post) return null;
   const theme = THEMES[post.category];
   const stat = data?.stats[key];

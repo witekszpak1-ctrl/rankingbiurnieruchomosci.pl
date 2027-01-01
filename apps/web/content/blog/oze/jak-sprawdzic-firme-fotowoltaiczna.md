@@ -16,7 +16,7 @@ Firmę fotowoltaiczną sprawdzisz w około 30 minut: po numerze NIP w rejestrach
 | 2. Podatki | wykaz podatników VAT | status i numer konta do przelewu |
 | 3. Długi | Krajowy Rejestr Zadłużonych | brak upadłości i restrukturyzacji |
 | 4. Uprawnienia | rejestry UDT, świadectwo SEP | nazwisko montera i data ważności |
-| 5. Opinie | Google | minimum 30 głosów, treść z ostatniego roku |
+| 5. Opinie | Google | minimum 30 opinii, treść z ostatniego roku |
 | 6. Praca w terenie | adresy realizacji | rozmowa z klientem sprzed ponad roku |
 
 ## Od czego zacząć: NIP, nazwa czy strona internetowa?

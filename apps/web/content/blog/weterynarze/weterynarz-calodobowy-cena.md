@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile kosztuje weterynarz całodobowy?
 
-Weterynarz całodobowy dolicza w nocy i w święta zwykle 100-200 zł albo ma osobną stawkę, na przykład 300 zł za podstawową wizytę. Badania, leki i zabiegi są liczone osobno. Takie kwoty widać w dwóch cennikach z naszego katalogu, bo pozostałe lecznice nie podają cen na stronie.
+Weterynarz całodobowy dolicza w nocy i w święta zwykle 100-200 zł albo ma osobną stawkę, na przykład 300 zł za podstawową wizytę. Badania, leki i zabiegi płacisz osobno. Mało która lecznica podaje te ceny na stronie, więc zapytaj o nie przez telefon.
 
 | Pora | Przykład kwoty z cennika |
 |---|---|

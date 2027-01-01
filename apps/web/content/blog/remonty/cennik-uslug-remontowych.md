@@ -1,16 +1,16 @@
 ---
 title: Cennik usług remontowych 2026: stawki robocizny za m2
 h1: Ile biorą ekipy za metr? Cennik usług remontowych z prawdziwych stawek
-description: Cennik usług remontowych 2026: malowanie ok. 18 zł/m2, gładź 45 zł, płytki 120 zł, panele 41 zł. Mediany z cenników firm i widełki rynkowe brutto.
+description: Cennik usług remontowych 2026: malowanie ok. 18 zł/m2, gładź 45 zł, płytki 120 zł, panele 41 zł. Typowe ceny z cenników firm i widełki rynkowe brutto.
 category: Dane
 keyword: cennik usług remontowych
 published: 2026-12-31
 ---
 ## Jaki jest cennik usług remontowych w 2026 roku?
 
-W cennikach firm z naszego katalogu mediana to 18 zł/m² za dwukrotne malowanie, 45 zł za gładź i 120 zł za płytki. To sama robocizna i często cena „od”. Widełki, które w lipcu 2026 podał Murator, są wyższe: 25-70 zł, 50-75 zł i 110-180 zł/m² brutto.
+Dwukrotne malowanie kosztuje zwykle około 18 zł/m², gładź 45 zł, a układanie płytek 120 zł. To sama robocizna i często cena „od”. Murator podał w lipcu 2026 więcej: 25-70 zł za malowanie, 50-75 zł za gładź i 110-180 zł za płytki, brutto.
 
-| Praca (robocizna) | Mediana z naszych cenników | Murator, 2026, brutto |
+| Praca (robocizna) | Typowa cena w cennikach | Murator, 2026, brutto |
 |---|---|---|
 | Malowanie, 2 warstwy | 18 zł/m² | 25-70 zł/m² |
 | Gładź gipsowa | 45 zł/m² | 50-75 zł/m² |
@@ -22,7 +22,7 @@ Różnica między kolumnami nie znaczy, że ktoś się myli. Firmy pokazują na 
 
 ## Ile kosztuje robocizna przy ścianach i sufitach?
 
-Ściany i sufity to przede wszystkim gładź i malowanie, razem około 63 zł/m², gdy zsumujesz mediany z naszych cenników. Gruntowanie, mycie i naprawa pęknięć bywają osobnymi pozycjami, więc sprawdź, czy są w tej kwocie.
+Ściany i sufity to przede wszystkim gładź i malowanie, razem około 63 zł/m², gdy zsumujesz typowe ceny. Gruntowanie, mycie i naprawa pęknięć bywają osobnymi pozycjami, więc sprawdź, czy są w tej kwocie.
 
 | Praca | Ile cenników | Najniższa stawka | Połowa firm mieści się w |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Przy sufitach z płyt gipsowo-kartonowych cenę podnoszą poziomy i łuki. W jed
 
 Ułożenie paneli kosztuje w naszych cennikach najczęściej 35-45 zł/m², a płytek 100-120 zł/m². Przy panelach dopytaj o listwy: część firm wlicza je w metr, a część dolicza 25 zł i więcej za metr bieżący.
 
-[[wykres Mediana stawek za robociznę | zł]]
+[[wykres Typowe stawki za robociznę | zł]]
 Malowanie | 18
 Panele | 41
 Gładź | 45
@@ -66,7 +66,7 @@ Punkt elektryczny kosztuje według Muratora 150-280 zł brutto razem z materiał
 
 Weźmy umowny pokój z 36 m² ścian (po odjęciu okna i drzwi), 15 m² sufitu i 15 m² podłogi. Robimy gładź, malowanie i panele. Do gładzi i malowania wchodzi 51 m², a nie 15.
 
-| Etap | Ilość | Według naszych median | Według widełek Muratora |
+| Etap | Ilość | Według typowych cen | Według widełek Muratora |
 |---|---|---|---|
 | Gładź | 51 m² | 2 295 zł | 2 550-3 825 zł |
 | Malowanie, 2 warstwy | 51 m² | 918 zł | 1 275-3 570 zł |
@@ -104,7 +104,7 @@ Termin działa podobnie. Jeśli możesz poczekać i nie narzucasz konkretnego ty
 
 Przejrzeliśmy cenniki na stronach 36 z 255 firm, które mamy w dziale remontów (stan na 31.12.2026). Tylko 14% pokazuje jakąkolwiek cenę, a wiele z nich to stawki „od”. Przy zakresie braliśmy dolną wartość, a przy kilku cennikach tej samej firmy liczyliśmy ją raz.
 
-Pozycje, które podało mniej niż pięć firm, pokazaliśmy jako przykłady. Mediana oznacza, że połowa firm podaje mniej, a połowa więcej. Większość stron nie pisze, czy to netto, czy brutto, więc nie da się tego ujednolicić. Dla porównania użyliśmy zestawienia [Muratora z 29 lipca 2026](https://muratordom.pl/remont-domu/odnawianie-wnetrz/ile-kosztuje-remont-w-2026-roku-aa-p42H-hMDE-yQG5.html), gdzie ceny są brutto.
+Pozycje, które podało mniej niż pięć firm, pokazaliśmy jako przykłady. Typowa cena oznacza, że połowa firm podaje mniej, a połowa więcej. Większość stron nie pisze, czy to netto, czy brutto, więc nie da się tego ujednolicić. Dla porównania użyliśmy zestawienia [Muratora z 29 lipca 2026](https://muratordom.pl/remont-domu/odnawianie-wnetrz/ile-kosztuje-remont-w-2026-roku-aa-p42H-hMDE-yQG5.html), gdzie ceny są brutto.
 
 ## Najczęstsze pytania
 

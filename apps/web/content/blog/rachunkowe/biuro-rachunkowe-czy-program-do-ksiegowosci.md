@@ -1,22 +1,22 @@
 ---
 title: Biuro rachunkowe czy księgowość online? Porównanie kosztów
 h1: Księgowość online, program czy biuro na miejscu: co wybrać
-description: Biuro rachunkowe czy księgowość online? Program to 0-60 zł miesięcznie, księgowa przez internet ok. 149-211 zł, a KPiR w biurze zaczyna się od mediany 225 zł.
+description: Biuro rachunkowe czy księgowość online? Program to 0-60 zł miesięcznie, księgowa przez internet ok. 149-211 zł, a KPiR w biurze zaczyna się zwykle od 225 zł.
 category: Porównania
 keyword: biuro rachunkowe czy księgowość online
 published: 2026-12-31
 ---
 ## Biuro rachunkowe czy księgowość online: co wybrać?
 
-Księgowość online bez księgowej wybierz przy prostym ryczałcie i kilku fakturach, a biuro rachunkowe przy VAT, pracownikach lub wielu kosztach. Program kosztuje 0-60 zł miesięcznie, lecz deklaracje sprawdzasz sam. Księgowa przez internet to od 149 zł, a KPiR w biurze z naszego katalogu zaczyna się od mediany 225 zł.
+Księgowość online wystarczy przy prostym ryczałcie i kilku fakturach. Biuro rachunkowe wybierz, gdy masz VAT, pracowników albo dużo kosztów. Program kosztuje 0-60 zł miesięcznie, ale deklaracje sprawdzasz sam. Księgowa przez internet to od 149 zł, a KPiR w biurze zwykle od 225 zł.
 
 | Wariant | Koszt miesięczny netto | Kto księguje i odpowiada za termin |
 |---|---|---|
 | Program, robisz sam | 0-60 zł | ty |
 | Księgowa online, ryczałt bez VAT | od 149 zł | biuro, po dostarczeniu dokumentów |
 | Księgowa online, KPiR lub VAT | od 211 zł | biuro, po dostarczeniu dokumentów |
-| Biuro z katalogu, ryczałt | mediana od 180 zł | biuro, zgodnie z umową |
-| Biuro z katalogu, KPiR | mediana od 225 zł | biuro, zgodnie z umową |
+| Biuro z katalogu, ryczałt | zwykle od 180 zł | biuro, zgodnie z umową |
+| Biuro z katalogu, KPiR | zwykle od 225 zł | biuro, zgodnie z umową |
 
 Hasło „księgowość online” obejmuje dwie różne usługi: program do samodzielnej pracy i biuro, które kontaktuje się z tobą przez internet. Zanim porównasz ceny, sprawdź, którą z nich oglądasz.
 
@@ -42,9 +42,9 @@ Przy małej liczbie kosztów różnica jest niewielka, a przy większej potrafi 
 |---|---|---|---|
 | Program, robisz sam | górny koniec zakresu | 60 zł | 720 zł |
 | Księgowa online | 211 zł + 4 × 33 zł | 343 zł | 4 116 zł |
-| Biuro z katalogu | mediana dla progu 20-30 dokumentów | 300 zł | 3 600 zł |
+| Biuro z katalogu | typowo przy 20-30 dokumentach | 300 zł | 3 600 zł |
 
-> Mediana 300 zł pochodzi z 13 cenników biur, które podają próg 20-30 dokumentów. Część z nich liczy razem sprzedaż i koszty, a pakiet online tylko koszty, więc przed wyborem poproś o wycenę dla swoich liczb.
+> Kwota 300 zł pochodzi z 13 cenników biur, które podają próg 20-30 dokumentów. Część z nich liczy razem sprzedaż i koszty, a pakiet online tylko koszty, więc przed wyborem poproś o wycenę dla swoich liczb.
 
 Do wariantu z programem dolicz własny czas. Jeśli poświęcasz na księgowanie 4 godziny miesięcznie, a twoja godzina pracy jest warta 80 zł, realny koszt to 60 zł + 320 zł = 380 zł. To przykład umowny, ale pokazuje, że „tanio” nie zawsze znaczy taniej.
 
@@ -117,7 +117,7 @@ Czwarte pytanie jest ważniejsze, niż się wydaje. Bez eksportu danych zmiana d
 
 ## Jak zebraliśmy ceny do porównania
 
-Mediany 180 zł i 225 zł liczymy z najniższych stawek w 80 cennikach ryczałtu i 80 cennikach KPiR, odczytanych na stronach biur pod koniec 2026 r. Zakres dla programów to najtańsze plany kilku dostawców według zestawienia cen z 29 grudnia 2026 r. Część z nich wymaga opłaty za rok z góry i ma limit faktur. Nie testowaliśmy programów ani jakości obsługi.
+Kwoty 180 zł i 225 zł liczymy z najniższych stawek w 80 cennikach ryczałtu i 80 cennikach KPiR, odczytanych na stronach biur pod koniec 2026 r. Zakres dla programów to najtańsze plany kilku dostawców według zestawienia cen z 29 grudnia 2026 r. Część z nich wymaga opłaty za rok z góry i ma limit faktur. Nie testowaliśmy programów ani jakości obsługi.
 
 ## Najczęstsze pytania
 

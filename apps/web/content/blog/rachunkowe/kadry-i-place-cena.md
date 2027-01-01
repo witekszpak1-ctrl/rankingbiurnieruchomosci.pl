@@ -1,21 +1,21 @@
 ---
 title: Kadry i płace: cena za pracownika w biurze rachunkowym
 h1: Kadry i płace w biurze rachunkowym, czyli ile zapłacisz za osobę
-description: Kadry i płace kosztują zwykle 35-70 zł miesięcznie za pracownika, a mediana ceny z 77 cenników to 50 zł. Zlecenie bywa tańsze, a część dokumentów jest płatna.
+description: Kadry i płace kosztują zwykle 35-70 zł miesięcznie za pracownika, a typowa cena z 77 cenników to 50 zł. Zlecenie bywa tańsze, a część dokumentów jest płatna.
 category: Dane
 keyword: kadry i płace cena
 published: 2026-12-31
 ---
 ## Kadry i płace: jaka jest cena za jednego pracownika?
 
-Cena kadr i płac w biurze rachunkowym to najczęściej 35-70 zł miesięcznie za jedną osobę na etacie. Mediana najniższych stawek z 77 cenników w naszym katalogu wynosi 50 zł. Drożej jest w dużych miastach, gdzie środkowa cena to 70 zł. PIT-11, świadectwa pracy i akta osobowe bywają płatne osobno.
+Kadry i płace kosztują w biurze rachunkowym najczęściej 35-70 zł miesięcznie za jedną osobę na etacie. Zwykle jest to około 50 zł, a w dużych miastach 70 zł. Za PIT-11, świadectwa pracy i akta osobowe czasem dopłacasz osobno.
 
 | Usługa | Cena w cennikach | Jednostka |
 |---|---|---|
 | Etat, środkowa połowa cenników | 35-70 zł | osoba na miesiąc |
-| Etat, mediana w dużych miastach | 70 zł | osoba na miesiąc |
-| Etat, mediana poza nimi | 50 zł | osoba na miesiąc |
-| Umowa zlecenia, mediana | 50 zł | osoba na miesiąc |
+| Etat w dużych miastach | 70 zł | osoba na miesiąc |
+| Etat poza dużymi miastami | 50 zł | osoba na miesiąc |
+| Umowa zlecenia (typowo) | 50 zł | osoba na miesiąc |
 | PIT-11, tam gdzie jest osobno | 16,50-100 zł | sztuka |
 | Świadectwo pracy lub nowe akta | 20-75 zł | sztuka |
 
@@ -35,13 +35,13 @@ W pięciu cennikach, które pokazują obok siebie same płace i pełny pakiet, d
 
 ## Czy zleceniobiorca kosztuje mniej niż pracownik na etacie?
 
-Zwykle tak: obsługa zlecenia jest tańsza w 19 z 22 cenników, które podają obie stawki. Mediana u tych samych biur to 67,50 zł za etat i 50 zł za umowę cywilnoprawną.
+Zwykle tak: obsługa zlecenia jest tańsza w 19 z 22 cenników, które podają obie stawki. Te same biura biorą zwykle 67,50 zł za etat i 50 zł za umowę cywilnoprawną.
 
 Powód jest prosty. Przy zleceniu nie ma urlopów, świadectwa pracy ani tylu dokumentów w aktach. Jeszcze taniej bywa przy umowie bez składek ZUS: w czterech cennikach rozróżniających oba warianty różnica to 5, 10, 10 i 20 zł.
 
 ## Ile zapłacisz przy 1, 5 i 15 osobach?
 
-Przy medianie 50 zł za osobę pięciu pracowników kosztuje 250 zł miesięcznie, a piętnastu 750 zł. Do porównania warto wziąć trzy stawki, bo rozpiętość ofert jest duża.
+Przy stawce 50 zł za osobę pięciu pracowników kosztuje 250 zł miesięcznie, a piętnastu 750 zł. Do porównania warto wziąć trzy stawki, bo rozpiętość ofert jest duża.
 
 | Liczba osób na etacie | Po 35 zł | Po 50 zł | Po 70 zł |
 |---|---|---|---|

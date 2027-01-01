@@ -22,6 +22,8 @@ export type BlogPost = {
   keyword: string;
   published: string;
   modified: string;
+  /** Własne zdjęcie na okładkę (wpisy z Content Studio). Bez niego okładkę rysuje coverPath(). */
+  image?: string;
 };
 
 export const BLOG_PATH = "/blog";
@@ -30,8 +32,8 @@ export const blogPath = (slug: string) => `${BLOG_PATH}/${slug}`;
 export const coverPath = (key: string) => `${BLOG_PATH}/okladka/${key}.png`;
 
 /** Metadane strony artykułu: tytuł, opis, canonical i okładka jako obrazek do udostępniania. */
-export function blogMetadata(post: Pick<BlogPost, "slug" | "title" | "description">): Metadata {
-  return pageMetadata({ title: post.title, description: post.description, path: blogPath(post.slug), type: "article", image: coverPath(post.slug) });
+export function blogMetadata(post: Pick<BlogPost, "slug" | "title" | "description" | "image">): Metadata {
+  return pageMetadata({ title: post.title, description: post.description, path: blogPath(post.slug), type: "article", image: post.image ?? coverPath(post.slug) });
 }
 
 export const BLOG_POSTS: BlogPost[] = [

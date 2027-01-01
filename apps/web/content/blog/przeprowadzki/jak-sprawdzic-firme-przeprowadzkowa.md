@@ -71,7 +71,7 @@ Przewoźników z zezwoleniem lub licencją pokazuje [rejestr KREPTD](https://www
 
 ## Ile lat działa typowa firma przeprowadzkowa?
 
-W naszym katalogu mediana to 8,4 roku od wpisu do KRS albo rejestracji VAT. Datę znamy dla 111 firm, które potwierdziliśmy w rejestrze.
+Typowa firma w naszym katalogu działa 8,4 roku od wpisu do KRS albo rejestracji VAT. Datę znamy dla 111 firm, które potwierdziliśmy w rejestrze.
 
 [[wykres Staż firm przeprowadzkowych | %]]
 do 3 lat | 14

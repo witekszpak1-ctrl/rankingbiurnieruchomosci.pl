@@ -212,8 +212,8 @@ describe("lista artykułów", () => {
     }
   });
 
-  it("linki 'Czytaj też' nie wskazują na ten sam artykuł", () => {
-    for (const p of BLOG_POSTS) expect(relatedPosts(p.slug).some((r) => r.slug === p.slug)).toBe(false);
+  it("linki 'Czytaj też' nie wskazują na ten sam artykuł", async () => {
+    for (const p of BLOG_POSTS) expect((await relatedPosts(p.slug)).some((r) => r.slug === p.slug)).toBe(false);
   });
 
   it("formatuje liczby po polsku", () => {

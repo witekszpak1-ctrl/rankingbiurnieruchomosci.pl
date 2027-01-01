@@ -8,15 +8,15 @@ published: 2026-12-31
 ---
 ## Fotowoltaika Kraków: jak wygląda ranking firm?
 
-Ranking dla Krakowa obejmuje 39 firm od fotowoltaiki i innych OZE, ze średnią 4,76 w opiniach Google. Dwanaście z nich łączy ocenę od 4,8, co najmniej 30 opinii i wpis w rejestrze. To więcej niż w Warszawie, gdzie taki zestaw ma 10 firm, choć w stolicy katalog jest większy.
+W Krakowie jest 39 firm od fotowoltaiki i innych OZE, a ich średnia ocena w Google to 4,76. Dwanaście z nich ma ocenę od 4,8, co najmniej 30 opinii i wpis w rejestrze. To od nich warto zacząć zbieranie wycen.
 
 | Miara | Kraków | Warszawa | Cały katalog |
 |---|---|---|---|
 | Firmy OZE | 39 | 55 | 1108 |
 | Średnia ocena (od 10 opinii) | 4,76 | 4,69 | 4,76 |
-| Mediana liczby opinii | 58,5 | 29 | 27 |
+| Typowa liczba opinii | 58,5 | 29 | 27 |
 | Firmy bez żadnej oceny | 18% | 38% | 21% |
-| Staż w rejestrze, mediana | 6,3 roku | 7,9 roku | 7,8 roku |
+| Typowy staż w rejestrze | 6,3 roku | 7,9 roku | 7,8 roku |
 
 Typowa krakowska firma ma dwa razy więcej opinii niż warszawska. Łatwiej więc sprawdzić ją przed telefonem, nawet jeśli działa krócej.
 
@@ -37,7 +37,7 @@ Fotowoltaikę wprost wymienia 18 z 39 firm, klimatyzację 16, a pompy ciepła 15
 | Fotowoltaika | 18 | 12 | 4,79 |
 | Klimatyzacja | 16 | 11 | 4,89 |
 | Pompy ciepła | 15 | 12 | 4,78 |
-| Magazyny energii | 7 | 7 | 4,77 (mała próba) |
+| Magazyny energii | 7 | 7 | 4,77 (mało danych) |
 
 Magazyny energii wymienia tylko siedem firm, ale wszystkie mają co najmniej 30 opinii, więc każdą z nich da się dość dobrze prześwietlić.
 
@@ -45,17 +45,17 @@ Firmy od klimatyzacji mają tu wyższą średnią niż firmy od paneli. Nie wyni
 
 ## Co mówią opinie o krakowskich firmach?
 
-Dziesięć firm ma co najmniej 100 opinii, a sześć z nich trzyma ocenę 4,8 lub wyższą. To dobra grupa na początek, bo pojedynczy głos prawie nie zmienia ich średniej.
+Dziesięć firm ma co najmniej 100 opinii, a sześć z nich trzyma ocenę 4,8 lub wyższą. To dobra grupa na początek, bo pojedyncza opinia prawie nie zmienia ich średniej.
 
 | Liczba opinii | Firm | Ocena 4,8 lub wyższa |
 |---|---|---|
 | Brak | 7 | - |
-| 1-9 | 6 | 5, ale próba za mała |
+| 1-9 | 6 | 5, ale to za mało firm |
 | 10-29 | 6 | 3 |
 | 30-99 | 10 | 9 |
 | 100 i więcej | 10 | 6 |
 
-Jedna firma zebrała 3 996 z 6 960 opinii w całym mieście, a jej ocena to 4,0. Dlatego nie sumujemy głosów i nie nazywamy Krakowa miastem najlepiej ocenianych instalatorów: średnia liczy każdą firmę raz.
+Jedna firma zebrała 3 996 z 6 960 opinii w całym mieście, a jej ocena to 4,0. Dlatego nie sumujemy opinii i nie nazywamy Krakowa miastem najlepiej ocenianych instalatorów: średnia liczy każdą firmę raz.
 
 ## Czy krakowskie firmy piszą więcej o gwarancji?
 
@@ -115,13 +115,13 @@ Dokładniejszą listę rejestrów opisujemy we wpisie o tym, [jak sprawdzić fir
 
 ## Jak powstało to porównanie?
 
-Wzięliśmy firmy z adresem w Krakowie, które są w naszym katalogu i mają stronę internetową. Dane zamknęliśmy 31 grudnia 2026 roku. Średnią 4,76 policzyliśmy z 26 firm mających co najmniej 10 opinii w Google, a odsetki informacji ze wszystkich 39 stron. Próba dla samych usług jest mała, więc różnic rzędu kilku setnych nie traktuj jako przewagi. Firm z Wieliczki, Skawiny czy Zabierzowa tu nie liczymy.
+Wzięliśmy firmy z adresem w Krakowie, które są w naszym katalogu i mają stronę internetową. Dane zamknęliśmy 31 grudnia 2026 roku. Średnią 4,76 policzyliśmy z 26 firm mających co najmniej 10 opinii w Google, a odsetki informacji ze wszystkich 39 stron. Firm w podziale na usługi jest mało, więc różnic rzędu kilku setnych nie traktuj jako przewagi. Firm z Wieliczki, Skawiny czy Zabierzowa tu nie liczymy.
 
 ## Najczęstsze pytania
 
 ### Ile firm OZE w Krakowie ma ocenę 5,0?
 
-Równą piątkę ma 10 firm z co najmniej 10 opiniami, a kolejnych 5 ma ją przy mniejszej liczbie głosów. Najmocniejsza w tej grupie zebrała 160 opinii. Piątka przy czterech głosach znaczy dużo mniej niż 4,8 przy stu siedemdziesięciu.
+Równą piątkę ma 10 firm z co najmniej 10 opiniami, a kolejnych 5 ma ją przy mniejszej liczbie opinii. Najmocniejsza w tej grupie zebrała 160 opinii. Piątka przy czterech opiniach znaczy dużo mniej niż 4,8 przy stu siedemdziesięciu.
 
 ### Czy panele można zamontować w zabytkowej części miasta?
 

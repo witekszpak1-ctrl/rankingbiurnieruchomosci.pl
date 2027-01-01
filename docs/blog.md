@@ -99,3 +99,12 @@ Dłuższy tekst ma wnosić treść: krok po kroku, najczęstsze błędy, konkret
 - Liczby do wpisów: `scripts/blog/eksport.sql` (odczyt z bazy) i `scripts/blog/fakty.py` (zestawienia). Próg porównań: co najmniej 10 opinii u firmy i 10 firm w grupie.
 - Wpisy liczone na żywo (`lib/blog.ts`, porównania miast) ma tylko portal nieruchomości (`blogLive`).
 - Portal klinik (`estetyka`): bez nazw klinik i bez tabeli `[[ranking]]`, dopóki prawnik nie wyda opinii. Test tego pilnuje.
+
+## 12. Content Studio w aistats.pl (od 1.01.2027)
+
+- Wpisy wszystkich 9 portali prowadzimy w `https://aistats.pl/admin/content-studio/blog`: edycja, nowy wpis, ukrycie, data, SEO, pomysły. Zmiana jest na portalu po kilku sekundach, bez wdrożenia. Kod panelu jest w prywatnym repo, tu go nie kopiujemy.
+- Portal dostaje prośbę na `/api/blog-odswiez`, pobiera swoją listę z `https://aistats.pl/api/studio-blog/<portal>` i zapisuje w `settings` (`blog_studio_<portal>`), patrz `apps/web/lib/blog-feed.ts`. Gdy panel nie działa, zostaje ostatnia lista.
+- Pliki `apps/web/content/blog` to wersja startowa. Wpis, który jest w panelu, poprawiamy tylko w panelu: zmiana pliku nic już nie da. Nowy plik (sekcja 11) dalej działa, ale nie widać go w panelu.
+- Wpisy z panelu czytamy łagodnie (`parseMarkdown(..., { lenient: true })`): pomyłka we wstawce zostaje zwykłym tekstem. Lista numerowana w edytorze to punkty zaczynające się od „1. ”, „2. ”.
+- W `/admin/blog` portalu nieruchomości zostaje 8 artykułów liczonych na żywo i porównania miast.
+- Ton (Witek 1.01.2027 o pierwszych akapitach: „głupkowaty tekst”): nad odpowiedzią nie ma napisu „Krótka odpowiedź”, a odpowiedź brzmi tak, jak powiedziałby ją znajomy z branży. Najpierw konkret (kwota, miasto, ocena), najwyżej 2-3 liczby w akapicie. Nie piszemy „mediana”, „próba”, „porównywalne firmy”, „da się uczciwie ułożyć”, „głosy” zamiast opinii ani „w naszym katalogu” w pierwszym zdaniu. Skąd są liczby, mówi osobna sekcja niżej.

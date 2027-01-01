@@ -29,9 +29,9 @@ Brutto | 31
 Netto lub „+ VAT” | 10
 [[/wykres]]
 
-Mediana najniższych stawek w tych 48 cennikach to 2,46%, a połowa mieści się między 2% a 3%. Ta środkowa wartość sama jest śladem po podatku: 2,46% to dokładnie 2% netto powiększone o 23%. Podobnie 3,69% to 3% netto z VAT i tę stawkę też widać w kilku cennikach. Jeżeli trafisz na taką „krzywą” liczbę, prawie na pewno patrzysz na kwotę brutto, ale i tak poproś o potwierdzenie.
+Typowa najniższa stawka w tych 48 cennikach to 2,46%, a połowa mieści się między 2% a 3%. Ta środkowa wartość sama jest śladem po podatku: 2,46% to dokładnie 2% netto powiększone o 23%. Podobnie 3,69% to 3% netto z VAT i tę stawkę też widać w kilku cennikach. Jeżeli trafisz na taką „krzywą” liczbę, prawie na pewno patrzysz na kwotę brutto, ale i tak poproś o potwierdzenie.
 
-W zestawieniu zmieszane są stawki netto, brutto i nieopisane, dlatego mediana mówi o tym, co biura wpisują do cenników, a nie o tym, ile klienci płacą po doliczeniu podatku.
+W zestawieniu zmieszane są stawki netto, brutto i nieopisane, dlatego ta liczba mówi o tym, co biura wpisują do cenników, a nie o tym, ile klienci płacą po doliczeniu podatku.
 
 ## Ile złotych różnicy robi VAT przy Twojej cenie?
 

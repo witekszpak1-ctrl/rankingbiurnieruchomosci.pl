@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Korekta nosa: jaka jest cena w Polsce?
 
-Pełna operacja plastyczna nosa kosztuje w cennikach klinik od 11 000 do 35 000 zł, a środkowa cena wyjściowa to 23 000 zł. Korekta samej części chrzęstnej to 15 000-18 000 zł, a czubka od 7 000 zł. Zabieg kwasem hialuronowym kosztuje od 1 000 do 2 500 zł, ale nie zmniejsza nosa.
+Pełna operacja plastyczna nosa kosztuje od 11 000 do 35 000 zł, najczęściej około 23 000 zł. Korekta samej części chrzęstnej to 15 000-18 000 zł, a czubka od 7 000 zł. Zabieg kwasem hialuronowym kosztuje od 1 000 do 2 500 zł, ale nie zmniejsza nosa.
 
 | Rodzaj korekty | Cena w cennikach | Ile cenników |
 |---|---|---|

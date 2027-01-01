@@ -8,11 +8,11 @@ published: 2026-12-31
 ---
 ## Jaka jest cena wymiany oleju w samochodzie?
 
-Cena wymiany oleju z filtrem to zwykle 80-150 zł za samą pracę, a środkowy cennik z naszego katalogu mówi 120 zł. Olej i filtr oleju płacisz osobno, chyba że warsztat sprzedaje pakiet. Dynamiczna wymiana w skrzyni automatycznej kosztuje 500-650 zł bez wszystkich materiałów.
+Wymiana oleju z filtrem kosztuje zwykle 80-150 zł za samą pracę. Olej i filtr płacisz osobno, chyba że warsztat sprzedaje pakiet. Dynamiczna wymiana oleju w skrzyni automatycznej to 500-650 zł bez wszystkich materiałów.
 
 | Usługa | Cena robocizny | Liczba cenników |
 |---|---|---|
-| Olej silnikowy, zwykle z filtrem oleju | 50-200 zł, mediana 120 zł | 11 |
+| Olej silnikowy, zwykle z filtrem oleju | 50-200 zł, zwykle 120 zł | 11 |
 | Filtr powietrza | 30-60 zł | 4 |
 | Filtr kabinowy | 10-100 zł | 6 |
 | Filtr paliwa | 40-80 zł | 5 |

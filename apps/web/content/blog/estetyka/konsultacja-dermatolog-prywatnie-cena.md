@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile kosztuje dermatolog prywatnie?
 
-Prywatna konsultacja u dermatologa kosztuje najczęściej 240-300 zł, a środkowa cena z 22 cenników to 280 zł. Najtańsza wizyta w tym zestawieniu kosztuje 200 zł, najdroższa 500 zł. Jeśli lekarz ma obejrzeć znamiona dermatoskopem, przygotuj zwykle około 350 zł.
+Prywatna wizyta u dermatologa kosztuje najczęściej 240-300 zł. Najtańsza, jaką znaleźliśmy, to 200 zł, a najdroższa 500 zł. Jeśli lekarz ma obejrzeć znamiona dermatoskopem, przygotuj około 350 zł.
 
 | Rodzaj wizyty | Środkowa cena | Najniższa i najwyższa | Ile cenników |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Co najczęściej podnosi kwotę:
 | Wrocław | 5 | 280 zł |
 | Poznań | 3 | 240 zł |
 
-To bardzo mała próba: trzy, cztery albo pięć gabinetów na miasto. Traktuj ją jako punkt odniesienia przy telefonie do kliniki, a nie jako dowód, że w Poznaniu jest taniej.
+To bardzo mało danych: trzy, cztery albo pięć gabinetów na miasto. Traktuj ją jako punkt odniesienia przy telefonie do kliniki, a nie jako dowód, że w Poznaniu jest taniej.
 
 ## Kiedy klinika odlicza koszt konsultacji od zabiegu?
 
@@ -101,7 +101,7 @@ Zapytaj, kto przyjmuje, co obejmuje cena i ile zapłacisz, jeśli lekarz coś do
 
 ## Jak policzyliśmy ceny
 
-Kwoty pochodzą ze stron klinik w naszym katalogu, stan na 31.12.2026. Ma on 897 placówek, ale ceny konkretnych usług dało się odczytać u 108 z nich, a cenę samej wizyty dermatologicznej u 22. Każda klinika liczy się raz, a „środkowa cena” to mediana: połowa cenników jest tańsza, połowa droższa.
+Kwoty pochodzą ze stron klinik w naszym katalogu, stan na 31.12.2026. Ma on 897 placówek, ale ceny konkretnych usług dało się odczytać u 108 z nich, a cenę samej wizyty dermatologicznej u 22. Każda klinika liczy się raz, a „środkowa cena” oznacza, że połowa cenników jest tańsza, połowa droższa.
 
 Te liczby nie mówią, ile kosztuje wizyta w gabinetach bez strony z cennikiem ani w dużych sieciach medycznych. Nie są też oceną jakości. Jak zbieramy dane, opisujemy w [metodologii](/metodologia).
 

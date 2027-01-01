@@ -59,7 +59,7 @@ W prywatnych klinikach od kilku do ponad trzydziestu tysięcy złotych, zależni
 | Zmniejszenie piersi | 25 000 zł | 5 |
 | Plastyka brzucha | 22 750 zł | 6 |
 
-Próby są małe, więc traktuj je jako rząd wielkości. Dokładniej rozpisujemy dwie z tych operacji we wpisach o [cenie plastyki powiek](/blog/plastyka-powiek-cena-nfz) i o [cenie korekty nosa](/blog/korekta-nosa-cena).
+Danych jest mało, więc traktuj te liczby orientacyjnie. Dokładniej rozpisujemy dwie z tych operacji we wpisach o [cenie plastyki powiek](/blog/plastyka-powiek-cena-nfz) i o [cenie korekty nosa](/blog/korekta-nosa-cena).
 
 > Przykład umowny: czekasz na operację powiek na NFZ i płacisz 0 zł, dojazdy na trzy wizyty kosztują 150 zł. Prywatnie wydajesz 300 zł na konsultację i 5 350 zł na zabieg, razem 5 650 zł. Różnica 5 500 zł to cena wyboru terminu i lekarza.
 

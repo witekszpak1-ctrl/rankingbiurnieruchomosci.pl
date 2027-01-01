@@ -1,19 +1,19 @@
 ---
 title: Księgowość spółki z o.o. - cena miesięczna i roczna
 h1: Ile kosztuje księgowość spółki z o.o. w biurze rachunkowym
-description: Księgowość spółki z o.o. ma cenę od około 500 do 750 zł miesięcznie, mediana to 600 zł. Sprawozdanie roczne kosztuje osobno zwykle od 500 do 1 500 zł.
+description: Księgowość spółki z o.o. ma cenę od około 500 do 750 zł miesięcznie, zwykle 600 zł. Sprawozdanie roczne kosztuje osobno zwykle od 500 do 1 500 zł.
 category: Dane
 keyword: księgowość spółki z o.o. cena
 published: 2026-12-31
 ---
 ## Jaka jest cena księgowości spółki z o.o.?
 
-Księgowość spółki z o.o., prowadzona przez biuro, kosztuje zwykle od 500 do 750 zł miesięcznie, a mediana ceny wyjściowej to 600 zł. Tak wynika z 59 cenników pełnej księgowości w naszym katalogu. Dla małej spółki z VAT i pracownikiem realny koszt roku to często ponad 10 000 zł netto, bo dochodzi sprawozdanie finansowe i kadry.
+Księgowość spółki z o.o. kosztuje w biurze zwykle 500-750 zł miesięcznie. To cena na start. Mała spółka z VAT i pracownikiem płaci często ponad 10 000 zł netto rocznie, bo dochodzi sprawozdanie finansowe i kadry.
 
 | Element | Cena wyjściowa |
 |---|---|
 | Pełna księgowość, środkowa połowa cenników | 500-750 zł miesięcznie |
-| Pełna księgowość, mediana | 600 zł miesięcznie |
+| Pełna księgowość (typowo) | 600 zł miesięcznie |
 | Najniższa i najwyższa stawka „od” | 200 zł i 1 250 zł miesięcznie |
 | Roczne sprawozdanie finansowe | 500-1 500 zł |
 | Deklaracja CIT-8, gdy jest osobno | 200-500 zł |
@@ -23,7 +23,7 @@ Cennik biura najczęściej mówi „pełna księgowość” albo „księgi hand
 
 ## Dlaczego spółka płaci więcej niż jednoosobowa firma?
 
-Spółka z o.o. musi prowadzić księgi rachunkowe od pierwszego dnia, a to więcej zapisów niż w KPiR. W 46 biurach, które wyceniają obie usługi, pełna księgowość zaczyna się od kwoty około 2,8 raza wyższej niż księga przychodów i rozchodów. Mediany to 600 i 218 zł.
+Spółka z o.o. musi prowadzić księgi rachunkowe od pierwszego dnia, a to więcej zapisów niż w KPiR. W 46 biurach, które wyceniają obie usługi, pełna księgowość zaczyna się od kwoty około 2,8 raza wyższej niż księga przychodów i rozchodów. To zwykle 600 i 218 zł.
 
 | Obowiązek | JDG na KPiR | Spółka z o.o. |
 |---|---|---|
@@ -116,7 +116,7 @@ Zestawienie pokazuje najwyżej ocenione biura w naszym rankingu, a kolejność n
 
 ## Skąd są kwoty w tym tekście
 
-Przejrzeliśmy cenniki opublikowane na stronach biur i odczytane od 29 listopada do 8 grudnia 2026 r. Cena księgowości spółki lub pełnych ksiąg pojawiła się w 59 z nich. Liczymy najniższą kwotę podaną przez biuro. Ceny sprawozdań, CIT-8 i progów dokumentów mają małą próbę, od dwóch do ośmiu cenników. Część biur nie zaznacza, czy podaje kwotę netto, więc dopytaj o VAT.
+Przejrzeliśmy cenniki opublikowane na stronach biur i odczytane od 29 listopada do 8 grudnia 2026 r. Cena księgowości spółki lub pełnych ksiąg pojawiła się w 59 z nich. Liczymy najniższą kwotę podaną przez biuro. Ceny sprawozdań, CIT-8 i progów dokumentów pochodzą tylko z dwóch do ośmiu cenników. Część biur nie zaznacza, czy podaje kwotę netto, więc dopytaj o VAT.
 
 ## Najczęstsze pytania
 
@@ -130,7 +130,7 @@ Tak, prawo tego nie zabrania, ale trzeba umieć prowadzić księgi rachunkowe i 
 
 ### Czy pełna księgowość online jest tańsza?
 
-479 zł miesięcznie to najniższa stawka dla spółki, jaką znaleźliśmy w cenniku opisanym jako biuro online, więc oszczędność wobec mediany 600 zł jest umiarkowana. To jeden cennik, a o cenie dalej decyduje liczba operacji.
+479 zł miesięcznie to najniższa stawka dla spółki, jaką znaleźliśmy w cenniku opisanym jako biuro online, więc oszczędność wobec typowych 600 zł jest umiarkowana. To jeden cennik, a o cenie dalej decyduje liczba operacji.
 
 ### Czy spółka może zmienić biuro w środku roku?
 
@@ -142,4 +142,4 @@ Osoba prowadząca księgi oraz zarząd. Przy zarządzie kilkuosobowym może podp
 
 ### Czy cena zależy od miasta?
 
-W niewielkim stopniu, bo mediana w największych miastach to 600 zł, a w pozostałych miejscowościach 540 zł miesięcznie. Większe różnice widać między biurami w tym samym mieście, dlatego zbierz kilka ofert dla identycznego zestawu dokumentów.
+W niewielkim stopniu, bo w największych miastach to zwykle 600 zł, a w pozostałych miejscowościach 540 zł miesięcznie. Większe różnice widać między biurami w tym samym mieście, dlatego zbierz kilka ofert dla identycznego zestawu dokumentów.

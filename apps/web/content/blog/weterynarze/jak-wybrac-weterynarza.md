@@ -57,7 +57,7 @@ Na co dzień mały gabinet, a do poważnych spraw większą klinikę. Najlepiej 
 | Zabiegi | proste i planowe | także trudniejsze |
 | Noc i święta | rzadko | częściej, choć nie zawsze |
 
-Nasze dane nie wskazują jednego zwycięzcy. Kliniki z 300-499 opiniami mają średnio 4,66, gabinety z 30-99 opiniami 4,61, a największe ośrodki z ponad tysiącem głosów 4,38. W tej ostatniej grupie są jednak placówki z dyżurem, które przyjmują najcięższe przypadki.
+Nasze dane nie wskazują jednego zwycięzcy. Kliniki z 300-499 opiniami mają średnio 4,66, gabinety z 30-99 opiniami 4,61, a największe ośrodki z ponad tysiącem opinii 4,38. W tej ostatniej grupie są jednak placówki z dyżurem, które przyjmują najcięższe przypadki.
 
 ## O co zapytać przez telefon?
 

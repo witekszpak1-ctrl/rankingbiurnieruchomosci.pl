@@ -8,14 +8,14 @@ published: 2026-12-31
 ---
 ## Ile kosztuje i jak jest oceniane biuro rachunkowe we Wrocławiu?
 
-Biuro rachunkowe we Wrocławiu prowadzi KPiR najczęściej za 200-350 zł miesięcznie, a księgi spółki od około 500 do 1 000 zł. Ceny zebraliśmy ze stron firm. Średnia ocena 12 biur z co najmniej 10 opiniami to 4,60, czyli mniej niż w kraju (4,81), ale zaniża ją kilka firm.
+Biuro rachunkowe we Wrocławiu prowadzi KPiR najczęściej za 200-350 zł miesięcznie, a księgi spółki za około 500-1 000 zł. Średnia ocena w Google to 4,60, mniej niż w kraju (4,81), ale psuje ją kilka słabiej ocenianych biur.
 
 | Co sprawdziliśmy | Wrocław | Cały katalog |
 |---|---|---|
 | Liczba biur | 23 | 613 |
 | Biura z 10+ opiniami | 12 | 250 |
 | Średnia ocena | 4,60 | 4,81 |
-| Mediana stażu | 7,9 roku | 11,0 roku |
+| Typowy staż | 7,9 roku | 11,0 roku |
 | Ceny na stronie | 52% | 27% |
 | Pomoc w założeniu firmy | 83% | 46% |
 
@@ -33,7 +33,7 @@ Punktem wyjścia dla jednoosobowej działalności na KPiR jest zwykle 250-300 z�
 | Kadry i płace, jedna osoba | 70 zł | 84 zł | 3 |
 | Roczny PIT | 100 zł | 250 zł | 2 |
 
-Mediana pięciu cenników dla spółek to 650 zł, a trzech stawek za pracownika 80 zł. To kwoty „od”: przy większej liczbie faktur, imporcie, magazynie albo walutach rosną. Część biur nie pisze, czy podaje netto. Dopytaj, bo przy 300 zł różnica to 69 zł VAT.
+Spółka płaci zwykle 650 zł, a za pracownika 80 zł. To kwoty „od”: przy większej liczbie faktur, imporcie, magazynie albo walutach rosną. Część biur nie pisze, czy podaje netto. Dopytaj, bo przy 300 zł różnica to 69 zł VAT.
 
 [[wykres Najniższa stawka za pełną księgowość w 5 cennikach | zł]]
 Biuro A | 500
@@ -108,7 +108,7 @@ Kolejność wynika z punktacji 0-100: poza opiniami liczą się dane rejestrowe,
 
 [[ranking wroclaw 10]]
 
-Zwróć uwagę, że na liście obok siebie stoją firmy bardzo różne: kancelaria z dziewięćdziesięcioma opiniami i kilkunastoletnim stażem oraz biuro młode, które dopiero zbiera głosy klientów. Dla stabilnej spółki z pracownikami bezpieczniejsza bywa ta pierwsza. Dla kogoś, kto wystawia trzy faktury, liczy się raczej szybki kontakt i cena.
+Zwróć uwagę, że na liście obok siebie stoją firmy bardzo różne: kancelaria z dziewięćdziesięcioma opiniami i kilkunastoletnim stażem oraz biuro młode, które dopiero zbiera opinie klientów. Dla stabilnej spółki z pracownikami bezpieczniejsza bywa ta pierwsza. Dla kogoś, kto wystawia trzy faktury, liczy się raczej szybki kontakt i cena.
 
 Pierwsze miejsce nie zastąpi rozmowy. Wybierz z listy dwie lub trzy firmy i wyślij im ten sam opis działalności.
 
@@ -128,7 +128,7 @@ Tak, jeśli dokumenty i tak wysyłasz elektronicznie. Mniejsze miejscowości maj
 
 ### Ile opinii ma typowe biuro we Wrocławiu?
 
-Mediana to 10 opinii, licząc wszystkie 23 firmy z katalogu. Sześć biur nie ma ani jednej. Wrocławskie firmy wypadają pod tym względem lepiej niż ogół katalogu, gdzie mediana wynosi 6.
+Typowe biuro ma 10 opinii, licząc wszystkie 23 z katalogu. Sześć biur nie ma ani jednej. Wrocławskie firmy wypadają pod tym względem lepiej niż ogół katalogu, gdzie typowe biuro ma 6 opinii.
 
 ### Czy biuro założy mi firmę?
 

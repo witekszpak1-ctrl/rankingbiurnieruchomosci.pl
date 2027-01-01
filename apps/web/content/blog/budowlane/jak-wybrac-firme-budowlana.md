@@ -30,7 +30,7 @@ Połącz trzy źródła: polecenia od osób, które niedawno skończyły dom, ta
 - **Tablica na budowie** dowodzi, że firma pracuje blisko, ale nie mówi, jak kończy.
 - **Ranking** pokazuje staż, opinie i zakres usług, ale nikt z nas nie był na budowie tej firmy.
 
-W [rankingu firm budowlanych](/ranking) porównasz oceny i dane z rejestrów w jednym miejscu. Przy odsiewie przyjmij prosty próg: co najmniej 10 opinii i ocena 4,5. Wśród 135 porównywalnych firm z naszego katalogu (stan na 31.12.2026) taki lub lepszy wynik ma 108, czyli 80%. Próg jest więc łagodny, a i tak usuwa najsłabsze pozycje.
+W [rankingu firm budowlanych](/ranking) porównasz oceny i dane z rejestrów w jednym miejscu. Przy odsiewie przyjmij prosty próg: co najmniej 10 opinii i ocena 4,5. Wśród 135 firm z co najmniej 10 opiniami (stan na 31.12.2026) taki lub lepszy wynik ma 108, czyli 80%. Próg jest więc łagodny, a i tak usuwa najsłabsze pozycje.
 
 ## O co zapytać przez telefon?
 
@@ -123,7 +123,7 @@ Tylko wtedy, gdy po dopisaniu brakujących prac nadal jest najtańsza i przeszł
 
 ### Ile opinii w Google powinna mieć wybrana firma?
 
-Co najmniej 10, żeby średnia cokolwiek znaczyła. Mediana wśród ocenianych firm budowlanych w katalogu to 14 opinii, więc nie oczekuj setek głosów jak przy restauracji.
+Co najmniej 10, żeby średnia cokolwiek znaczyła. Typowa firma ma 14 opinii, więc nie oczekuj setek opinii jak przy restauracji.
 
 ### Czy można negocjować cenę budowy domu?
 

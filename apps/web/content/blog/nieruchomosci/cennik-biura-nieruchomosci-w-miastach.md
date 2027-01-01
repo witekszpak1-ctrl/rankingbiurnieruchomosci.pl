@@ -8,13 +8,13 @@ published: 2026-12-31
 ---
 ## Ile kosztują usługi biura nieruchomości według cenników?
 
-Biura nieruchomości, które pokazują cennik, biorą za sprzedaż najczęściej od 2,0 do 3,0% ceny, z medianą 2,46%. Za zarządzanie najmem typowa stawka to 10% czynszu miesięcznie. Problem w tym, że ceny podaje tylko 5% firm: 154 z 2862 biur w naszym katalogu.
+Za sprzedaż mieszkania biura nieruchomości biorą najczęściej 2-3% ceny. Zarządzanie najmem kosztuje zwykle 10% czynszu miesięcznie. Ceny na stronie pokazuje tylko co dwudzieste biuro, więc o resztę trzeba zapytać.
 
-| Usługa | Mediana w cennikach | Zakres | Cenników |
+| Usługa | Typowa stawka | Zakres | Cenników |
 |---|---|---|---|
 | Sprzedaż nieruchomości | 2,46% ceny | 0,50-4,90% | 48 |
 | Zarządzanie najmem | 10% czynszu miesięcznie | 8-16% | 21 |
-| Znalezienie najemcy | 50% miesięcznego czynszu | 50-60% | 5 (mała próba) |
+| Znalezienie najemcy | 50% miesięcznego czynszu | 50-60% | 5 (mało danych) |
 
 W każdym cenniku braliśmy najniższą stawkę, więc realna oferta dla ciebie może być wyższa.
 
@@ -37,7 +37,7 @@ Lublin | 2
 
 W mniejszych miastach odsetek potrafi być wyższy, na przykład 19% w Toruniu i 17% w Lesznie, ale kryją się za nim po trzy firmy. Z kolei w 35 z 73 miast mających co najmniej 10 biur nie znaleźliśmy ani jednego cennika. Są wśród nich Rzeszów, Olsztyn i Kielce.
 
-Najwięcej punktów odniesienia znajdziesz więc w stolicy, przeglądając profile [warszawskich biur](/warszawa). Jeśli w twoim mieście nikt nie podaje cen, użyj median z pierwszej tabeli jako miary i zapytaj trzy lokalne firmy, dlaczego ich stawka jest wyższa albo niższa. Odpowiedź „bo tak jest na rynku” to za mało, odpowiedź „bo w cenie jest home staging i płatna promocja” już coś znaczy.
+Najwięcej punktów odniesienia znajdziesz więc w stolicy, przeglądając profile [warszawskich biur](/warszawa). Jeśli w twoim mieście nikt nie podaje cen, użyj stawek z pierwszej tabeli jako miary i zapytaj trzy lokalne firmy, dlaczego ich stawka jest wyższa albo niższa. Odpowiedź „bo tak jest na rynku” to za mało, odpowiedź „bo w cenie jest home staging i płatna promocja” już coś znaczy.
 
 ## Czy stawka z cennika zawiera VAT?
 
@@ -117,7 +117,7 @@ Różny bywa zakres: najtańsze oferty często obejmują samo ogłoszenie i kont
 
 ### Czy 10% za zarządzanie najmem to dużo?
 
-To dokładnie mediana z 21 cenników. Przy czynszu 2 800 zł daje 280 zł miesięcznie, czyli 3 360 zł rocznie. Sprawdź, czy cena obejmuje szukanie nowego najemcy, bo często jest to osobna opłata.
+To typowa stawka z 21 cenników. Przy czynszu 2 800 zł daje 280 zł miesięcznie, czyli 3 360 zł rocznie. Sprawdź, czy cena obejmuje szukanie nowego najemcy, bo często jest to osobna opłata.
 
 ### Czy cennik ze strony jest wiążący?
 

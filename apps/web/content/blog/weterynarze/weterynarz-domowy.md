@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Kiedy weterynarz domowy wystarczy, a kiedy trzeba jechać do kliniki?
 
-Weterynarz domowy wystarczy do szczepienia, kontroli, czipowania i pobrania krwi, a do kliniki trzeba jechać po RTG, operację i pomoc w ciężkim stanie. Wizyty z dojazdem podaje na stronie 50 z 292 klinik w naszym katalogu, czyli 17%.
+Weterynarz domowy wystarczy do szczepienia, kontroli, czipowania i pobrania krwi. Do kliniki trzeba jechać na RTG, operację i zawsze, gdy zwierzę jest w ciężkim stanie. Wizyty z dojazdem oferuje mniej więcej co szósta klinika.
 
 | Sprawa | W domu czy w klinice |
 |---|---|

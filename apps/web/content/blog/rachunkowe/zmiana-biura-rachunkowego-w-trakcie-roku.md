@@ -92,7 +92,7 @@ Zanim złożysz wypowiedzenie, miej już wybrane następne biuro. Przerwa w obs�
 
 ## Ile kosztuje zmiana biura
 
-Samo przejście bywa bezpłatne, a płacisz za porządkowanie zaległości i podwójny abonament, jeśli terminy się nałożą. Przy abonamencie 225 zł, czyli medianie KPiR w naszych danych, jeden miesiąc nakładania się umów to dodatkowe 225 zł netto.
+Samo przejście bywa bezpłatne, a płacisz za porządkowanie zaległości i podwójny abonament, jeśli terminy się nałożą. Przy abonamencie 225 zł, czyli typowej cenie KPiR, jeden miesiąc nakładania się umów to dodatkowe 225 zł netto.
 
 Sprawdź też korekty. Gdy nowe biuro znajdzie błąd w starych deklaracjach, poprawka może kosztować od 25 do 200 zł za sztukę w cennikach, które podają taką stawkę. Zapytaj, czy pierwsza analiza dokumentów jest w cenie. O roszczeniach wobec poprzedniego wykonawcy decyduje umowa i jego ubezpieczenie OC, które wymienia na stronie 164 z 610 sprawdzonych biur.
 

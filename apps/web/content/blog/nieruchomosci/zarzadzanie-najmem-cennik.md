@@ -1,7 +1,7 @@
 ---
 title: Zarządzanie najmem - cennik 2026: ile bierze firma od czynszu
 h1: Zarządzanie najmem: cennik biur i ile zostaje właścicielowi
-description: Zarządzanie najmem kosztuje najczęściej 10% czynszu: tyle wynosi mediana w cennikach 21 biur. Zobacz opłaty minimalne, VAT i przykład dla 3 000 zł czynszu.
+description: Zarządzanie najmem kosztuje najczęściej 10% czynszu: tyle podaje w cenniku typowe biuro. Zobacz opłaty minimalne, VAT i przykład dla 3 000 zł czynszu.
 category: Dane
 keyword: zarządzanie najmem cennik
 published: 2026-12-31
@@ -13,7 +13,7 @@ Zarządzanie najmem kosztuje najczęściej około 10% miesięcznego czynszu, a s
 | Co sprawdziliśmy | Wynik |
 |---|---|
 | Biura z procentową stawką za zarządzanie | 21 |
-| Mediana najniższej stawki | 10% czynszu |
+| Typowa najniższa stawka | 10% czynszu |
 | Połowa cenników mieści się między | 10% a 13,5% |
 | Najniższa i najwyższa stawka początkowa | 8% i 16% |
 | Stałe opłaty miesięczne w cennikach | od 200 do 320 zł za lokal |
@@ -119,7 +119,7 @@ W mniejszym mieście możesz nie znaleźć firmy z taką usługą na stronie. Za
 
 ## Jak zebraliśmy stawki
 
-Przejrzeliśmy cenniki na stronach biur z katalogu (stan na 31.12.2026). W wyliczeniu procentów jest 21 firm z opłatą procentową, a stałe kwoty 200, 200 i 320 zł pochodzą tylko z trzech cenników (czwarty podaje jedynie „od 100 zł netto”). Przy większości stawek nie napisano, czy zawierają VAT. Przy tak małej próbie nie porównujemy miast między sobą.
+Przejrzeliśmy cenniki na stronach biur z katalogu (stan na 31.12.2026). W wyliczeniu procentów jest 21 firm z opłatą procentową, a stałe kwoty 200, 200 i 320 zł pochodzą tylko z trzech cenników (czwarty podaje jedynie „od 100 zł netto”). Przy większości stawek nie napisano, czy zawierają VAT. Przy tak małej liczbie firm nie porównujemy miast między sobą.
 
 ## Najczęstsze pytania
 

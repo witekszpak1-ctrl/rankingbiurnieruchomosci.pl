@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Ile opinii powinno mieć dobre biuro nieruchomości?
 
-Szukaj biura nieruchomości, które ma w Google co najmniej 30 opinii, a najlepiej 50 lub więcej. Tyle ma typowa firma z naszego katalogu, której ocenę w ogóle da się porównywać. Poniżej 10 wpisów średnia zależy od przypadku, a powyżej stu jedna zła opinia prawie jej nie rusza.
+Co najmniej 30, a najlepiej 50 lub więcej. Gdy biuro nieruchomości ma mniej niż 10 opinii, jego ocena to w dużej mierze przypadek. Przy ponad stu jedna zła opinia prawie nic nie zmienia.
 
 | Liczba opinii | Co możesz z niej wyczytać |
 |---|---|
@@ -20,7 +20,7 @@ Szukaj biura nieruchomości, które ma w Google co najmniej 30 opinii, a najlepi
 
 ## Ile opinii mają biura nieruchomości w Polsce?
 
-Mediana to 38 opinii wśród 2363 biur z jakąkolwiek oceną. Połowa firm ma więc 38 lub mniej, a co czwarta najwyżej 14. Próg stu wpisów przekracza 512 biur, a pięciuset już tylko 29.
+Typowe biuro ma 38 opinii, licząc 2363 biura z jakąkolwiek oceną. Połowa firm ma więc 38 lub mniej, a co czwarta najwyżej 14. Próg stu wpisów przekracza 512 biur, a pięciuset już tylko 29.
 
 [[wykres Ile biur ma daną liczbę opinii | ]]
 Brak oceny | 499
@@ -35,7 +35,7 @@ Wniosek dla ciebie: biuro z dwudziestoma opiniami nie jest podejrzane, jest zwyc
 
 Dlatego porównuj biuro z firmami z tego samego miasta. Poniżej typowa liczba opinii wśród biur, które mają ich co najmniej 10:
 
-| Miasto | Typowa liczba opinii | Biur w próbie |
+| Miasto | Typowa liczba opinii | Policzonych biur |
 |---|---|---|
 | Poznań | 108 | 39 |
 | Gdańsk | 100 | 30 |
@@ -138,7 +138,7 @@ Traktuj je jak reklamę, bo to firma wybiera, co pokaże. Większą wartość ma
 
 ### Ile gwiazdek ma przeciętne biuro nieruchomości?
 
-4,71 na podstawie 1922 biur z co najmniej 10 opiniami. Mediana jest jeszcze wyższa i wynosi 4,8, a co najmniej tyle ma 63% ocenianych firm.
+4,71 na podstawie 1922 biur z co najmniej 10 opiniami. Ocenę 4,8 lub wyższą ma 63% ocenianych firm.
 
 ### Kto wystawia biurom najgorsze oceny?
 

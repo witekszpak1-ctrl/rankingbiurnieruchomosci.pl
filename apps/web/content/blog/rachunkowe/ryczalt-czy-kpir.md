@@ -16,7 +16,7 @@ Ryczałt opłaca się przy niskich kosztach, a KPiR ze skalą podatkową przy wy
 | Stawki PIT | od 2% do 17%, zależnie od usługi | 12% i 32% albo 19% |
 | Składka zdrowotna | stała kwota w jednym z 3 progów | 9% albo 4,9% dochodu |
 | Limit przychodów | 2 mln euro, czyli 8 754 000 zł | 2,5 mln euro, czyli 10 942 500 zł |
-| Cena w biurze, mediana „od” | 180 zł miesięcznie | 225 zł miesięcznie |
+| Typowa cena „od” w biurze | 180 zł miesięcznie | 225 zł miesięcznie |
 
 Ryczałt to sposób opodatkowania, a KPiR to rodzaj księgi. Wybór „KPiR” oznacza więc skalę podatkową albo podatek liniowy.
 
@@ -102,7 +102,7 @@ Po kursie NBP z 1 października 2026 r., czyli 4,3770 zł, limit wynosi 8 754 00
 
 ## Ile kosztuje prowadzenie ryczałtu i KPiR w biurze?
 
-Ryczałt jest tańszy zwykle o około 40 zł miesięcznie, czyli 480 zł rocznie. Taka jest mediana różnicy w 65 cennikach z naszego katalogu, które podają obie ceny. W 21 z nich stawka jest identyczna. Oszczędność na księgowości jest więc dużo mniejsza niż możliwa różnica w podatku i nie powinna decydować o wyborze. Biura z twojego miasta znajdziesz na [liście miast](/miasta).
+Ryczałt jest tańszy zwykle o około 40 zł miesięcznie, czyli 480 zł rocznie. Taka jest typowa różnica w 65 cennikach z naszego katalogu, które podają obie ceny. W 21 z nich stawka jest identyczna. Oszczędność na księgowości jest więc dużo mniejsza niż możliwa różnica w podatku i nie powinna decydować o wyborze. Biura z twojego miasta znajdziesz na [liście miast](/miasta).
 
 ## Najczęstsze pytania
 

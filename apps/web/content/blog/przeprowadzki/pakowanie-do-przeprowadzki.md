@@ -22,7 +22,7 @@ Kwoty łączne to wyliczenie umowne, które rozpisujemy niżej.
 
 ## Czy firma przeprowadzkowa pakuje rzeczy?
 
-Tak, wiele firm to robi: pakowanie wymienia na stronie 145 z 279 sprawdzonych firm z naszego katalogu, czyli 52%. W Szczecinie i Poznaniu jest to około 70% firm, w Warszawie i Krakowie nieco ponad 60%, a we Wrocławiu 45%. Poza Warszawą i Krakowem to małe próby, od 10 do 15 firm.
+Tak, wiele firm to robi: pakowanie wymienia na stronie 145 z 279 sprawdzonych firm z naszego katalogu, czyli 52%. W Szczecinie i Poznaniu jest to około 70% firm, w Warszawie i Krakowie nieco ponad 60%, a we Wrocławiu 45%. Poza Warszawą i Krakowem policzyliśmy tylko po 10-15 firm.
 
 Pod słowem „pakowanie” kryją się trzy różne usługi:
 

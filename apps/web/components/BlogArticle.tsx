@@ -42,7 +42,7 @@ export async function BlogArticle({
   const key = basePost.slug.replace("/", "-");
   if (isHidden(key, overrides)) notFound();
   const post = { ...withOverride({ ...basePost, slug: key }, overrides), slug: basePost.slug };
-  const others = related ? relatedPosts(post.slug).filter((p) => !isHidden(p.slug, overrides)) : [];
+  const others = related ? (await relatedPosts(post.slug)).filter((p) => !isHidden(p.slug, overrides)) : [];
   return (
     <PublicShell>
       <JsonLd
@@ -108,11 +108,10 @@ export async function BlogArticle({
   );
 }
 
-/** Ramka "W skrócie" z odpowiedzią na pytanie z tytułu (pierwszy akapit dla czytelnika i wyszukiwarki). */
+/** Ramka z odpowiedzią na pytanie z tytułu (pierwszy akapit dla czytelnika i wyszukiwarki). */
 export function ShortAnswer({ children }: { children: React.ReactNode }) {
   return (
     <div className="answer">
-      <strong>W skrócie</strong>
       <p>{children}</p>
     </div>
   );

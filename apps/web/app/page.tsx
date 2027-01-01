@@ -59,7 +59,7 @@ export default async function HomePage({ searchParams }: Props) {
   const top = rankListings(all, toInput).slice(0, 6);
   const blogOverrides = features.blog ? await getBlogOverrides() : {};
   const blogLinks = features.blog
-    ? latestBlogLinks(
+    ? await latestBlogLinks(
         new Set(Object.entries(blogOverrides).filter(([, o]) => o.hidden).map(([k]) => k)),
         3,
         (p) => withOverride(p, blogOverrides).published,

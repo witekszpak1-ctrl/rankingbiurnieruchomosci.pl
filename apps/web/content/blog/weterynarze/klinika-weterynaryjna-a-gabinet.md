@@ -38,7 +38,7 @@ Policzyliśmy, jak nazywają się placówki w naszym katalogu i co o sobie pisz�
 | przychodnia | 89 | 3 | 4,63 |
 | gabinet | 23 | 2 | 4,72 |
 | klinika | 14 | 10 | 4,23 |
-| lecznica | 6 | 2 | mała próba |
+| lecznica | 6 | 2 | mało danych |
 
 Pozostałe firmy nie mają w nazwie żadnego z tych słów. Średnie liczyliśmy z placówek, które zebrały co najmniej 10 opinii: 76 przychodni, 20 gabinetów i 13 klinik.
 

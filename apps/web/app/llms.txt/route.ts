@@ -36,7 +36,7 @@ export async function GET() {
       ? [
           "## Blog",
           `- [Blog](${absoluteUrl(BLOG_PATH)}): artykuły z danymi katalogu, porównania i poradniki`,
-          ...allPosts().filter((p) => !isHidden(p.slug, blogOverrides)).map((p) => `- [${p.h1}](${absoluteUrl(blogPath(p.slug))})`),
+          ...(await allPosts()).filter((p) => !isHidden(p.slug, blogOverrides)).map((p) => `- [${p.h1}](${absoluteUrl(blogPath(p.slug))})`),
           "",
         ]
       : []),

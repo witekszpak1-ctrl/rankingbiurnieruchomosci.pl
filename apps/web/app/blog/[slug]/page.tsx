@@ -12,22 +12,22 @@ export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams(): { slug: string }[] {
-  return contentPosts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return (await contentPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = findContentPost((await params).slug);
+  const post = await findContentPost((await params).slug);
   return post ? blogMetadata(post) : { title: "Nie ma takiego wpisu", robots: { index: false } };
 }
 
 export default async function ContentPostPage({ params }: Props) {
-  const post = findContentPost((await params).slug);
+  const post = await findContentPost((await params).slug);
   if (!post) notFound();
-  const blocks = parseMarkdown(post.body);
+  const blocks = parseMarkdown(post.body, { lenient: true });
   const faq = blocks.flatMap((b) => (b.type === "faq" ? b.items.map((x) => ({ q: plainText(x.q), a: plainText(x.a) })) : []));
   return (
-    <BlogArticle post={post} live={false} showCover={currentPortal().features.blogLive} extraLd={faq.length ? [faqLd(faq)] : []}>
+    <BlogArticle post={post} live={false} cover={post.image} showCover={Boolean(post.image) || currentPortal().features.blogLive} extraLd={faq.length ? [faqLd(faq)] : []}>
       {await renderBlocks(blocks)}
     </BlogArticle>
   );

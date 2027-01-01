@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Firma fotowoltaiczna: Wrocław czy Poznań ma lepszy wybór?
 
-Firma fotowoltaiczna we Wrocławiu i w Poznaniu ma przeciętnie podobną ocenę: 4,72 i 4,75. Wrocław daje jednak większy wybór mocno sprawdzonych wykonawców. Dziewięć tamtejszych firm łączy ocenę od 4,8, co najmniej 30 opinii i wpis w rejestrze, a w Poznaniu takich firm jest pięć.
+Oceny są prawie takie same: firma fotowoltaiczna we Wrocławiu ma średnio 4,72, a w Poznaniu 4,75. Wrocław daje jednak większy wybór. Ocenę od 4,8, co najmniej 30 opinii i wpis w rejestrze ma tam dziewięć firm, a w Poznaniu pięć.
 
 | Miara | Wrocław | Poznań |
 |---|---|---|
@@ -17,7 +17,7 @@ Firma fotowoltaiczna we Wrocławiu i w Poznaniu ma przeciętnie podobną ocenę:
 | Ocena 4,8 lub wyższa | 14 z 20 | 9 z 14 |
 | Równe 5,0 (od 10 opinii) | 8 | 1 |
 | Spełnia trzy warunki | 9 | 5 |
-| Mediana stażu w rejestrze | 6,5 roku | 6,9 roku |
+| Typowy staż w rejestrze | 6,5 roku | 6,9 roku |
 
 Różnica średnich to 0,03, czyli mniej, niż da się sensownie odróżnić przy tak małych grupach. O wyborze powinny decydować konkretne firmy, a nie miasto.
 
@@ -115,11 +115,11 @@ Porównanie obejmuje 30 firm z Wrocławia i 25 z Poznania, zapisanych w katalogu
 
 ### Która firma we Wrocławiu ma najwięcej opinii?
 
-Największa pod tym względem firma zebrała 444 opinie i ma ocenę 4,8. Następna ma 284 opinie ze średnią 4,7. Nazwy zobaczysz na profilach, bo przy każdej firmie podajemy ocenę i liczbę głosów.
+Największa pod tym względem firma zebrała 444 opinie i ma ocenę 4,8. Następna ma 284 opinie ze średnią 4,7. Nazwy zobaczysz na profilach, bo przy każdej firmie podajemy ocenę i liczbę opinii.
 
 ### Czy poznańskie firmy działają dłużej?
 
-Mediana stażu to 6,9 roku w Poznaniu i 6,5 roku we Wrocławiu, czyli prawie tyle samo. W obu miastach siedem firm jest w rejestrze co najmniej 10 lat. Data wpisu nie zawsze oznacza początek pracy z panelami.
+Typowy staż to 6,9 roku w Poznaniu i 6,5 roku we Wrocławiu, czyli prawie tyle samo. W obu miastach siedem firm jest w rejestrze co najmniej 10 lat. Data wpisu nie zawsze oznacza początek pracy z panelami.
 
 ### Czy można zamówić wycenę z drugiego miasta?
 
@@ -127,4 +127,4 @@ Można, a do wstępnej oferty zwykle wystarczą zdjęcia dachu i rachunki. Przed
 
 ### Czy firma z oceną 4,7 jest gorsza od tej z 5,0?
 
-Niekoniecznie, bo wiele zależy od liczby głosów. Ocena 4,7 przy 284 opiniach mówi więcej niż 5,0 przy ośmiu. Porównuj zawsze obie liczby naraz.
+Niekoniecznie, bo wiele zależy od liczby opinii. Ocena 4,7 przy 284 opiniach mówi więcej niż 5,0 przy ośmiu. Porównuj zawsze obie liczby naraz.

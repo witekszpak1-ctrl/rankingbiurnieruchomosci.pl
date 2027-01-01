@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Zgłoś wadę warsztatowi na piśmie, opisz objaw i napisz, czego żądasz, najlepiej bezpłatnej poprawki w podanym terminie. Jako konsument masz na to zwykle 2 lata od odbioru auta, a warsztat powinien odpowiedzieć w ciągu 14 dni. Nie zlecaj poprawki gdzie indziej, zanim pierwszy warsztat nie dostanie szansy na sprawdzenie usterki.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Ile masz czasu na zgłoszenie wady? | zwykle 2 lata od odbioru auta |
 | Ile czasu na odpowiedź ma warsztat? | 14 dni, gdy jesteś konsumentem |

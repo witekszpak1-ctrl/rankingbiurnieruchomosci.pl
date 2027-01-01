@@ -12,9 +12,9 @@ Przeprowadzka międzymiastowa na trasie około 300 km kosztuje w cennikach firm 
 
 | Element ceny | Ile kosztuje | Uwaga |
 |---|---|---|
-| Kilometr, auto dostawcze | 2-3 zł, mediana 2,50 zł | z 32 cenników |
+| Kilometr, auto dostawcze | 2-3 zł, zwykle 2,50 zł | z 32 cenników |
 | Kilometr, większe auto | 5 zł w jednym cenniku | zwykle potrzebne przy domu |
-| Załadunek i rozładunek | około 200-250 zł za godzinę ekipy | mediany dla 2 i 3 osób |
+| Załadunek i rozładunek | około 200-250 zł za godzinę ekipy | typowo dla 2 i 3 osób |
 | Trasa do 200 km, cena łączna | 850-1 300 zł | jeden cennik z Warszawy |
 | Trasa 280-350 km, cena łączna | 1 800-3 500 zł | trzy cenniki |
 

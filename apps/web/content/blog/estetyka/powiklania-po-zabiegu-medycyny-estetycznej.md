@@ -123,7 +123,7 @@ Tak, a przy braku reakcji kliniki jest to rozsądne. Zachowaj rachunki i opis le
 
 ### Ile kosztuje konsultacja powikłań w innej klinice?
 
-W trzech odczytanych przez nas cennikach kosztuje 500, 600 i 650 zł, przy czym najdroższa obejmuje USG. To zbyt mała próba na średnią, ale pokazuje, jakiej kwoty się spodziewać.
+W trzech odczytanych przez nas cennikach kosztuje 500, 600 i 650 zł, przy czym najdroższa obejmuje USG. To za mało na średnią, ale pokazuje, jakiej kwoty się spodziewać.
 
 ### Czy podpisana zgoda zamyka mi drogę do odszkodowania?
 

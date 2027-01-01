@@ -8,7 +8,7 @@ published: 2026-12-31
 ---
 ## Gdzie jest całodobowa klinika weterynaryjna?
 
-Całodobową klinikę weterynaryjną najłatwiej znaleźć w dużym mieście: w naszym katalogu dyżur przez całą dobę podaje 27 z 292 placówek, z czego 6 w Warszawie. Reszta jest rozproszona po 20 miejscowościach, zwykle po jednej. Zanim ruszysz w nocy, zadzwoń i potwierdź, że lekarz jest na miejscu.
+Całodobową klinikę weterynaryjną najłatwiej znaleźć w dużym mieście, w samej Warszawie jest ich 6. W całej Polsce znaleźliśmy 27, zwykle po jednej w mieście. Zanim ruszysz w nocy, zadzwoń i potwierdź, że lekarz jest na miejscu.
 
 | Dyżury całodobowe w katalogu | Liczba |
 |---|---|

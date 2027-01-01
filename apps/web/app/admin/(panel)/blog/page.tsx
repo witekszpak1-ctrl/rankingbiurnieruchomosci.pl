@@ -107,7 +107,7 @@ export default async function AdminBlogPage({ searchParams }: Props) {
   const ok = typeof params.ok === "string" ? params.ok : null;
   const error = typeof params.error === "string" ? params.error : null;
   const [overrides, data, base] = await Promise.all([getBlogOverrides(), currentPortal().features.blogLive ? loadBlogData().catch(() => null) : Promise.resolve(null), origin()]);
-  const articles = allPosts();
+  const articles = await allPosts();
   const postRows = articles.map((p) => {
     const o = withOverride(p, overrides);
     return {

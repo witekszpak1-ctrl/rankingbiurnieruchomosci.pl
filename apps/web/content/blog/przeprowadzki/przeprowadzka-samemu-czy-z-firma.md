@@ -40,7 +40,7 @@ Oto pełne wyliczenie dla dwóch pokoi i 60 km jazdy. To przykład umowny: czas,
 | Jedzenie i napoje dla trzech osób | 120 zł | 0 zł |
 | Razem | 621 zł | 1 300 zł |
 
-Stawka 200 zł za godzinę to mediana z 38 cenników firm w naszym katalogu na koniec 2026 roku. Dojazd przyjęliśmy na poziomie 100 zł.
+Stawka 200 zł za godzinę to typowa stawka z 38 cenników firm w naszym katalogu na koniec 2026 roku. Dojazd przyjęliśmy na poziomie 100 zł.
 
 ## Ile warta jest godzina pracy Twoich znajomych?
 
@@ -80,7 +80,7 @@ Wypożyczalnia pobiera zwykle kaucję. We wspomnianym cenniku to 1 000 zł dla k
 
 Tak, i często jest najlepsze: zamawiasz auto z kierowcą, a nosisz sam, albo zlecasz tylko ciężkie rzeczy.
 
-1. **Auto z kierowcą bez noszenia.** Mediana z 35 cenników to 150 zł za godzinę. Nie prowadzisz busa i nie wpłacasz kaucji.
+1. **Auto z kierowcą bez noszenia.** Zwykle kosztuje 150 zł za godzinę (35 cenników). Nie prowadzisz busa i nie wpłacasz kaucji.
 2. **Auto z jedną osobą do pracy.** W cennikach kosztuje zwykle 130-200 zł za godzinę. Ty jesteś drugim tragarzem.
 3. **Sami tragarze do Twojego auta.** Dwie firmy podają odpowiednio 90 i 200 zł za godzinę. Opłaca się na trudnych schodach.
 4. **Firma na meble, Ty na kartony.** W tygodniu przed przeprowadzką przewozisz pudła autem osobowym, a ekipa robi resztę w trzy godziny.

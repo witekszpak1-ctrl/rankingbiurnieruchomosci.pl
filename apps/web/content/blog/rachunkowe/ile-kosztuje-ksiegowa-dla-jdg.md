@@ -1,16 +1,16 @@
 ---
 title: Ile kosztuje księgowa dla JDG? Ceny z 80 cenników
 h1: Ile kosztuje księgowa dla jednoosobowej działalności (JDG)
-description: Księgowa dla JDG kosztuje zwykle od 120 do 300 zł miesięcznie. Mediana z cenników to 180 zł za ryczałt i 225 zł za KPiR, a VAT i pracownik podnoszą rachunek.
+description: Księgowa dla JDG kosztuje zwykle od 120 do 300 zł miesięcznie. Typowa cena to 180 zł za ryczałt i 225 zł za KPiR, a VAT i pracownik podnoszą rachunek.
 category: Dane
 keyword: ile kosztuje księgowa dla JDG
 published: 2026-12-31
 ---
 ## Ile kosztuje księgowa dla JDG?
 
-Księgowa dla JDG kosztuje najczęściej 120-220 zł miesięcznie na ryczałcie i 160-300 zł przy KPiR. To środkowa połowa cen wyjściowych z cenników biur w naszym katalogu. Rejestr VAT dodaje zwykle około 50 zł, a każdy pracownik kolejne 35-70 zł. Osobno bywa liczone roczne zeznanie PIT.
+Księgowa dla JDG kosztuje najczęściej 120-220 zł miesięcznie na ryczałcie i 160-300 zł przy KPiR. VAT to zwykle około 50 zł więcej, a każdy pracownik kolejne 35-70 zł. Roczne zeznanie PIT bywa płatne osobno.
 
-| Za co płacisz | Typowa cena wyjściowa | Mediana |
+| Za co płacisz | Najczęściej | Środek |
 |---|---|---|
 | Ryczałt, miesięcznie | 120-220 zł | 180 zł |
 | KPiR, miesięcznie | 160-300 zł | 225 zł |
@@ -32,9 +32,9 @@ Najwięcej biur zaczyna wycenę ryczałtu między 150 a 249 zł, a w KPiR ceny s
 | 250-299 zł | 9 | 17 |
 | 300 zł i więcej | 7 | 20 |
 
-W 65 cennikach są obie usługi naraz. U tych samych biur mediana wynosi 180 zł za ryczałt i 205 zł za KPiR, a typowa różnica to 40 zł. Co trzecie z nich, dokładnie 21, ma jedną cenę bez względu na formę. Wtedy o rachunku decyduje liczba faktur, a nie to, czy prowadzisz księgę.
+W 65 cennikach są obie usługi naraz. Te same biura biorą zwykle 180 zł za ryczałt i 205 zł za KPiR, a typowa różnica to 40 zł. Co trzecie z nich, dokładnie 21, ma jedną cenę bez względu na formę. Wtedy o rachunku decyduje liczba faktur, a nie to, czy prowadzisz księgę.
 
-[[wykres Mediana ceny wyjściowej | zł]]
+[[wykres Typowa cena na start | zł]]
 Ryczałt, duże miasta | 200
 Ryczałt, reszta kraju | 170
 KPiR, duże miasta | 240
@@ -47,18 +47,18 @@ Duże miasta na wykresie to Warszawa, Kraków, Wrocław, Poznań, Łódź, Gdań
 
 Przy 100 dokumentach miesięcznie rachunek jest zwykle kilka razy wyższy niż przy dziesięciu. Biura, które podają progi, liczą 150-319 zł do 10 dokumentów i 500-1 160 zł do 100 dokumentów.
 
-| Liczba dokumentów w miesiącu | Zakres cen w cennikach | Mediana | Ile biur podaje próg |
+| Liczba dokumentów w miesiącu | Zakres cen w cennikach | Typowa cena | Ile biur podaje próg |
 |---|---|---|---|
 | do 10 | 150-319 zł | 255 zł | 8 |
 | do 20-30 | 200-448 zł | 300 zł | 13 |
-| do 50-55 | 300-650 zł | 500 zł | 4 (mała próba) |
-| do 100 | 500-1 160 zł | 900 zł | 6 (mała próba) |
+| do 50-55 | 300-650 zł | 500 zł | 4 (mało danych) |
+| do 100 | 500-1 160 zł | 900 zł | 6 (mało danych) |
 
 Po przekroczeniu pakietu część biur przenosi cię do wyższego progu, a część dolicza stawkę za sztukę. W cennikach widać od 2 do 14 zł za dodatkowy dokument, najczęściej około 5 zł. Zapytaj też, co biuro uznaje za dokument: jedna faktura z trzema stawkami albo wyciąg bankowy mogą oznaczać kilka zapisów.
 
 ## Czy VAT podnosi cenę księgowości?
 
-Tak, zwykle o około 50 zł miesięcznie, bo dochodzi ewidencja VAT i wysyłka JPK_V7. Tyle wynosi mediana różnicy w cennikach, które osobno wyceniają firmę z VAT i bez VAT: 12 biur dla ryczałtu i 14 dla KPiR.
+Tak, zwykle o około 50 zł miesięcznie, bo dochodzi ewidencja VAT i wysyłka JPK_V7. Taka jest typowa różnica w cennikach, które osobno wyceniają firmę z VAT i bez VAT: 12 biur dla ryczałtu i 14 dla KPiR.
 
 Skrajne przypadki to 10 zł i 143 zł różnicy, więc pytaj o konkretną kwotę. Jeżeli korzystasz ze zwolnienia z VAT, a przychody rosną, ustal z biurem cenę po rejestracji jeszcze przed przekroczeniem limitu.
 

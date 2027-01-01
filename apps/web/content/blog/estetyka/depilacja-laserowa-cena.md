@@ -19,7 +19,7 @@ Jeden zabieg depilacji laserowej kosztuje 150-350 zł za pachy, 180-350 zł za p
 | Łydki | 280-450 zł | 300 zł | 3 |
 | Całe nogi | 500-1 000 zł | 520 zł | 3 |
 
-To ceny ze stron klinik medycznych w naszym katalogu, stan na 31.12.2026. Próba jest mała, od trzech do pięciu cenników na okolicę, dlatego ważniejszy jest zakres niż środkowa kwota. Gabinety kosmetyczne i sieci depilacyjne mogą mieć inne stawki.
+To ceny ze stron klinik medycznych w naszym katalogu, stan na 31.12.2026. Danych jest mało, od trzech do pięciu cenników na okolicę, dlatego ważniejszy jest zakres niż środkowa kwota. Gabinety kosmetyczne i sieci depilacyjne mogą mieć inne stawki.
 
 ## Ile zabiegów trzeba zrobić?
 
