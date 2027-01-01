@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { decryptSecret, deriveKey, encryptSecret, maskSecret, parseSecretValue, providerByName, secretsKeyProblem } from "@/lib/secrets";
 
@@ -39,6 +39,21 @@ describe("szyfrowanie kluczy API", () => {
     expect(() => deriveKey("krotki")).toThrow();
     expect(deriveKey(RAW)).toHaveLength(32);
     expect(deriveKey(RAW).equals(deriveKey(RAW))).toBe(true);
+  });
+});
+
+describe("zapasowe źródło klucza", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("bez GEO_SECRETS_KEY używa GEO_SESSION_SECRET, a ustawiona zmienna ma pierwszeństwo", () => {
+    vi.stubEnv("GEO_SECRETS_KEY", "");
+    vi.stubEnv("GEO_SESSION_SECRET", "s".repeat(40));
+    expect(secretsKeyProblem()).toBeNull();
+    expect(deriveKey().equals(deriveKey("s".repeat(40)))).toBe(true);
+    vi.stubEnv("GEO_SECRETS_KEY", RAW);
+    expect(deriveKey().equals(KEY)).toBe(true);
+    vi.stubEnv("GEO_SECRETS_KEY", "");
+    vi.stubEnv("GEO_SESSION_SECRET", "");
+    expect(secretsKeyProblem()).toMatch(/GEO_SECRETS_KEY/);
   });
 });
 

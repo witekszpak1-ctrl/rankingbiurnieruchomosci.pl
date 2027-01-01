@@ -84,7 +84,7 @@ Migracja `0006_settings_bots.sql` (rola właściciela bazy, idempotentna, stosow
   danymi uwierzytelnianymi (AAD), więc szyfrogramu nie da się przenieść pod inną nazwę. W bazie: szyfrogram, wektor (12 B), znacznik (16 B) i ostatnie 4 znaki.
 - Do przeglądarki nigdy nie trafia wartość, tylko maska ("sk-…a1b2", "sk-ant-…a1b2") i data zapisu. Można wymienić i usunąć klucz. Wartości nie są logowane.
   Format klucza jest sprawdzany lokalnie (bez zapytania do dostawcy, żadnych płatnych wywołań).
-- Bez `GEO_SECRETS_KEY` (albo przy zbyt krótkiej) strona pokazuje, że klucze nie mogą być zapisane, i wyjaśnia zmienną. Zmiana `GEO_SECRETS_KEY` unieważnia zapisane
+- Bez `GEO_SECRETS_KEY` szyfruje klucz wyprowadzony z `GEO_SESSION_SECRET` (od 1.01.2027). Bez obu (albo przy zbyt krótkiej) strona pokazuje, że klucze nie mogą być zapisane, i wyjaśnia zmienną. Zmiana `GEO_SECRETS_KEY` unieważnia zapisane
   klucze (trzeba wpisać je od nowa).
 - `getSecret(name)` w `lib/secrets-repo.ts`: odszyfrowany klucz dla kodu serwerowego (na razie nic z niego nie korzysta). Nowego dostawcę dodaje się do listy `PROVIDERS`.
 
