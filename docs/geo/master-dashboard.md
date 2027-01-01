@@ -126,7 +126,7 @@ Decyzja Witka 31.12.2026: wszystko, co ludzie wysyłają na portalach, trafia do
 
 Decyzja Witka 1.01.2027: każdy portal ma własny e-mail w swojej domenie, potwierdzenia i odpowiedzi wychodzą z niego, a zarządza się tym tutaj.
 
-- Adresy: `kontakt@<domena portalu>`, a w rankingu biur nieruchomości `info@` (`lib/poczta.ts`). Wszystkie są przekierowane do jednej skrzynki na SeoHost
+- Adresy: `kontakt@<domena portalu>`, a w rankingu biur nieruchomości `info@` (`lib/poczta.ts`). Wszystkie są przekierowane do jednej skrzynki na SeoHost, `info@rankingbiurnieruchomosci.pl`
   (`h61.seohost.pl`, zmienna `POCZTA_HOST` pozwala to zmienić). Login i hasło skrzynki wpisuje Witek w Ustawieniach, pole „Poczta portali” (`geo.secrets`).
 - Co 2 minuty (`lib/poczta-serwer.ts`, uruchamia `instrumentation.ts`): potwierdzenia dla nowych zgłoszeń, odbiór poczty, powiadomienie do Witka przez CRM. Skrzynkę
   czytamy tylko do odczytu.

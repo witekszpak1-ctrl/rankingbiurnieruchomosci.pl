@@ -7,7 +7,17 @@ export const SITE_URL = (process.env.SITE_URL ?? portal.siteUrl).replace(/\/+$/,
 export const SITE_NAME = portal.siteName;
 /** Nazwa hosta serwisu (do tekstów, np. "rankingbiurnieruchomosci.pl"). */
 export const SITE_HOST = new URL(SITE_URL).host;
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || portal.contactEmail;
+/**
+ * Adres kontaktowy portalu. Portale z zastępczym adresem (.invalid) mają skrzynkę kontakt@ we własnej domenie
+ * (poczta w aistats.pl/admin/poczta), więc adres bierzemy z domeny strony, przed wspólną zmienną środowiska.
+ */
+export function contactEmail(fallback: string, siteUrl: string, env?: string): string {
+  const host = siteUrl.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/:]/)[0];
+  if (fallback.endsWith(".invalid") && host.endsWith(".pl")) return `kontakt@${host}`;
+  return env?.trim() || fallback;
+}
+
+export const CONTACT_EMAIL = contactEmail(portal.contactEmail, SITE_URL, process.env.NEXT_PUBLIC_CONTACT_EMAIL);
 
 export function formatDate(value: Date | string | null | undefined): string {
   if (!value) return "brak danych";

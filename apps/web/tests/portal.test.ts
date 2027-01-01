@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/format";
 import { LIVE_BLOG_SLUGS } from "@/lib/blog-live";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -486,5 +487,15 @@ describe("kliniki estetyczne: cztery kategorie bez salonów kosmetycznych", () =
     expect(groupsOf("przeszczep włosów metodą FUE")).toEqual(["hair"]);
     expect(groupsOf("manicure hybrydowy")).toEqual([]);
     expect(groupsOf("fryzjer damski")).toEqual([]);
+  });
+});
+
+describe("adres kontaktowy portalu", () => {
+  it("portal z własną domeną ma kontakt@ w tej domenie, przed wspólną zmienną", () => {
+    expect(contactEmail("kontakt@tbd.invalid", "https://www.rankinglecznic.pl", "info@rankingbiurnieruchomosci.pl")).toBe("kontakt@rankinglecznic.pl");
+  });
+  it("bez domeny i w rankingu biur zostaje zmienna albo adres z konfiguracji", () => {
+    expect(contactEmail("kontakt@tbd.invalid", "https://tbd.invalid", "a@b.pl")).toBe("a@b.pl");
+    expect(contactEmail("info@rankingbiurnieruchomosci.pl", "https://rankingbiurnieruchomosci.pl")).toBe("info@rankingbiurnieruchomosci.pl");
   });
 });
