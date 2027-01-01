@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Przeprowadzka z Niemiec do Polski kosztuje od około 2 000 zł z Berlina do Poznania do 4 000-6 000 zł z Hamburga do Warszawy. Firmy liczą najczęściej 2-3 zł za kilometr, czasem w obie strony, i osobno noszenie. Cła od rzeczy domowych nie zapłacisz, bo oba kraje są w Unii Europejskiej.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Cena kilometra | zwykle 2-3 zł, w cennikach 1,20-4 zł |
 | Hamburg - Warszawa, cała usługa | 4 000-6 000 zł w jednym cenniku |

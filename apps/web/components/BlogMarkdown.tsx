@@ -92,7 +92,6 @@ export async function renderBlocks(blocks: Block[]): Promise<ReactNode[]> {
       case "answer":
         out.push(
           <div className="answer" key={i}>
-            <strong>Krótka odpowiedź</strong>
             <p>{inline(b.text)}</p>
           </div>,
         );

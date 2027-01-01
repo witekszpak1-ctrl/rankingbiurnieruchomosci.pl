@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Cena wymiany rozrządu to 350-800 zł za samą robociznę w pięciu cennikach warsztatów z naszego katalogu. Do tego dochodzi zestaw części, zwykle z pompą wody i płynem chłodniczym. Przy łańcuchu praca bywa znacznie dłuższa, dlatego takie auto wycenia się indywidualnie, najlepiej po numerze VIN.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Robocizna, prosty silnik | 350-450 zł w dwóch najtańszych cennikach |
 | Robocizna, częsta cena „od” | 700-800 zł w trzech cennikach |

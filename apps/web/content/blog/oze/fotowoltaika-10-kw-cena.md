@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Fotowoltaika 10 kW kosztuje z montażem od około 32 000 do 41 000 zł, a najczęstsza stawka to 3 500 zł za kWp. Taki przedział dają cenniki pięciu firm z naszego katalogu z grudnia 2026. Gotowy zestaw 10 kWp z magazynem 22 kWh inna firma wycenia na 49 900 zł brutto.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Cena bez magazynu | 32 000-41 000 zł |
 | Cena z magazynem energii | około 50 000 zł i więcej |

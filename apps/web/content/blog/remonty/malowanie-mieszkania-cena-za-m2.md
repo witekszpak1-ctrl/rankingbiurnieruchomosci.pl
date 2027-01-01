@@ -10,7 +10,7 @@ published: 2026-12-31
 
 Dwukrotne malowanie mieszkania kosztuje w cennikach firm z naszego katalogu przeważnie 15-21 zł za m² ściany lub sufitu, bez farby. Mediana z 17 cenników to 18 zł. W dużych miastach stawki są wyższe: Murator w lutym 2026 podał 22-30 zł w Łodzi i 30-50 zł w Warszawie.
 
-| Pytanie | Krótka odpowiedź |
+| Pytanie | Odpowiedź |
 |---|---|
 | Stawka środkowa w katalogu | 18 zł/m², robocizna |
 | Najniższa i najwyższa stawka „od” | 7 i 35 zł/m² |
