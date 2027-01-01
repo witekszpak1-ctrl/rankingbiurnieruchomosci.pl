@@ -52,6 +52,12 @@ def test_article_is_media():
     assert classify_page(page, KEYWORDS).label == "media"
 
 
+def test_article_markup_on_firm_page_is_not_media():
+    page = _official()
+    page.jsonld_types = [*page.jsonld_types, "Article", "RealEstateAgent"]
+    assert classify_page(page, KEYWORDS).label == "official"
+
+
 def test_parked_domain():
     page = extract_page(fixture_text("parked.html"), "https://przyklad-nieruchomosci.com/")
     assert classify_page(page, KEYWORDS).label == "parked"

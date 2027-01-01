@@ -50,6 +50,7 @@ _SKIP_PATH = re.compile(
     r"|tag|tags|category|kategoria|author|autor|page|strona|kariera|praca|zespol|team|agent|agenci|agents|doradcy"
     r"|faq|cennik|uslugi|wycena|galeria|mapa-strony|sitemap|search|szukaj|wyszukiwarka|ulubione|schowek|porownaj"
     r"|print|drukuj|newsletter|partnerzy|referencje|opinie|dla-wlasciciela|zglos-nieruchomosc|zglos)(?:/|$|[.-])"
+    r"|(?:^|/)material,"  # podstrony i artykuły w systemie stron biur, np. /material,ile-kosztuje-zakup,260.html
 )
 _SKIP_QUERY_KEYS = {"page", "strona", "paged", "sort", "order", "orderby", "limit", "view", "lang", "s", "print"}
 _SKIP_EXT = re.compile(r"\.(jpe?g|png|gif|webp|svg|ico|css|js|pdf|zip|rar|mp4|mp3|docx?|xlsx?)$", re.I)
@@ -112,6 +113,10 @@ _PRICE_RE = re.compile(
     r"(\s*/\s*(?:mies\w*|m-c|mc|msc|miesiąc|month)\.?)?"
 )
 _PER_AREA_RE = re.compile(r"(?i)^\s*/\s*(?:m2|m²|m\.?\s*kw|mkw|ar|ha)")
+# Osobno podana cena za metr ("Cena za m2 11 881,04 zł"): wycinamy ją, zanim szukamy ceny oferty.
+_PER_AREA_LABEL_RE = re.compile(
+    r"(?i)\bza\s*(?:1\s*)?(?:m\s*(?:2|²)|m\.?\s*kw\.?|mkw|metr\w*(?:\s+kw\w*\.?)?)\s*:?\s*\d[\d \u00a0\u202f.]*(?:,\d{1,2})?\s*(?:zł|zl|pln|eur|€|usd|\$)"
+)
 _PRICE_CLASS = re.compile(r"price|cena|cost|koszt|amount|kwota", re.I)
 _SLUG_PRICE_RE = re.compile(r"(?i)-(\d{3,9})(?:zl|pln)(?=[-/._]|$)")
 _CURRENCY = {"zł": "PLN", "zl": "PLN", "pln": "PLN", "eur": "EUR", "€": "EUR", "usd": "USD", "$": "USD"}
@@ -130,6 +135,7 @@ def format_price(amount: float | None, currency: str | None, period: str | None)
 
 def parse_price(text: str, rent_hint: bool = False) -> tuple[float, str, str | None] | None:
     """Pierwsza cena całkowita w tekście (ceny za m2 pomijamy). Zwraca (kwota, waluta, okres)."""
+    text = _PER_AREA_LABEL_RE.sub(" ", text)
     for match in _PRICE_RE.finditer(text):
         if _PER_AREA_RE.match(text[match.end():]):
             continue
@@ -286,7 +292,7 @@ def _template(url: str) -> tuple | None:
 
 _CHROME_TOKENS = {
     "menu", "main-menu", "navbar", "nav", "navigation", "site-header", "site-footer", "footer", "stopka", "topbar",
-    "breadcrumb", "breadcrumbs", "okruszki", "sidebar",
+    "breadcrumb", "breadcrumbs", "okruszki", "sidebar", "dropdown-menu",
 }
 
 
@@ -530,7 +536,7 @@ def _rank_groups(groups: dict[tuple, dict[str, dict]], page_url: str) -> list[di
 
 def offers_from_links(soup: BeautifulSoup, page_url: str) -> list[Offer]:
     for group in _link_groups(soup, page_url):
-        if len(group["items"]) >= MIN_OFFERS and group["ratio"] >= 0.6:
+        if len(group["items"]) >= MIN_OFFERS and group["ratio"] >= 0.6 and not _looks_like_articles(group, page_url):
             chosen = sorted(group["items"], key=lambda e: e["order"])[:MAX_OFFERS]
             titles = [_best_title(e["titles"]) for e in chosen]
             repeated = {t for t in titles if titles.count(t) > 1}
@@ -540,7 +546,7 @@ def offers_from_links(soup: BeautifulSoup, page_url: str) -> list[Offer]:
                 if titles[index] in repeated and card is not None:
                     titles[index] = _enrich_title(titles[index], card)
                 offer = Offer(entry["url"], titles[index], index)
-                price = price_from_card(card, entry["url"])
+                price = price_from_card(card or entry["anchors"][0], entry["url"])
                 if price:
                     offer.price_amount, offer.price_currency, offer.price_period = price
                 offers.append(offer)
@@ -566,6 +572,36 @@ def describe_link_groups(html: str, page_url: str, top: int = 3) -> list[dict]:
     return report
 
 
+def _fill_missing_prices(offers: list[Offer], soup: BeautifulSoup, page_url: str) -> None:
+    """Oferty z JSON-LD bez ceny: cena z karty tej samej oferty na stronie."""
+    missing = {canonical_url(o.url): o for o in offers if o.price_amount is None}
+    for anchor in soup.find_all("a", href=True) if missing else []:
+        absolute = _absolute(str(anchor["href"]), page_url)
+        key = canonical_url(absolute) if absolute else None
+        offer = missing.get(key)
+        if offer is None:
+            continue
+        price = price_from_card(_card_node(anchor, key, page_url) or anchor, offer.url)
+        if price:
+            offer.price_amount, offer.price_currency, offer.price_period = price
+            del missing[key]
+
+
+def _looks_like_articles(group: dict, page_url: str) -> bool:
+    """Lista poradników ("Koszty zakupu mieszkania"), a nie ofert: adresy bez numeru i poza działem ofert, a żadna karta
+    nie podaje ceny ani powierzchni."""
+    if group["template"][0] in _OFFER_SECTIONS or group["template"][3]:
+        return False
+    for entry in group["items"]:
+        if re.search(r"\d{3,}", urlsplit(entry["url"]).path):
+            return False
+        card = _card_node(entry["anchors"][0], canonical_url(entry["url"]), page_url) or entry["anchors"][0]
+        text = " ".join([*entry["titles"], card.get_text(" ")])
+        if _AREA_RE.search(text) or parse_price(text):
+            return False
+    return True
+
+
 def _best_title(titles: list[str]) -> str:
     """Najdłuższy tytuł, ale bez ucinanych ("...") gdy jest pełny krótszy."""
     full = [t for t in titles if not t.endswith("...")]
@@ -576,6 +612,7 @@ def extract_offers(html: str, page_url: str) -> tuple[list[Offer], str | None]:
     soup = BeautifulSoup(html, "lxml")
     offers = offers_from_jsonld(soup, page_url)
     if len(offers) >= MIN_OFFERS:
+        _fill_missing_prices(offers, soup, page_url)
         return offers, "jsonld"
     for tag in soup(["script", "style", "noscript", "template"]):
         tag.decompose()

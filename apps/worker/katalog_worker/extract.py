@@ -242,7 +242,7 @@ def _postcodes(text: str) -> list[PostcodeHit]:
 # ----------------------------------------------------------------------------- ceny
 
 _PRICE_KEYWORDS = re.compile(r"(?i)(prowizj|cennik|opłat|oplat|wynagrodzeni|koszt|cena|stawk)")
-_PERCENT_RE = re.compile(r"(\d{1,2}(?:[.,]\d{1,2})?)\s?%")
+_PERCENT_RE = re.compile(r"(?<!\d)(100|\d{1,2}(?:[.,]\d{1,2})?)\s?%")
 _PLN_RE = re.compile(r"(\d{1,3}(?:[  .]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s?(?:zł|PLN)\b", re.I)
 _TAX_PLUS_VAT = re.compile(r"(?i)\+\s?VAT|plus\s+VAT")
 _TAX_NET = re.compile(r"(?i)\bnetto\b")

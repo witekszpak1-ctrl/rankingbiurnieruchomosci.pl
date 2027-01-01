@@ -69,6 +69,7 @@ _SOFTWARE_PHRASES = ("crm dla biur nieruchomości", "oprogramowanie dla biur", "
                      "wypróbuj za darmo", "darmowy okres próbny", "cennik abonamentów")
 _BROKER_PHRASES = ("pośrednictw", "pośrednik", "biuro nieruchomości", "biura nieruchomości", "agencja nieruchomości",
                    "agencji nieruchomości", "umowa pośrednictwa", "umowę pośrednictwa", "prowizj", "licencj")
+_LOCAL_FIRM_TYPES = {"RealEstateAgent", "LocalBusiness"}
 _ARTICLE_TYPES = {"NewsArticle", "Article", "BlogPosting"}
 _URL_DIRECTORY_HINTS = re.compile(r"/(firmy|katalog|ranking|rankingi|porownywarka)(/|$)", re.I)
 
@@ -136,7 +137,8 @@ def classify_page(
     if mp_phrases:
         marketplace += min(3, 2 * len(mp_phrases))
         reasons.append(f"frazy marketplace: {', '.join(mp_phrases[:3])}")
-    if set(page.jsonld_types) & _ARTICLE_TYPES:
+    # Wtyczki SEO oznaczają jako Article także zwykłe podstrony firmy (np. Kontakt), obok danych samej firmy.
+    if set(page.jsonld_types) & _ARTICLE_TYPES and not set(page.jsonld_types) & _LOCAL_FIRM_TYPES:
         media += 3
         reasons.append("JSON-LD artykułu")
     media_phrases = _count(lowered, _MEDIA_PHRASES)

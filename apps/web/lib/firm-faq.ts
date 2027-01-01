@@ -62,7 +62,7 @@ export function firmFaq(f: FirmFaqInput): FaqItem[] {
   faq.push({
     q: `Czy ${f.name} jest firmą wpisaną do rejestru?`,
     a: f.registryConfirmed
-      ? `Tak. NIP ze strony ${unitForms().sg.gen} zgadza się z rejestrem publicznym (KRS lub wykaz podatników VAT)${f.registryYears ? `, a firma jest w rejestrze od ${nLatGen(f.registryYears)}` : ""}.`
+      ? `Tak. Firmę potwierdziliśmy numerem NIP w rejestrze publicznym (KRS, CEIDG lub wykaz podatników VAT)${f.registryYears ? `, a firma jest w rejestrze od ${nLatGen(f.registryYears)}` : ""}.`
       : `Nie udało się tego potwierdzić: strona ${unitForms().sg.gen} nie podaje NIP albo dane nie zgadzają się z rejestrem. Przed podpisaniem umowy poproś o NIP i sprawdź go w wykazie podatników VAT.`,
   });
   if (f.offersCount > 0 && currentPortal().features.offers) {

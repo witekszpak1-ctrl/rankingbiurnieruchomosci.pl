@@ -142,3 +142,10 @@ def test_parse_pl_number():
 def test_item_list_length():
     page = extract_page(fixture_text("directory_listing.html"), "https://katalog.example.pl/")
     assert page.item_list_len == 6
+
+
+def test_price_numbers_reads_full_hundred_percent():
+    from katalog_worker.extract import price_numbers
+
+    assert price_numbers("100% netto od ceny miesięcznego czynszu")[0] == [100.0]
+    assert price_numbers("prowizja 2,5% albo 10%")[0] == [2.5, 10.0]
