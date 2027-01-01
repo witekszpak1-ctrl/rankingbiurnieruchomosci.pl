@@ -15,13 +15,13 @@ import re
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
-from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup, Tag
 
 from .bundle import contains_contacts
 from .extract import _as_list, _load_jsonld, _types
-from .urls import canonical_url, registrable_domain
+from .urls import canonical_url, registrable_domain, safe_join
 
 MAX_OFFERS = 20
 MIN_OFFERS = 3
@@ -234,7 +234,7 @@ def clean_title(text: str) -> str | None:
 def _absolute(href: str, base_url: str) -> str | None:
     if not href or href.startswith(("mailto:", "tel:", "javascript:", "#", "data:")):
         return None
-    absolute = urljoin(base_url, href.strip())
+    absolute = safe_join(base_url, href.strip())
     parts = urlsplit(absolute)
     if parts.scheme not in ("http", "https") or not parts.netloc:
         return None

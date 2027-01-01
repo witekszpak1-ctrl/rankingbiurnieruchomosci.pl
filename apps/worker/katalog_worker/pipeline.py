@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 from .bundle import ContactLeakError, Fact, build_classify_bundle, build_describe_bundle, facts_from_pages, write_bundle
 from .classify import DEFAULT_BLOCKLIST, Classification, classify_page
@@ -41,7 +41,7 @@ from .queries import build_queries
 from .registry import KrsClient, MfVatClient, RegistryEntity, RegistryError
 from .repo import DEFAULT_VERTICAL, Repo, slugify
 from .search.base import SearchError, SearchProvider
-from .urls import canonical_url, pick_pages, registrable_domain, is_legal_url, pick_legal_pages
+from .urls import canonical_url, pick_pages, registrable_domain, is_legal_url, pick_legal_pages, safe_join
 from .validate import validate_result
 from .verify import Verification, _page_names, name_similarity, verify_domain
 from .verticals import VerticalConfig
@@ -1029,7 +1029,7 @@ def contact_page_urls(links: list[tuple[str, str]], base_url: str, limit: int = 
     for href, anchor in links:
         if not href or href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
-        absolute = urljoin(base_url, href)
+        absolute = safe_join(base_url, href)
         if registrable_domain(absolute) != base_domain:
             continue
         haystack = f"{urlsplit(absolute).path} {anchor}"
@@ -1132,7 +1132,7 @@ def pick_image(html: str, page_url: str) -> tuple[str, str] | None:
     def ok(url: str | None) -> str | None:
         if not url or not isinstance(url, str):
             return None
-        absolute = urljoin(page_url, url.strip())
+        absolute = safe_join(page_url, url.strip())
         if not absolute.startswith("https://") or _IMG_EXT_BAD.search(absolute) or len(absolute) > 1000:
             return None
         return absolute
@@ -1254,7 +1254,7 @@ def _same_site(url: str, page_url: str) -> bool:
 def _is_home_link(href: str | None, page_url: str) -> bool:
     if not href:
         return False
-    target = urlsplit(urljoin(page_url, href))
+    target = urlsplit(safe_join(page_url, href))
     base = urlsplit(page_url)
     same_host = (target.hostname or "").removeprefix("www.") == (base.hostname or "").removeprefix("www.")
     return same_host and target.path.rstrip("/") in ("", "/index.html", "/index.php", "/pl", "/home", "/start")
@@ -1282,14 +1282,14 @@ def pick_images(html: str, page_url: str) -> dict:
         if not url or not isinstance(url, str):
             return None
         url = url.strip().split(" ")[0]
-        absolute = urljoin(page_url, url)
+        absolute = safe_join(page_url, url)
         if not absolute.startswith("https://") or _IMG_EXT_BAD.search(absolute) or len(absolute) > 1000:
             return None
         return absolute
 
     def ok_logo(url) -> str | None:
         """Jak ok(), ale z SVG: większość nowych stron ma logo jako wektor, a przeglądarka pokazuje je ostro."""
-        absolute = urljoin(page_url, url.strip()) if isinstance(url, str) and url.strip() else ""
+        absolute = safe_join(page_url, url.strip()) if isinstance(url, str) and url.strip() else ""
         # Stary adres http na stronie działającej po https: ten sam plik jest pod https.
         if absolute.startswith("http://") and page_url.startswith("https://") and _same_site(absolute, page_url):
             absolute = "https://" + absolute[len("http://"):]

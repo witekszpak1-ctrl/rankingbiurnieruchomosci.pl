@@ -11,12 +11,12 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
 from .bundle import redact_contacts
-from .urls import canonical_url, registrable_domain
+from .urls import canonical_url, registrable_domain, safe_join
 
 MAX_ROWS = 20
 MIN_PLN_AMOUNTS = 3
@@ -64,7 +64,7 @@ def price_page_urls(links: list[tuple[str, str]], base_url: str, limit: int = 2)
     for href, anchor in links:
         if not href or href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
-        absolute = urljoin(base_url, href)
+        absolute = safe_join(base_url, href)
         if registrable_domain(absolute) != base or _SKIP_FILE.search(absolute):
             continue
         path = _haystack(absolute)
