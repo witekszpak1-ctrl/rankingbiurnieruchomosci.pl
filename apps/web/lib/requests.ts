@@ -38,18 +38,37 @@ export function isValidNip(nip: string): boolean {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Której firmy dotyczy zgłoszenie (Witek 1.01.2027: „musisz pisać, jakiego profilu to jest”). Zapisujemy to jako pierwszą linię
+ * treści, bo tabela requests nie ma na to kolumny. Czyta ją skrzynka AI Stats: apps/geo/lib/zgloszenia.ts (splitMessage).
+ */
+export const FIRM_PREFIX = "Dotyczy profilu: ";
+export const FIRM_MAX = 200;
+/** Baza przyjmuje 2000 znaków razem z linią o firmie. */
+export const MESSAGE_MAX = 1700;
+
+/** Ścieżka profilu z linku „Zgłoś korektę” (?profil=/miasto/firma) zamieniona na pełny adres. Cokolwiek innego = puste. */
+export function firmFromProfile(profil: unknown, siteUrl: string): string {
+  return typeof profil === "string" && /^\/[a-z0-9-]{1,90}\/[a-z0-9-]{1,90}$/.test(profil) && siteUrl.length + profil.length <= FIRM_MAX ? siteUrl + profil : "";
+}
+
+/** `message` zawiera już linię o firmie. */
 export type RequestInput = { kind: RequestKind; nip: string | null; email: string; message: string };
-export type ErrorCode = "kind" | "nip" | "email" | "message";
+export type ErrorCode = "kind" | "firm" | "nip" | "email" | "message";
 export type Validation = { ok: true; value: RequestInput } | { ok: false; code: ErrorCode };
 
 export function validateRequestInput(raw: {
   kind?: unknown;
+  firm?: unknown;
   nip?: unknown;
   email?: unknown;
   message?: unknown;
 }): Validation {
   const kind = String(raw.kind ?? "");
   if (!(REQUEST_KINDS as readonly string[]).includes(kind)) return { ok: false, code: "kind" };
+
+  const firm = String(raw.firm ?? "").trim().replace(/\s+/g, " ");
+  if (firm.length < 2 || firm.length > FIRM_MAX) return { ok: false, code: "firm" };
 
   const nip = String(raw.nip ?? "").replace(/[\s-]/g, "");
   if (nip && !isValidNip(nip)) return { ok: false, code: "nip" };
@@ -58,9 +77,9 @@ export function validateRequestInput(raw: {
   if (email.length > 254 || !EMAIL_RE.test(email)) return { ok: false, code: "email" };
 
   const message = String(raw.message ?? "").replace(/\r\n/g, "\n").trim();
-  if (message.length < 10 || message.length > 2000) return { ok: false, code: "message" };
+  if (message.length < 10 || message.length > MESSAGE_MAX) return { ok: false, code: "message" };
 
-  return { ok: true, value: { kind: kind as RequestKind, nip: nip || null, email, message } };
+  return { ok: true, value: { kind: kind as RequestKind, nip: nip || null, email, message: `${FIRM_PREFIX}${firm}\n\n${message}` } };
 }
 
 export async function countRecentRequests(email: string): Promise<{ total: number; byEmail: number }> {

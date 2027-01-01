@@ -5,11 +5,11 @@ import { OperatorContact, OperatorDetails } from "@/components/LegalOperator";
 
 import { PublicShell } from "@/components/SiteChrome";
 import { pageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL } from "@/lib/format";
+import { absoluteUrl, CONTACT_EMAIL } from "@/lib/format";
 import { currentPortal, firmPhrase } from "@/lib/portal";
 import { RETENTION_MONTHS } from "@/lib/legal";
 import { unitForms } from "@/lib/unit";
-import { KIND_LABEL, REQUEST_KINDS } from "@/lib/requests";
+import { FIRM_MAX, firmFromProfile, KIND_LABEL, MESSAGE_MAX, REQUEST_KINDS } from "@/lib/requests";
 
 import { submitRequestAction } from "./actions";
 
@@ -23,9 +23,10 @@ export const metadata: Metadata = pageMetadata({
 
 const ERROR_TEXT: Record<string, string> = {
   kind: "Wybierz rodzaj zgłoszenia.",
+  firm: `Napisz, której firmy dotyczy zgłoszenie (od 2 do ${FIRM_MAX} znaków).`,
   nip: "NIP jest nieprawidłowy (10 cyfr i poprawna suma kontrolna). Popraw go albo zostaw pole puste.",
   email: "Podaj poprawny adres e-mail, na który mamy odpowiedzieć.",
-  message: "Treść zgłoszenia musi mieć od 10 do 2000 znaków.",
+  message: `Treść zgłoszenia musi mieć od 10 do ${MESSAGE_MAX} znaków.`,
   limit: "Wysłano zbyt wiele zgłoszeń w krótkim czasie. Spróbuj ponownie za godzinę.",
   server: "Nie udało się zapisać zgłoszenia. Spróbuj ponownie później.",
 };
@@ -71,6 +72,19 @@ export default async function ForCompaniesPage({ searchParams }: Props) {
           </select>
         </div>
         <div className="form-row" style={{ display: "block" }}>
+          <label htmlFor="firm">Której firmy dotyczy zgłoszenie? Podaj link do profilu albo nazwę i miasto</label>
+          <input
+            id="firm"
+            name="firm"
+            autoComplete="off"
+            required
+            minLength={2}
+            maxLength={FIRM_MAX}
+            defaultValue={firmFromProfile(params.profil, absoluteUrl("/").replace(/\/$/, ""))}
+            style={{ width: "100%", maxWidth: 640 }}
+          />
+        </div>
+        <div className="form-row" style={{ display: "block" }}>
           <label htmlFor="nip">NIP firmy (nieobowiązkowo)</label>
           <input id="nip" name="nip" inputMode="numeric" autoComplete="off" maxLength={13} />
         </div>
@@ -79,13 +93,13 @@ export default async function ForCompaniesPage({ searchParams }: Props) {
           <input id="email" name="email" type="email" autoComplete="email" required maxLength={254} style={{ width: "100%", maxWidth: 420 }} />
         </div>
         <div className="form-row" style={{ display: "block" }}>
-          <label htmlFor="message">Treść zgłoszenia (od 10 do 2000 znaków)</label>
+          <label htmlFor="message">Treść zgłoszenia (od 10 do {MESSAGE_MAX} znaków)</label>
           <textarea
             id="message"
             name="message"
             required
             minLength={10}
-            maxLength={2000}
+            maxLength={MESSAGE_MAX}
             rows={6}
             style={{ width: "100%", maxWidth: 640, font: "inherit", padding: "6px 10px" }}
           />

@@ -17,6 +17,7 @@ export async function submitRequestAction(formData: FormData) {
 
   const result = validateRequestInput({
     kind: formData.get("kind"),
+    firm: formData.get("firm"),
     nip: formData.get("nip"),
     email: formData.get("email"),
     message: formData.get("message"),

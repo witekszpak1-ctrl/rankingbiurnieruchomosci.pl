@@ -12,7 +12,7 @@ import { requireAdmin } from "@/lib/auth";
 import { safely } from "@/lib/master-repo";
 import type { PortalMail } from "@/lib/poczta";
 import { listMailPortals, type Mail, mailsFor } from "@/lib/poczta-repo";
-import { type Filter, inboxHref, kindLabel, nipCheck, parseFilter, SOURCE_LABEL, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
+import { type Filter, FORM_LABEL, inboxHref, kindLabel, nipCheck, parseFilter, profileUrl, SOURCE_LABEL, splitMessage, TABS, TARGET_STATUSES, UNKNOWN_PORTAL } from "@/lib/zgloszenia";
 import { listZgloszenia, loadOpenCounts, MIGRATION_0020_HINT, type Zgloszenie } from "@/lib/zgloszenia-repo";
 
 export const metadata = { title: "Zgłoszenia z portali" };
@@ -43,8 +43,9 @@ function Item({ row, filter, mails, portals }: { row: Zgloszenie; filter: Filter
   const back = inboxHref(filter);
   const nip = nipCheck(row.nip, row.registryNip);
   const open = row.status === "new" || row.status === "in_progress";
-  const firmUrl = row.portalUrl?.startsWith("https://") && row.firmPath ? row.portalUrl.replace(/\/$/, "") + row.firmPath : null;
-  const firm = row.firmName ? `${row.firmName}${row.cityName ? `, ${row.cityName}` : ""}` : null;
+  const { about, text } = splitMessage(row.source, row.message);
+  const firmUrl = profileUrl(row.portalUrl, row.firmPath, about);
+  const firm = row.firmName ? `${row.firmName}${row.cityName ? `, ${row.cityName}` : ""}` : about;
   return (
     <Card className={`msg${open ? "" : " done"}`}>
       <div className="msg-h">
@@ -53,11 +54,14 @@ function Item({ row, filter, mails, portals }: { row: Zgloszenie; filter: Filter
             <Pill tone={open ? "brand" : "neutral"} outline={!open}>{SOURCE_LABEL[row.source]}</Pill>
             <b>{kindLabel(row.source, row.kind)}</b>
           </div>
-          {firm ? <div>{firmUrl ? <a href={firmUrl} target="_blank" rel="noopener noreferrer">{firm}</a> : firm}</div> : null}
+          <div>
+            Profil: {firm ? (firmUrl ? <a href={firmUrl} target="_blank" rel="noopener noreferrer">{firm}</a> : firm) : <Pill tone="bad">nie podano, którego dotyczy</Pill>}
+            {row.firmName && about && about !== firmUrl ? <span className="muted small"> (w formularzu: {about})</span> : null}
+          </div>
           {row.source === "claims" && row.portal && row.listingId ? (
             <div className="small"><Link href={`/admin/portale/${row.portal}/firmy/${row.listingId}`}>Karta firmy w naszej bazie</Link></div>
           ) : null}
-          <div className="muted small">{row.portalName ?? "Portal nieznany (wiadomość bez NIP)"}</div>
+          <div className="muted small">{row.portalName ?? "Portal nieznany (stara wiadomość)"}, {FORM_LABEL[row.source]}</div>
         </div>
         <div className="msg-meta">
           <SubmissionStatus status={row.status} />
@@ -72,7 +76,7 @@ function Item({ row, filter, mails, portals }: { row: Zgloszenie; filter: Filter
           <Field label="NIP">{row.nip ? <>{row.nip} {nip ? <Pill tone={nip.tone}>{nip.text}</Pill> : null}</> : null}</Field>
         )}
       </dl>
-      <p className="msg-body">{row.message ?? <span className="muted">Bez wiadomości.</span>}</p>
+      <p className="msg-body">{text ?? <span className="muted">Bez wiadomości.</span>}</p>
       <MailThread mails={mails} />
       <ReplyForm portals={portals} portal={row.portal} back={back} source={row.source} id={row.id} />
       <div className="msg-act">

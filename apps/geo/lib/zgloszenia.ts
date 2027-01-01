@@ -15,6 +15,29 @@ export const SOURCE_LABEL: Record<Source, string> = {
   leads: "Zapytanie klienta",
 };
 
+/** Skąd przyszło: formularz na portalu. */
+export const FORM_LABEL: Record<Source, string> = {
+  claims: "formularz właściciela na profilu firmy",
+  requests: "formularz na stronie „Dla firm”",
+  leads: "zapytanie do firmy z jej profilu",
+};
+
+/** Pierwsza linia wiadomości ze strony „Dla firm” mówi, której firmy dotyczy (zapisuje ją apps/web/lib/requests.ts, FIRM_PREFIX). */
+const FIRM_PREFIX = "Dotyczy profilu: ";
+export function splitMessage(source: Source, message: string | null): { about: string | null; text: string | null } {
+  if (source !== "requests" || !message?.startsWith(FIRM_PREFIX)) return { about: null, text: message };
+  const [first, ...rest] = message.split("\n");
+  return { about: first.slice(FIRM_PREFIX.length).trim() || null, text: rest.join("\n").trim() || null };
+}
+
+/** Adres profilu, tylko gdy prowadzi na portal, z którego przyszło zgłoszenie. */
+export function profileUrl(portalUrl: string | null, path: string | null, about: string | null): string | null {
+  if (!portalUrl?.startsWith("https://")) return null;
+  const base = portalUrl.replace(/\/$/, "");
+  if (path) return base + path;
+  return about?.startsWith(`${base}/`) && !/\s/.test(about) ? about : null;
+}
+
 /** Nazwy zakładek; klucz to wartość `typ` w adresie. */
 export const TABS: { key: string; source: Source | null; label: string }[] = [
   { key: "", source: null, label: "Wszystkie" },
@@ -73,15 +96,22 @@ export function newCountText(n: number): string {
   return d >= 2 && d <= 4 && (h < 12 || h > 14) ? `${n} nowe zgłoszenia` : `${n} nowych zgłoszeń`;
 }
 
-export type MailItem = { source: Source; kind: string; portalName: string | null; firmName: string | null; cityName: string | null };
+export type MailItem = { source: Source; kind: string; portalName: string | null; firmName: string | null; cityName: string | null; portalUrl: string | null; firmPath: string | null; message: string | null };
 
-/** E-mail o nowych zgłoszeniach. Celowo bez imion, adresów, telefonów i treści: te są tylko w panelu po zalogowaniu. */
+/**
+ * E-mail o nowych zgłoszeniach: portal, formularz i profil (Witek 1.01.2027). Celowo bez imion, adresów, telefonów i treści:
+ * te są tylko w panelu po zalogowaniu. Dlatego nazwę firmy wpisaną ręcznie pomijamy, gdy wygląda na e-mail albo telefon.
+ */
 export function mailContent(items: MailItem[]): { subject: string; lines: string[] } {
   const portals = [...new Set(items.map((i) => i.portalName).filter(Boolean))];
   const where = portals.length === 1 ? `: ${portals[0]}` : portals.length ? ` z ${portals.length} portali` : "";
   const lines = items.map((i) => {
-    const firm = i.firmName ? `, ${i.firmName}${i.cityName ? ` (${i.cityName})` : ""}` : "";
-    return `${i.portalName ?? "portal nieznany"}: ${SOURCE_LABEL[i.source].toLowerCase()}, ${kindLabel(i.source, i.kind)}${firm}`;
+    const { about } = splitMessage(i.source, i.message);
+    const url = profileUrl(i.portalUrl, i.firmPath, about);
+    const typed = about && about !== url ? (/@|\d(?:[ -]?\d){6}/.test(about) ? "podany w treści zgłoszenia" : about) : null;
+    const name = i.firmName ? `${i.firmName}${i.cityName ? ` (${i.cityName})` : ""}` : typed;
+    const profile = [name, url].filter(Boolean).join(", ") || "nie podano, którego dotyczy";
+    return `${i.portalName ?? "portal nieznany"}: ${kindLabel(i.source, i.kind)}. Profil: ${profile}. Skąd: ${FORM_LABEL[i.source]}.`;
   });
   return {
     subject: `${newCountText(items.length)}${where}`,

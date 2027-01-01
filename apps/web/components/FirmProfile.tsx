@@ -552,7 +552,7 @@ export async function FirmProfile({
           Jak liczymy wynik: <Link href="/metodologia">metodologia rankingu</Link>
           {`. Źródła: strona ${u.sg.gen}`}
           {listing.registryConfirmed ? " i rejestry publiczne (KRS, wykaz podatników VAT)" : ""}. Ostatnia aktualizacja danych:{" "}
-          {formatDate(listing.updatedAt)}. Widzisz błąd? <Link href="/dla-firm">Zgłoś korektę</Link>.
+          {formatDate(listing.updatedAt)}. Widzisz błąd? <Link href={`/dla-firm?profil=/${listing.citySlug}/${listing.slug}#formularz`} rel="nofollow">Zgłoś korektę</Link>.
         </p>
       </section>
     ),
