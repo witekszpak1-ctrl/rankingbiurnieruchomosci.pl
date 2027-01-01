@@ -1,6 +1,6 @@
 /**
  * Szyfrowanie kluczy API (AES-256-GCM). Czyste funkcje bez bazy, żeby dało się je testować.
- * Klucz szyfrujący wyprowadzamy (HKDF-SHA-256) ze zmiennej GEO_SECRETS_KEY (co najmniej 32 znaki). Nazwa sekretu jest
+ * Klucz szyfrujący wyprowadzamy (HKDF-SHA-256) ze zmiennej GEO_SECRETS_KEY (co najmniej 32 znaki; zapas: GEO_SESSION_SECRET). Nazwa sekretu jest
  * danymi uwierzytelnianymi (AAD), więc szyfrogramu nie da się podłożyć pod inną nazwę. Wartości nigdy nie logujemy
  * i nie zwracamy do przeglądarki: na ekran trafia tylko maska (np. "sk-…a1b2").
  */
@@ -28,14 +28,22 @@ export function providerByName(name: string): Provider | null {
 
 export type Encrypted = { ciphertext: Buffer; iv: Buffer; tag: Buffer; last4: string };
 
+/**
+ * GEO_SECRETS_KEY, a gdy jej nie ma, GEO_SESSION_SECRET (bez niego nie działa logowanie, więc na serwerze zawsze jest). HKDF ma własną
+ * sól, więc klucz szyfrujący jest inny niż klucz sesji. Po dodaniu albo zmianie zmiennej zapisane klucze trzeba wpisać od nowa.
+ */
+function secretsKeySource(): string | undefined {
+  return process.env.GEO_SECRETS_KEY || process.env.GEO_SESSION_SECRET;
+}
+
 /** Sprawdza zmienną GEO_SECRETS_KEY. Zwraca powód, dla którego zapis kluczy jest niemożliwy, albo null. */
-export function secretsKeyProblem(raw: string | undefined = process.env.GEO_SECRETS_KEY): string | null {
+export function secretsKeyProblem(raw: string | undefined = secretsKeySource()): string | null {
   if (!raw) return "Brak zmiennej środowiska GEO_SECRETS_KEY.";
   if (raw.length < SECRETS_KEY_MIN) return `GEO_SECRETS_KEY jest za krótka (najmniej ${SECRETS_KEY_MIN} znaków).`;
   return null;
 }
 
-export function deriveKey(raw: string | undefined = process.env.GEO_SECRETS_KEY): Buffer {
+export function deriveKey(raw: string | undefined = secretsKeySource()): Buffer {
   const problem = secretsKeyProblem(raw);
   if (problem) throw new Error(problem);
   return Buffer.from(hkdfSync("sha256", Buffer.from(raw as string, "utf8"), Buffer.from("geotrace-secrets-v1"), Buffer.from("aes-256-gcm"), 32));
