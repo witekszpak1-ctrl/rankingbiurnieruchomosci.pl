@@ -86,6 +86,9 @@ class PublicationConfig(BaseModel):
     # nie: znalezione). Brak wartości = domyślnie włączona dla nowych branż, wyłączona dla nieruchomości.
     # Nadpisanie bez zmiany pliku: ustawienie publish_require_checks_<branża> (true/false) w tabeli settings.
     require_checks: bool | None = None
+    # Miasto ze strony firmy (adres, potem wzmianka o mieście wyszukiwania) przed siedzibą z rejestru. Dla branż, w których
+    # siedziba to często mieszkanie albo biuro rachunkowe (gabinety lekarzy). Domyślnie rejestr pierwszy, jak dotąd.
+    city_from_site: bool = False
 
 
 class RankingConfig(BaseModel):

@@ -8,6 +8,8 @@ Kolejność źródeł, pierwsze trafienie wygrywa:
 5. miasto wyszukiwania wymienione na stronie (dokładna nazwa albo jej odmiana; z ostrzeżeniem),
 6. brak pewnego źródła: miasto niepotwierdzone, firma nie trafia do rankingu żadnego miasta.
 
+Branża z `publication.city_from_site` bierze siedzibę z rejestru (3) dopiero po adresie (4) i wzmiance (5).
+
 Nazwy miast porównujemy dokładnie (całe słowa po ujednoliceniu znaków), nigdy po samym początku nazwy:
 "ul. Warszawska" to nie Warszawa, a "Lubliniec" to nie Lublin.
 """
@@ -200,8 +202,10 @@ def decide_city(
     known: dict[tuple[str, ...], str] | None = None,
     brand_name: str = "",
     host: str = "",
+    site_first: bool = False,
 ) -> CityDecision:
-    """Miasto wpisu według kolejności źródeł z opisu modułu. `known`: znane nazwy miast (tokeny -> nazwa)."""
+    """Miasto wpisu według kolejności źródeł z opisu modułu. `known`: znane nazwy miast (tokeny -> nazwa).
+    `site_first`: strona firmy przed samą siedzibą z rejestru."""
     from .pipeline import offer_mentions_city  # dokładne dopasowanie z odmianą (w Karpaczu, w Lublinie)
 
     known = known or {}
@@ -215,11 +219,14 @@ def decide_city(
     def code_for(name: str) -> str | None:
         return next((code for code, o, _ in with_codes if _same_city(name, o)), None)
 
+    def hint_mentioned() -> bool:
+        return bool(hint) and offer_mentions_city(_expand_in_text(tokens(page_text)), tokens(hint))
+
     if hint and any(_same_city(hint, o) for o in offices):
         decision = CityDecision(hint, SOURCE_ADDRESS_SEARCH, postcode=code_for(hint))
     elif registry and any(_same_city(registry, o) for o in offices):
         decision = CityDecision(registry, SOURCE_REGISTRY_ADDRESS, postcode=code_for(registry))
-    elif registry:
+    elif registry and not (site_first and (offices or hint_mentioned())):
         decision = CityDecision(registry, SOURCE_REGISTRY)
     elif offices:
         counts = Counter(_city_key(o, known) for o in offices)
@@ -230,7 +237,7 @@ def decide_city(
         if tuple(best) not in known and len(words) >= len(best):
             name = " ".join(w[:1].upper() + w[1:] for w in words[: len(best)])  # pisownia z adresu, z polskimi znakami
         decision = CityDecision(name, SOURCE_ADDRESS, postcode=code)
-    elif hint and offer_mentions_city(_expand_in_text(tokens(page_text)), tokens(hint)):
+    elif hint_mentioned():
         decision = CityDecision(hint, SOURCE_MENTION, ["miasto tylko z wzmianki na stronie"])
     else:
         return CityDecision(None, SOURCE_NONE, ["brak adresu na stronie i wpisu w rejestrze"])

@@ -63,6 +63,7 @@ search:
   maps_phrase: "klinika medycyny estetycznej"   # zapytanie do Map Google: "<nazwa firmy> <fraza> <miasto>"
 
 publication:
+  city_from_site: true   # lekarze często rejestrują firmę w domu, więc miasto bierzemy najpierw ze strony kliniki
   min_facts: 6
 
 pricing:
