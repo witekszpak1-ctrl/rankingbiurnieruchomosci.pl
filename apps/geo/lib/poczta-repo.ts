@@ -28,6 +28,11 @@ export async function mailState(): Promise<MailState> {
   return rows[0] ?? { confirmSince: null, uidValidity: null, lastUid: 0, lastRun: null, lastOk: null, error: null };
 }
 
+/** Klucze maili ze skrzynki, które są już w bazie. */
+export async function savedBoxKeys(): Promise<Set<string>> {
+  return new Set((await query<{ k: string }>(`select box_key as k from geo.poczta where box_key is not null`)).map((r) => r.k));
+}
+
 export async function saveFetchState(s: { uidValidity: string | null; lastUid: number; error: string | null }): Promise<void> {
   await query(
     `update geo.poczta_stan set uid_validity = $1, last_uid = $2, error = $3, last_run = now(), last_ok = case when $3::text is null then now() else last_ok end`,
