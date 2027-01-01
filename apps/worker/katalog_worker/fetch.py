@@ -152,7 +152,14 @@ class PoliteFetcher:
     # ------------------------------------------------------------------ pobieranie
 
     def fetch(self, url: str) -> FetchResult:
-        """Pobiera adres; gdy host bez www nie daje się połączyć, próbuje wersji z www (a bez HTTPS przez http)."""
+        """Pobiera adres; gdy host bez www nie daje się połączyć, próbuje wersji z www (a bez HTTPS przez http).
+        Adres, którego nie da się odczytać (także z przekierowania), to nieudane pobranie, a nie błąd całego przebiegu."""
+        try:
+            return self._fetch(url)
+        except (httpx.InvalidURL, ValueError) as exc:
+            return FetchResult(url, url, None, "", "", 0, True, "invalid_url", f"{type(exc).__name__}: {str(exc)[:120]}")
+
+    def _fetch(self, url: str) -> FetchResult:
         parts = urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
         alias = self._origin_alias.get(origin)

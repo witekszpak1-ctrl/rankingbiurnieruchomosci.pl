@@ -20,6 +20,17 @@ _EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None, extra_suff
 _TRACKING_PARAMS = {"fbclid", "gclid", "msclkid", "yclid", "mc_cid", "mc_eid", "igshid"}
 
 
+def safe_join(base_url: str, href: str) -> str:
+    """urljoin dla adresów z cudzych stron: pusty tekst, gdy adresu nie da się odczytać ("http://[adres strony]/",
+    "https://firma.pl:abc/"). Jeden źle wpisany link nie może zatrzymać odczytu wszystkich firm."""
+    try:
+        absolute = urljoin(base_url, href)
+        _ = urlsplit(absolute).port
+    except ValueError:
+        return ""
+    return absolute
+
+
 def _split_host(value: str) -> str:
     value = value.strip()
     if "://" not in value:
@@ -143,7 +154,7 @@ def pick_pages(links: list[tuple[str, str]], base_url: str, limit: int = 8) -> l
     for href, anchor in links:
         if not href or href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
-        absolute = urljoin(base_url, href)
+        absolute = safe_join(base_url, href)
         if registrable_domain(absolute) != base_domain:
             continue
         if _SKIP_EXT.search(absolute):
@@ -193,7 +204,7 @@ def pick_legal_pages(links: list[tuple[str, str]], base_url: str, limit: int = 2
     for href, anchor in links:
         if not href or href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
-        absolute = urljoin(base_url, href)
+        absolute = safe_join(base_url, href)
         if registrable_domain(absolute) != base_domain or _SKIP_EXT.search(absolute):
             continue
         if absolute.lower().split("?")[0].endswith(".pdf"):

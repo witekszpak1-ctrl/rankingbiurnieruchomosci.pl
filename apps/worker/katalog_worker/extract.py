@@ -13,13 +13,13 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 import phonenumbers
 from bs4 import BeautifulSoup
 
 from .ids import IdHit, find_krs, find_nips, find_regons, is_valid_nip, normalize_nip
-from .urls import registrable_domain
+from .urls import registrable_domain, safe_join
 
 # ----------------------------------------------------------------------------- typy
 
@@ -442,7 +442,9 @@ def extract_page(html: str, url: str) -> PageExtraction:
             continue
         if lowered.startswith(("javascript:", "#")):
             continue
-        absolute = urljoin(url, href)
+        absolute = safe_join(url, href)
+        if not absolute:
+            continue
         links.append((absolute, anchor_text))
         social = classify_social(absolute)
         if social:
